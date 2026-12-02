@@ -137,3 +137,7 @@ crashlytics-build.properties
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 /Wwise/.cache/
+
+# Wwise local settings and validation caches
+/Wwise/*.wsettings
+/Wwise/*.validationcache

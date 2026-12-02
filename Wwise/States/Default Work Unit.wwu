@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{BC0FB164-2A43-47BB-85FC-9C4B5F549123}" SchemaVersion="119">
+	<States>
+		<WorkUnit Name="Default Work Unit" ID="{BC0FB164-2A43-47BB-85FC-9C4B5F549123}" PersistMode="Standalone">
+			<PropertyList>
+				<Property Name="Color" Type="int16" Value="10"/>
+				<Property Name="OverrideColor" Type="bool" Value="True"/>
+			</PropertyList>
+			<ChildrenList>
+				<StateGroup Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="4"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<State Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+						<State Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+						<State Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+					</ChildrenList>
+				</StateGroup>
+			</ChildrenList>
+		</WorkUnit>
+	</States>
+</WwiseDocument>

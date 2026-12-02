@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{CC8D13DA-8765-4202-A118-2584D63B6536}" SchemaVersion="119">
+	<SoundBanks>
+		<WorkUnit Name="Default Work Unit" ID="{CC8D13DA-8765-4202-A118-2584D63B6536}" PersistMode="Standalone"/>
+	</SoundBanks>
+</WwiseDocument>

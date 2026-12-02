@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{D7F95069-1B3E-4FF7-AEAC-CB8AAA08663B}" SchemaVersion="119">
+	<Effects>
+		<WorkUnit Name="Default Work Unit" ID="{D7F95069-1B3E-4FF7-AEAC-CB8AAA08663B}" PersistMode="Standalone">
+			<ChildrenList>
+				<Effect Name="Reverb_Interior" ID="{257CB444-7DE6-4EB3-B404-FAFEA1CDD74A}" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3"/>
+			</ChildrenList>
+		</WorkUnit>
+	</Effects>
+</WwiseDocument>

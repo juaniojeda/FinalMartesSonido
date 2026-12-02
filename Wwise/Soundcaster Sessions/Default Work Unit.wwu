@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{426510EC-B0A1-4C9A-8C4A-6F2B27CC86B2}" SchemaVersion="119">
+	<SoundcasterSessions>
+		<WorkUnit Name="Default Work Unit" ID="{426510EC-B0A1-4C9A-8C4A-6F2B27CC86B2}" PersistMode="Standalone">
+			<ChildrenList>
+				<SoundcasterSession Name="Testing Soundcaster" ID="{187C8E94-43DC-4A37-A527-6219F81C2416}">
+					<ModuleList>
+						<Module>
+							<ObjectRef Name="Play_Pasos" ID="{21EDCA1E-3983-47D6-B35D-73280EA4B6ED}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}"/>
+							<Position X="0" Y="0"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Blend Container" ID="{140D9859-020A-447E-8756-D871FF8F82B9}" WorkUnitID="{3DD348C0-630B-463D-A8FF-593C67B54374}"/>
+							<Position X="0" Y="2"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Play_Exterior" ID="{C98E60DA-D741-4517-B7AB-C2950889EAA3}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}"/>
+							<Position X="2" Y="0"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Stop_Exterior" ID="{83BD1E11-6193-4C1E-ACF0-BAD3E3F11989}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}"/>
+							<Position X="2" Y="1"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Play_Interior" ID="{F29DC460-36C3-4FD4-9CFF-BC5D50A442FB}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}"/>
+							<Position X="4" Y="0"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Stop_Interior" ID="{74AFD143-6181-4854-A9B6-E0D531747DAA}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}"/>
+							<Position X="4" Y="1"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Play_Heartbeat" ID="{755D3BDA-957F-41C3-B304-C8B75D354643}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}"/>
+							<Position X="6" Y="0"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Stop_Heartbeat" ID="{F260D30B-417C-4328-B5E9-B0B493E75DBB}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}"/>
+							<Position X="6" Y="1"/>
+						</Module>
+					</ModuleList>
+					<RTPCValueList ShowAll="true">
+						<RTPCValue>
+							<GameParameterRef Name="Vida" ID="{0F04C9D8-E56E-4BDC-B5D5-C1194AB031B9}"/>
+							<Value>29</Value>
+						</RTPCValue>
+						<RTPCValue>
+							<GameParameterRef Name="Intensidad_Clima" ID="{481659D6-F269-4C4B-BB39-D2C6CFB574D0}"/>
+							<Value>50</Value>
+						</RTPCValue>
+					</RTPCValueList>
+					<CurrentStateList ShowAll="true">
+						<CurrentStateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+					</CurrentStateList>
+					<CurrentSwitchList ShowAll="true">
+						<CurrentSwitchRef Name="Pasos_Metal" ID="{45AD9DDC-AB75-4931-A4A7-4930656CD497}"/>
+					</CurrentSwitchList>
+				</SoundcasterSession>
+				<SoundcasterSession Name="New Soundcaster Session" ID="{8D82698A-BE59-4108-8D38-45693DFDECCF}">
+					<RTPCValueList ShowAll="true"/>
+					<CurrentStateList ShowAll="true"/>
+					<CurrentSwitchList ShowAll="true"/>
+				</SoundcasterSession>
+			</ChildrenList>
+		</WorkUnit>
+	</SoundcasterSessions>
+</WwiseDocument>

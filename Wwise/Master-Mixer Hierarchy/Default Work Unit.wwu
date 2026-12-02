@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}" SchemaVersion="119">
+	<Busses>
+		<WorkUnit Name="Default Work Unit" ID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}" PersistMode="Standalone">
+			<PropertyList>
+				<Property Name="Color" Type="int16" Value="10"/>
+				<Property Name="OverrideColor" Type="bool" Value="True"/>
+			</PropertyList>
+			<ChildrenList>
+				<Bus Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="24"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="AudioDevice" PluginName="System" CompanyID="0" PluginID="174" PluginType="7">
+							<ObjectRef Name="System" ID="{6BD0B34C-52D9-411D-A779-2AD9DD278A42}" WorkUnitID="{1E70FF90-510F-43BD-BA2F-0DD21A6F589D}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<AuxBus Name="Reverb_Fabrica" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}">
+							<PropertyList>
+								<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+							</PropertyList>
+							<StateInfo>
+								<StateGroupList>
+									<StateGroupInfo>
+										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+									</StateGroupInfo>
+								</StateGroupList>
+								<CustomStateList>
+									<CustomState>
+										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+										<CustomState Name="" ID="{6F8AEBD3-5FA4-4EFE-9D21-ACD2EC851C52}" ShortID="454856001"/>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+										<CustomState Name="" ID="{50F5D919-9F08-46D1-A2CF-B41B54E77CF4}" ShortID="481617584">
+											<PropertyList>
+												<Property Name="BusVolume" Type="Real64" Value="-96"/>
+											</PropertyList>
+										</CustomState>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+										<CustomState Name="" ID="{753AAFEA-F529-4325-B93F-CC81F3DAF1EA}" ShortID="1029893424">
+											<PropertyList>
+												<Property Name="BusVolume" Type="Real64" Value="-96"/>
+											</PropertyList>
+										</CustomState>
+									</CustomState>
+								</CustomStateList>
+							</StateInfo>
+							<ObjectLists>
+								<ObjectList Name="Effects">
+									<Reference>
+										<Local>
+											<EffectSlot Name="" ID="{FBFBA19A-5ED8-4545-8854-98DA717E7511}" ShortID="587366177">
+												<ReferenceList>
+													<Reference Name="Effect" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+														<ObjectRef Name="Reverb_Interior" ID="{257CB444-7DE6-4EB3-B404-FAFEA1CDD74A}" WorkUnitID="{D7F95069-1B3E-4FF7-AEAC-CB8AAA08663B}"/>
+													</Reference>
+												</ReferenceList>
+												<StateInfo>
+													<CustomStateList>
+														<CustomState>
+															<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+															<CustomState Name="" ID="{D8964B11-0CD8-47FA-A140-45A97AF9FC1B}" ShortID="883626718"/>
+														</CustomState>
+														<CustomState>
+															<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+															<CustomState Name="" ID="{BC3B41B1-8F8E-4CC2-8864-A9AB78FD141D}" ShortID="479429694"/>
+														</CustomState>
+														<CustomState>
+															<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+															<CustomState Name="" ID="{1DA5D2ED-3626-4D95-9C5C-D12C7792FCA2}" ShortID="512306278"/>
+														</CustomState>
+													</CustomStateList>
+												</StateInfo>
+											</EffectSlot>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</AuxBus>
+						<Bus Name="New Audio Bus" ID="{FBADDBA2-149A-4441-9990-682DAF8B55A7}">
+							<StateInfo>
+								<StateGroupList>
+									<StateGroupInfo>
+										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+									</StateGroupInfo>
+								</StateGroupList>
+								<CustomStateList>
+									<CustomState>
+										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+										<CustomState Name="" ID="{C649887A-6845-40E9-827B-DBDEBB68B925}" ShortID="942530552">
+											<PropertyList>
+												<Property Name="Lowpass" Type="int16" Value="-70"/>
+											</PropertyList>
+										</CustomState>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+										<CustomState Name="" ID="{1CFD8237-1F26-4757-A23E-2E7F18E77B36}" ShortID="94335282"/>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+										<CustomState Name="" ID="{0B365410-13C8-4304-85A9-9125358ABAB6}" ShortID="1068545399"/>
+									</CustomState>
+								</CustomStateList>
+							</StateInfo>
+						</Bus>
+						<AuxBus Name="New_Auxiliary_Bus" ID="{D959B209-39F1-4B29-B644-FEDDAC6C1623}"/>
+					</ChildrenList>
+				</Bus>
+			</ChildrenList>
+		</WorkUnit>
+	</Busses>
+</WwiseDocument>

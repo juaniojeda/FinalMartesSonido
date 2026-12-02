@@ -1,0 +1,34 @@
+WAV Files
+
+Path	Format Tag	Num Channels	Channel Mask	Sample Rate	Avg Bytes Per Sec	Block Align	Bit Depth	Num Samples
+
+\Plugins\iZotope Hybrid Reverb\Auditorium.wav	0xFFFE	2	0x00000003	48000	288000	6	24	83236
+\Plugins\iZotope Hybrid Reverb\Car Interior.wav	0xFFFE	2	0x00000003	48000	288000	6	24	23621
+\Plugins\iZotope Hybrid Reverb\Cavern.wav	0xFFFE	2	0x00000003	48000	288000	6	24	97526
+\Plugins\iZotope Hybrid Reverb\Church.wav	0xFFFE	2	0x00000003	48000	288000	6	24	179809
+\Plugins\iZotope Hybrid Reverb\City Center.wav	0xFFFE	2	0x00000003	48000	288000	6	24	156676
+\Plugins\iZotope Hybrid Reverb\City Streets.wav	0xFFFE	2	0x00000003	48000	288000	6	24	112337
+\Plugins\iZotope Hybrid Reverb\Forest.wav	0xFFFE	2	0x00000003	48000	288000	6	24	76018
+\Plugins\iZotope Hybrid Reverb\Medium Metal Room.wav	0xFFFE	2	0x00000003	48000	288000	6	24	64472
+\Plugins\iZotope Hybrid Reverb\Medium Wood Hall.wav	0xFFFE	2	0x00000003	48000	288000	6	24	43884
+\Plugins\iZotope Hybrid Reverb\Medium Wood Room.wav	0xFFFE	2	0x00000003	48000	288000	6	24	35595
+\Plugins\iZotope Hybrid Reverb\Metallic Hall.wav	0xFFFE	2	0x00000003	48000	288000	6	24	130598
+\Plugins\iZotope Hybrid Reverb\Rock Wall.wav	0xFFFE	2	0x00000003	48000	288000	6	24	59245
+\Plugins\iZotope Hybrid Reverb\Small Metal Room.wav	0xFFFE	2	0x00000003	48000	288000	6	24	53291
+\Plugins\iZotope Hybrid Reverb\Small Wood Room.wav	0xFFFE	2	0x00000003	48000	288000	6	24	24135
+\SFX\Base_ambiente.wav	0xFFFE	2	0x00000003	48000	192000	4	16	1258836
+\SFX\Firefly_audio_earth_steps_variation3.wav	0xFFFE	2	0x00000003	48000	192000	4	16	48000
+\SFX\Golpe 1.wav	0xFFFE	2	0x00000003	48000	192000	4	16	72000
+\SFX\Golpe 2.wav	0xFFFE	2	0x00000003	48000	192000	4	16	72000
+\SFX\Golpe 3.wav	0xFFFE	2	0x00000003	48000	192000	4	16	72000
+\SFX\Heartbeat.wav	0xFFFE	2	0x00000003	48000	192000	4	16	48000
+\SFX\NewFootstep1.wav	0xFFFE	2	0x00000003	48000	192000	4	16	10921
+\SFX\NewFootstep2.wav	0xFFFE	2	0x00000003	48000	192000	4	16	13037
+\SFX\NewFootstep3.wav	0xFFFE	2	0x00000003	48000	192000	4	16	9990
+\SFX\NewFootstep4.wav	0xFFFE	2	0x00000003	48000	192000	4	16	7703
+\SFX\Rain_Full.wav	0xFFFE	2	0x00000003	44100	176400	4	16	3969000
+\SFX\Rama Crujiente 1.wav	0xFFFE	2	0x00000003	48000	192000	4	16	96000
+\SFX\Rama crujiente 2.wav	0xFFFE	2	0x00000003	48000	192000	4	16	144000
+\SFX\Trueno Cercano.wav	0xFFFE	2	0x00000003	48000	192000	4	16	96000
+\SFX\Trueno Medio.wav	0xFFFE	2	0x00000003	48000	192000	4	16	96000
+\SFX\Viento.wav	0xFFFE	2	0x00000003	48000	192000	4	16	480000

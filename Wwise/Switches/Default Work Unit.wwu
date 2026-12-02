@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{EFF52099-56EE-4863-9585-4E8DB469D80B}" SchemaVersion="119">
+	<Switches>
+		<WorkUnit Name="Default Work Unit" ID="{EFF52099-56EE-4863-9585-4E8DB469D80B}" PersistMode="Standalone">
+			<ChildrenList>
+				<SwitchGroup Name="Superficie" ID="{119EEBE0-4E67-4362-9266-FEE5509FDF70}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="1"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Switch Name="Pasos_Metal" ID="{45AD9DDC-AB75-4931-A4A7-4930656CD497}"/>
+						<Switch Name="Pasos_Tierra" ID="{BB9AEEBC-7B6A-4F15-AF6B-51A0EC973F86}"/>
+					</ChildrenList>
+				</SwitchGroup>
+			</ChildrenList>
+		</WorkUnit>
+	</Switches>
+</WwiseDocument>
