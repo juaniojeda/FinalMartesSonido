@@ -12,3 +12,8 @@ FinalMartesSonido/Assets/ScansFactory/**/*.ogg filter=lfs diff=lfs merge=lfs -te
 FinalMartesSonido/Assets/ScansFactory/**/*.OGG filter=lfs diff=lfs merge=lfs -text
 FinalMartesSonido/Assets/ScansFactory/**/*.wav filter=lfs diff=lfs merge=lfs -text
 FinalMartesSonido/Assets/ScansFactory/**/*.WAV filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/PackOfTreeEnts/**/*.[fF][bB][xX] filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/PackOfTreeEnts/**/*.[pP][nN][gG] filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/PackOfTreeEnts/**/*.[tT][gG][aA] filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/PackOfTreeEnts/**/*.unitypackage filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/TreeEnt*/**/*.[pP][nN][gG] filter=lfs diff=lfs merge=lfs -text
