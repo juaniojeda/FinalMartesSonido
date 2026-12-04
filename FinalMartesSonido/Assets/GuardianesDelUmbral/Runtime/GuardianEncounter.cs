@@ -17,6 +17,7 @@ namespace GuardianesDelUmbral
         public GuardianInteractable guardian;
         public GuardianReleaseActor actor;
         public GuardianPlatformCourse course;
+        public GuardianTrial trial;
         public Transform[] revealRoots = Array.Empty<Transform>();
         public Collider[] revealColliders = Array.Empty<Collider>();
         public GameObject[] rewardObjects = Array.Empty<GameObject>();
@@ -122,7 +123,13 @@ namespace GuardianesDelUmbral
             if (actor) yield return actor.FinishConversationRoutine(Summon);
             else Summon();
             if (!revealStarted) Summon();
-            yield return GuideTransferRoutine();
+            if (trial)
+            {
+                IsPresentingGuide = false; PresentationPhase = null;
+                IsReady = true; trial.BeginTrial();
+                level.RefreshInteractionContacts();
+            }
+            else yield return GuideTransferRoutine();
             IsStarting = false;
             RestorePlayerControl();
         }
@@ -250,14 +257,14 @@ namespace GuardianesDelUmbral
             if (stage == 1) return new[]
             {
                 "Aren no olvidó nuestra promesa. Soy Nara, guardiana de los nombres que descansan aquí.",
-                "Tres ecos sostienen esta cripta: el origen, la pérdida y el regreso. Cuando cayó el Umbral, sus recuerdos quedaron separados.",
-                "Devolveme esos tres ecos y podré apartar las raíces del santuario. Elian todavía resiste al otro lado."
+                "Estas piedras guardan tres recuerdos: el origen, la pérdida y el regreso. Cuando cayó el Umbral, sus voces quedaron separadas.",
+                "Devolveles su orden y podré apartar las raíces del santuario. Elian todavía resiste al otro lado."
             };
             return new[]
             {
                 "Aren y Nara siguen en pie… Entonces todavía hay esperanza. Soy Elian, el último guardián del Umbral.",
-                "Sostuve esta puerta para que los demás escaparan. La tormenta apagó nuestros tres faroles y me dejó atrapado entre las raíces.",
-                "Con sus tres luces volveré a tener fuerza para abrir el paso. Ya es hora de que este lugar vuelva a ver el amanecer."
+                "Sostuve esta puerta para que los demás escaparan. La tormenta apagó el altar, pero conservé una última llama.",
+                "Llevala al altar, a salvo del viento. Cuando los braseros despierten, podré proteger tus últimos pasos."
             };
         }
 
@@ -298,6 +305,7 @@ namespace GuardianesDelUmbral
             Initialize();
             if (!IsReady || IsRetired) yield break;
             if (IsRetiring) { while (IsRetiring) yield return null; yield break; }
+            if (trial) { trial.RetireTrial(); IsRetired = true; yield break; }
             int run = resetVersion;
             IsRetiring = true;
             // The player returned to the guardian before this begins. The completed trial no longer blocks
@@ -338,6 +346,7 @@ namespace GuardianesDelUmbral
             for (int i = 0; i < revealRoots.Length; i++) if (revealRoots[i])
             { revealRoots[i].position = homePositions[i] + buriedOffset; revealRoots[i].gameObject.SetActive(false); }
             if (course) course.ResetCourse();
+            if (trial) trial.ResetTrial();
         }
 
         void OnDisable()

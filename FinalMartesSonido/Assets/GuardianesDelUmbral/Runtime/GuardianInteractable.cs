@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace GuardianesDelUmbral
 {
-    public enum InteractionKind { Memory, Sequence, Guardian, Exit, Ward }
+    public enum InteractionKind { Memory, Sequence, Guardian, Exit, Ward, Trial }
 
     public sealed class GuardianInteractable : MonoBehaviour
     {

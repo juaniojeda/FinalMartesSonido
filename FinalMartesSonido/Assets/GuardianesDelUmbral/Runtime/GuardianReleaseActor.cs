@@ -28,6 +28,9 @@ namespace GuardianesDelUmbral
         public bool IsReady => HasIntroduced && !IsIntroducing && !IsReleasing && !IsReleased;
         public string CurrentAction { get; private set; } = "Captive";
 
+        public bool IsProtectingFlame { get; private set; }
+        Coroutine protectionRoutine;
+
         Renderer[] cageRenderers;
         ParticleSystem[] cageParticles;
         float[] particleRates;
@@ -108,12 +111,16 @@ namespace GuardianesDelUmbral
             if (IsReleased || IsReleasing || IsIntroducing) yield break;
             int run = version;
             if (!HasIntroduced) { yield return IntroRoutine(null); if (run != version) yield break; }
+            bool wasProtectingFlame = IsProtectingFlame;
+            if (protectionRoutine != null) { StopCoroutine(protectionRoutine); protectionRoutine = null; }
+            IsProtectingFlame = false;
             IsReleasing = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            Play("Stand");
+            Play(wasProtectingFlame ? "PushEnd" : "Stand");
             float elapsed = 0;
-            while (elapsed < standSeconds && run == version)
-            { elapsed += Time.deltaTime; FadeCage(1f - Mathf.SmoothStep(0, 1, elapsed / .75f)); yield return null; }
+            float riseDuration = wasProtectingFlame ? Mathf.Max(.8f,pushEndSeconds) : standSeconds;
+            while (elapsed < riseDuration && run == version)
+            { elapsed += Time.deltaTime; FadeCage((wasProtectingFlame ? .45f : 1f) * (1f - Mathf.SmoothStep(0, 1, elapsed / .75f))); yield return null; }
             if (run != version) yield break;
             if (captivity) captivity.SetActive(false);
             foreach (var point in approachPoints)
@@ -157,7 +164,7 @@ namespace GuardianesDelUmbral
         {
             Initialize(); version++; StopAllCoroutines();
             IsReleased = IsReleasing = PassageOpened = HasIntroduced = IsIntroducing = false;
-            conversationPrepared = false;
+            conversationPrepared = false; IsProtectingFlame = false; protectionRoutine = null;
             transform.SetPositionAndRotation(homePosition, homeRotation);
             if (animator)
             {
@@ -172,6 +179,33 @@ namespace GuardianesDelUmbral
             for (int i = 0; i < cageParticles.Length; i++) if (cageParticles[i])
             { var emission = cageParticles[i].emission; emission.rateOverTimeMultiplier = particleRates[i]; cageParticles[i].Clear(true); cageParticles[i].Play(true); }
             if (passage) passage.ResetPassage();
+        }
+
+        public void SetProtectingFlame(bool active)
+        {
+            Initialize();
+            if (IsProtectingFlame == active) return;
+            if (active && (!HasIntroduced || IsIntroducing || IsReleasing || IsReleased)) return;
+            if (protectionRoutine != null) { StopCoroutine(protectionRoutine); protectionRoutine = null; }
+            IsProtectingFlame = active;
+            if (active) protectionRoutine = StartCoroutine(ProtectFlameRoutine());
+            else
+            {
+                FadeCage(1);
+                if (HasIntroduced && !IsReleasing && !IsReleased) Play("Ready");
+            }
+        }
+
+        IEnumerator ProtectFlameRoutine()
+        {
+            int run = version;
+            if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            Play("Stand"); yield return Wait(standSeconds,run);
+            if (run != version || !IsProtectingFlame) yield break;
+            Play("PushStart"); yield return Wait(pushStartSeconds,run);
+            if (run != version || !IsProtectingFlame) yield break;
+            Play("Push"); FadeCage(.45f);
+            protectionRoutine = null;
         }
 
         void Play(string state)
