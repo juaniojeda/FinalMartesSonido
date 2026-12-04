@@ -15,15 +15,22 @@ namespace GuardianesDelUmbral
         public float sprintSpeed = 6f;
         public float mouseSensitivity = 0.085f;
         public float gravity = 22f;
-        public float jumpHeight = 0.7f;
+        public float jumpHeight = 1.25f;
+        [Range(0f, .25f)] public float coyoteTime = .12f;
+        [Range(0f, .25f)] public float jumpBufferTime = .12f;
         public bool CanControl { get; set; } = true;
         public bool PointerLocked { get; private set; }
+        public bool IsGrounded => controller && controller.enabled && controller.isGrounded;
+        public int JumpSerial { get; private set; }
+        public float VerticalSpeed => verticalSpeed;
 
         CharacterController controller;
         Vector3 initialPosition;
         Quaternion initialRotation;
         float verticalSpeed;
         float pitch;
+        float lastGroundedTime = -100f;
+        float lastJumpPressedTime = -100f;
 
         void Awake()
         {
@@ -51,14 +58,25 @@ namespace GuardianesDelUmbral
 
         public void ResetToSpawn()
         {
-            controller.enabled = false;
-            transform.SetPositionAndRotation(spawnPoint ? spawnPoint.position : initialPosition,
+            RespawnAt(spawnPoint ? spawnPoint.position : initialPosition,
                 spawnPoint ? spawnPoint.rotation : initialRotation);
-            controller.enabled = true;
+        }
+
+        public void RespawnAt(Vector3 position, Quaternion rotation)
+        {
+            if (!controller) controller = GetComponent<CharacterController>();
+            bool wasEnabled = controller.enabled;
+            controller.enabled = false;
+            transform.SetPositionAndRotation(position, rotation);
+            controller.enabled = wasEnabled;
             verticalSpeed = 0f;
             pitch = 0f;
+            lastGroundedTime = lastJumpPressedTime = -100f;
             if (viewCamera) viewCamera.transform.localRotation = Quaternion.identity;
         }
+
+        public void Teleport(Transform point)
+        { if (point) RespawnAt(point.position, point.rotation); }
 
         void Update()
         {
@@ -109,8 +127,15 @@ namespace GuardianesDelUmbral
             move = Vector2.ClampMagnitude(move, 1f);
             Vector3 velocity = (transform.right * move.x + transform.forward * move.y)
                 * (sprint ? sprintSpeed : walkSpeed);
-            if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -3f;
-            if (controller.isGrounded && jump) verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
+            if (controller.isGrounded && verticalSpeed <= 0f)
+            { lastGroundedTime = Time.time; verticalSpeed = -3f; }
+            if (jump) lastJumpPressedTime = Time.time;
+            if (Time.time - lastGroundedTime <= coyoteTime && Time.time - lastJumpPressedTime <= jumpBufferTime)
+            {
+                verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
+                lastGroundedTime = lastJumpPressedTime = -100f;
+                JumpSerial++;
+            }
             verticalSpeed -= gravity * Time.deltaTime;
             velocity.y = verticalSpeed;
             controller.Move(velocity * Time.deltaTime);

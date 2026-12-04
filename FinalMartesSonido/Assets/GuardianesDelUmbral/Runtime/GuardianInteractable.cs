@@ -63,12 +63,13 @@ namespace GuardianesDelUmbral
             Resolved = resolved;
             if (captivity) captivity.SetActive(!resolved && initialCaptivityActive);
             if (renderers == null) return;
+            bool hideInteractionVisual = resolved && (kind == InteractionKind.Memory || kind == InteractionKind.Guardian);
             for (int i = 0; i < renderers.Length; i++)
             {
                 var item = renderers[i];
                 if (!item) continue;
-                item.enabled = rendererStates[i] && !(resolved && kind == InteractionKind.Memory);
-                if (resolved)
+                item.enabled = rendererStates[i] && !hideInteractionVisual;
+                if (resolved && !hideInteractionVisual)
                 {
                     item.GetPropertyBlock(properties);
                     properties.SetColor("_BaseColor", resolvedColor);
@@ -85,7 +86,7 @@ namespace GuardianesDelUmbral
                 if (colliders[i]) colliders[i].enabled = colliderStates[i] && !(resolved && kind == InteractionKind.Memory);
             if (glow)
             {
-                glow.enabled = initialLightEnabled && !(resolved && kind == InteractionKind.Memory);
+                glow.enabled = initialLightEnabled && !hideInteractionVisual;
                 glow.color = resolved ? resolvedColor : initialLightColor;
                 glow.intensity = initialIntensity * (resolved ? 1.6f : 1f);
             }

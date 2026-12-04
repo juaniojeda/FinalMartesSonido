@@ -20,6 +20,8 @@ namespace GuardianesDelUmbral
     {
         public GuardianPlayer player;
         public RainBiomeController weather;
+        public GuardianPlatformCourse platformCourse;
+        public GuardianReleaseActor[] actors = Array.Empty<GuardianReleaseActor>();
         public GuardianInteractable[] interactions = Array.Empty<GuardianInteractable>();
         public Transform[] guideRoute = Array.Empty<Transform>();
         public GuardianGuidePoint[] guidePoints = Array.Empty<GuardianGuidePoint>();
@@ -36,6 +38,7 @@ namespace GuardianesDelUmbral
         public bool useNavigation = true;
         [Min(.5f)] public float guideHoverHeight = 2.5f;
         [Min(.1f)] public float guideRepathInterval = .6f;
+        public Color guideColor = new Color(1f, .66f, .13f);
 
         public int Stage { get; private set; }
         public int FreedCount { get; private set; }
@@ -43,6 +46,7 @@ namespace GuardianesDelUmbral
         public int SequenceCount { get; private set; }
         public int WardCount { get; private set; }
         public bool Completed { get; private set; }
+        public bool IsReleasingGuardian { get; private set; }
 
         GuardianInteractable focused;
         float holdProgress;
@@ -63,6 +67,11 @@ namespace GuardianesDelUmbral
         Vector3[] gatePositions;
         Collider[][] gateColliders;
         bool[][] gateColliderStates;
+        bool[] gateActiveStates;
+        Renderer[][] gateRenderers;
+        bool[][] gateRendererStates;
+        MaterialPropertyBlock[][] gatePropertyBlocks;
+        static readonly string[] gateColorProperties = { "_UnlitColor", "_BaseColor", "_Color" };
         GUIStyle smallStyle, bodyStyle, headingStyle, titleStyle, keyStyle;
         readonly Color cyan = new Color(0.35f, 0.92f, 0.91f);
         readonly Color gold = new Color(0.98f, 0.72f, 0.37f);
@@ -71,9 +80,11 @@ namespace GuardianesDelUmbral
         void Start()
         {
             if (!player) player = FindFirstObjectByType<GuardianPlayer>();
+            if (!platformCourse) platformCourse = FindFirstObjectByType<GuardianPlatformCourse>();
             if (player && spawnPoint) player.spawnPoint = spawnPoint;
             if (interactions == null || interactions.Length == 0)
                 interactions = FindObjectsByType<GuardianInteractable>(FindObjectsSortMode.None);
+            RefreshInteractionContacts();
             if (wisp) wispHome = wispBase = wisp.position;
             guardianPositions = new Vector3[guardianVisuals.Length];
             for (int i = 0; i < guardianVisuals.Length; i++)
@@ -81,14 +92,28 @@ namespace GuardianesDelUmbral
             gatePositions = new Vector3[gates.Length];
             gateColliders = new Collider[gates.Length][];
             gateColliderStates = new bool[gates.Length][];
+            gateActiveStates = new bool[gates.Length];
+            gateRenderers = new Renderer[gates.Length][];
+            gateRendererStates = new bool[gates.Length][];
+            gatePropertyBlocks = new MaterialPropertyBlock[gates.Length][];
             for (int i = 0; i < gates.Length; i++)
             {
                 if (!gates[i]) continue;
                 gatePositions[i] = gates[i].transform.position;
+                gateActiveStates[i] = gates[i].activeSelf;
                 gateColliders[i] = gates[i].GetComponentsInChildren<Collider>(true);
                 gateColliderStates[i] = new bool[gateColliders[i].Length];
                 for (int c = 0; c < gateColliders[i].Length; c++)
                     gateColliderStates[i][c] = gateColliders[i][c].enabled;
+                gateRenderers[i] = gates[i].GetComponentsInChildren<Renderer>(true);
+                gateRendererStates[i] = new bool[gateRenderers[i].Length];
+                gatePropertyBlocks[i] = new MaterialPropertyBlock[gateRenderers[i].Length];
+                for (int r = 0; r < gateRenderers[i].Length; r++)
+                {
+                    gateRendererStates[i][r] = gateRenderers[i][r].enabled;
+                    gatePropertyBlocks[i][r] = new MaterialPropertyBlock();
+                    gateRenderers[i][r].GetPropertyBlock(gatePropertyBlocks[i][r]);
+                }
             }
             Notify("Seguí la luz. Tres guardianes esperan tu ayuda.", 7f);
         }
@@ -101,7 +126,7 @@ namespace GuardianesDelUmbral
                 if (RestartPressed()) RestartJourney();
                 return;
             }
-            if (player.PointerLocked && player.CanControl)
+            if (player.PointerLocked && player.CanControl && !IsReleasingGuardian && !(platformCourse && platformCourse.IsRespawning))
             {
                 focused = FindFocus();
                 if (focused && focused.kind == InteractionKind.Guardian && focused.stage == 2 && Stage == 2 && WardCount >= 3)
@@ -118,7 +143,6 @@ namespace GuardianesDelUmbral
             }
             else { focused = null; holdProgress = 0f; }
             UpdateGuide();
-            AnimateFreedGuardians();
         }
 
         GuardianInteractable FindFocus()
@@ -139,7 +163,7 @@ namespace GuardianesDelUmbral
 
         void Interact(GuardianInteractable item)
         {
-            if (item.Resolved) return;
+            if (!item || item.Resolved || IsReleasingGuardian) return;
             if (item.kind == InteractionKind.Exit)
             {
                 if (FreedCount == 3) CompleteJourney();
@@ -154,6 +178,8 @@ namespace GuardianesDelUmbral
             switch (item.kind)
             {
                 case InteractionKind.Memory:
+                    if (platformCourse && !platformCourse.CanCollect(item))
+                    { Notify("Llegá saltando hasta la piedra de esta brasa. Lumbre te muestra el camino."); break; }
                     item.SetResolved(true);
                     MemoryCount++;
                     Notify(MemoryCount < 3 ? "Brasa recuperada · " + MemoryCount + " / 3"
@@ -184,6 +210,7 @@ namespace GuardianesDelUmbral
                     break;
                 case InteractionKind.Guardian:
                     if (Stage == 0 && MemoryCount < 3) Notify("Reuní las tres brasas del jardín antes de despertar al guardián.");
+                    else if (Stage == 0 && platformCourse && !platformCourse.IsComplete) Notify("Completá el sendero de piedras antes de volver junto a Aren.");
                     else if (Stage == 1 && SequenceCount < 3) Notify("Encendé los tres sellos de la cripta en orden: I → II → III.");
                     else if (Stage == 2 && WardCount < 3) Notify("Restaurá los tres faroles para proteger al guardián de la tormenta.");
                     else if (Stage == 2) Notify("Mantené E para liberar al último guardián.");
@@ -194,37 +221,94 @@ namespace GuardianesDelUmbral
 
         void ReleaseGuardian(GuardianInteractable guardian)
         {
-            if (!guardian || guardian.Resolved || guardian.stage != Stage) return;
+            if (!guardian || guardian.Resolved || guardian.stage != Stage || IsReleasingGuardian) return;
+            if (Stage == 0 && (MemoryCount < 3 || (platformCourse && !platformCourse.IsComplete))) return;
+            if (Stage == 1 && SequenceCount < 3) return;
             if (Stage == 2 && WardCount < 3) return;
+            StartCoroutine(ReleaseSequence(guardian));
+        }
+
+        IEnumerator ReleaseSequence(GuardianInteractable guardian)
+        {
+            IsReleasingGuardian = true;
+            holdProgress = 0;
+            focused = null;
+            int releasedStage = guardian.stage;
+            bool gateMoment = false;
+            Action openPassage = () =>
+            {
+                if (gateMoment) return;
+                gateMoment = true;
+                if (releasedStage < gates.Length && gates[releasedStage]) StartCoroutine(OpenGate(releasedStage));
+            };
+            Notify(releasedStage == 0 ? "Aren despierta y reúne su fuerza para abrir la cripta."
+                : releasedStage == 1 ? "Nara rompe el sello que cierra el santuario."
+                : "Elian responde a los faroles. La tormenta ya no lo retiene.", 12f);
+            var actor = releasedStage < actors.Length ? actors[releasedStage] : null;
+            if (actor) yield return actor.ReleaseRoutine(openPassage);
+            else { openPassage(); yield return new WaitForSeconds(1.3f); }
+            if (!gateMoment) openPassage();
             guardian.SetResolved(true);
             FreedCount++;
             Stage = FreedCount;
-            holdProgress = 0f;
-            if (guardian.stage < gates.Length && gates[guardian.stage]) StartCoroutine(OpenGate(guardian.stage));
+            IsReleasingGuardian = false;
             Notify(FreedCount == 3 ? "Los tres guardianes son libres. Volvé al umbral del alba."
-                : "Guardián liberado · " + FreedCount + " / 3. Seguí la luz hacia el próximo santuario.", 7f);
+                : "El guardián abrió el paso y vuelve a descansar. Seguí a Lumbre.", 7f);
             // Stage and FreedCount provide stable gameplay state for a later audio integration.
         }
 
         IEnumerator OpenGate(int index)
         {
             var gate = gates[index];
-            Vector3 from = gate.transform.position;
-            Vector3 to = from + Vector3.up * 5.5f;
+            // The seal dissolves in its frame; it never rises through the ceiling.
+            var renderers = gateRenderers[index];
+            var block = new MaterialPropertyBlock();
             float elapsed = 0f;
-            while (elapsed < 2.2f && gate)
+            const float duration = 1.2f;
+            while (elapsed < duration && gate)
             {
                 elapsed += Time.deltaTime;
-                gate.transform.position = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, elapsed / 2.2f));
+                float remaining = 1f - Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                foreach (var renderer in renderers)
+                {
+                    if (!renderer || !renderer.sharedMaterial) continue;
+                    renderer.GetPropertyBlock(block);
+                    var material = renderer.sharedMaterial;
+                    foreach (string property in gateColorProperties)
+                        if (material.HasProperty(property))
+                        { Color color = material.GetColor(property); color.a *= remaining; block.SetColor(property, color); }
+                    if (material.HasProperty("_EmissiveColor")) block.SetColor("_EmissiveColor", material.GetColor("_EmissiveColor") * remaining);
+                    renderer.SetPropertyBlock(block);
+                }
                 yield return null;
             }
             if (gateColliders[index] != null)
                 foreach (var collider in gateColliders[index]) if (collider) collider.enabled = false;
+            if (gate) gate.SetActive(false);
         }
 
         void UpdateGuide()
         {
             if (!wisp || !player) return;
+            if (Stage == 0 && platformCourse)
+            {
+                Vector3 courseDestination;
+                bool hasCourseTarget = platformCourse.TryGetGuidePosition(out courseDestination);
+                if (!hasCourseTarget && platformCourse.IsComplete)
+                {
+                    foreach (var item in interactions)
+                        if (item && item.kind == InteractionKind.Guardian && item.stage == 0)
+                        { courseDestination = item.transform.position + Vector3.up * .8f; hasCourseTarget = true; break; }
+                }
+                if (hasCourseTarget)
+                {
+                    bool catchUp = Vector3.Dot(courseDestination - wispBase, player.transform.position - wispBase) > 0;
+                    if (Vector3.Distance(player.transform.position, wispBase) < guideWaitDistance || catchUp)
+                        MoveGuideToward(courseDestination);
+                    AnimateGuide();
+                    return;
+                }
+            }
             Transform target = null;
             if (guidePoints != null && guidePoints.Length > 0)
             {
@@ -262,8 +346,13 @@ namespace GuardianesDelUmbral
             bool catchingUp = target && Vector3.Dot(destination - wispBase, player.transform.position - wispBase) > 0f;
             if (target && (Vector3.Distance(player.transform.position, wispBase) < guideWaitDistance || catchingUp))
                 MoveGuideToward(destination);
-            wisp.position = wispBase + Vector3.up * Mathf.Sin(Time.time * 2.1f) * 0.14f;
-            if (wispLight) wispLight.color = Color.Lerp(cyan, Color.white, (Mathf.Sin(Time.time * 2f) + 1f) * 0.12f);
+            AnimateGuide();
+        }
+
+        void AnimateGuide()
+        {
+            wisp.position = wispBase + Vector3.up * Mathf.Sin(Time.time * 2.1f) * .1f;
+            if (wispLight) wispLight.color = Color.Lerp(guideColor, Color.white, (Mathf.Sin(Time.time * 2f) + 1f) * .06f);
         }
 
         Vector3 GuideDestination(Transform target)
@@ -350,11 +439,37 @@ namespace GuardianesDelUmbral
             guideIndex = FirstPointForStage(1);
         }
 
-        void AnimateFreedGuardians()
+        public void ResetPlatformTrial()
         {
-            for (int i = 0; i < FreedCount && i < guardianVisuals.Length; i++)
-                if (guardianVisuals[i]) guardianVisuals[i].localPosition = guardianPositions[i]
-                    + Vector3.up * (0.8f + Mathf.Sin(Time.time * 1.1f + i) * 0.15f);
+            if (Stage != 0 || IsReleasingGuardian) return;
+            MemoryCount = 0;
+            holdProgress = 0;
+            focused = null;
+            foreach (var item in interactions)
+                if (item && item.kind == InteractionKind.Memory && item.stage == 0) item.SetResolved(false);
+        }
+
+        public void RefreshInteractionContacts()
+        {
+            if (!player) return;
+            var body = player.GetComponent<CharacterController>();
+            if (!body) return;
+            // Interaction volumes remain queryable by the camera, but cannot become extra
+            // footholds or stop the player while landing on a collectible's platform.
+            foreach (var item in interactions)
+                if (item)
+                    foreach (var collider in item.GetComponentsInChildren<Collider>(true))
+                        if (collider && collider != body) Physics.IgnoreCollision(body, collider, true);
+        }
+
+        public void ResetCourseGuide(Vector3 position)
+        {
+            InvalidateGuideNavigation();
+            guideStage = -1;
+            if (!wisp) return;
+            wisp.position = wispBase = position;
+            foreach (var trail in wisp.GetComponentsInChildren<TrailRenderer>()) trail.Clear();
+            foreach (var particle in wisp.GetComponentsInChildren<ParticleSystem>()) particle.Clear();
         }
 
         void CompleteJourney()
@@ -370,18 +485,28 @@ namespace GuardianesDelUmbral
             StopAllCoroutines();
             Stage = FreedCount = MemoryCount = SequenceCount = WardCount = 0;
             Completed = false;
+            IsReleasingGuardian = false;
             holdProgress = 0f;
             focused = null;
             guideStage = -1;
             guideIndex = 0;
             InvalidateGuideNavigation();
             foreach (var item in interactions) if (item) item.SetResolved(false);
+            foreach (var actor in actors) if (actor) actor.ResetCaptivity();
+            if (platformCourse) platformCourse.ResetCourse();
             for (int i = 0; i < gates.Length; i++)
             {
                 if (!gates[i]) continue;
                 gates[i].transform.position = gatePositions[i];
+                gates[i].SetActive(gateActiveStates[i]);
                 for (int c = 0; c < gateColliders[i].Length; c++)
                     if (gateColliders[i][c]) gateColliders[i][c].enabled = gateColliderStates[i][c];
+                for (int r = 0; r < gateRenderers[i].Length; r++)
+                    if (gateRenderers[i][r])
+                    {
+                        gateRenderers[i][r].enabled = gateRendererStates[i][r];
+                        gateRenderers[i][r].SetPropertyBlock(gatePropertyBlocks[i][r]);
+                    }
             }
             for (int i = 0; i < guardianVisuals.Length; i++)
                 if (guardianVisuals[i]) guardianVisuals[i].localPosition = guardianPositions[i];
@@ -394,6 +519,7 @@ namespace GuardianesDelUmbral
             if (player)
             {
                 player.ResetToSpawn();
+                RefreshInteractionContacts();
                 player.CanControl = true;
                 player.SetPointerLock(true);
             }
@@ -401,6 +527,7 @@ namespace GuardianesDelUmbral
         }
 
         void Notify(string message, float seconds = 4f) { notice = message; noticeUntil = Time.time + seconds; }
+        public void ShowNotice(string message, float seconds = 4f) => Notify(message, seconds);
 
         static bool InteractPressed()
         {
@@ -431,7 +558,9 @@ namespace GuardianesDelUmbral
 
         string Objective()
         {
-            if (Stage == 0) return MemoryCount < 3 ? "Reuní las brasas dispersas por el jardín."
+            if (IsReleasingGuardian) return "El guardián está respondiendo. Observá cómo abre el paso.";
+            if (Stage == 0) return MemoryCount < 3 ? "Seguí a Lumbre y saltá entre las piedras para recuperar las tres brasas."
+                : platformCourse && !platformCourse.IsComplete ? "Completá los últimos saltos del sendero."
                 : "Las brasas están reunidas. Despertá al guardián.";
             if (Stage == 1) return SequenceCount < 3 ? "Encendé los sellos de la cripta: I → II → III."
                 : "Los sellos están alineados. Liberá al guardián.";
@@ -449,6 +578,7 @@ namespace GuardianesDelUmbral
             if (focused.kind == InteractionKind.Sequence) return "Encender " + focused.displayName;
             if (focused.kind == InteractionKind.Ward) return "Restaurar farol de protección";
             if (Stage == 0 && MemoryCount < 3) return "Reuní las tres brasas · " + MemoryCount + " / 3";
+            if (Stage == 0 && platformCourse && !platformCourse.IsComplete) return "Completá el sendero de saltos";
             if (Stage == 1 && SequenceCount < 3) return "Completá los tres sellos · " + SequenceCount + " / 3";
             if (Stage == 2 && WardCount < 3) return "Restaurá los tres faroles · " + WardCount + " / 3";
             return Stage == 2 ? "Mantener E · liberar al guardián" : "Liberar al guardián";
@@ -510,7 +640,8 @@ namespace GuardianesDelUmbral
                     : Stage == 2 ? (WardCount < 3 ? "Faroles  " + WardCount + " / 3"
                         : "Sostené E durante " + guardianHoldSeconds.ToString("0.#") + " segundos")
                     : "Un último paso hacia el amanecer";
-                GUI.Label(new Rect(30, height - 43, 600, 24), "WASD  mover     MOUSE  mirar     SHIFT  correr     E  interactuar     ESC  cursor", smallStyle);
+                GUI.Label(new Rect(30, height - 46, 560, 22), "WASD  mover     ESPACIO  saltar     SHIFT  correr", smallStyle);
+                GUI.Label(new Rect(30, height - 26, 560, 22), "MOUSE  mirar     E  interactuar     ESC  cursor", smallStyle);
                 GUI.Label(new Rect(width - 330, height - 43, 300, 24), progress, smallStyle);
                 if (player && player.PointerLocked)
                 {
