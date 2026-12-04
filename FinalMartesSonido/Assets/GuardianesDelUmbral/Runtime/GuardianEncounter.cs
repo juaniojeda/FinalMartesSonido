@@ -249,21 +249,15 @@ namespace GuardianesDelUmbral
             };
             if (stage == 1) return new[]
             {
-                "Esa luz… Aren aún recuerda nuestra promesa. Soy Nara, guardiana de los nombres que descansan aquí. Escuchá: hasta el silencio intenta decirte algo.",
-                "Cuando el Umbral se quebró, tres ecos sostuvieron sus puertas. El primero recordó nuestro origen; el segundo, a quienes perdimos; el tercero prometió que volveríamos a encontrarnos.",
-                "Los arrancaron de su orden y la cripta cerró sus raíces sobre nosotros. Mis manos aún pueden apartarlas, pero sin los ecos no recuerdan por qué deben hacerlo.",
-                "Entrego mi memoria a Lumbre. Dejá que te lleve al comienzo y observá las ruinas alzarse. Recuperá los sellos en su orden: I, el origen; II, la pérdida; III, el regreso.",
-                "No temas una caída. Lo que ya reuniste seguirá con vos. Volvé caminando; Lumbre marcará, piedra por piedra, el trecho que falta. La memoria no abandona a quien insiste.",
-                "Traeme los tres ecos y abriremos las raíces del santuario. Allí Elian contiene la tormenta desde aquella noche. Decile que seguimos cumpliendo nuestra promesa."
+                "Aren no olvidó nuestra promesa. Soy Nara, guardiana de los nombres que descansan aquí.",
+                "Tres ecos sostienen esta cripta: el origen, la pérdida y el regreso. Cuando cayó el Umbral, sus recuerdos quedaron separados.",
+                "Devolveme esos tres ecos y podré apartar las raíces del santuario. Elian todavía resiste al otro lado."
             };
             return new[]
             {
-                "Las brasas de Aren… los ecos de Nara… Creí que sólo volvería a verlos en sueños. Soy Elian. Esta tormenta lleva tanto tiempo sobre nosotros que casi olvidé el color del alba.",
-                "Cuando todo se quebró, sostuve la última puerta para que el bosque pudiera escapar. La lluvia apagó los faroles y los árboles cerraron el paso. No pude soltarla. No podía dejarlos atrás.",
-                "Hoy no necesito que enfrentes la tormenta con fuerza. Necesito que escuches sus pausas. Hasta el viento más feroz tiene un instante en que vuelve a respirar.",
-                "Lumbre llevará mi última esperanza hasta el comienzo del sendero. Mirá las piedras emerger de la lluvia. Reuní los tres faroles; cruzá las runas con luz azul y esperá cuando brillen ámbar.",
-                "Si perdés pie, la luz que reuniste permanecerá. Volvé por el suelo y seguí a Lumbre hasta el tramo pendiente. No estás repitiendo una derrota: estás aprendiendo el ritmo de la tormenta.",
-                "Cuando llegues al final, regresá y sostené tu luz junto a mí. Apartaremos estos árboles juntos. Que Aren vuelva a sentir el bosque, que Nara escuche sus ecos… y que el Umbral conozca otro amanecer."
+                "Aren y Nara siguen en pie… Entonces todavía hay esperanza. Soy Elian, el último guardián del Umbral.",
+                "Sostuve esta puerta para que los demás escaparan. La tormenta apagó nuestros tres faroles y me dejó atrapado entre las raíces.",
+                "Con sus tres luces volveré a tener fuerza para abrir el paso. Ya es hora de que este lugar vuelva a ver el amanecer."
             };
         }
 
