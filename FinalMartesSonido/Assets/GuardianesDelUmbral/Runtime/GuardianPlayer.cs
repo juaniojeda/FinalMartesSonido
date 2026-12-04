@@ -75,13 +75,26 @@ namespace GuardianesDelUmbral
             if (viewCamera) viewCamera.transform.localRotation = Quaternion.identity;
         }
 
+        /// <summary>Frames a story beat without fighting the next mouse update.</summary>
+        public void LookAt(Vector3 worldPoint)
+        {
+            if (!viewCamera) return;
+            Vector3 direction = worldPoint - viewCamera.transform.position;
+            if (direction.sqrMagnitude < .0001f) return;
+            float flat = new Vector2(direction.x, direction.z).magnitude;
+            float yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+            pitch = Mathf.Clamp(-Mathf.Atan2(direction.y, flat) * Mathf.Rad2Deg, -82f, 82f);
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            viewCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        }
+
         public void Teleport(Transform point)
         { if (point) RespawnAt(point.position, point.rotation); }
 
         void Update()
         {
             if (transform.position.y < -20f) ResetToSpawn();
-            if (!CanControl) return;
+            // Cursor control remains available while a manually paced story locks movement.
 
             Vector2 move = Vector2.zero;
             Vector2 look = Vector2.zero;
@@ -116,7 +129,7 @@ namespace GuardianesDelUmbral
             if (Cursor.lockState != CursorLockMode.Locked) PointerLocked = false;
             if (escape) SetPointerLock(!PointerLocked);
             else if (!PointerLocked && click) SetPointerLock(true);
-            if (!PointerLocked) return;
+            if (!CanControl || !PointerLocked) return;
 
             if (viewCamera)
             {

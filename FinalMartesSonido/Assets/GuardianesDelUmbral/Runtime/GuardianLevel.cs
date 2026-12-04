@@ -21,6 +21,7 @@ namespace GuardianesDelUmbral
         public GuardianPlayer player;
         public RainBiomeController weather;
         public GuardianPlatformCourse platformCourse;
+        public GuardianEncounter[] encounters = Array.Empty<GuardianEncounter>();
         public GuardianReleaseActor[] actors = Array.Empty<GuardianReleaseActor>();
         public GuardianInteractable[] interactions = Array.Empty<GuardianInteractable>();
         public Transform[] guideRoute = Array.Empty<Transform>();
@@ -47,6 +48,10 @@ namespace GuardianesDelUmbral
         public int WardCount { get; private set; }
         public bool Completed { get; private set; }
         public bool IsReleasingGuardian { get; private set; }
+        public GuardianEncounter ActiveEncounter => Stage >= 0 && Stage < encounters.Length ? encounters[Stage] : null;
+        public GuardianPlatformCourse ActiveCourse => ActiveEncounter ? ActiveEncounter.course : Stage == 0 ? platformCourse : null;
+        public bool IsIntroducingGuardian => ActiveEncounter && ActiveEncounter.IsStarting;
+        public bool GuideSummoned { get; private set; }
 
         GuardianInteractable focused;
         float holdProgress;
@@ -86,6 +91,8 @@ namespace GuardianesDelUmbral
                 interactions = FindObjectsByType<GuardianInteractable>(FindObjectsSortMode.None);
             RefreshInteractionContacts();
             if (wisp) wispHome = wispBase = wisp.position;
+            GuideSummoned = encounters.Length == 0;
+            if (wisp) wisp.gameObject.SetActive(GuideSummoned);
             guardianPositions = new Vector3[guardianVisuals.Length];
             for (int i = 0; i < guardianVisuals.Length; i++)
                 if (guardianVisuals[i]) guardianPositions[i] = guardianVisuals[i].localPosition;
@@ -115,7 +122,7 @@ namespace GuardianesDelUmbral
                     gateRenderers[i][r].GetPropertyBlock(gatePropertyBlocks[i][r]);
                 }
             }
-            Notify("Seguí la luz. Tres guardianes esperan tu ayuda.", 7f);
+
         }
 
         void Update()
@@ -126,10 +133,12 @@ namespace GuardianesDelUmbral
                 if (RestartPressed()) RestartJourney();
                 return;
             }
-            if (player.PointerLocked && player.CanControl && !IsReleasingGuardian && !(platformCourse && platformCourse.IsRespawning))
+            if (player.PointerLocked && player.CanControl && !IsReleasingGuardian && !IsIntroducingGuardian
+                && !(ActiveCourse && ActiveCourse.IsRespawning))
             {
                 focused = FindFocus();
-                if (focused && focused.kind == InteractionKind.Guardian && focused.stage == 2 && Stage == 2 && WardCount >= 3)
+                if (focused && focused.kind == InteractionKind.Guardian && focused.stage == 2 && Stage == 2 && WardCount >= 3
+                    && (!ActiveCourse || ActiveCourse.IsComplete) && (!ActiveEncounter || ActiveEncounter.IsReady))
                 {
                     holdProgress = InteractHeld() ? Mathf.Min(guardianHoldSeconds, holdProgress + Time.deltaTime)
                         : Mathf.Max(0f, holdProgress - Time.deltaTime * 2f);
@@ -163,7 +172,7 @@ namespace GuardianesDelUmbral
 
         void Interact(GuardianInteractable item)
         {
-            if (!item || item.Resolved || IsReleasingGuardian) return;
+            if (!item || item.Resolved || IsReleasingGuardian || IsIntroducingGuardian) return;
             if (item.kind == InteractionKind.Exit)
             {
                 if (FreedCount == 3) CompleteJourney();
@@ -175,44 +184,47 @@ namespace GuardianesDelUmbral
                 Notify(item.stage > Stage ? "La luz te espera en el santuario anterior." : "Este santuario ya descansa.");
                 return;
             }
+            if (item.kind == InteractionKind.Guardian && ActiveEncounter && !ActiveEncounter.IsReady)
+            { ActiveEncounter.Begin(); return; }
+            if (item.kind != InteractionKind.Guardian && ActiveCourse && !ActiveCourse.CanCollect(item))
+            { Notify("Esta luz está sobre la piedra."); return; }
             switch (item.kind)
             {
                 case InteractionKind.Memory:
-                    if (platformCourse && !platformCourse.CanCollect(item))
-                    { Notify("Llegá saltando hasta la piedra de esta brasa. Lumbre te muestra el camino."); break; }
                     item.SetResolved(true);
                     MemoryCount++;
-                    Notify(MemoryCount < 3 ? "Brasa recuperada · " + MemoryCount + " / 3"
-                        : "Las tres brasas están reunidas. Despertá al guardián del jardín.", 5f);
+                    if (ActiveCourse) ActiveCourse.RefreshCompletion();
+                    Notify("Brasa recuperada · " + MemoryCount + " / 3", 2.5f);
                     break;
                 case InteractionKind.Sequence:
                     if (item.order == SequenceCount)
                     {
                         item.SetResolved(true);
                         SequenceCount++;
-                        Notify(SequenceCount < 3 ? "Sello " + SequenceCount + " encendido. Buscá el siguiente."
-                            : "El orden está completo. Liberá al guardián de la cripta.", 5f);
+                        if (ActiveCourse) ActiveCourse.RefreshCompletion();
+                        Notify("Sello " + SequenceCount + " / 3", 2.5f);
                     }
                     else
                     {
                         SequenceCount = 0;
                         foreach (var seal in interactions)
                             if (seal && seal.kind == InteractionKind.Sequence) seal.SetResolved(false);
-                        ReturnGuideToFirstSeal();
-                        Notify("El orden se deshizo. Encendé los sellos I → II → III.", 5f);
+                        if (ActiveCourse) ActiveCourse.RetryCourse();
+                        else ReturnGuideToFirstSeal();
+                        Notify("Los ecos perdieron su orden.", 5f);
                     }
                     break;
                 case InteractionKind.Ward:
                     item.SetResolved(true);
                     WardCount++;
-                    Notify(WardCount < 3 ? "Farol restaurado · " + WardCount + " / 3. Buscá otra luz entre la lluvia."
-                        : "Los tres faroles protegen el santuario. Sostené la luz del último guardián.", 5f);
+                    if (ActiveCourse) ActiveCourse.RefreshCompletion();
+                    Notify("Farol " + WardCount + " / 3", 2.5f);
                     break;
                 case InteractionKind.Guardian:
-                    if (Stage == 0 && MemoryCount < 3) Notify("Reuní las tres brasas del jardín antes de despertar al guardián.");
-                    else if (Stage == 0 && platformCourse && !platformCourse.IsComplete) Notify("Completá el sendero de piedras antes de volver junto a Aren.");
-                    else if (Stage == 1 && SequenceCount < 3) Notify("Encendé los tres sellos de la cripta en orden: I → II → III.");
-                    else if (Stage == 2 && WardCount < 3) Notify("Restaurá los tres faroles para proteger al guardián de la tormenta.");
+                    if (Stage == 0 && MemoryCount < 3) Notify("Faltan brasas.");
+                    else if (ActiveCourse && !ActiveCourse.IsComplete) Notify("Todavía falta una luz.");
+                    else if (Stage == 1 && SequenceCount < 3) Notify("Faltan ecos.");
+                    else if (Stage == 2 && WardCount < 3) Notify("Faltan faroles.");
                     else if (Stage == 2) Notify("Mantené E para liberar al último guardián.");
                     else ReleaseGuardian(item);
                     break;
@@ -222,7 +234,8 @@ namespace GuardianesDelUmbral
         void ReleaseGuardian(GuardianInteractable guardian)
         {
             if (!guardian || guardian.Resolved || guardian.stage != Stage || IsReleasingGuardian) return;
-            if (Stage == 0 && (MemoryCount < 3 || (platformCourse && !platformCourse.IsComplete))) return;
+            if (IsIntroducingGuardian || (ActiveEncounter && !ActiveEncounter.IsReady) || (ActiveCourse && !ActiveCourse.IsComplete)) return;
+            if (Stage == 0 && MemoryCount < 3) return;
             if (Stage == 1 && SequenceCount < 3) return;
             if (Stage == 2 && WardCount < 3) return;
             StartCoroutine(ReleaseSequence(guardian));
@@ -234,26 +247,28 @@ namespace GuardianesDelUmbral
             holdProgress = 0;
             focused = null;
             int releasedStage = guardian.stage;
+            var actor = releasedStage < actors.Length ? actors[releasedStage] : null;
             bool gateMoment = false;
             Action openPassage = () =>
             {
                 if (gateMoment) return;
                 gateMoment = true;
-                if (releasedStage < gates.Length && gates[releasedStage]) StartCoroutine(OpenGate(releasedStage));
+                if ((!actor || !actor.passage) && releasedStage < gates.Length && gates[releasedStage]) StartCoroutine(OpenGate(releasedStage));
             };
             Notify(releasedStage == 0 ? "Aren despierta y reúne su fuerza para abrir la cripta."
                 : releasedStage == 1 ? "Nara rompe el sello que cierra el santuario."
                 : "Elian responde a los faroles. La tormenta ya no lo retiene.", 12f);
-            var actor = releasedStage < actors.Length ? actors[releasedStage] : null;
+            if (releasedStage < encounters.Length && encounters[releasedStage])
+                yield return encounters[releasedStage].RetireTrialRoutine();
             if (actor) yield return actor.ReleaseRoutine(openPassage);
             else { openPassage(); yield return new WaitForSeconds(1.3f); }
             if (!gateMoment) openPassage();
             guardian.SetResolved(true);
             FreedCount++;
             Stage = FreedCount;
+            InvalidateGuideNavigation();
             IsReleasingGuardian = false;
-            Notify(FreedCount == 3 ? "Los tres guardianes son libres. Volvé al umbral del alba."
-                : "El guardián abrió el paso y vuelve a descansar. Seguí a Lumbre.", 7f);
+            Notify(FreedCount == 3 ? "El Umbral está abierto." : FreedCount == 1 ? "La cripta está abierta." : "El santuario está abierto.", 4f);
             // Stage and FreedCount provide stable gameplay state for a later audio integration.
         }
 
@@ -289,15 +304,29 @@ namespace GuardianesDelUmbral
 
         void UpdateGuide()
         {
-            if (!wisp || !player) return;
-            if (Stage == 0 && platformCourse)
+            if (!wisp || !player || !GuideSummoned) return;
+            if (ActiveEncounter && ActiveEncounter.IsPresentingGuide) return;
+            if (ActiveEncounter && !ActiveEncounter.IsReady)
+            {
+                var approach = ActiveEncounter.ApproachTarget(player.transform.position);
+                if (approach)
+                {
+                    Vector3 approachDestination = GuideDestination(approach);
+                    bool catchUp = Vector3.Dot(approachDestination - wispBase, player.transform.position - wispBase) > 0;
+                    if (Vector3.Distance(player.transform.position, wispBase) < guideWaitDistance || catchUp)
+                        MoveGuideToward(approachDestination);
+                }
+                AnimateGuide(); return;
+            }
+            var course = ActiveCourse;
+            if (course)
             {
                 Vector3 courseDestination;
-                bool hasCourseTarget = platformCourse.TryGetGuidePosition(out courseDestination);
-                if (!hasCourseTarget && platformCourse.IsComplete)
+                bool hasCourseTarget = course.TryGetGuidePosition(out courseDestination);
+                if (!hasCourseTarget && course.IsComplete)
                 {
                     foreach (var item in interactions)
-                        if (item && item.kind == InteractionKind.Guardian && item.stage == 0)
+                        if (item && item.kind == InteractionKind.Guardian && item.stage == Stage)
                         { courseDestination = item.transform.position + Vector3.up * .8f; hasCourseTarget = true; break; }
                 }
                 if (hasCourseTarget)
@@ -440,13 +469,19 @@ namespace GuardianesDelUmbral
         }
 
         public void ResetPlatformTrial()
+        { ResetTrial(0); }
+
+        public void ResetTrial(int stage)
         {
-            if (Stage != 0 || IsReleasingGuardian) return;
-            MemoryCount = 0;
+            if (Stage != stage || IsReleasingGuardian) return;
+            if (stage == 0) MemoryCount = 0;
+            else if (stage == 1) SequenceCount = 0;
+            else if (stage == 2) WardCount = 0;
             holdProgress = 0;
             focused = null;
+            InteractionKind kind = stage == 0 ? InteractionKind.Memory : stage == 1 ? InteractionKind.Sequence : InteractionKind.Ward;
             foreach (var item in interactions)
-                if (item && item.kind == InteractionKind.Memory && item.stage == 0) item.SetResolved(false);
+                if (item && item.kind == kind && item.stage == stage) item.SetResolved(false);
         }
 
         public void RefreshInteractionContacts()
@@ -472,6 +507,14 @@ namespace GuardianesDelUmbral
             foreach (var particle in wisp.GetComponentsInChildren<ParticleSystem>()) particle.Clear();
         }
 
+        public void SummonGuide(Vector3 position)
+        {
+            GuideSummoned = true;
+            if (wisp) wisp.gameObject.SetActive(true);
+            ResetCourseGuide(position);
+            if (wisp) foreach (var particles in wisp.GetComponentsInChildren<ParticleSystem>()) particles.Play();
+        }
+
         void CompleteJourney()
         {
             Completed = true;
@@ -493,7 +536,8 @@ namespace GuardianesDelUmbral
             InvalidateGuideNavigation();
             foreach (var item in interactions) if (item) item.SetResolved(false);
             foreach (var actor in actors) if (actor) actor.ResetCaptivity();
-            if (platformCourse) platformCourse.ResetCourse();
+            foreach (var encounter in encounters) if (encounter) encounter.ResetEncounter();
+            if (encounters.Length == 0 && platformCourse) platformCourse.ResetCourse();
             for (int i = 0; i < gates.Length; i++)
             {
                 if (!gates[i]) continue;
@@ -515,6 +559,8 @@ namespace GuardianesDelUmbral
                 wisp.position = wispBase = wispHome;
                 foreach (var trail in wisp.GetComponentsInChildren<TrailRenderer>()) trail.Clear();
                 foreach (var particles in wisp.GetComponentsInChildren<ParticleSystem>()) particles.Clear();
+                GuideSummoned = encounters.Length == 0;
+                wisp.gameObject.SetActive(GuideSummoned);
             }
             if (player)
             {
@@ -523,7 +569,7 @@ namespace GuardianesDelUmbral
                 player.CanControl = true;
                 player.SetPointerLock(true);
             }
-            Notify("El umbral vuelve a despertar. Seguí la luz.", 5f);
+
         }
 
         void Notify(string message, float seconds = 4f) { notice = message; noticeUntil = Time.time + seconds; }
@@ -558,29 +604,29 @@ namespace GuardianesDelUmbral
 
         string Objective()
         {
-            if (IsReleasingGuardian) return "El guardián está respondiendo. Observá cómo abre el paso.";
-            if (Stage == 0) return MemoryCount < 3 ? "Seguí a Lumbre y saltá entre las piedras para recuperar las tres brasas."
-                : platformCourse && !platformCourse.IsComplete ? "Completá los últimos saltos del sendero."
-                : "Las brasas están reunidas. Despertá al guardián.";
-            if (Stage == 1) return SequenceCount < 3 ? "Encendé los sellos de la cripta: I → II → III."
-                : "Los sellos están alineados. Liberá al guardián.";
-            if (Stage == 2) return WardCount < 3 ? "Restaurá tres faroles y protegé al guardián de la tormenta."
-                : "El santuario está protegido. Sostené la luz del último guardián.";
-            return "Los guardianes son libres. Cruzá el umbral del alba.";
+            if (IsReleasingGuardian || IsIntroducingGuardian) return "";
+            if (ActiveEncounter && !ActiveEncounter.IsReady)
+                return Stage == 0 ? "Hablar con Aren." : Stage == 1 ? "Hablar con Nara." : "Hablar con Elian.";
+            if (Stage == 0) return MemoryCount < 3 ? "Recuperar las tres brasas." : "Liberar a Aren.";
+            if (Stage == 1) return SequenceCount < 3 ? "Recuperar los ecos: I → II → III." : "Liberar a Nara.";
+            if (Stage == 2) return WardCount < 3 ? "Restaurar los tres faroles." : "Liberar a Elian.";
+            return "Cruzar el Umbral.";
         }
 
         string Prompt()
         {
             if (!focused) return "";
             if (focused.kind == InteractionKind.Exit) return FreedCount == 3 ? "Cruzar el umbral" : "Faltan guardianes por liberar";
-            if (focused.stage != Stage) return "Seguí la luz hacia el santuario activo";
+            if (focused.stage != Stage) return "Este guardián todavía no puede ser liberado";
+            if (focused.kind == InteractionKind.Guardian && ActiveEncounter && !ActiveEncounter.IsReady)
+                return "Hablar con el guardián";
             if (focused.kind == InteractionKind.Memory) return "Recuperar brasa";
             if (focused.kind == InteractionKind.Sequence) return "Encender " + focused.displayName;
             if (focused.kind == InteractionKind.Ward) return "Restaurar farol de protección";
-            if (Stage == 0 && MemoryCount < 3) return "Reuní las tres brasas · " + MemoryCount + " / 3";
-            if (Stage == 0 && platformCourse && !platformCourse.IsComplete) return "Completá el sendero de saltos";
-            if (Stage == 1 && SequenceCount < 3) return "Completá los tres sellos · " + SequenceCount + " / 3";
-            if (Stage == 2 && WardCount < 3) return "Restaurá los tres faroles · " + WardCount + " / 3";
+            if (Stage == 0 && MemoryCount < 3) return "Brasas · " + MemoryCount + " / 3";
+            if (ActiveCourse && !ActiveCourse.IsComplete) return "Faltan luces por recuperar";
+            if (Stage == 1 && SequenceCount < 3) return "Ecos · " + SequenceCount + " / 3";
+            if (Stage == 2 && WardCount < 3) return "Faroles · " + WardCount + " / 3";
             return Stage == 2 ? "Mantener E · liberar al guardián" : "Liberar al guardián";
         }
 
@@ -632,9 +678,12 @@ namespace GuardianesDelUmbral
 
             if (!Completed)
             {
-                Fill(new Rect(28, height - 161, 420, 105), panel);
-                GUI.Label(new Rect(44, height - 148, 385, 20), "SEGUÍ LA LUZ", smallStyle);
-                GUI.Label(new Rect(44, height - 121, 385, 49), Objective(), bodyStyle);
+                if (!string.IsNullOrEmpty(Objective()))
+                {
+                    Fill(new Rect(28, height - 126, 330, 70), panel);
+                    GUI.Label(new Rect(44, height - 115, 295, 20), "OBJETIVO", smallStyle);
+                    GUI.Label(new Rect(44, height - 91, 295, 28), Objective(), bodyStyle);
+                }
                 string progress = Stage == 0 ? "Brasas  " + MemoryCount + " / 3"
                     : Stage == 1 ? "Sellos  " + SequenceCount + " / 3"
                     : Stage == 2 ? (WardCount < 3 ? "Faroles  " + WardCount + " / 3"
@@ -643,7 +692,7 @@ namespace GuardianesDelUmbral
                 GUI.Label(new Rect(30, height - 46, 560, 22), "WASD  mover     ESPACIO  saltar     SHIFT  correr", smallStyle);
                 GUI.Label(new Rect(30, height - 26, 560, 22), "MOUSE  mirar     E  interactuar     ESC  cursor", smallStyle);
                 GUI.Label(new Rect(width - 330, height - 43, 300, 24), progress, smallStyle);
-                if (player && player.PointerLocked)
+                if (player && player.PointerLocked && !IsIntroducingGuardian)
                 {
                     Fill(new Rect(width * 0.5f - 2, height * 0.5f - 2, 4, 4), focused ? cyan : new Color(1f, 1f, 1f, 0.65f));
                     if (focused)
@@ -665,11 +714,26 @@ namespace GuardianesDelUmbral
                     GUI.Label(new Rect(width * 0.5f - 197, height * 0.45f + 17, 394, 30), "EL CAMINO TE ESPERA", headingStyle);
                     GUI.Label(new Rect(width * 0.5f - 197, height * 0.45f + 52, 394, 28), "Hacé clic para volver a mirar y caminar.", bodyStyle);
                 }
-                if (Time.time < noticeUntil && !string.IsNullOrEmpty(notice))
+                if (Time.time < noticeUntil && !string.IsNullOrEmpty(notice) && !(ActiveEncounter && ActiveEncounter.CurrentDialogue != null))
                 {
                     float noticeWidth = Mathf.Min(680, width - 80);
                     Fill(new Rect((width - noticeWidth) * 0.5f, 137, noticeWidth, 62), panel);
                     GUI.Label(new Rect((width - noticeWidth) * 0.5f + 18, 150, noticeWidth - 36, 42), notice, bodyStyle);
+                }
+                if (ActiveEncounter && ActiveEncounter.CurrentDialogue != null)
+                {
+                    float dialogueWidth = Mathf.Min(820, width - 70);
+                    float dialogueX = (width - dialogueWidth) * .5f;
+                    float dialogueY = height * .53f;
+                    const float dialogueHeight = 225;
+                    Fill(new Rect(dialogueX, dialogueY, dialogueWidth, dialogueHeight), new Color(.015f,.028f,.032f,.94f));
+                    Fill(new Rect(dialogueX, dialogueY, 3, dialogueHeight), gold);
+                    string speaker = Stage == 0 ? "AREN · LA ÚLTIMA BRASA" : Stage == 1 ? "NARA · LA MEMORIA DE LA PIEDRA" : "ELIAN · LA PROMESA DEL ALBA";
+                    GUI.Label(new Rect(dialogueX + 28, dialogueY + 20, dialogueWidth - 56, 32), speaker, headingStyle);
+                    GUI.Label(new Rect(dialogueX + 28, dialogueY + 68, dialogueWidth - 56, 105), ActiveEncounter.CurrentDialogue, bodyStyle);
+                    string advance = ActiveEncounter.CanAdvanceDialogue ? "E / ESPACIO  ·  continuar cuando estés listo" : "Escuchando al guardián…";
+                    GUI.Label(new Rect(dialogueX + 28, dialogueY + 187, dialogueWidth - 56, 24), advance + "       " + (ActiveEncounter.DialogueIndex + 1) + " / " + ActiveEncounter.dialogueLines.Length, smallStyle);
+                    Fill(new Rect(dialogueX + 28, dialogueY + 176, (dialogueWidth - 56) * ActiveEncounter.DialogueProgress, 2), new Color(.98f,.72f,.37f,.55f));
                 }
             }
             else

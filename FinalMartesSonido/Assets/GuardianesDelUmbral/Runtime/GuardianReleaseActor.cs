@@ -4,21 +4,28 @@ using UnityEngine;
 
 namespace GuardianesDelUmbral
 {
-    /// <summary>Visual story sequence only. Sound authoring is reserved for a later Wwise integration.</summary>
     [DisallowMultipleComponent]
     public sealed class GuardianReleaseActor : MonoBehaviour
     {
         public Animator animator;
         public GameObject captivity;
-        public float wakeSeconds = 3f;
-        public float prepareSeconds = 1f;
-        public float castSeconds = 1.4f;
-        public float releaseSeconds = 1f;
-        public float restEnterSeconds = 3f;
+        public Transform[] approachPoints = Array.Empty<Transform>();
+        public GuardianPassage passage;
+        public Transform restPoint;
+        public bool startsSeated;
+        [Min(.1f)] public float walkSpeed = 1.25f;
+        [Min(1f)] public float turnSpeed = 150f;
+        public float talkWakeSeconds = 3.5f, talkSitSeconds = 2.2f, talkSeconds = 2.7f, standSeconds = 3f;
+        public float pushStartSeconds = 1.7f, pushEndSeconds = 1f;
+        // Retained serialized timings and states keep existing scene tooling compatible.
+        public float wakeSeconds = 3f, prepareSeconds = 1f, castSeconds = 1.4f, releaseSeconds = 1f, restEnterSeconds = 3f;
         [Range(0f, 1f)] public float passageMoment = .45f;
         public bool IsReleased { get; private set; }
         public bool IsReleasing { get; private set; }
         public bool PassageOpened { get; private set; }
+        public bool HasIntroduced { get; private set; }
+        public bool IsIntroducing { get; private set; }
+        public bool IsReady => HasIntroduced && !IsIntroducing && !IsReleasing && !IsReleased;
         public string CurrentAction { get; private set; } = "Captive";
 
         Renderer[] cageRenderers;
@@ -26,9 +33,10 @@ namespace GuardianesDelUmbral
         float[] particleRates;
         Color[] baseColors, baseEmission;
         MaterialPropertyBlock block;
-        Vector3 modelPosition;
-        Quaternion modelRotation;
-        bool initialized;
+        Vector3 modelPosition, homePosition;
+        Quaternion modelRotation, homeRotation;
+        bool initialized, conversationPrepared;
+        int version;
 
         void Awake() => Initialize();
         void Start() => ResetCaptivity();
@@ -36,18 +44,13 @@ namespace GuardianesDelUmbral
         void Initialize()
         {
             if (initialized) return;
+            homePosition = transform.position; homeRotation = transform.rotation;
             if (!animator) animator = GetComponentInChildren<Animator>(true);
             if (animator)
-            {
-                modelPosition = animator.transform.localPosition;
-                modelRotation = animator.transform.localRotation;
-                animator.applyRootMotion = false;
-            }
+            { modelPosition = animator.transform.localPosition; modelRotation = animator.transform.localRotation; animator.applyRootMotion = false; }
             cageRenderers = captivity ? captivity.GetComponentsInChildren<Renderer>(true) : Array.Empty<Renderer>();
             cageParticles = captivity ? captivity.GetComponentsInChildren<ParticleSystem>(true) : Array.Empty<ParticleSystem>();
-            particleRates = new float[cageParticles.Length];
-            baseColors = new Color[cageRenderers.Length];
-            baseEmission = new Color[cageRenderers.Length];
+            particleRates = new float[cageParticles.Length]; baseColors = new Color[cageRenderers.Length]; baseEmission = new Color[cageRenderers.Length];
             for (int i = 0; i < cageRenderers.Length; i++)
             {
                 var material = cageRenderers[i].sharedMaterial;
@@ -55,75 +58,132 @@ namespace GuardianesDelUmbral
                 baseEmission[i] = material && material.HasProperty("_EmissiveColor") ? material.GetColor("_EmissiveColor") : Color.black;
             }
             for (int i = 0; i < cageParticles.Length; i++) particleRates[i] = cageParticles[i].emission.rateOverTimeMultiplier;
-            block = new MaterialPropertyBlock();
-            initialized = true;
+            block = new MaterialPropertyBlock(); initialized = true;
+        }
+
+        public IEnumerator IntroductionRoutine() { yield return IntroRoutine(null); }
+
+        public IEnumerator IntroRoutine(Action onSummonMoment)
+        {
+            Initialize();
+            int run = version;
+            yield return PrepareConversationRoutine();
+            if (!conversationPrepared || run != version) yield break;
+            yield return Wait(talkSeconds, run);
+            if (run == version) yield return FinishConversationRoutine(onSummonMoment);
+        }
+
+        public IEnumerator PrepareConversationRoutine()
+        {
+            Initialize();
+            if (HasIntroduced || IsIntroducing || IsReleasing || IsReleased) yield break;
+            int run = version; IsIntroducing = true;
+            if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            if (!startsSeated)
+            {
+                Play("TalkWake"); yield return Wait(talkWakeSeconds, run); if (run != version) yield break;
+                Play("TalkSit"); yield return Wait(talkSitSeconds, run); if (run != version) yield break;
+            }
+            Play("Talk");
+            conversationPrepared = true;
+        }
+
+        public IEnumerator FinishConversationRoutine(Action onSummonMoment)
+        {
+            Initialize();
+            if (HasIntroduced || IsReleasing || IsReleased) yield break;
+            int run = version;
+            if (!conversationPrepared) yield return PrepareConversationRoutine();
+            if (!conversationPrepared || run != version) yield break;
+            Play("Talk");
+            yield return Wait(.65f, run); if (run != version) yield break;
+            onSummonMoment?.Invoke();
+            yield return Wait(.45f, run); if (run != version) yield break;
+            Play("Ready"); HasIntroduced = true; IsIntroducing = false; conversationPrepared = false;
         }
 
         public IEnumerator ReleaseRoutine(Action openPassage)
         {
             Initialize();
-            if (IsReleased || IsReleasing) yield break;
+            if (IsReleased || IsReleasing || IsIntroducing) yield break;
+            int run = version;
+            if (!HasIntroduced) { yield return IntroRoutine(null); if (run != version) yield break; }
             IsReleasing = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            Play("Wake");
-            yield return new WaitForSeconds(Mathf.Max(.1f, wakeSeconds));
-            Play("Prepare");
-            yield return new WaitForSeconds(Mathf.Max(.1f, prepareSeconds));
-            Play("Cast");
-            float elapsed = 0f;
-            while (elapsed < castSeconds)
-            {
-                elapsed += Time.deltaTime;
-                FadeCage(1f - Mathf.SmoothStep(0f, 1f, elapsed / Mathf.Max(.1f, castSeconds * .7f)));
-                if (!PassageOpened && elapsed >= castSeconds * passageMoment)
-                {
-                    PassageOpened = true;
-                    openPassage?.Invoke();
-                }
-                yield return null;
-            }
-            if (!PassageOpened) { PassageOpened = true; openPassage?.Invoke(); }
+            Play("Stand");
+            float elapsed = 0;
+            while (elapsed < standSeconds && run == version)
+            { elapsed += Time.deltaTime; FadeCage(1f - Mathf.SmoothStep(0, 1, elapsed / .75f)); yield return null; }
+            if (run != version) yield break;
             if (captivity) captivity.SetActive(false);
-            Play("Release");
-            yield return new WaitForSeconds(Mathf.Max(.1f, releaseSeconds));
-            Play("RestEnter");
-            yield return new WaitForSeconds(Mathf.Max(.1f, restEnterSeconds));
-            Play("Rest");
-            IsReleasing = false;
-            IsReleased = true;
+            foreach (var point in approachPoints)
+            { if (!point) continue; yield return WalkTo(point, run); if (run != version) yield break; }
+            Play("PushStart"); yield return Wait(pushStartSeconds, run); if (run != version) yield break;
+            Play("Push");
+            yield return Wait(Mathf.Max(.1f, castSeconds * passageMoment), run); if (run != version) yield break;
+            if (passage) yield return passage.OpenRoutine();
+            else yield return Wait(castSeconds, run);
+            if (run != version) yield break;
+            PassageOpened = true; openPassage?.Invoke();
+            Play("PushEnd"); yield return Wait(pushEndSeconds, run); if (run != version) yield break;
+            if (restPoint) { yield return WalkTo(restPoint, run); if (run != version) yield break; }
+            Play("RestEnter"); yield return Wait(restEnterSeconds, run); if (run != version) yield break;
+            Play("Rest"); IsReleasing = false; IsReleased = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
         }
 
+        IEnumerator WalkTo(Transform target, int run)
+        {
+            Play("Walk");
+            while (target && Vector3.Distance(transform.position, target.position) > .025f && run == version)
+            {
+                Vector3 direction = target.position - transform.position; direction.y = 0;
+                if (direction.sqrMagnitude > .001f)
+                    transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(direction), turnSpeed * Time.deltaTime);
+                transform.position = Vector3.MoveTowards(transform.position, target.position, Mathf.Max(.1f, walkSpeed) * Time.deltaTime);
+                yield return null;
+            }
+            if (!target || run != version) yield break;
+            transform.position = target.position;
+            while (Quaternion.Angle(transform.rotation, target.rotation) > 2f && run == version)
+            { transform.rotation = Quaternion.RotateTowards(transform.rotation, target.rotation, turnSpeed * Time.deltaTime); yield return null; }
+            if (run == version) transform.rotation = target.rotation;
+        }
+
+        IEnumerator Wait(float seconds, int run)
+        { float elapsed = 0; while (elapsed < Mathf.Max(0, seconds) && run == version) { elapsed += Time.deltaTime; yield return null; } }
+
         public void ResetCaptivity()
         {
-            Initialize();
-            StopAllCoroutines();
-            IsReleased = IsReleasing = PassageOpened = false;
+            Initialize(); version++; StopAllCoroutines();
+            IsReleased = IsReleasing = PassageOpened = HasIntroduced = IsIntroducing = false;
+            conversationPrepared = false;
+            transform.SetPositionAndRotation(homePosition, homeRotation);
             if (animator)
             {
-                animator.transform.localPosition = modelPosition;
-                animator.transform.localRotation = modelRotation;
-                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                animator.applyRootMotion = false;
-                animator.Play("Captive", 0, 0f);
-                animator.Update(0f);
+                animator.transform.localPosition = modelPosition; animator.transform.localRotation = modelRotation;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate; animator.applyRootMotion = false;
+                if (animator.layerCount > 1) animator.SetLayerWeight(1, 0);
+                animator.Play("Captive", 0, 0); animator.Update(0);
             }
             CurrentAction = "Captive";
             if (captivity) captivity.SetActive(true);
             for (int i = 0; i < cageRenderers.Length; i++) if (cageRenderers[i]) cageRenderers[i].SetPropertyBlock(null);
-            for (int i = 0; i < cageParticles.Length; i++)
-            {
-                var emission = cageParticles[i].emission;
-                emission.rateOverTimeMultiplier = particleRates[i];
-                cageParticles[i].Clear(true);
-                cageParticles[i].Play(true);
-            }
+            for (int i = 0; i < cageParticles.Length; i++) if (cageParticles[i])
+            { var emission = cageParticles[i].emission; emission.rateOverTimeMultiplier = particleRates[i]; cageParticles[i].Clear(true); cageParticles[i].Play(true); }
+            if (passage) passage.ResetPassage();
         }
 
         void Play(string state)
         {
             CurrentAction = state;
-            if (animator) animator.CrossFadeInFixedTime(state, .16f, 0, 0f);
+            if (!animator) return;
+            if (animator.layerCount > 1)
+            {
+                animator.SetLayerWeight(1, state == "Talk" ? 1 : 0);
+                if (state == "Talk") animator.Play("TalkGesture", 1, 0);
+            }
+            animator.CrossFadeInFixedTime(state, .18f, 0, 0);
         }
 
         void FadeCage(float amount)
@@ -132,11 +192,10 @@ namespace GuardianesDelUmbral
             {
                 if (!cageRenderers[i]) continue;
                 Color color = baseColors[i]; color.a *= amount;
-                block.Clear(); block.SetColor("_UnlitColor", color);
-                block.SetColor("_EmissiveColor", baseEmission[i] * amount);
+                block.Clear(); block.SetColor("_UnlitColor", color); block.SetColor("_EmissiveColor", baseEmission[i] * amount);
                 cageRenderers[i].SetPropertyBlock(block);
             }
-            for (int i = 0; i < cageParticles.Length; i++)
+            for (int i = 0; i < cageParticles.Length; i++) if (cageParticles[i])
             { var emission = cageParticles[i].emission; emission.rateOverTimeMultiplier = particleRates[i] * amount; }
         }
     }

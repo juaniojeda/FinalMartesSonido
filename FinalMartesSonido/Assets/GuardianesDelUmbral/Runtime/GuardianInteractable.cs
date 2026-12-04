@@ -15,7 +15,7 @@ namespace GuardianesDelUmbral
         public GameObject captivity;
         public Color dormantColor = new Color(1f, 0.51f, 0.16f);
         public Color resolvedColor = new Color(0.24f, 0.95f, 0.92f);
-        [Min(0f)] public float resolvedEmissionIntensity = 1400f;
+        [Min(0f)] public float resolvedEmissionIntensity = .7f;
         public bool Resolved { get; private set; }
 
         Renderer[] renderers;
@@ -63,7 +63,7 @@ namespace GuardianesDelUmbral
             Resolved = resolved;
             if (captivity) captivity.SetActive(!resolved && initialCaptivityActive);
             if (renderers == null) return;
-            bool hideInteractionVisual = resolved && (kind == InteractionKind.Memory || kind == InteractionKind.Guardian);
+            bool hideInteractionVisual = resolved && (kind == InteractionKind.Memory || kind == InteractionKind.Sequence || kind == InteractionKind.Ward || kind == InteractionKind.Guardian);
             for (int i = 0; i < renderers.Length; i++)
             {
                 var item = renderers[i];
@@ -83,12 +83,12 @@ namespace GuardianesDelUmbral
                 else item.SetPropertyBlock(null);
             }
             for (int i = 0; i < colliders.Length; i++)
-                if (colliders[i]) colliders[i].enabled = colliderStates[i] && !(resolved && kind == InteractionKind.Memory);
+                if (colliders[i]) colliders[i].enabled = colliderStates[i] && !(resolved && (kind == InteractionKind.Memory || kind == InteractionKind.Sequence || kind == InteractionKind.Ward));
             if (glow)
             {
                 glow.enabled = initialLightEnabled && !hideInteractionVisual;
                 glow.color = resolved ? resolvedColor : initialLightColor;
-                glow.intensity = initialIntensity * (resolved ? 1.6f : 1f);
+                glow.intensity = initialIntensity;
             }
             if (!resolved && visual)
             {
