@@ -141,3 +141,6 @@ crashlytics-build.properties
 # Wwise local settings and validation caches
 /Wwise/*.wsettings
 /Wwise/*.validationcache
+
+# Local backups created while configuring Unity
+/FinalMartesSonido/CodexBackups/

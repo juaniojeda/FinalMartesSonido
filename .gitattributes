@@ -1,0 +1,14 @@
+FinalMartesSonido/Assets/ScansFactory/**/*.png filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.PNG filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.FBX filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.tga filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.TGA filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.hdr filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.HDR filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.exr filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.EXR filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.OGG filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.wav filter=lfs diff=lfs merge=lfs -text
+FinalMartesSonido/Assets/ScansFactory/**/*.WAV filter=lfs diff=lfs merge=lfs -text
