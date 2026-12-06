@@ -80,10 +80,8 @@ namespace GuardianesDelUmbral
         bool[][] gateRendererStates;
         MaterialPropertyBlock[][] gatePropertyBlocks;
         static readonly string[] gateColorProperties = { "_UnlitColor", "_BaseColor", "_Color" };
-        GUIStyle smallStyle, bodyStyle, headingStyle, titleStyle, keyStyle;
-        readonly Color cyan = new Color(0.35f, 0.92f, 0.91f);
-        readonly Color gold = new Color(0.98f, 0.72f, 0.37f);
-        readonly Color white = new Color(0.94f, 0.95f, 0.92f);
+        GuardianUiTheme ui;
+        static readonly string[] uiAreaNames = { "JARDÍN DE LAS BRASAS", "CRIPTA DE LOS ECOS", "SANTUARIO DEL ALBA", "EL UMBRAL DESPIERTA" };
 
         void Start()
         {
@@ -669,135 +667,215 @@ namespace GuardianesDelUmbral
             return Stage == 2 ? "Mantener E · liberar al guardián" : "Liberar al guardián";
         }
 
-        void EnsureStyles()
-        {
-            if (smallStyle != null) return;
-            smallStyle = Style(13, new Color(0.7f, 0.77f, 0.76f));
-            bodyStyle = Style(16, white);
-            headingStyle = Style(20, white, FontStyle.Bold);
-            titleStyle = Style(38, white, FontStyle.Bold);
-            keyStyle = Style(18, cyan, FontStyle.Bold);
-            keyStyle.alignment = TextAnchor.MiddleCenter;
-        }
-
-        static GUIStyle Style(int size, Color color, FontStyle weight = FontStyle.Normal)
-        {
-            var result = new GUIStyle(GUI.skin.label) { fontSize = size, fontStyle = weight, wordWrap = true };
-            result.normal.textColor = color;
-            return result;
-        }
-
-        static void Fill(Rect rectangle, Color color)
-        {
-            Color before = GUI.color;
-            GUI.color = color;
-            GUI.DrawTexture(rectangle, Texture2D.whiteTexture);
-            GUI.color = before;
-        }
-
         void OnGUI()
         {
-            EnsureStyles();
-            Matrix4x4 previous = GUI.matrix;
-            float scale = Mathf.Max(0.6f, Screen.height / 900f);
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
-            float width = Screen.width / scale;
-            float height = Screen.height / scale;
-            Color panel = new Color(0.025f, 0.045f, 0.049f, 0.83f);
-
-            Fill(new Rect(28, 28, 330, 84), panel);
-            Fill(new Rect(28, 28, 3, 84), gold);
-            GUI.Label(new Rect(45, 39, 295, 28), "GUARDIANES DEL UMBRAL", headingStyle);
-            string[] places = { "JARDÍN DE LAS BRASAS", "CRIPTA DE LOS ECOS", "SANTUARIO DEL ALBA", "EL UMBRAL DESPIERTA" };
-            string areaName = weather ? weather.CurrentAreaName.ToUpperInvariant() : places[Mathf.Clamp(Stage, 0, 3)];
-            GUI.Label(new Rect(45, 76, 295, 22), areaName, smallStyle);
-            Fill(new Rect(width - 208, 28, 180, 84), panel);
-            GUI.Label(new Rect(width - 192, 40, 155, 27), FreedCount + " / 3  LIBERADOS", bodyStyle);
-            for (int i = 0; i < 3; i++) Fill(new Rect(width - 190 + i * 49, 82, 38, 3), i < FreedCount ? cyan : new Color(0.35f, 0.39f, 0.36f));
-
-            if (ActiveTrial is GuardianFlameTrial flame && flame.IsActive && !flame.IsComplete && !IsIntroducingGuardian)
+            // This HUD has no IMGUI input controls. Rendering only on Repaint avoids
+            // repeating font measurements and atlas draws during layout/input passes.
+            if (Event.current == null || Event.current.type != EventType.Repaint) return;
+            if (ui == null) ui = new GuardianUiTheme();
+            Matrix4x4 previousMatrix = GUI.matrix;
+            Color previousColor = GUI.color;
+            Color previousContentColor = GUI.contentColor;
+            int previousDepth = GUI.depth;
+            try
             {
-                Fill(new Rect(width - 238, 126, 210, 94), panel);
-                string exposure = flame.IsSheltered ? "A CUBIERTO" : "BAJO LA LLUVIA";
-                Color flameTint = flame.IsSheltered ? cyan : new Color(1f, .4f, .2f);
-                GUI.Label(new Rect(width-220,137,178,24),exposure,smallStyle);
-                GUI.Label(new Rect(width-220,165,178,24),flame.IsCarrying ? "Llama · " + Mathf.CeilToInt(flame.Charge*100) + "%" : "Antorcha apagada",smallStyle);
-                Fill(new Rect(width-220,199,174,4),new Color(.16f,.21f,.22f));
-                if(flame.IsCarrying)Fill(new Rect(width-220,199,174*flame.Charge,4),flameTint);
-            }
-            if (!Completed)
-            {
-                if (!string.IsNullOrEmpty(Objective()))
+                float scale = Mathf.Max(.1f, Mathf.Min(Screen.width / 1600f, Screen.height / 900f));
+                GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
+                GUI.color = GUI.contentColor = Color.white;
+                GUI.depth = 0; // GuardianEncounter's -1000 transition fade remains above the HUD.
+                float width = Screen.width / scale;
+                float height = Screen.height / scale;
+                if (Completed)
                 {
-                    Fill(new Rect(28, height - 126, 330, 70), panel);
-                    GUI.Label(new Rect(44, height - 115, 295, 20), "OBJETIVO", smallStyle);
-                    GUI.Label(new Rect(44, height - 91, 295, 28), Objective(), bodyStyle);
+                    DrawJourneyComplete(width, height);
+                    return;
                 }
-                string progress = ActiveTrial ? ActiveTrial.ProgressLabel : Stage == 0 ? "Brasas  " + MemoryCount + " / 3"
-                    : Stage == 1 ? "Sellos  " + SequenceCount + " / 3"
-                    : Stage == 2 ? (WardCount < 3 ? "Braseros  " + WardCount + " / 3"
-                        : "Sostené E durante " + guardianHoldSeconds.ToString("0.#") + " segundos")
-                    : "Un último paso hacia el amanecer";
-                GUI.Label(new Rect(30, height - 46, 560, 22), "WASD  mover     ESPACIO  saltar     SHIFT  correr", smallStyle);
-                GUI.Label(new Rect(30, height - 26, 560, 22), "MOUSE  mirar     E  interactuar     ESC  cursor", smallStyle);
-                GUI.Label(new Rect(width - 330, height - 43, 300, 24), progress, smallStyle);
-                if (player && player.PointerLocked && !IsIntroducingGuardian)
+
+                DrawJourneyHeader(width);
+                bool dialogueVisible = ActiveEncounter && ActiveEncounter.CurrentDialogue != null;
+                if (ActiveTrial is GuardianFlameTrial flame && flame.IsActive && !flame.IsComplete && !IsIntroducingGuardian)
+                    DrawFlameStatus(width, flame);
+
+                if (!dialogueVisible)
                 {
-                    Fill(new Rect(width * 0.5f - 2, height * 0.5f - 2, 4, 4), focused ? cyan : new Color(1f, 1f, 1f, 0.65f));
-                    if (focused)
+                    DrawJourneyFooter(width, height);
+                    if (player && player.PointerLocked && !IsIntroducingGuardian)
                     {
-                        float boxWidth = 510;
-                        Rect promptBox = new Rect((width - boxWidth) * 0.5f, height * 0.66f, boxWidth, 78);
-                        Fill(promptBox, panel);
-                        Fill(new Rect(promptBox.x, promptBox.y, 2, promptBox.height), cyan);
-                        bool showInteractionKey = focused.kind != InteractionKind.Trial || !ActiveTrial || ActiveTrial.ShowsInteractionKey(focused);
-                        if (showInteractionKey) Fill(new Rect(promptBox.x + 15, promptBox.y + 16, 43, 43), new Color(0.1f, 0.24f, 0.25f, 0.9f));
-                        if (showInteractionKey) GUI.Label(new Rect(promptBox.x + 15, promptBox.y + 16, 43, 43), "E", keyStyle);
-                        GUI.Label(new Rect(promptBox.x + 73, promptBox.y + 12, boxWidth - 86, 30), Prompt(), bodyStyle);
-                        GUI.Label(new Rect(promptBox.x + 73, promptBox.y + 44, boxWidth - 86, 24), focused.displayName, smallStyle);
-                        if (holdProgress > 0f) Fill(new Rect(promptBox.x, promptBox.yMax - 3, boxWidth * holdProgress / guardianHoldSeconds, 3), cyan);
+                        DrawReticle(width * .5f, height * .5f, focused);
+                        if (focused) DrawInteraction(width, height);
                     }
+                    else if (player && player.CanControl)
+                        DrawCursorPrompt(width, height);
+
+                    if (Time.time < noticeUntil && !string.IsNullOrEmpty(notice))
+                        DrawNotice(width);
                 }
-                else if (player && player.CanControl)
-                {
-                    Fill(new Rect(width * 0.5f - 220, height * 0.45f, 440, 94), panel);
-                    GUI.Label(new Rect(width * 0.5f - 197, height * 0.45f + 17, 394, 30), "EL CAMINO TE ESPERA", headingStyle);
-                    GUI.Label(new Rect(width * 0.5f - 197, height * 0.45f + 52, 394, 28), "Hacé clic para volver a mirar y caminar.", bodyStyle);
-                }
-                if (Time.time < noticeUntil && !string.IsNullOrEmpty(notice) && !(ActiveEncounter && ActiveEncounter.CurrentDialogue != null))
-                {
-                    float noticeWidth = Mathf.Min(680, width - 80);
-                    Fill(new Rect((width - noticeWidth) * 0.5f, 137, noticeWidth, 62), panel);
-                    GUI.Label(new Rect((width - noticeWidth) * 0.5f + 18, 150, noticeWidth - 36, 42), notice, bodyStyle);
-                }
-                if (ActiveEncounter && ActiveEncounter.CurrentDialogue != null)
-                {
-                    float dialogueWidth = Mathf.Min(820, width - 70);
-                    float dialogueX = (width - dialogueWidth) * .5f;
-                    float dialogueY = height * .53f;
-                    const float dialogueHeight = 225;
-                    Fill(new Rect(dialogueX, dialogueY, dialogueWidth, dialogueHeight), new Color(.015f,.028f,.032f,.94f));
-                    Fill(new Rect(dialogueX, dialogueY, 3, dialogueHeight), gold);
-                    string speaker = Stage == 0 ? "AREN · LA ÚLTIMA BRASA" : Stage == 1 ? "NARA · LA MEMORIA DE LA PIEDRA" : "ELIAN · LA PROMESA DEL ALBA";
-                    GUI.Label(new Rect(dialogueX + 28, dialogueY + 20, dialogueWidth - 56, 32), speaker, headingStyle);
-                    GUI.Label(new Rect(dialogueX + 28, dialogueY + 68, dialogueWidth - 56, 105), ActiveEncounter.CurrentDialogue, bodyStyle);
-                    string advance = ActiveEncounter.CanAdvanceDialogue ? "E / ESPACIO  ·  continuar cuando estés listo" : "Escuchando al guardián…";
-                    GUI.Label(new Rect(dialogueX + 28, dialogueY + 187, dialogueWidth - 56, 24), advance + "       " + (ActiveEncounter.DialogueIndex + 1) + " / " + ActiveEncounter.dialogueLines.Length, smallStyle);
-                    Fill(new Rect(dialogueX + 28, dialogueY + 176, (dialogueWidth - 56) * ActiveEncounter.DialogueProgress, 2), new Color(.98f,.72f,.37f,.55f));
-                }
+                else DrawGuardianDialogue(width, height);
             }
-            else
+            finally
             {
-                Fill(new Rect(0, 0, width, height), new Color(0.015f, 0.03f, 0.035f, 0.76f));
-                float left = width * 0.5f - 300;
-                Fill(new Rect(left, height * 0.32f, 600, 270), panel);
-                Fill(new Rect(left, height * 0.32f, 600, 3), gold);
-                GUI.Label(new Rect(left + 36, height * 0.32f + 27, 530, 30), "TRES LUCES · UN NUEVO AMANECER", smallStyle);
-                GUI.Label(new Rect(left + 36, height * 0.32f + 68, 530, 60), "El umbral es libre", titleStyle);
-                GUI.Label(new Rect(left + 36, height * 0.32f + 141, 530, 55), "Reuniste las brasas, recuperaste los recuerdos y protegiste la última llama. Los tres guardianes son libres.", bodyStyle);
-                GUI.Label(new Rect(left + 36, height * 0.32f + 218, 530, 30), "R  ·  Volver a recorrer el santuario", bodyStyle);
+                GUI.matrix = previousMatrix;
+                GUI.color = previousColor;
+                GUI.contentColor = previousContentColor;
+                GUI.depth = previousDepth;
             }
-            GUI.matrix = previous;
+        }
+
+        void DrawJourneyHeader(float width)
+        {
+            ui.Image(GuardianUiTheme.Art.Branch, new Rect(34, 29, 34, 64), Color.white);
+            ui.Label(new Rect(84, 29, 550, 43), "GUARDIANES DEL UMBRAL", ui.Heading);
+            string areaName = weather ? weather.CurrentAreaName.ToUpperInvariant() : uiAreaNames[Mathf.Clamp(Stage, 0, 3)];
+            ui.Label(new Rect(85, 75, 540, 31), areaName, ui.Small);
+            ui.Divider(new Rect(82, 103, 380, 38), .68f);
+
+            float left = width - 270;
+            ui.Label(new Rect(left, 30, 234, 32), FreedCount + " / 3  LIBERADOS", ui.CenterSmall);
+            for (int i = 0; i < 3; i++)
+            {
+                float alpha = i < FreedCount ? 1f : i == Stage ? .85f : .34f;
+                Rect medal = new Rect(left + 19 + i * 75, 73, 46, 46);
+                Color tint = new Color(1, 1, 1, alpha);
+                ui.Image(GuardianUiTheme.Art.Medallion, medal, tint);
+                ui.Image(GuardianArt(i), new Rect(medal.x + 13, medal.y + 9, 20, 28), tint);
+            }
+        }
+
+        static GuardianUiTheme.Art GuardianArt(int stage)
+        {
+            return stage == 0 ? GuardianUiTheme.Art.Flame
+                : stage == 1 ? GuardianUiTheme.Art.Branch : GuardianUiTheme.Art.Lantern;
+        }
+
+        void DrawJourneyFooter(float width, float height)
+        {
+            string objective = Objective();
+            if (!string.IsNullOrEmpty(objective))
+            {
+                const float textWidth = 455;
+                float bodyHeight = Mathf.Max(30, ui.TextHeight(objective, ui.Body, textWidth));
+                float top = height - 129 - bodyHeight;
+                ui.Image(GuardianUiTheme.Art.Branch, new Rect(35, top + 2, 28, 54), new Color(1, 1, 1, .8f));
+                ui.Label(new Rect(80, top, textWidth, 28), "OBJETIVO", ui.Eyebrow);
+                ui.Label(new Rect(80, top + 33, textWidth, bodyHeight), objective, ui.Body);
+                ui.Divider(new Rect(78, top + bodyHeight + 39, 320, 28), .7f);
+            }
+            string progress = ActiveTrial ? ActiveTrial.ProgressLabel : Stage == 0 ? "Brasas  " + MemoryCount + " / 3"
+                : Stage == 1 ? "Sellos  " + SequenceCount + " / 3"
+                : Stage == 2 ? (WardCount < 3 ? "Braseros  " + WardCount + " / 3"
+                    : "Sostené E durante " + guardianHoldSeconds.ToString("0.#") + " segundos")
+                : "Un último paso hacia el amanecer";
+            ui.Label(new Rect(35, height - 61, 620, 25), "WASD  mover     ESPACIO  saltar     SHIFT  correr", ui.Small);
+            ui.Label(new Rect(35, height - 35, 620, 25), "MOUSE  mirar     E  interactuar     ESC  cursor", ui.Small);
+            ui.Divider(new Rect(width - 321, height - 106, 285, 28), .6f);
+            ui.Label(new Rect(width - 456, height - 75, 420, 51), progress, ui.RightSmall);
+        }
+
+        void DrawFlameStatus(float width, GuardianFlameTrial flame)
+        {
+            Rect panel = new Rect(width - 338, 155, 302, 143);
+            ui.Panel(panel, .86f);
+            ui.Image(GuardianUiTheme.Art.Flame, new Rect(panel.x + 29, panel.y + 36, 25, 49), Color.white);
+            string exposure = flame.IsSheltered ? "A CUBIERTO" : "BAJO LA LLUVIA";
+            Color flameTint = flame.IsSheltered ? GuardianUiTheme.Sage : GuardianUiTheme.Ember;
+            ui.Label(new Rect(panel.x + 70, panel.y + 28, 204, 29), exposure, ui.Small);
+            ui.Label(new Rect(panel.x + 70, panel.y + 60, 204, 32),
+                flame.IsCarrying ? "Llama · " + Mathf.CeilToInt(flame.Charge * 100) + "%" : "Antorcha apagada", ui.Body);
+            ui.Bar(new Rect(panel.x + 70, panel.y + 108, 195, 4), flame.IsCarrying ? flame.Charge : 0, flameTint);
+        }
+
+        static void DrawReticle(float x, float y, bool hasFocus)
+        {
+            Color color = hasFocus ? GuardianUiTheme.Gold : new Color(1, 1, 1, .7f);
+            GuardianUiTheme.Fill(new Rect(x - 1, y - 1, 2, 2), color);
+            if (!hasFocus) return;
+            GuardianUiTheme.Fill(new Rect(x - 6, y - 1, 2, 2), color);
+            GuardianUiTheme.Fill(new Rect(x + 4, y - 1, 2, 2), color);
+            GuardianUiTheme.Fill(new Rect(x - 1, y - 6, 2, 2), color);
+            GuardianUiTheme.Fill(new Rect(x - 1, y + 4, 2, 2), color);
+        }
+
+        void DrawInteraction(float width, float height)
+        {
+            bool showInteractionKey = focused.kind != InteractionKind.Trial || !ActiveTrial || ActiveTrial.ShowsInteractionKey(focused);
+            const float boxWidth = 620;
+            float textOffset = showInteractionKey ? 96 : 34;
+            float textWidth = boxWidth - textOffset - 34;
+            string prompt = Prompt();
+            float promptHeight = Mathf.Max(30, ui.TextHeight(prompt, ui.Body, textWidth));
+            float nameHeight = Mathf.Max(24, ui.TextHeight(focused.displayName, ui.Small, textWidth));
+            Rect box = new Rect((width - boxWidth) * .5f, height * .65f,
+                boxWidth, Mathf.Max(116, promptHeight + nameHeight + 57));
+            ui.Panel(box, .9f);
+            if (showInteractionKey) ui.Keycap(new Rect(box.x + 28, box.y + 30, 47, 47), "E");
+            ui.Label(new Rect(box.x + textOffset, box.y + 24, textWidth, promptHeight), prompt, ui.Body);
+            ui.Label(new Rect(box.x + textOffset, box.y + 28 + promptHeight, textWidth, nameHeight), focused.displayName, ui.Small);
+            if (holdProgress > 0)
+                ui.Bar(new Rect(box.x + 35, box.yMax - 23, box.width - 70, 3),
+                    holdProgress / Mathf.Max(.01f, guardianHoldSeconds), GuardianUiTheme.Gold);
+        }
+
+        void DrawCursorPrompt(float width, float height)
+        {
+            Rect panel = new Rect((width - 590) * .5f, height * .42f, 590, 190);
+            ui.Panel(panel);
+            ui.Label(new Rect(panel.x + 35, panel.y + 35, 520, 45), "EL CAMINO TE ESPERA", ui.CenterHeading);
+            ui.Label(new Rect(panel.x + 35, panel.y + 91, 520, 42), "Hacé clic para volver a mirar y caminar.", ui.CenterBody);
+            ui.Divider(new Rect(panel.center.x - 130, panel.y + 137, 260, 27));
+        }
+
+        void DrawNotice(float width)
+        {
+            float noticeWidth = Mathf.Min(720, width - 100);
+            float textHeight = Mathf.Max(30, ui.TextHeight(notice, ui.Body, noticeWidth - 80));
+            Rect panel = new Rect((width - noticeWidth) * .5f, 158, noticeWidth, textHeight + 55);
+            Color previous = GUI.color;
+            GUI.color = new Color(1, 1, 1, Mathf.Clamp01((noticeUntil - Time.time) / .35f));
+            ui.Panel(panel, .88f);
+            ui.Label(new Rect(panel.x + 40, panel.y + 26, panel.width - 80, textHeight), notice, ui.CenterBody);
+            GUI.color = previous;
+        }
+
+        void DrawGuardianDialogue(float width, float height)
+        {
+            float dialogueWidth = Mathf.Min(1000, width - 160);
+            float innerWidth = dialogueWidth - 80;
+            string dialogue = ActiveEncounter.CurrentDialogue;
+            float bodyHeight = Mathf.Max(76, ui.TextHeight(dialogue, ui.Body, innerWidth));
+            float panelHeight = bodyHeight + 187;
+            Rect panel = new Rect((width - dialogueWidth) * .5f, height - panelHeight - 40, dialogueWidth, panelHeight);
+            ui.Panel(panel, .96f);
+            string speaker = Stage == 0 ? "AREN · LA ÚLTIMA BRASA" : Stage == 1 ? "NARA · LA MEMORIA DE LA PIEDRA" : "ELIAN · LA PROMESA DEL ALBA";
+            ui.Label(new Rect(panel.x + 40, panel.y + 30, innerWidth, 42), speaker, ui.Heading);
+            GuardianUiTheme.Fill(new Rect(panel.x + 40, panel.y + 83, innerWidth, 1), new Color(.86f, .69f, .4f, .36f));
+            ui.Label(new Rect(panel.x + 40, panel.y + 101, innerWidth, bodyHeight), dialogue, ui.Body);
+            float footer = panel.y + 122 + bodyHeight;
+            ui.Bar(new Rect(panel.x + 40, footer - 9, innerWidth, 2), ActiveEncounter.DialogueProgress, GuardianUiTheme.Gold);
+            string advance = ActiveEncounter.CanAdvanceDialogue ? "E / ESPACIO  ·  continuar cuando estés listo" : "Escuchando al guardián…";
+            ui.Label(new Rect(panel.x + 40, footer + 5, innerWidth - 115, 30), advance, ui.Small);
+            ui.Label(new Rect(panel.xMax - 140, footer + 5, 100, 30),
+                (ActiveEncounter.DialogueIndex + 1) + " / " + ActiveEncounter.dialogueLines.Length, ui.RightSmall);
+        }
+
+        void DrawJourneyComplete(float width, float height)
+        {
+            GuardianUiTheme.Fill(new Rect(0, 0, width, height), new Color(.014f, .036f, .028f, .82f));
+            Rect panel = new Rect((width - 840) * .5f, (height - 490) * .5f, 840, 490);
+            ui.Panel(panel);
+            ui.Label(new Rect(panel.x + 50, panel.y + 36, 740, 30), "TRES LUCES · UN NUEVO AMANECER", ui.CenterEyebrow);
+            ui.Label(new Rect(panel.x + 50, panel.y + 79, 740, 70), "El umbral es libre", ui.CenterTitle);
+            ui.Divider(new Rect(panel.center.x - 190, panel.y + 153, 380, 38));
+            ui.Label(new Rect(panel.x + 65, panel.y + 202, 710, 80),
+                "Reuniste las brasas, recuperaste los recuerdos y protegiste la última llama. Los tres guardianes son libres.", ui.CenterBody);
+            for (int i = 0; i < 3; i++)
+            {
+                Rect medal = new Rect(panel.center.x - 97 + i * 74, panel.y + 295, 46, 46);
+                ui.Image(GuardianUiTheme.Art.Medallion, medal, Color.white);
+                ui.Image(GuardianArt(i), new Rect(medal.x + 13, medal.y + 9, 20, 28), Color.white);
+            }
+            Rect restart = new Rect(panel.center.x - 260, panel.y + 355, 520, 104);
+            ui.Image(GuardianUiTheme.Art.ActiveButton, restart, Color.white);
+            ui.Label(new Rect(restart.x, restart.y + 30, restart.width, 44), "R  ·  Volver a recorrer el santuario", ui.CenterBody);
         }
     }
 }
