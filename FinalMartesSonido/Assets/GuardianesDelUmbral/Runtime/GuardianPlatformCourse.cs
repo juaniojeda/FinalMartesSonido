@@ -21,6 +21,8 @@ namespace GuardianesDelUmbral
         public GuardianInteractable[] rewards = Array.Empty<GuardianInteractable>();
         public int[] rewardLandingIndices = Array.Empty<int>();
         public BoxCollider fallVolume;
+        [Tooltip("This course restarts only when its authored lava physically touches the player.")]
+        public bool lavaContactOnly;
         public float failBelowY = .45f;
         [Min(.1f)] public float guideHeight = 1.7f;
         // Retained for serialized scenes authored before manual recovery. Falls no longer fade or teleport.
@@ -80,7 +82,7 @@ namespace GuardianesDelUmbral
             RefreshCompletion();
             if (IsComplete) return;
 
-            if (IsActive && !IsRecovering && IsStormLanding(CurrentLandingIndex) && !IsStormSafe
+            if (!lavaContactOnly && IsActive && !IsRecovering && IsStormLanding(CurrentLandingIndex) && !IsStormSafe
                 && Time.time - stormLandedAt > stormLandingGrace)
             {
                 BeginRecovery(true);
@@ -94,7 +96,7 @@ namespace GuardianesDelUmbral
             }
 
             RefreshCompletion();
-            if (IsActive && !IsComplete && HasFallen()) BeginRecovery(false);
+            if (!lavaContactOnly && IsActive && !IsComplete && HasFallen()) BeginRecovery(false);
         }
 
         void RegisterLanding(int support)
@@ -370,6 +372,7 @@ namespace GuardianesDelUmbral
         /// <summary>Legacy retry entry point: return on foot, retaining route and collected fragments.</summary>
         public void RetryCourse()
         {
+            if (lavaContactOnly) return;
             RefreshCompletion();
             if (!IsReady || IsComplete || !level || level.Stage != stage || !player) return;
             if (!IsRecovering) BeginRecovery(false);
@@ -393,6 +396,25 @@ namespace GuardianesDelUmbral
                 recoveryRejoined = true;
             }
             if (wind) level.ShowNotice("Ráfaga de viento.", 2f);
+        }
+
+        /// <summary>Only the authored lava calls this after physical capsule contact.</summary>
+        public void RespawnFromLava(GuardianLavaHazard lava)
+        {
+            if (!lavaContactOnly || !lava || lava.course != this || !lava.IsTouchingPlayer()
+                || !IsReady || !level || level.Stage != stage || !player || !startPoint
+                || level.IsIntroducingGuardian || level.IsReleasingGuardian) return;
+            // Keep collected brasas and the latched completion. The safe last bank never calls this.
+            FallCount++;
+            LastLandingIndex = CurrentLandingIndex = previousGroundLanding = lastPhysicalLanding = -1;
+            IsRecovering = false;
+            IsActive = !IsComplete;
+            RecoveryLandingIndex = RecoveryGoalIndex = ReturnRouteIndex = -1;
+            recoveryDetour = Array.Empty<Vector3>(); recoveryDetourIndex = 0;
+            recoveryRejoined = false;
+            EntryRouteIndex = entryRoute.Length;
+            player.RespawnAt(startPoint.position + Vector3.up * .04f, startPoint.rotation);
+            level.ShowNotice("Tocaste la lava. Volvés al primer apoyo; tus brasas siguen guardadas.", 3.5f);
         }
 
         public void PrepareCourseFromStart()

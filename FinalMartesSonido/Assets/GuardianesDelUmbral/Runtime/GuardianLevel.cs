@@ -19,6 +19,7 @@ namespace GuardianesDelUmbral
     public sealed class GuardianLevel : MonoBehaviour
     {
         public GuardianPlayer player;
+        public GuardianGalaxyPortal finalPortal;
         public RainBiomeController weather;
         public GuardianPlatformCourse platformCourse;
         public GuardianEncounter[] encounters = Array.Empty<GuardianEncounter>();
@@ -179,8 +180,8 @@ namespace GuardianesDelUmbral
             if (!item || item.Resolved || IsReleasingGuardian || IsIntroducingGuardian) return;
             if (item.kind == InteractionKind.Exit)
             {
-                if (FreedCount == 3) CompleteJourney();
-                else Notify("Primero liberá a los tres guardianes.");
+                if (finalPortal && finalPortal.exit == item && finalPortal.CanFinish(this)) CompleteJourney();
+                else Notify(finalPortal ? finalPortal.ExitPrompt(this) : "Primero liberá a los tres guardianes.");
                 return;
             }
             if (item.stage != Stage)
@@ -233,7 +234,7 @@ namespace GuardianesDelUmbral
                     if (Stage == 0 && MemoryCount < 3) Notify("Faltan brasas.");
                     else if (!TrialSatisfied) Notify(Stage == 1 ? "La memoria sigue incompleta." : Stage == 2 ? "La llama todavía no llegó al altar." : "Todavía falta una luz.");
                     else if (Stage == 1 && SequenceCount < 3) Notify("Faltan ecos.");
-                    else if (Stage == 2 && WardCount < 3) Notify("Faltan faroles.");
+                    else if (Stage == 2 && WardCount < 3) Notify("Falta encender el altar.");
                     else if (Stage == 2) Notify("Mantené E para liberar al último guardián.");
                     else ReleaseGuardian(item);
                     break;
@@ -333,7 +334,9 @@ namespace GuardianesDelUmbral
                 if (ActiveTrial.IsComplete && ActiveEncounter.guardian) trialTarget = ActiveEncounter.guardian.transform;
                 if (trialTarget)
                 {
-                    Vector3 trialDestination = GuideDestination(trialTarget);
+                    bool jumpingWithFlame = ActiveTrial is GuardianFlameTrial flame && flame.parkour
+                        && flame.IsCarrying && flame.parkour.HasStarted && !flame.IsComplete;
+                    Vector3 trialDestination = jumpingWithFlame ? trialTarget.position : GuideDestination(trialTarget);
                     bool trialCatchingUp = Vector3.Dot(trialDestination - wispBase, player.transform.position - wispBase) > 0;
                     if (Vector3.Distance(player.transform.position,wispBase) < guideWaitDistance || trialCatchingUp)
                         MoveGuideToward(trialDestination);
@@ -522,7 +525,12 @@ namespace GuardianesDelUmbral
             foreach (var item in interactions)
                 if (item)
                     foreach (var collider in item.GetComponentsInChildren<Collider>(true))
-                        if (collider && collider != body) Physics.IgnoreCollision(body, collider, true);
+                        if (collider && collider != body)
+                        {
+                            // The exit contact is also the solid edge of the playable world.
+                            bool solidThreshold = finalPortal && collider == finalPortal.boundary;
+                            Physics.IgnoreCollision(body, collider, !solidThreshold);
+                        }
         }
 
         public void ResetCourseGuide(Vector3 position)
@@ -638,14 +646,14 @@ namespace GuardianesDelUmbral
             if (ActiveTrial) return ActiveTrial.IsComplete ? (Stage == 1 ? "Liberar a Nara." : "Liberar a Elian.") : ActiveTrial.Objective;
             if (Stage == 0) return MemoryCount < 3 ? "Recuperar las tres brasas." : "Liberar a Aren.";
             if (Stage == 1) return SequenceCount < 3 ? "Recuperar los ecos: I → II → III." : "Liberar a Nara.";
-            if (Stage == 2) return WardCount < 3 ? "Restaurar los tres faroles." : "Liberar a Elian.";
-            return "Cruzar el Umbral.";
+            if (Stage == 2) return WardCount < 3 ? "Encender los braseros y el altar." : "Liberar a Elian.";
+            return "Finalizar en el portal · E.";
         }
 
         string Prompt()
         {
             if (!focused) return "";
-            if (focused.kind == InteractionKind.Exit) return FreedCount == 3 ? "Cruzar el umbral" : "Faltan guardianes por liberar";
+            if (focused.kind == InteractionKind.Exit) return finalPortal ? finalPortal.ExitPrompt(this) : "Acercate al portal";
             if (focused.stage != Stage) return "Este guardián todavía no puede ser liberado";
             if (focused.kind == InteractionKind.Guardian && ActiveEncounter && !ActiveEncounter.IsReady)
                 return "Hablar con el guardián";
@@ -653,11 +661,11 @@ namespace GuardianesDelUmbral
             if (ActiveTrial && !ActiveTrial.IsComplete && focused.kind == InteractionKind.Guardian) return Stage == 1 ? "Recuperar los recuerdos" : "Llevar la llama al altar";
             if (focused.kind == InteractionKind.Memory) return "Recuperar brasa";
             if (focused.kind == InteractionKind.Sequence) return "Encender " + focused.displayName;
-            if (focused.kind == InteractionKind.Ward) return "Restaurar farol de protección";
+            if (focused.kind == InteractionKind.Ward) return "Encender brasero de refugio";
             if (Stage == 0 && MemoryCount < 3) return "Brasas · " + MemoryCount + " / 3";
             if (ActiveCourse && !ActiveCourse.IsComplete) return "Faltan luces por recuperar";
             if (Stage == 1 && SequenceCount < 3) return "Ecos · " + SequenceCount + " / 3";
-            if (Stage == 2 && WardCount < 3) return "Faroles · " + WardCount + " / 3";
+            if (Stage == 2 && WardCount < 3) return "Braseros · " + WardCount + " / 3";
             return Stage == 2 ? "Mantener E · liberar al guardián" : "Liberar al guardián";
         }
 
@@ -714,7 +722,7 @@ namespace GuardianesDelUmbral
                     : flame.Phase == GuardianFlameTrial.WindPhase.Warning ? "SE ACERCA UNA RÁFAGA" : "RÁFAGA";
                 Color flameTint = flame.IsSheltered ? cyan : flame.Phase == GuardianFlameTrial.WindPhase.Gust ? new Color(1,.4f,.2f) : gold;
                 GUI.Label(new Rect(width-220,137,178,24),wind,smallStyle);
-                GUI.Label(new Rect(width-220,165,178,24),flame.IsCarrying ? "Llama · " + Mathf.CeilToInt(flame.Charge*100) + "%" : "Llama en el brasero",smallStyle);
+                GUI.Label(new Rect(width-220,165,178,24),flame.IsCarrying ? "Llama · " + Mathf.CeilToInt(flame.Charge*100) + "%" : "Antorcha apagada",smallStyle);
                 Fill(new Rect(width-220,199,174,4),new Color(.16f,.21f,.22f));
                 if(flame.IsCarrying)Fill(new Rect(width-220,199,174*flame.Charge,4),flameTint);
             }
@@ -728,7 +736,7 @@ namespace GuardianesDelUmbral
                 }
                 string progress = ActiveTrial ? ActiveTrial.ProgressLabel : Stage == 0 ? "Brasas  " + MemoryCount + " / 3"
                     : Stage == 1 ? "Sellos  " + SequenceCount + " / 3"
-                    : Stage == 2 ? (WardCount < 3 ? "Faroles  " + WardCount + " / 3"
+                    : Stage == 2 ? (WardCount < 3 ? "Braseros  " + WardCount + " / 3"
                         : "Sostené E durante " + guardianHoldSeconds.ToString("0.#") + " segundos")
                     : "Un último paso hacia el amanecer";
                 GUI.Label(new Rect(30, height - 46, 560, 22), "WASD  mover     ESPACIO  saltar     SHIFT  correr", smallStyle);
