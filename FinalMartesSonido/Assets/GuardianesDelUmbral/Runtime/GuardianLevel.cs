@@ -718,10 +718,9 @@ namespace GuardianesDelUmbral
             if (ActiveTrial is GuardianFlameTrial flame && flame.IsActive && !flame.IsComplete && !IsIntroducingGuardian)
             {
                 Fill(new Rect(width - 238, 126, 210, 94), panel);
-                string wind = flame.Phase == GuardianFlameTrial.WindPhase.Calm ? "VIENTO EN CALMA"
-                    : flame.Phase == GuardianFlameTrial.WindPhase.Warning ? "SE ACERCA UNA RÁFAGA" : "RÁFAGA";
-                Color flameTint = flame.IsSheltered ? cyan : flame.Phase == GuardianFlameTrial.WindPhase.Gust ? new Color(1,.4f,.2f) : gold;
-                GUI.Label(new Rect(width-220,137,178,24),wind,smallStyle);
+                string exposure = flame.IsSheltered ? "A CUBIERTO" : "BAJO LA LLUVIA";
+                Color flameTint = flame.IsSheltered ? cyan : new Color(1f, .4f, .2f);
+                GUI.Label(new Rect(width-220,137,178,24),exposure,smallStyle);
                 GUI.Label(new Rect(width-220,165,178,24),flame.IsCarrying ? "Llama · " + Mathf.CeilToInt(flame.Charge*100) + "%" : "Antorcha apagada",smallStyle);
                 Fill(new Rect(width-220,199,174,4),new Color(.16f,.21f,.22f));
                 if(flame.IsCarrying)Fill(new Rect(width-220,199,174*flame.Charge,4),flameTint);

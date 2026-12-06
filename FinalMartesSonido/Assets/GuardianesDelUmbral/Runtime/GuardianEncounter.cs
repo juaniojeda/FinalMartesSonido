@@ -63,6 +63,18 @@ namespace GuardianesDelUmbral
             if (course) { course.encounter = this; course.stage = stage; }
             homePositions = new Vector3[revealRoots.Length];
             for (int i = 0; i < revealRoots.Length; i++) if (revealRoots[i]) homePositions[i] = revealRoots[i].position;
+            // Authored rings and arrows may use world coordinates. Make them follow their
+            // pedestal before burying it, preserving the visible shape at the raised position.
+            foreach (var root in revealRoots) if (root)
+                foreach (var line in root.GetComponentsInChildren<LineRenderer>(true))
+                {
+                    if (!line.useWorldSpace) continue;
+                    var points = new Vector3[line.positionCount];
+                    line.GetPositions(points);
+                    for (int i = 0; i < points.Length; i++) points[i] = line.transform.InverseTransformPoint(points[i]);
+                    line.useWorldSpace = false;
+                    line.SetPositions(points);
+                }
             if (revealColliders.Length == 0)
             {
                 var found = new HashSet<Collider>();
@@ -123,13 +135,13 @@ namespace GuardianesDelUmbral
             if (actor) yield return actor.FinishConversationRoutine(Summon);
             else Summon();
             if (!revealStarted) Summon();
-            if (trial)
-            {
-                IsPresentingGuide = false; PresentationPhase = null;
-                IsReady = true; trial.BeginTrial();
-                level.RefreshInteractionContacts();
-            }
-            else yield return GuideTransferRoutine();
+            // Both jumping circuits reveal from underground. A trial such as Nara's
+            // fixed memory altar can still start here without an unnecessary transfer.
+            if (!trial || revealRoots.Length > 0) yield return GuideTransferRoutine();
+            else { IsPresentingGuide = false; PresentationPhase = null; }
+            IsReady = true;
+            if (trial) trial.BeginTrial();
+            level.RefreshInteractionContacts();
             IsStarting = false;
             RestorePlayerControl();
         }
@@ -203,6 +215,9 @@ namespace GuardianesDelUmbral
             yield return new WaitForSeconds(1f);
             if (course && course.landings.Length > 0 && course.landings[0])
                 level.ResetCourseGuide(course.landings[0].position + Vector3.up * course.guideHeight);
+            else if (trial is GuardianFlameTrial flame && flame.parkour && flame.parkour.landings.Length > 0
+                && flame.parkour.landings[0])
+                level.ResetCourseGuide(flame.parkour.landings[0].position + Vector3.up * 1.4f);
             IsPresentingGuide = false;
             PresentationPhase = null;
         }
@@ -222,16 +237,21 @@ namespace GuardianesDelUmbral
 
         Vector3 RevealLookTarget()
         {
-            if (!course || course.landings.Length == 0) return transform.position + transform.forward * 6f;
-            int index = Mathf.Min(2, course.landings.Length - 1);
-            var landing = course.landings[index];
+            bool flameCourse = !course && trial is GuardianFlameTrial;
+            Transform[] points = course ? course.landings
+                : trial is GuardianFlameTrial flame && flame.parkour ? flame.parkour.landings : Array.Empty<Transform>();
+            if (points.Length == 0) return transform.position + transform.forward * 6f;
+            // From the west opening, frame the source through its clear span. Looking
+            // farther along this route would put a shelter pillar directly in the view.
+            int index = flameCourse ? 0 : Mathf.Min(2, points.Length - 1);
+            var landing = points[index];
             if (!landing) return transform.position + transform.forward * 6f;
             Vector3 target = landing.position;
             // Before reveal, landing transforms are below ground. Frame their final positions instead.
             for (int i = 0; i < revealRoots.Length; i++)
                 if (revealRoots[i] && (landing == revealRoots[i] || landing.IsChildOf(revealRoots[i])))
                 { target += homePositions[i] - revealRoots[i].position; break; }
-            return target + Vector3.up * .75f;
+            return target + Vector3.up * (flameCourse ? 1.5f : .75f);
         }
 
         void PresentGuide(Vector3 position)
@@ -264,7 +284,7 @@ namespace GuardianesDelUmbral
             {
                 "Aren y Nara siguen en pie… Entonces todavía hay esperanza. Soy Elian, el último guardián del Umbral.",
                 "Sostuve esta puerta para que los demás escaparan. La tormenta apagó el altar, pero conservé una última llama.",
-                "Llevala al altar, a salvo del viento. Cuando los braseros despierten, podré proteger tus últimos pasos."
+                "Saltá entre las piedras y encendé los braseros antes de que la lluvia apague tu antorcha. Los techos protegen la llama."
             };
         }
 
@@ -284,7 +304,7 @@ namespace GuardianesDelUmbral
             for (int i = 0; i < revealRoots.Length; i++) if (revealRoots[i]) revealRoots[i].position = homePositions[i];
             for (int i = 0; i < revealColliders.Length; i++) if (revealColliders[i]) revealColliders[i].enabled = colliderStates[i];
             for (int i = 0; i < rewardObjects.Length; i++) if (rewardObjects[i]) rewardObjects[i].SetActive(rewardStates[i]);
-            IsReady = true;
+            Physics.SyncTransforms();
             if (course) { course.ResetCourse(); course.PrepareCourseFromStart(); }
             level.RefreshInteractionContacts();
         }

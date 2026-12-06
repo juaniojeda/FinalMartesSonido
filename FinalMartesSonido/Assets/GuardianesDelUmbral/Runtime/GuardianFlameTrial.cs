@@ -6,7 +6,6 @@ namespace GuardianesDelUmbral
     /// <summary>Protect a carried torch and deliberately light each sheltered brazier in order.</summary>
     public sealed class GuardianFlameTrial : GuardianTrial
     {
-        public enum WindPhase { Calm, Warning, Gust }
         public GuardianFlameParkour parkour;
         public GuardianInteractable[] braziers = Array.Empty<GuardianInteractable>();
         public GameObject[] brazierFlames = Array.Empty<GameObject>();
@@ -20,10 +19,11 @@ namespace GuardianesDelUmbral
         public Light carriedLight;
         public Renderer[] carriedRenderers = Array.Empty<Renderer>();
         public ParticleSystem[] carriedParticles = Array.Empty<ParticleSystem>();
-        public ParticleSystem windParticles;
-        public Renderer[] windRunes = Array.Empty<Renderer>();
-        [Min(.5f)] public float calmSeconds = 4.5f, warningSeconds = 1.8f, gustSeconds = 4.5f;
-        [Min(.01f)] public float exposedDrain = .38f, shelteredRecovery = .55f;
+        // Keep old scene references only to silence the former gust effects on load.
+        [HideInInspector] public ParticleSystem windParticles;
+        [HideInInspector] public Renderer[] windRunes = Array.Empty<Renderer>();
+        [Tooltip("Charge lost each second under the rain; .20 gives a full torch five seconds outside.")]
+        [Min(.01f)] public float exposedDrain = .20f, shelteredRecovery = .55f;
         [Min(.1f)] public float checkpointSeconds = .8f;
         [Min(.5f)] public float checkpointDistance = 1.85f;
         public override bool IsActive => active;
@@ -33,10 +33,9 @@ namespace GuardianesDelUmbral
         public int CheckpointIndex { get; private set; }
         public int CheckpointCount => Mathf.Max(0, braziers.Length - 2);
         public int AltarIndex => braziers.Length - 1;
-        public WindPhase Phase { get; private set; }
         public bool IsSheltered { get; private set; }
         public bool FinalShelterActive => active && CheckpointIndex >= CheckpointCount;
-        public float WindStrength { get; private set; }
+        public float SecondsOfRainRemaining => IsCarrying ? Charge / Mathf.Max(.01f, exposedDrain) : 0f;
         public float CheckpointProgress => Mathf.Clamp01(checkpointTime / Mathf.Max(.1f, checkpointSeconds));
         public int ExtinctionCount { get; private set; }
         public GuardianInteractable ActiveSource => braziers.Length > CheckpointIndex ? braziers[CheckpointIndex] : null;
@@ -57,11 +56,10 @@ namespace GuardianesDelUmbral
         public override string Objective => complete ? "Liberar a Elian." : !IsCarrying ? "Encender la antorcha."
             : CheckpointIndex >= CheckpointCount ? "Encender el altar." : "Encender el siguiente brasero · E.";
         public override string ProgressLabel => complete ? "El altar vuelve a arder" : !active ? "La última llama"
-            : "Fuegos " + CheckpointIndex + "/" + (CheckpointCount + 1) + (IsCarrying ? IsSheltered ? " · A cubierto" : " · A la intemperie" : " · Antorcha apagada");
+            : "Fuegos " + CheckpointIndex + "/" + (CheckpointCount + 1) + (IsCarrying ? IsSheltered ? " · A cubierto" : " · Bajo la lluvia" : " · Antorcha apagada");
 
         bool active, complete, initialized;
-        float clock, checkpointTime, torchLightIntensity;
-        MaterialPropertyBlock block;
+        float checkpointTime, torchLightIntensity;
         float[] particleRates;
         Vector3 fireScale = Vector3.one;
 
@@ -69,7 +67,6 @@ namespace GuardianesDelUmbral
         void Initialize()
         {
             if (initialized) return;
-            block = new MaterialPropertyBlock();
             particleRates = new float[carriedParticles.Length];
             for (int i = 0; i < carriedParticles.Length; i++)
                 if (carriedParticles[i]) particleRates[i] = carriedParticles[i].emission.rateOverTimeMultiplier;
@@ -80,17 +77,16 @@ namespace GuardianesDelUmbral
         public override void BeginTrial()
         {
             Initialize(); if (active || complete) return;
-            active = true; clock = 0; Charge = 1; Phase = WindPhase.Calm; CheckpointIndex = 0; checkpointTime = 0;
+            active = true; Charge = 1; CheckpointIndex = 0; checkpointTime = 0;
             level.SetTrialProgress(stage, 0);
             if (parkour) parkour.ResetRoute();
-            level.ShowNotice("Saltá entre las piedras y encendé los tres fuegos con E.", 5f);
+            level.ShowNotice("La lluvia apaga la llama. Llegá al próximo brasero y encendelo con E.", 5f);
             RefreshVisuals();
         }
         public override void ResetTrial()
         {
             Initialize(); active = complete = IsCarrying = IsSheltered = false;
-            Charge = 1; CheckpointIndex = 0; checkpointTime = clock = 0;
-            Phase = WindPhase.Calm; WindStrength = 0; ExtinctionCount = 0;
+            Charge = 1; CheckpointIndex = 0; checkpointTime = 0; ExtinctionCount = 0;
             if (parkour) parkour.ResetRoute();
             if (encounter && encounter.actor) encounter.actor.SetProtectingFlame(false);
             if (level) level.SetTrialProgress(stage, 0);
@@ -124,14 +120,10 @@ namespace GuardianesDelUmbral
             while (remaining > 0)
             {
                 float dt = Mathf.Min(.05f, remaining); remaining -= dt;
-                float cycle = Mathf.Max(.5f, calmSeconds) + Mathf.Max(.5f, warningSeconds) + Mathf.Max(.5f, gustSeconds);
-                clock = Mathf.Repeat(clock + dt, cycle);
-                Phase = clock < calmSeconds ? WindPhase.Calm : clock < calmSeconds + warningSeconds ? WindPhase.Warning : WindPhase.Gust;
-                WindStrength = Phase == WindPhase.Gust ? 1 : Phase == WindPhase.Warning ? Mathf.InverseLerp(calmSeconds, calmSeconds + warningSeconds, clock) * .65f : .08f;
                 IsSheltered = ShelteredAt(playerPosition);
                 if (!IsCarrying) continue;
                 if (IsSheltered) Charge = Mathf.Min(1, Charge + shelteredRecovery * dt);
-                else if (Phase == WindPhase.Gust) Charge = Mathf.Max(0, Charge - exposedDrain * dt);
+                else Charge = Mathf.Max(0, Charge - Mathf.Max(.01f, exposedDrain) * dt);
                 if (Charge <= 0) { Extinguish(); continue; }
                 // Standing nearby prepares the flame; only an explicit interaction ignites a brazier.
                 if (CurrentTarget && IsSheltered && Near(playerPosition, CurrentTarget)
@@ -161,8 +153,7 @@ namespace GuardianesDelUmbral
         }
         public void ReturnToSafeBrazier()
         {
-            IsCarrying = false; Charge = 0; checkpointTime = 0; clock = 0;
-            Phase = WindPhase.Calm; WindStrength = 0;
+            IsCarrying = false; Charge = 0; checkpointTime = 0;
             RefreshVisuals();
         }
         void Extinguish()
@@ -193,9 +184,8 @@ namespace GuardianesDelUmbral
             {
                 IsCarrying = true; Charge = 1; checkpointTime = 0;
                 if (parkour) parkour.BeginRoute();
-                if (CheckpointIndex == 0 && ExtinctionCount == 0) clock = Mathf.Max(0, calmSeconds - 2f);
                 RefreshVisuals();
-                foreach (var ps in carriedParticles) if (ps) { ps.Clear(true); ps.Play(true); }
+                foreach (var ps in carriedParticles) PrimeFire(ps);
                 return true;
             }
             if (!IsCarrying || index != CheckpointIndex + 1) return true;
@@ -240,21 +230,36 @@ namespace GuardianesDelUmbral
             }
             if (carriedLight) { carriedLight.enabled = active && IsCarrying && !complete; carriedLight.intensity = torchLightIntensity * Charge; }
             for (int i = 0; i < brazierFlames.Length; i++) if (brazierFlames[i])
-                brazierFlames[i].SetActive((active || complete) && (complete || i <= CheckpointIndex));
+            {
+                bool lit = (active || complete) && (complete || i <= CheckpointIndex);
+                if (brazierFlames[i].activeSelf == lit) continue;
+                brazierFlames[i].SetActive(lit);
+                if (lit)
+                    foreach (var ps in brazierFlames[i].GetComponentsInChildren<ParticleSystem>(true)) PrimeFire(ps);
+            }
             // A physical stone roof is persistent scenery, not a summoned wire canopy.
             if (finalShelterVisual) finalShelterVisual.SetActive(true);
-            if (block == null) return;
             for (int i = 0; i < carriedParticles.Length; i++) if (carriedParticles[i])
-            { var e = carriedParticles[i].emission; e.rateOverTimeMultiplier = particleRates[i] * (.25f + Charge * .75f); }
+            {
+                // This asset animates one flame billboard at a time. Lowering its emission rate
+                // leaves completely dark gaps; scale and light intensity express the remaining charge.
+                var e = carriedParticles[i].emission; e.rateOverTimeMultiplier = particleRates[i];
+            }
             if (windParticles)
             {
-                var e = windParticles.emission; e.rateOverTime = active && !complete ? (Phase == WindPhase.Gust ? 65 : Phase == WindPhase.Warning ? 20 : 2) : 0;
-                if (active && !complete && !windParticles.isPlaying) windParticles.Play();
-                if ((!active || complete) && windParticles.isPlaying) windParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                if (windParticles.isPlaying || windParticles.particleCount > 0)
+                    windParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                var e = windParticles.emission; e.enabled = false;
             }
-            Color windColor = Phase == WindPhase.Calm ? new Color(.32f, .62f, .66f) : Phase == WindPhase.Warning ? new Color(.9f, .47f, .12f) : new Color(.78f, .33f, .12f);
-            block.Clear(); block.SetColor("_UnlitColor", windColor); block.SetColor("_EmissiveColor", windColor * (active ? .3f + WindStrength * .35f : .1f));
-            foreach (var r in windRunes) if (r) r.SetPropertyBlock(block);
+            foreach (var r in windRunes) if (r) r.enabled = false;
+        }
+        static void PrimeFire(ParticleSystem particles)
+        {
+            if (!particles) return;
+            particles.Clear(false);
+            particles.Play(false);
+            // The slow flipbook otherwise waits two seconds before emitting its first flame.
+            particles.Emit(1);
         }
     }
 }
