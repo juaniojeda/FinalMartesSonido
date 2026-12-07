@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Game Bosque/Lobby.unity
+    path: Assets/GuardianesDelUmbral/Scenes/Lobby.unity
     guid: 0fa290bd2cad4386b72f115302da56df
   - enabled: 1
     path: Assets/GuardianesDelUmbral/Scenes/GuardianesDelUmbral.unity
