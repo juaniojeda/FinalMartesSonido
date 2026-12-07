@@ -133,6 +133,8 @@ namespace GuardianesDelUmbral
 
             if (viewCamera)
             {
+                look *= ForestLobbySettings.MouseSensitivity;
+                if (ForestLobbySettings.InvertMouseY) look.y = -look.y;
                 pitch = Mathf.Clamp(pitch - look.y, -82f, 82f);
                 viewCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
                 transform.Rotate(Vector3.up, look.x, Space.World);

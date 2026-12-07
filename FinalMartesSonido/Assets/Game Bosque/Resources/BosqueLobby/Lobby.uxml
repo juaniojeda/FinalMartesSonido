@@ -1,0 +1,63 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Lobby.uss" />
+    <ui:VisualElement class="lobby" picking-mode="Ignore">
+        <ui:VisualElement name="shade" class="lobby-shade" picking-mode="Ignore" />
+        <ui:VisualElement name="menu-content" class="menu-content" picking-mode="Ignore">
+            <ui:VisualElement name="home-view" class="menu-view home" picking-mode="Ignore">
+                <ui:VisualElement class="ornament" picking-mode="Ignore">
+                    <ui:VisualElement class="ornament-line" picking-mode="Ignore" />
+                    <ui:VisualElement class="ornament-diamond" picking-mode="Ignore" />
+                    <ui:VisualElement class="ornament-line ornament-line-short" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label text="Guardianes" class="title" picking-mode="Ignore" />
+                <ui:Label text="del Umbral" class="title title-second" picking-mode="Ignore" />
+                <ui:VisualElement class="menu-actions" picking-mode="Ignore">
+                    <ui:Button name="play-button" text="Jugar" class="menu-button primary-button" />
+                    <ui:Button name="settings-button" text="Configuración" class="menu-button" />
+                    <ui:Button name="credits-button" text="Créditos" class="menu-button" />
+                    <ui:Button name="quit-button" text="Salir" class="menu-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="settings-view" class="menu-view subview" style="display: none;" picking-mode="Ignore">
+                <ui:Button name="settings-back-button" text="‹  Volver" class="back-button" />
+                <ui:Label text="Configuración" class="heading" picking-mode="Ignore" />
+                <ui:VisualElement class="section-rule" picking-mode="Ignore" />
+                <ui:VisualElement class="settings-group" picking-mode="Ignore">
+                    <ui:VisualElement class="setting-label-row" picking-mode="Ignore">
+                        <ui:Label text="Volumen general" class="setting-label" picking-mode="Ignore" />
+                        <ui:Label name="volume-value" text="100 %" class="setting-value" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Slider name="volume-slider" low-value="0" high-value="1" value="1" class="setting-slider" tooltip="Volumen general" />
+                    <ui:VisualElement class="setting-label-row" picking-mode="Ignore">
+                        <ui:Label text="Sensibilidad del mouse" class="setting-label" picking-mode="Ignore" />
+                        <ui:Label name="sensitivity-value" text="1,00×" class="setting-value" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Slider name="sensitivity-slider" low-value="0.25" high-value="2.5" value="1" class="setting-slider" tooltip="Sensibilidad del mouse" />
+                    <ui:Toggle name="invert-toggle" label="Invertir eje vertical" class="setting-toggle" />
+                </ui:VisualElement>
+                <ui:Button name="reset-settings-button" text="Restablecer ajustes" class="quiet-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="credits-view" class="menu-view subview" style="display: none;" picking-mode="Ignore">
+                <ui:Button name="credits-back-button" text="‹  Volver" class="back-button" />
+                <ui:Label text="Créditos" class="heading" picking-mode="Ignore" />
+                <ui:VisualElement class="section-rule" picking-mode="Ignore" />
+                <ui:VisualElement picking-mode="Ignore">
+                    <ui:Label text="Integrantes" class="credit-group-label" picking-mode="Ignore" />
+                    <ui:Label text="Ojeda Juan Ignacio" class="credit-name" picking-mode="Ignore" />
+                    <ui:Label text="Moreno Abril" class="credit-name" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="quit-view" class="menu-view subview" style="display: none;" picking-mode="Ignore">
+                <ui:Button name="quit-back-button" text="‹  Volver" class="back-button" />
+                <ui:Label text="¿Salir del juego?" class="heading quit-heading" picking-mode="Ignore" />
+                <ui:VisualElement class="section-rule" picking-mode="Ignore" />
+                <ui:Button name="confirm-quit-button" text="Salir del juego" class="menu-button primary-button" />
+            </ui:VisualElement>
+            <ui:Label name="status-label" class="menu-status" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="screen-fade" class="screen-fade" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

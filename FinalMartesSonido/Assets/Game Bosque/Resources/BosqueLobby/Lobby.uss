@@ -1,0 +1,282 @@
+.lobby {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    color: #f4ebd2;
+    -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-Regular");
+}
+
+.lobby-shade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 74%;
+    min-width: 460px;
+    background-image: url("Shade.png");
+    background-size: 100% 100%;
+}
+
+.menu-content {
+    position: absolute;
+    left: 6.2%;
+    right: 5%;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.menu-view {
+    width: 100%;
+    max-width: 425px;
+    flex-shrink: 1;
+}
+
+.home {
+    max-width: 500px;
+}
+
+.ornament {
+    height: 16px;
+    margin-bottom: 24px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.ornament-line {
+    width: 66px;
+    height: 1px;
+    background-color: rgba(218, 177, 102, 0.58);
+}
+
+.ornament-line-short { width: 28px; }
+
+.ornament-diamond {
+    width: 8px;
+    height: 8px;
+    margin-left: 10px;
+    margin-right: 10px;
+    rotate: 45deg;
+    background-color: #e2bb76;
+}
+
+.title, .heading {
+    margin: 0;
+    padding: 0;
+    color: #f5ebd2;
+    -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-SemiBold");
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+    white-space: nowrap;
+}
+
+.title { font-size: 76px; }
+
+.title-second {
+    margin-top: -15px;
+    font-size: 62px;
+    color: #e8c382;
+}
+
+.menu-actions {
+    width: 100%;
+    max-width: 315px;
+    margin-top: 36px;
+}
+
+.menu-button, .back-button, .quiet-button {
+    padding: 0;
+    margin: 0;
+    -unity-text-align: middle-left;
+    -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-Regular");
+    background-image: none;
+    transition-property: background-color, border-left-color, color;
+    transition-duration: 160ms;
+}
+
+.menu-button {
+    width: 100%;
+    max-width: 315px;
+    min-height: 55px;
+    margin-bottom: 9px;
+    padding-left: 20px;
+    padding-right: 18px;
+    color: #e9e1ce;
+    font-size: 24px;
+    background-color: rgba(10, 16, 13, 0.65);
+    border-width: 1px;
+    border-color: rgba(214, 186, 128, 0.23);
+    border-left-width: 2px;
+    border-left-color: rgba(215, 181, 111, 0.32);
+    border-radius: 3px;
+}
+
+.menu-button:hover, .menu-button:focus {
+    background-color: rgba(41, 52, 35, 0.94);
+    border-color: rgba(221, 189, 122, 0.57);
+    border-left-color: #f6cc84;
+    color: #fff3d8;
+}
+
+.menu-button:active { background-color: #394630; }
+
+.primary-button {
+    min-height: 62px;
+    background-color: #333d2b;
+    border-color: #9d7e49;
+    border-left-color: #e2bb76;
+    color: #ffebc4;
+    font-size: 28px;
+}
+
+.primary-button:hover, .primary-button:focus {
+    background-color: #46543a;
+    border-color: #d6b479;
+    border-left-color: #ffe2a2;
+}
+
+.heading { font-size: 52px; }
+.quit-heading { font-size: 46px; }
+
+.section-rule {
+    width: 100%;
+    height: 1px;
+    margin-top: 16px;
+    margin-bottom: 26px;
+    background-color: rgba(216, 183, 114, 0.42);
+}
+
+.back-button, .quiet-button {
+    min-height: 38px;
+    padding-left: 8px;
+    padding-right: 12px;
+    color: #dabc7e;
+    font-size: 20px;
+    align-self: flex-start;
+    background-color: rgba(13, 20, 16, 0.35);
+    border-width: 1px;
+    border-color: rgba(214, 186, 128, 0.18);
+    border-radius: 3px;
+}
+
+.back-button { margin-bottom: 18px; }
+.quiet-button { margin-top: 24px; }
+
+.back-button:hover, .back-button:focus, .quiet-button:hover, .quiet-button:focus {
+    color: #fff0cc;
+    border-color: #d6b479;
+    background-color: #343d2b;
+}
+
+.settings-group { width: 100%; }
+
+.setting-label-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting-label, .setting-toggle .unity-base-field__label {
+    margin: 0;
+    padding: 0;
+    color: #f1e6cd;
+    font-size: 22px;
+    -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-Regular");
+}
+
+.setting-value {
+    margin: 0 0 0 8px;
+    padding: 0;
+    color: #e2bb76;
+    font-size: 20px;
+}
+
+.setting-slider {
+    margin: 2px 0 19px 0;
+    min-height: 31px;
+}
+
+.setting-slider .unity-base-slider__tracker {
+    height: 4px;
+    background-color: #535446;
+    border-radius: 2px;
+}
+
+.setting-slider .unity-base-slider__dragger {
+    width: 17px;
+    height: 17px;
+    border-width: 1px;
+    border-color: #efcf91;
+    border-radius: 3px;
+    background-color: #bd9655;
+}
+
+.setting-slider:hover .unity-base-slider__dragger, .setting-slider:focus .unity-base-slider__dragger {
+    background-color: #f1d397;
+}
+
+.setting-toggle {
+    min-height: 35px;
+    margin: 0;
+}
+
+.setting-toggle .unity-base-field__label {
+    min-width: 0;
+    width: auto;
+    flex-grow: 1;
+}
+
+.setting-toggle .unity-toggle__input {
+    width: 26px;
+    min-width: 26px;
+    flex-grow: 0;
+    justify-content: flex-end;
+}
+
+.credit-group-label {
+    margin: 0 0 9px 0;
+    padding: 0;
+    color: #dabc7e;
+    font-size: 20px;
+    letter-spacing: 0.9px;
+}
+
+.credit-name {
+    margin: 5px 0 0 0;
+    padding: 0;
+    color: #eee4cc;
+    -unity-font-definition: resource("GuardianUI/Fonts/LobsterTwo-Regular");
+    font-size: 29px;
+}
+
+.menu-status {
+    position: absolute;
+    left: 0;
+    bottom: 5%;
+    max-width: 425px;
+    font-size: 20px;
+    white-space: normal;
+    color: #f2cd89;
+}
+
+.screen-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    background-color: #050806;
+}
+
+.lobby--compact .menu-view { max-width: 325px; }
+.lobby--compact .title { font-size: 51px; }
+.lobby--compact .title-second { margin-top: -10px; font-size: 44px; }
+.lobby--compact .heading { font-size: 39px; }
+.lobby--compact .menu-actions { margin-top: 22px; }
+.lobby--compact .menu-button { min-height: 44px; margin-bottom: 6px; font-size: 21px; }
+.lobby--compact .section-rule { margin-top: 11px; margin-bottom: 16px; }
+.lobby--compact .setting-slider { margin-bottom: 13px; }
+.lobby--compact .ornament { margin-bottom: 14px; }
