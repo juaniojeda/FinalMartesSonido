@@ -12,7 +12,7 @@
 						<Action Name="" ID="{4167971E-1859-4CC4-84E3-195708A36F44}" ShortID="316722668">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Pasos" ID="{FAAFF704-37D6-4BC7-AF37-A8177295BCFB}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
+									<ObjectRef Name="Pasos" ID="{FAAFF704-37D6-4BC7-AF37-A8177295BCFB}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -27,7 +27,7 @@
 						<Action Name="" ID="{6E5DF01F-7D94-4D82-908F-383376597EA3}" ShortID="82050553">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Exterior" ID="{5B20755A-D985-4D83-9119-7923A89C64BE}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
+									<ObjectRef Name="Exterior" ID="{5B20755A-D985-4D83-9119-7923A89C64BE}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -45,7 +45,7 @@
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Exterior" ID="{5B20755A-D985-4D83-9119-7923A89C64BE}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
+									<ObjectRef Name="Exterior" ID="{5B20755A-D985-4D83-9119-7923A89C64BE}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -60,7 +60,7 @@
 						<Action Name="" ID="{A5B08544-BC6B-4FF6-8EFD-343AF06CBE2E}" ShortID="908785085">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Interior" ID="{CD95101B-9EBC-4336-A891-37865BC2E0E1}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
+									<ObjectRef Name="Interior" ID="{CD95101B-9EBC-4336-A891-37865BC2E0E1}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -78,7 +78,7 @@
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Interior" ID="{CD95101B-9EBC-4336-A891-37865BC2E0E1}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
+									<ObjectRef Name="Interior" ID="{CD95101B-9EBC-4336-A891-37865BC2E0E1}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -93,7 +93,7 @@
 						<Action Name="" ID="{C2DB4F40-ADDE-4A1A-9EAB-DB547030E0DA}" ShortID="342552272">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Heartbeat" ID="{6F0311C7-5957-4144-B9CF-6E81C7DE82A3}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
+									<ObjectRef Name="Heartbeat" ID="{6F0311C7-5957-4144-B9CF-6E81C7DE82A3}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -111,7 +111,7 @@
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Heartbeat" ID="{6F0311C7-5957-4144-B9CF-6E81C7DE82A3}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
+									<ObjectRef Name="Heartbeat" ID="{6F0311C7-5957-4144-B9CF-6E81C7DE82A3}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -123,6 +123,28 @@
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="Blend Container" ID="{140D9859-020A-447E-8756-D871FF8F82B9}" WorkUnitID="{3DD348C0-630B-463D-A8FF-593C67B54374}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Antorcha" ID="{262592C2-FB8F-49F2-8DE3-2CE14ADA59D4}">
+					<ChildrenList>
+						<Action Name="" ID="{CE2F2AFA-6E82-4098-99DC-F41D95C7E88D}" ShortID="7423537">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Antorcha_sn" ID="{4BAB4436-46A2-4756-B3EF-0C104E070252}" WorkUnitID="{1A28EAF9-AE3D-4E29-8273-95384A1E7D92}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Ambiente_Pajaros_Switch" ID="{8AF7BD4C-B2AF-4AE2-AD9E-D2EFF7CF4485}">
+					<ChildrenList>
+						<Action Name="" ID="{6D60939B-E66B-401B-8244-832B42908D8B}" ShortID="1056433122">
+							<ReferenceList>
+								<Reference Name="Target">
+							<ObjectRef Name="Switch Container Ambientes" ID="{1CE01F9A-786D-42C6-A3F4-D7D7622A21B6}" WorkUnitID="{1A28EAF9-AE3D-4E29-8273-95384A1E7D92}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

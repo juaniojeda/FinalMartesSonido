@@ -10,10 +10,6 @@
 							<Position X="0" Y="0"/>
 						</Module>
 						<Module>
-							<ObjectRef Name="Blend Container" ID="{140D9859-020A-447E-8756-D871FF8F82B9}" WorkUnitID="{3DD348C0-630B-463D-A8FF-593C67B54374}"/>
-							<Position X="0" Y="2"/>
-						</Module>
-						<Module>
 							<ObjectRef Name="Play_Exterior" ID="{C98E60DA-D741-4517-B7AB-C2950889EAA3}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}"/>
 							<Position X="2" Y="0"/>
 						</Module>

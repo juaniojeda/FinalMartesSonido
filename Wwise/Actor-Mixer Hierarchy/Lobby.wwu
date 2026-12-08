@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{1A28EAF9-AE3D-4E29-8273-95384A1E7D92}" SchemaVersion="119" RootDocumentID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}" ParentDocumentID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}">
+	<AudioObjects>
+		<WorkUnit Name="Lobby" ID="{1A28EAF9-AE3D-4E29-8273-95384A1E7D92}" OwnerID="{1B6E40C0-3CE2-4B40-8F89-BE5D591F12BF}" PersistMode="Nested">
+			<PropertyList>
+				<Property Name="Color" Type="int16" Value="4"/>
+				<Property Name="OverrideColor" Type="bool" Value="True"/>
+			</PropertyList>
+			<ChildrenList>
+				<Sound Name="Antorcha_sn" ID="{4BAB4436-46A2-4756-B3EF-0C104E070252}" ShortID="163951401">
+					<PropertyList>
+						<Property Name="3DSpatialization" Type="int16" Value="1"/>
+						<Property Name="Color" Type="int16" Value="10"/>
+						<Property Name="EnableAttenuation" Type="bool" Value="True"/>
+						<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+						<Property Name="ListenerRelativeRouting" Type="bool" Value="True"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+						<Property Name="OverrideOutput" Type="bool" Value="True"/>
+						<Property Name="OverridePositioning" Type="bool" Value="True"/>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Attenuation">
+							<ObjectRef Name="ATT_Antorchas_Lobby" ID="{EA15417F-F70D-4929-AFE3-234744BD2A62}" WorkUnitID="{0DA8D458-BA3E-4CC3-9AF1-05B73CFF5D9A}"/>
+						</Reference>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<AudioFileSource Name="S_Torch_01_01_LoopMono" ID="{6B855C98-FA68-4101-A89F-B7DEAA8825AD}">
+							<PropertyList>
+								<Property Name="CrossfadeDuration" Type="Real64" Value="2779.788"/>
+								<Property Name="LoopBegin" Type="Real64" Value="2.24988130857597"/>
+								<Property Name="LoopEnd" Type="Real64" Value="23.4703527417357"/>
+								<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+								<Property Name="TrimEnd" Type="Real64" Value="26.3338380435596"/>
+							</PropertyList>
+							<Language>SFX</Language>
+							<AudioFile>S_Torch_01_01_LoopMono.wav</AudioFile>
+							<MediaIDList>
+								<MediaID ID="202582417"/>
+							</MediaIDList>
+						</AudioFileSource>
+					</ChildrenList>
+					<ActiveSourceList>
+						<ActiveSource Name="S_Torch_01_01_LoopMono" ID="{6B855C98-FA68-4101-A89F-B7DEAA8825AD}" Platform="Linked"/>
+					</ActiveSourceList>
+				</Sound>
+				<ActorMixer Name="Ambiente" ID="{43E9B06A-7C12-40C5-9A7B-CBA749FFF2ED}" ShortID="322659200">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="16"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+						<Property Name="OverrideOutput" Type="bool" Value="True"/>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<SwitchContainer Name="Switch Container Ambientes" ID="{1CE01F9A-786D-42C6-A3F4-D7D7622A21B6}" ShortID="598688634">
+							<PropertyList>
+								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+								<Property Name="SwitchBehavior" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="DefaultSwitchOrState">
+									<ObjectRef Name="Exterior" ID="{CED1375E-B5C2-45C1-8F23-14B53F8D5DCE}" WorkUnitID="{EFF52099-56EE-4863-9585-4E8DB469D80B}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+								<Reference Name="SwitchGroupOrStateGroup">
+									<ObjectRef Name="Lobby" ID="{0D7B96A7-BB4C-4DAA-AF43-55D4B4BF0F76}" WorkUnitID="{EFF52099-56EE-4863-9585-4E8DB469D80B}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<BlendContainer Name="Ambiente + Pajaros" ID="{84E22D16-B3FF-4145-9F7D-DE051202E9AA}" ShortID="479649732">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Pajaros_sn" ID="{B7DE2593-A843-45B7-BF6B-FCF2F09A6330}" ShortID="368414196">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="S_Bird_01_01" ID="{F018E844-F499-4360-BB79-5ADCF6D01762}">
+													<PropertyList>
+														<Property Name="CrossfadeDuration" Type="Real64" Value="882.038"/>
+														<Property Name="LoopBegin" Type="Real64" Value="0.704219732237126"/>
+														<Property Name="LoopEnd" Type="Real64" Value="14.7542621949193"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>S_Bird_01_01.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="982381525"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="S_Bird_01_01" ID="{F018E844-F499-4360-BB79-5ADCF6D01762}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Ambiente_sn" ID="{568CA45F-7E0C-4F08-B35E-538BAB5C6476}" ShortID="336319817">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="S_Ambient_01_01_SwampForestNightLoop" ID="{C4DAE399-7BCF-4E2A-AA93-7CEF2B8185BB}">
+													<PropertyList>
+														<Property Name="CrossfadeDuration" Type="Real64" Value="5671.512"/>
+														<Property Name="LoopBegin" Type="Real64" Value="5.15391736515711"/>
+														<Property Name="LoopEnd" Type="Real64" Value="37.1285801247266"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="40.9032801668134"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>S_Ambient_01_01_SwampForestNightLoop.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="287934259"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="S_Ambient_01_01_SwampForestNightLoop" ID="{C4DAE399-7BCF-4E2A-AA93-7CEF2B8185BB}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</BlendContainer>
+								<BlendContainer Name="Creditos" ID="{88E5B203-9B65-4270-BD28-9FB831B768A1}" ShortID="752310622">
+									<PropertyList>
+										<Property Name="Color" Type="int16" Value="10"/>
+										<Property Name="OverrideColor" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Musica" ID="{7CFB12A3-1DE0-4E0A-BCBB-66AE9B9781C6}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+								</BlendContainer>
+							</ChildrenList>
+							<GroupingInfo>
+								<GroupingBehaviorList>
+									<GroupingBehavior>
+										<ItemRef Name="Creditos" ID="{88E5B203-9B65-4270-BD28-9FB831B768A1}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Ambiente + Pajaros" ID="{84E22D16-B3FF-4145-9F7D-DE051202E9AA}"/>
+									</GroupingBehavior>
+								</GroupingBehaviorList>
+								<GroupingList>
+									<Grouping>
+										<SwitchRef Name="Interior" ID="{6B00F32B-DED6-4C7F-9717-2B3B2CBC0843}"/>
+										<ItemList>
+											<ItemRef Name="Creditos" ID="{88E5B203-9B65-4270-BD28-9FB831B768A1}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Exterior" ID="{CED1375E-B5C2-45C1-8F23-14B53F8D5DCE}"/>
+										<ItemList>
+											<ItemRef Name="Ambiente + Pajaros" ID="{84E22D16-B3FF-4145-9F7D-DE051202E9AA}"/>
+										</ItemList>
+									</Grouping>
+								</GroupingList>
+							</GroupingInfo>
+						</SwitchContainer>
+					</ChildrenList>
+				</ActorMixer>
+			</ChildrenList>
+		</WorkUnit>
+	</AudioObjects>
+</WwiseDocument>

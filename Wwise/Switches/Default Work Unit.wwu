@@ -13,6 +13,12 @@
 						<Switch Name="Pasos_Tierra" ID="{BB9AEEBC-7B6A-4F15-AF6B-51A0EC973F86}"/>
 					</ChildrenList>
 				</SwitchGroup>
+				<SwitchGroup Name="Lobby" ID="{0D7B96A7-BB4C-4DAA-AF43-55D4B4BF0F76}">
+					<ChildrenList>
+						<Switch Name="Exterior" ID="{CED1375E-B5C2-45C1-8F23-14B53F8D5DCE}"/>
+						<Switch Name="Interior" ID="{6B00F32B-DED6-4C7F-9717-2B3B2CBC0843}"/>
+					</ChildrenList>
+				</SwitchGroup>
 			</ChildrenList>
 		</WorkUnit>
 	</Switches>

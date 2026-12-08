@@ -83,35 +83,62 @@
 								</ObjectList>
 							</ObjectLists>
 						</AuxBus>
-						<Bus Name="New Audio Bus" ID="{FBADDBA2-149A-4441-9990-682DAF8B55A7}">
-							<StateInfo>
-								<StateGroupList>
-									<StateGroupInfo>
-										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
-									</StateGroupInfo>
-								</StateGroupList>
-								<CustomStateList>
-									<CustomState>
-										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
-										<CustomState Name="" ID="{C649887A-6845-40E9-827B-DBDEBB68B925}" ShortID="942530552">
-											<PropertyList>
-												<Property Name="Lowpass" Type="int16" Value="-70"/>
-											</PropertyList>
-										</CustomState>
-									</CustomState>
-									<CustomState>
-										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
-										<CustomState Name="" ID="{1CFD8237-1F26-4757-A23E-2E7F18E77B36}" ShortID="94335282"/>
-									</CustomState>
-									<CustomState>
-										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
-										<CustomState Name="" ID="{0B365410-13C8-4304-85A9-9125358ABAB6}" ShortID="1068545399"/>
-									</CustomState>
-								</CustomStateList>
-							</StateInfo>
-						</Bus>
 						<AuxBus Name="New_Auxiliary_Bus" ID="{D959B209-39F1-4B29-B644-FEDDAC6C1623}"/>
+						<Bus Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}"/>
+						<Bus Name="Musica" ID="{7CFB12A3-1DE0-4E0A-BCBB-66AE9B9781C6}"/>
 					</ChildrenList>
+					<ObjectLists>
+					<ObjectList Name="RTPC">
+						<Reference>
+							<Local>
+								<RTPC Name="" ID="{0AB751C4-86B7-43F6-A090-60ED2E9184D7}">
+									<PropertyList>
+										<Property Name="PropertyName" Type="string" Value="BusVolume"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="Volumen_Master" ID="{4E28DCCB-57C1-444B-AF75-436FBF2C1B21}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
+										</Reference>
+										<Reference Name="Curve">
+											<Custom>
+												<Curve Name="" ID="{C4F33479-9420-483F-AF43-7DBCF0D83B88}">
+													<PropertyList>
+														<Property Name="Flags" Type="int32" Value="3"/>
+													</PropertyList>
+													<PointList>
+														<Point>
+															<XPos>-96</XPos>
+															<YPos>-96</YPos>
+															<Flags>5</Flags>
+														</Point>
+														<Point>
+															<XPos>0</XPos>
+															<YPos>0</YPos>
+															<Flags>37</Flags>
+														</Point>
+													</PointList>
+												</Curve>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+								</RTPC>
+							</Local>
+						</Reference>
+					</ObjectList>
+						<ObjectList Name="Effects">
+							<Reference>
+								<Local>
+									<EffectSlot Name="" ID="{309DD7A8-10F0-4236-A873-2EA0AF668221}" ShortID="859412638">
+										<ReferenceList>
+											<Reference Name="Effect" PluginName="Wwise Peak Limiter" CompanyID="0" PluginID="110" PluginType="3">
+												<ObjectRef Name="Limitador_Master" ID="{2144284E-7ADD-4341-86A4-4E468BEC9A2D}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+											</Reference>
+										</ReferenceList>
+									</EffectSlot>
+								</Local>
+							</Reference>
+						</ObjectList>
+					</ObjectLists>
 				</Bus>
 			</ChildrenList>
 		</WorkUnit>

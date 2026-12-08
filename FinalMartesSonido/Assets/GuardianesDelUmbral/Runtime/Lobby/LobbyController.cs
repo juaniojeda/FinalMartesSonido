@@ -17,6 +17,8 @@ public sealed class LobbyController : MonoBehaviour
     [SerializeField] private Transform homeShot = null;
     [SerializeField] private Transform settingsShot = null;
     [SerializeField] private Transform creditsShot = null;
+    [SerializeField] private AkGameObj ambienceEmitter;
+    [SerializeField] private AkGameObj[] torchEmitters = System.Array.Empty<AkGameObj>();
     [SerializeField] private string gameplayScenePath = "Assets/GuardianesDelUmbral/Scenes/GuardianesDelUmbral.unity";
 
     private PanelSettings runtimePanel;
@@ -58,6 +60,7 @@ public sealed class LobbyController : MonoBehaviour
         RegisterControls();
         SetStatus(string.Empty);
         SetShot(homeShot);
+        SetAudioMode(inCredits: false);
         Show(Page.Home);
         curtain.pickingMode = PickingMode.Ignore;
         curtain.style.opacity = 1f;
@@ -204,6 +207,7 @@ public sealed class LobbyController : MonoBehaviour
         {
             // The crypt sits below the courtyard. A covered cut avoids moving through its ceiling.
             yield return Fade(curtain, 0f, 1f, 0.30f);
+            SetAudioMode(next == Page.Credits);
             SetShot(target);
             lobbyCamera.transform.position -= target.forward * 0.25f;
             yield return MoveCamera(target, 0.8f, revealCamera: true);
@@ -217,6 +221,21 @@ public sealed class LobbyController : MonoBehaviour
         yield return Fade(views[(int)next], 0f, 1f, 0.24f);
         busy = false;
         Focus(next == Page.Home ? HomeButtonFor(previous) : FirstControlFor(next));
+    }
+
+    private void SetAudioMode(bool inCredits)
+    {
+        if (!AkSoundEngine.IsInitialized())
+            return;
+
+        if (ambienceEmitter != null)
+            AkSoundEngine.SetSwitch("Lobby", inCredits ? "Interior" : "Exterior", ambienceEmitter.gameObject);
+
+        foreach (var torch in torchEmitters)
+        {
+            if (torch != null)
+                AkSoundEngine.SetGameObjectOutputBusVolume(torch.gameObject, lobbyCamera.gameObject, inCredits ? 0f : 1f);
+        }
     }
 
     private void Show(Page page)
