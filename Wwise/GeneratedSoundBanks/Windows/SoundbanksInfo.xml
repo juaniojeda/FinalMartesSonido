@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <SoundBanksInfo Platform="Windows" BasePlatform="Windows" SchemaVersion="16" SoundBankVersion="150">
 	<RootPaths>
-		<ProjectRoot>../../../../../../../../OneDrive/Documents/GitHub/FinalMartesSonido/Wwise</ProjectRoot>
-		<SourceFilesRoot>../../../../../../../../OneDrive/Documents/GitHub/FinalMartesSonido/Wwise/.cache/Windows</SourceFilesRoot>
+		<ProjectRoot>../..</ProjectRoot>
+		<SourceFilesRoot>../../.cache/Windows</SourceFilesRoot>
 		<SoundBanksRoot>.</SoundBanksRoot>
 		<ExternalSourcesInputFile></ExternalSourcesInputFile>
-		<ExternalSourcesOutputRoot>../../../../../../../../OneDrive/Documents/GitHub/FinalMartesSonido/Wwise/GeneratedSoundBanks/Windows</ExternalSourcesOutputRoot>
+		<ExternalSourcesOutputRoot>.</ExternalSourcesOutputRoot>
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
@@ -77,7 +77,7 @@
 				<SwitchGroup Id="3001233698" Name="Superficie">
 					<Switches>
 						<Switch Id="1229166555" Name="Pasos_Tierra"/>
-						<Switch Id="3360595777" Name="Pasos_Metal"/>
+						<Switch Id="3617604177" Name="Pasos_Piedra"/>
 					</Switches>
 				</SwitchGroup>
 			</SwitchGroups>
@@ -210,7 +210,15 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{47E73F5F-708F-9D3D-22E0-14EA49A3A6EA}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{A48763F5-DB5A-C50E-B4C5-D2AF1787130B}">
+			<ShortName>SB_Player</ShortName>
+			<Path>SB_Player.bnk</Path>
+		</SoundBank>
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{8A4C98AD-6EDD-9676-2950-409F98DEF086}">
+			<ShortName>SB_Ambience</ShortName>
+			<Path>SB_Ambience.bnk</Path>
+		</SoundBank>
+		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{91E15D2C-3010-0907-0481-D0958BFD78AE}">
 			<ShortName>SB_Lobby</ShortName>
 			<Path>SB_Lobby.bnk</Path>
 			<Media>
@@ -222,6 +230,10 @@
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
 					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_84C38943.wem</CachePath>
 				</File>
+				<File Id="339612288" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Ambiente Cueva Lobby.wav</ShortName>
+					<CachePath>SFX/Ambiente Cueva Lobby_318A1F39.wem</CachePath>
+				</File>
 				<File Id="982381525" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
 					<CachePath>SFX/S_Bird_01_01_7A7541DC.wem</CachePath>
@@ -230,6 +242,12 @@
 			<Events>
 				<Event Id="820882995" Name="Play_Ambiente_Pajaros_Switch" DurationType="Infinite">
 					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="290285391" Id="1132214669"/>
+							<MediaRefs>
+								<MediaRef Id="339612288"/>
+							</MediaRefs>
+						</SwitchContainer>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="290285391" Id="2213992659" Default="true"/>
 							<MediaRefs>
@@ -255,5 +273,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{40699F8E-881D-D20E-61F5-1F16CEE6F7A6}</FileHash>
+	<FileHash>{150D7062-B3A8-6C14-20A1-78D82D3BAAFF}</FileHash>
 </SoundBanksInfo>

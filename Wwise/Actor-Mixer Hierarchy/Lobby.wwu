@@ -11,16 +11,14 @@
 					<PropertyList>
 						<Property Name="3DSpatialization" Type="int16" Value="1"/>
 						<Property Name="Color" Type="int16" Value="10"/>
-						<Property Name="EnableAttenuation" Type="bool" Value="True"/>
 						<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-						<Property Name="ListenerRelativeRouting" Type="bool" Value="True"/>
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 						<Property Name="OverrideOutput" Type="bool" Value="True"/>
 						<Property Name="OverridePositioning" Type="bool" Value="True"/>
 					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Attenuation">
-							<ObjectRef Name="ATT_Antorchas_Lobby" ID="{EA15417F-F70D-4929-AFE3-234744BD2A62}" WorkUnitID="{0DA8D458-BA3E-4CC3-9AF1-05B73CFF5D9A}"/>
+							<ObjectRef Name="ATT_Antorchas_Lobby" ID="{EA7359FF-278A-4FAC-854B-5C68F12A8C8C}" WorkUnitID="{0DA8D458-BA3E-4CC3-9AF1-05B73CFF5D9A}"/>
 						</Reference>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -173,6 +171,45 @@
 											<ObjectRef Name="Musica" ID="{7CFB12A3-1DE0-4E0A-BCBB-66AE9B9781C6}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
 										</Reference>
 									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Ambiente Cueva Lobby" ID="{9C6A6756-4939-4BC0-8249-006896D781BF}" ShortID="431203285">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="OverrideOutput" Type="bool" Value="True"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-11</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Musica" ID="{7CFB12A3-1DE0-4E0A-BCBB-66AE9B9781C6}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Ambiente Cueva Lobby" ID="{60A055A3-0EC0-4E72-8AFE-B3D9D180DC96}">
+													<PropertyList>
+														<Property Name="CrossfadeDuration" Type="Real64" Value="631.579"/>
+														<Property Name="LoopBegin" Type="Real64" Value="0.862299465240642"/>
+														<Property Name="LoopEnd" Type="Real64" Value="14.3181818181818"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Ambiente Cueva Lobby.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="339612288"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Ambiente Cueva Lobby" ID="{60A055A3-0EC0-4E72-8AFE-B3D9D180DC96}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
 								</BlendContainer>
 							</ChildrenList>
 							<GroupingInfo>

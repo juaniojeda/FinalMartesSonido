@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: b0403f5f469c2044b4ce7cbaa46b9f08
     GuidInternal: 
-    m_lastTime: -8584048513975748027
+    m_lastTime: -8584046738258448876
     List:
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
@@ -399,8 +399,22 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584048551929928600
+    m_lastTime: -8584046682906888881
     List:
+    - name: SB_Ambience
+      guid: 58746fce1854264f84896f94b8b9616a
+      id: 2564903409
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: da138dcc65870242a1182584d63b6536
+      - ElementName: SB_Ambience
+        ObjectType: 7
+        guid: 58746fce1854264f84896f94b8b9616a
+      Path: SoundBanks\Default Work Unit\SB_Ambience
     - name: SB_Lobby
       guid: 377025fae65a40408521e865e413e680
       id: 2871799415
@@ -415,6 +429,20 @@ MonoBehaviour:
         ObjectType: 7
         guid: 377025fae65a40408521e865e413e680
       Path: SoundBanks\Default Work Unit\SB_Lobby
+    - name: SB_Player
+      guid: d2e9c1b288f7284eb4e3f91cf26763d4
+      id: 2103316850
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: da138dcc65870242a1182584d63b6536
+      - ElementName: SB_Player
+        ObjectType: 7
+        guid: d2e9c1b288f7284eb4e3f91cf26763d4
+      Path: SoundBanks\Default Work Unit\SB_Player
   EventWwu:
   - PhysicalPath: Events\Default Work Unit.wwu
     PathAndIcons:
@@ -427,7 +455,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584048519980716731
+    m_lastTime: -8584046673630891649
     List:
     - name: Play_Ambiente_Pajaros_Switch
       guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
@@ -611,7 +639,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: 18fae09003e5dd438ca99075793704fb
     GuidInternal: 
-    m_lastTime: -8584048514036256305
+    m_lastTime: -8584046738259701072
     List:
     - name: Intensidad_Clima
       guid: d659164869f24b4cbb39d2c6cfb574d0
@@ -900,7 +928,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584048580578957569
+    m_lastTime: -8584046725616295066
     List:
     - name: Lobby
       guid: a7967b0d4cbbaa4daf4355d4b4bf0f76
@@ -967,9 +995,9 @@ MonoBehaviour:
         guid: e0eb9e11674e62439266fee5509fdf70
       Path: Switches\Default Work Unit\Superficie
       values:
-      - name: Pasos_Metal
+      - name: Pasos_Piedra
         guid: dc9dad4575ab3149a4a74930656cd497
-        id: 3360595777
+        id: 3617604177
         PathAndIcons:
         - ElementName: Switches
           ObjectType: 5
@@ -980,7 +1008,7 @@ MonoBehaviour:
         - ElementName: Superficie
           ObjectType: 11
           guid: e0eb9e11674e62439266fee5509fdf70
-        - ElementName: Pasos_Metal
+        - ElementName: Pasos_Piedra
           ObjectType: 10
           guid: dc9dad4575ab3149a4a74930656cd497
       - name: Pasos_Tierra

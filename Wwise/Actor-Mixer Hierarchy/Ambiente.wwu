@@ -596,7 +596,93 @@
 								</CustomStateList>
 							</StateInfo>
 						</BlendContainer>
+						<BlendContainer Name="Ambiente 3" ID="{3312BD24-F97E-4E23-A91E-400002F0D0C4}" ShortID="92322549">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+								<Reference Name="UserAuxSend0">
+									<ObjectRef Name="Reverb_Fabrica" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="LLuvia Area 3" ID="{67C3B83C-FA14-42DE-B9AE-4094EC0AEEC6}" ShortID="1016040315">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="LLuvia Area 3" ID="{B8DE747C-F707-4801-93A0-CB94078F6B37}">
+											<PropertyList>
+												<Property Name="CrossfadeDuration" Type="Real64" Value="907.895"/>
+												<Property Name="LoopBegin" Type="Real64" Value="0.666243654822335"/>
+												<Property Name="LoopEnd" Type="Real64" Value="11.1167512690355"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="12.5253807106599"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>LLuvia Area 3.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="236914591"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="LLuvia Area 3" ID="{B8DE747C-F707-4801-93A0-CB94078F6B37}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<StateInfo>
+								<StateGroupList>
+									<StateGroupInfo>
+										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+									</StateGroupInfo>
+								</StateGroupList>
+								<CustomStateList>
+									<CustomState>
+										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+										<CustomState Name="" ID="{D3C47F25-3FDF-406D-B507-A8065899D836}" ShortID="186190253">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64" Value="-96"/>
+											</PropertyList>
+										</CustomState>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+										<CustomState Name="" ID="{04088764-591C-4101-BED5-D4AAEE3D8BA3}" ShortID="967330784"/>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+										<CustomState Name="" ID="{DCC16B20-A28D-43EF-9866-3CE7547DED26}" ShortID="82470401"/>
+									</CustomState>
+								</CustomStateList>
+							</StateInfo>
+						</BlendContainer>
 					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="Sonidos SFX" ID="{EAA2B5D3-D07A-4A8E-B418-7FCF2C7C0CC7}" ShortID="733491367">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
 				</ActorMixer>
 			</ChildrenList>
 		</WorkUnit>

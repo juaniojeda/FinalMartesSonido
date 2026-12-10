@@ -9,7 +9,7 @@
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 					<ChildrenList>
-						<Switch Name="Pasos_Metal" ID="{45AD9DDC-AB75-4931-A4A7-4930656CD497}"/>
+						<Switch Name="Pasos_Piedra" ID="{45AD9DDC-AB75-4931-A4A7-4930656CD497}"/>
 						<Switch Name="Pasos_Tierra" ID="{BB9AEEBC-7B6A-4F15-AF6B-51A0EC973F86}"/>
 					</ChildrenList>
 				</SwitchGroup>

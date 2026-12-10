@@ -2,11 +2,11 @@
 <PlatformInfo>
 	<Platform Name="Windows" BasePlatform="Windows" Generator="2023.1.19.8928"/>
 	<RootPaths>
-		<ProjectRoot>../../../../../../../../OneDrive/Documents/GitHub/FinalMartesSonido/Wwise</ProjectRoot>
-		<SourceFilesRoot>../../../../../../../../OneDrive/Documents/GitHub/FinalMartesSonido/Wwise/.cache/Windows</SourceFilesRoot>
+		<ProjectRoot>../..</ProjectRoot>
+		<SourceFilesRoot>../../.cache/Windows</SourceFilesRoot>
 		<SoundBanksRoot>.</SoundBanksRoot>
 		<ExternalSourcesInputFile></ExternalSourcesInputFile>
-		<ExternalSourcesOutputRoot>../../../../../../../../OneDrive/Documents/GitHub/FinalMartesSonido/Wwise/GeneratedSoundBanks/Windows</ExternalSourcesOutputRoot>
+		<ExternalSourcesOutputRoot>.</ExternalSourcesOutputRoot>
 	</RootPaths>
 	<DefaultAlign>16</DefaultAlign>
 	<Settings>
@@ -28,5 +28,5 @@
 		<PrintObjectGuid>false</PrintObjectGuid>
 		<PrintObjectPath>false</PrintObjectPath>
 	</Settings>
-	<FileHash>{51E33703-55EC-6D18-AF62-0601BC13B4E8}</FileHash>
+	<FileHash>{05CDC06F-9E28-4B8C-27EF-77B25799885F}</FileHash>
 </PlatformInfo>

@@ -3,14 +3,14 @@
 	<Attenuations>
 		<WorkUnit Name="Default Work Unit" ID="{0DA8D458-BA3E-4CC3-9AF1-05B73CFF5D9A}" PersistMode="Standalone">
 			<ChildrenList>
-				<Attenuation Name="ATT_Antorchas_Lobby" ID="{EA15417F-F70D-4929-AFE3-234744BD2A62}">
+				<Attenuation Name="ATT_Antorchas_Lobby" ID="{EA7359FF-278A-4FAC-854B-5C68F12A8C8C}" ShortID="890899760">
 					<PropertyList>
 						<Property Name="RadiusMax" Type="Real64" Value="12"/>
 					</PropertyList>
 					<CurveUsageInfoList>
 						<VolumeDryUsage>
 							<CurveUsageInfo Platform="Linked" CurveToUse="Custom">
-								<Curve Name="VolumeDry" ID="{65D8CBFC-FAFE-412B-AFD1-DCF787DAC29F}">
+								<Curve Name="VolumeDry" ID="{B9603497-CB95-42ED-B3E5-2795900B35E2}">
 									<PropertyList>
 										<Property Name="Flags" Type="int32" Value="3"/>
 									</PropertyList>

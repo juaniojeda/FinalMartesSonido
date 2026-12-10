@@ -37,6 +37,8 @@
 						<WorkUnit Name="Ambiente" ID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}" PersistMode="Reference"/>
 						<WorkUnit Name="Player" ID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}" PersistMode="Reference"/>
 						<WorkUnit Name="Lobby" ID="{1A28EAF9-AE3D-4E29-8273-95384A1E7D92}" PersistMode="Reference"/>
+						<WorkUnit Name="Guardianes" ID="{BE5998B3-93FC-415A-8651-7850315FAF66}" PersistMode="Reference"/>
+						<WorkUnit Name="Minijuegos" ID="{0604A7BD-6CC0-4AB5-A831-73DA9B0B7F50}" PersistMode="Reference"/>
 					</ChildrenList>
 				</ActorMixer>
 			</ChildrenList>

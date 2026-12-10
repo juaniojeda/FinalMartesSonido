@@ -45,10 +45,11 @@
 						</RTPCValue>
 					</RTPCValueList>
 					<CurrentStateList ShowAll="true">
-						<CurrentStateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+						<CurrentStateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
 					</CurrentStateList>
 					<CurrentSwitchList ShowAll="true">
-						<CurrentSwitchRef Name="Pasos_Metal" ID="{45AD9DDC-AB75-4931-A4A7-4930656CD497}"/>
+						<CurrentSwitchRef Name="Pasos_Piedra" ID="{45AD9DDC-AB75-4931-A4A7-4930656CD497}"/>
+						<CurrentSwitchRef Name="Exterior" ID="{CED1375E-B5C2-45C1-8F23-14B53F8D5DCE}"/>
 					</CurrentSwitchList>
 				</SoundcasterSession>
 				<SoundcasterSession Name="New Soundcaster Session" ID="{8D82698A-BE59-4108-8D38-45693DFDECCF}">
