@@ -9,6 +9,14 @@
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
+		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{896D639E-4620-6AFC-B73F-9FAB40018269}">
+			<ShortName>SB_IA</ShortName>
+			<Path>SB_IA.bnk</Path>
+		</SoundBank>
+		<SoundBank Id="944215857" Type="User" Language="SFX" Hash="{720B3362-696C-8915-1160-C6857EBC95E2}">
+			<ShortName>SB_Minijuegos</ShortName>
+			<Path>SB_Minijuegos.bnk</Path>
+		</SoundBank>
 		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{09FF75B0-69E3-7566-A2E1-E08830040A1E}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
@@ -72,6 +80,12 @@
 					<Switches>
 						<Switch Id="1132214669" Name="Interior"/>
 						<Switch Id="2213992659" Name="Exterior"/>
+					</Switches>
+				</SwitchGroup>
+				<SwitchGroup Id="1870412715" Name="Saltos">
+					<Switches>
+						<Switch Id="461049699" Name="Caida"/>
+						<Switch Id="2948438984" Name="Salto"/>
 					</Switches>
 				</SwitchGroup>
 				<SwitchGroup Id="3001233698" Name="Superficie">
@@ -210,9 +224,95 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{A48763F5-DB5A-C50E-B4C5-D2AF1787130B}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{92250A8F-F670-996E-F7D2-6CB435B2018D}">
 			<ShortName>SB_Player</ShortName>
 			<Path>SB_Player.bnk</Path>
+			<Media>
+				<File Id="164426590" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Salto.wav</ShortName>
+					<CachePath>SFX/Salto_403EA4D2.wem</CachePath>
+				</File>
+				<File Id="291536871" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Pasco Piedra 3.wav</ShortName>
+					<CachePath>SFX/Pasco Piedra 3_7EB1F819.wem</CachePath>
+				</File>
+				<File Id="326013690" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Paso Pasto 2.wav</ShortName>
+					<CachePath>SFX/Paso Pasto 2_DA8C2805.wem</CachePath>
+				</File>
+				<File Id="420456674" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Salto.wav</ShortName>
+					<CachePath>SFX/Salto_6B7ED030.wem</CachePath>
+				</File>
+				<File Id="512495562" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Paso Piedra 2.wav</ShortName>
+					<CachePath>SFX/Paso Piedra 2_C330D504.wem</CachePath>
+				</File>
+				<File Id="738134793" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Paso Pasto 3.wav</ShortName>
+					<CachePath>SFX/Paso Pasto 3_B1DA966A.wem</CachePath>
+				</File>
+				<File Id="820348052" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Paso Piedra 1.wav</ShortName>
+					<CachePath>SFX/Paso Piedra 1_28C28094.wem</CachePath>
+				</File>
+				<File Id="1064948307" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Paso Pasto 1.wav</ShortName>
+					<CachePath>SFX/Paso Pasto 1_2E4D63E7.wem</CachePath>
+				</File>
+			</Media>
+			<Events>
+				<Event Id="4031831520" Name="Play_Pasos" DurationType="OneShot" DurationMin="0.5270105" DurationMax="0.7830986">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="3001233698" Id="1229166555" Default="true"/>
+							<MediaRefs>
+								<MediaRef Id="326013690"/>
+								<MediaRef Id="738134793"/>
+								<MediaRef Id="1064948307"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="3001233698" Id="3617604177"/>
+							<MediaRefs>
+								<MediaRef Id="291536871"/>
+								<MediaRef Id="512495562"/>
+								<MediaRef Id="820348052"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
+				<Event Id="3492280279" Name="Play_Saltos_Switch" DurationType="OneShot" DurationMin="0.3512743" DurationMax="0.63380283">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1870412715" Id="461049699"/>
+							<MediaRefs>
+								<MediaRef Id="164426590"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1870412715" Id="2948438984" Default="true"/>
+							<MediaRefs>
+								<MediaRef Id="420456674"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
+			</Events>
+			<SwitchGroups>
+				<SwitchGroup Id="1870412715" Name="Saltos">
+					<Switches>
+						<Switch Id="461049699" Name="Caida"/>
+						<Switch Id="2948438984" Name="Salto"/>
+					</Switches>
+				</SwitchGroup>
+				<SwitchGroup Id="3001233698" Name="Superficie">
+					<Switches>
+						<Switch Id="1229166555" Name="Pasos_Tierra"/>
+						<Switch Id="3617604177" Name="Pasos_Piedra"/>
+					</Switches>
+				</SwitchGroup>
+			</SwitchGroups>
 		</SoundBank>
 		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{8A4C98AD-6EDD-9676-2950-409F98DEF086}">
 			<ShortName>SB_Ambience</ShortName>
@@ -273,5 +373,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{150D7062-B3A8-6C14-20A1-78D82D3BAAFF}</FileHash>
+	<FileHash>{25135C53-39E8-B2BC-8279-92586CE0F333}</FileHash>
 </SoundBanksInfo>

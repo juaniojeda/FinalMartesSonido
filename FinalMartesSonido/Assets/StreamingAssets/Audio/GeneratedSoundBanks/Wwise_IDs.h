@@ -15,6 +15,8 @@ namespace AK
     {
         static const AkUniqueID PLAY_AMBIENTE_PAJAROS_SWITCH = 820882995U;
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
+        static const AkUniqueID PLAY_PASOS = 4031831520U;
+        static const AkUniqueID PLAY_SALTOS_SWITCH = 3492280279U;
     } // namespace EVENTS
 
     namespace STATES
@@ -45,6 +47,17 @@ namespace AK
                 static const AkUniqueID INTERIOR = 1132214669U;
             } // namespace SWITCH
         } // namespace LOBBY
+
+        namespace SALTOS
+        {
+            static const AkUniqueID GROUP = 1870412715U;
+
+            namespace SWITCH
+            {
+                static const AkUniqueID CAIDA = 461049699U;
+                static const AkUniqueID SALTO = 2948438984U;
+            } // namespace SWITCH
+        } // namespace SALTOS
 
         namespace SUPERFICIE
         {
@@ -80,7 +93,9 @@ namespace AK
     {
         static const AkUniqueID INIT = 1355168291U;
         static const AkUniqueID SB_AMBIENCE = 2564903409U;
+        static const AkUniqueID SB_IA = 759356955U;
         static const AkUniqueID SB_LOBBY = 2871799415U;
+        static const AkUniqueID SB_MINIJUEGOS = 944215857U;
         static const AkUniqueID SB_PLAYER = 2103316850U;
     } // namespace BANKS
 

@@ -5,8 +5,8 @@
 			<ChildrenList>
 				<SoundBank Name="SB_Lobby" ID="{FA257037-5AE6-4040-8521-E865E413E680}">
 					<ObjectInclusionList>
-						<ObjectRef Name="Play_Ambiente_Pajaros_Switch" ID="{8AF7BD4C-B2AF-4AE2-AD9E-D2EFF7CF4485}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Antorcha" ID="{262592C2-FB8F-49F2-8DE3-2CE14ADA59D4}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Ambiente_Pajaros_Switch" ID="{8AF7BD4C-B2AF-4AE2-AD9E-D2EFF7CF4485}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>
@@ -17,6 +17,19 @@
 					<GameSyncExclusionList/>
 				</SoundBank>
 				<SoundBank Name="SB_Player" ID="{B2C1E9D2-F788-4E28-B4E3-F91CF26763D4}">
+					<ObjectInclusionList>
+						<ObjectRef Name="Play_Pasos" ID="{21EDCA1E-3983-47D6-B35D-73280EA4B6ED}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Saltos_Switch" ID="{5089DE85-9674-4966-AF23-3A1151A9B919}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+					</ObjectInclusionList>
+					<ObjectExclusionList/>
+					<GameSyncExclusionList/>
+				</SoundBank>
+				<SoundBank Name="SB_IA" ID="{743C4944-A0C0-4F12-8EBE-2D11917F2AAD}">
+					<ObjectInclusionList/>
+					<ObjectExclusionList/>
+					<GameSyncExclusionList/>
+				</SoundBank>
+				<SoundBank Name="SB_Minijuegos" ID="{68E4E29C-D55A-40A8-90AC-E352A7CD9159}">
 					<ObjectInclusionList/>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

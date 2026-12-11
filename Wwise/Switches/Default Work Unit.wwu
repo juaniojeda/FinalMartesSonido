@@ -19,6 +19,12 @@
 						<Switch Name="Interior" ID="{6B00F32B-DED6-4C7F-9717-2B3B2CBC0843}"/>
 					</ChildrenList>
 				</SwitchGroup>
+				<SwitchGroup Name="Saltos" ID="{4E01E6C4-4946-4DF2-A837-3AA63CE8594B}">
+					<ChildrenList>
+						<Switch Name="Salto" ID="{B7517D52-EE05-4BDF-837A-8EC56298F3AF}"/>
+						<Switch Name="Caida" ID="{E63D610F-2CBC-4A7A-A3DE-B9A2C945189F}"/>
+					</ChildrenList>
+				</SwitchGroup>
 			</ChildrenList>
 		</WorkUnit>
 	</Switches>

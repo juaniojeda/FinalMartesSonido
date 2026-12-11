@@ -1,6 +1,7 @@
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 #endif
 
 namespace GuardianesDelUmbral
@@ -25,6 +26,7 @@ namespace GuardianesDelUmbral
         public float VerticalSpeed => verticalSpeed;
 
         CharacterController controller;
+        GuardianFootsteps footsteps;
         Vector3 initialPosition;
         Quaternion initialRotation;
         float verticalSpeed;
@@ -35,6 +37,7 @@ namespace GuardianesDelUmbral
         void Awake()
         {
             controller = GetComponent<CharacterController>();
+            footsteps = GetComponent<GuardianFootsteps>();
             if (!viewCamera) viewCamera = GetComponentInChildren<Camera>();
             initialPosition = transform.position;
             initialRotation = transform.rotation;
@@ -44,6 +47,7 @@ namespace GuardianesDelUmbral
 
         void OnDisable()
         {
+            if (footsteps) footsteps.ResetMovement();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             PointerLocked = false;
@@ -64,6 +68,7 @@ namespace GuardianesDelUmbral
 
         public void RespawnAt(Vector3 position, Quaternion rotation)
         {
+            if (footsteps) footsteps.ResetMovement();
             if (!controller) controller = GetComponent<CharacterController>();
             bool wasEnabled = controller.enabled;
             controller.enabled = false;
@@ -104,10 +109,8 @@ namespace GuardianesDelUmbral
             var mouse = Mouse.current;
             if (keyboard != null)
             {
-                move.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f)
-                    - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f);
-                move.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f)
-                    - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f);
+                move.x = MovementAxis(keyboard.dKey, keyboard.rightArrowKey, keyboard.aKey, keyboard.leftArrowKey);
+                move.y = MovementAxis(keyboard.wKey, keyboard.upArrowKey, keyboard.sKey, keyboard.downArrowKey);
                 sprint = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
                 jump = keyboard.spaceKey.wasPressedThisFrame;
                 escape = keyboard.escapeKey.wasPressedThisFrame;
@@ -129,7 +132,11 @@ namespace GuardianesDelUmbral
             if (Cursor.lockState != CursorLockMode.Locked) PointerLocked = false;
             if (escape) SetPointerLock(!PointerLocked);
             else if (!PointerLocked && click) SetPointerLock(true);
-            if (!CanControl || !PointerLocked) return;
+            if (!CanControl || !PointerLocked)
+            {
+                if (footsteps) footsteps.ResetMovement();
+                return;
+            }
 
             if (viewCamera)
             {
@@ -139,7 +146,25 @@ namespace GuardianesDelUmbral
                 viewCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
                 transform.Rotate(Vector3.up, look.x, Space.World);
             }
-            move = Vector2.ClampMagnitude(move, 1f);
+            Move(Vector2.ClampMagnitude(move, 1f), sprint, jump);
+        }
+
+#if ENABLE_INPUT_SYSTEM
+        static float MovementAxis(KeyControl positive, KeyControl alternatePositive,
+            KeyControl negative, KeyControl alternateNegative)
+        {
+            // Read both bindings so the Input System tracks quick presses on either key.
+            bool positivePressed = MovementKeyPressed(positive) | MovementKeyPressed(alternatePositive);
+            bool negativePressed = MovementKeyPressed(negative) | MovementKeyPressed(alternateNegative);
+            return (positivePressed ? 1f : 0f) - (negativePressed ? 1f : 0f);
+        }
+
+        static bool MovementKeyPressed(KeyControl key) => key.wasPressedThisFrame || key.isPressed;
+#endif
+
+        void Move(Vector2 move, bool sprint, bool jump)
+        {
+            bool playMovementAudio = footsteps && footsteps.isActiveAndEnabled;
             Vector3 velocity = (transform.right * move.x + transform.forward * move.y)
                 * (sprint ? sprintSpeed : walkSpeed);
             if (controller.isGrounded && verticalSpeed <= 0f)
@@ -150,10 +175,15 @@ namespace GuardianesDelUmbral
                 verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
                 lastGroundedTime = lastJumpPressedTime = -100f;
                 JumpSerial++;
+                if (playMovementAudio) footsteps.PlayJump();
             }
             verticalSpeed -= gravity * Time.deltaTime;
             velocity.y = verticalSpeed;
-            controller.Move(velocity * Time.deltaTime);
+            Vector3 previousPosition = transform.position;
+            CollisionFlags collisions = controller.Move(velocity * Time.deltaTime);
+            if (playMovementAudio)
+                footsteps.RecordMovement(transform.position - previousPosition,
+                    (collisions & CollisionFlags.Below) != 0, move.sqrMagnitude > 0f);
         }
     }
 }

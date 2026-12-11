@@ -1,0 +1,96 @@
+using UnityEngine;
+
+namespace GuardianesDelUmbral
+{
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(AkGameObj))]
+    public sealed class GuardianFootsteps : MonoBehaviour
+    {
+        const string SurfaceGroup = "Superficie";
+        const string GrassSwitch = "Pasos_Tierra";
+        const string StoneSwitch = "Pasos_Piedra";
+        const string JumpEvent = "Play_Saltos_Switch";
+        const string JumpSwitchGroup = "Saltos";
+        const string TakeoffSwitch = "Salto";
+        const string LandingSwitch = "Caida";
+        const float MinStepInterval = .5f;
+
+        [SerializeField] AK.Wwise.Event footstepEvent = new AK.Wwise.Event();
+        [SerializeField] GuardianBiomeZone stoneZone;
+        [SerializeField] GuardianPlatformCourse stoneCourse;
+        [SerializeField, Min(.1f)] float stepDistance = 2.6f;
+
+        float distanceUntilStep;
+        float nextStepTime;
+        bool hasTouchedGround;
+        bool wasGrounded;
+
+        void OnEnable() => ResetMovement();
+
+        internal void ResetMovement()
+        {
+            distanceUntilStep = 0f;
+            nextStepTime = 0f;
+            hasTouchedGround = false;
+            wasGrounded = false;
+        }
+
+        internal void PlayJump()
+        {
+            hasTouchedGround = true;
+            PostJumpEvent(TakeoffSwitch);
+        }
+
+        internal void RecordMovement(Vector3 displacement, bool grounded, bool hasMoveInput)
+        {
+            bool landed = grounded && !wasGrounded && hasTouchedGround;
+            wasGrounded = grounded;
+            hasTouchedGround |= grounded;
+
+            if (landed)
+            {
+                distanceUntilStep = stepDistance;
+                nextStepTime = Time.time + MinStepInterval;
+                PostJumpEvent(LandingSwitch);
+                if (IsOnStonePlatform()) PostFootstep(StoneSwitch);
+                return;
+            }
+
+            var horizontalMovement = new Vector2(displacement.x, displacement.z);
+            if (!grounded || !hasMoveInput || horizontalMovement.sqrMagnitude <= .000001f)
+            {
+                distanceUntilStep = 0f;
+                return;
+            }
+
+            distanceUntilStep -= horizontalMovement.magnitude;
+            if (Time.time < nextStepTime)
+            {
+                distanceUntilStep = Mathf.Max(0f, distanceUntilStep);
+                return;
+            }
+            if (distanceUntilStep > 0f) return;
+
+            distanceUntilStep = Mathf.Max(0f, distanceUntilStep + stepDistance);
+            bool stone = (stoneZone && stoneZone.Contains(transform.position)) || IsOnStonePlatform();
+            PostFootstep(stone ? StoneSwitch : GrassSwitch);
+        }
+
+        bool IsOnStonePlatform() => stoneCourse && stoneCourse.GroundLanding() >= 0;
+
+        void PostJumpEvent(string action)
+        {
+            if (AkSoundEngine.IsInitialized()
+                && AkSoundEngine.SetSwitch(JumpSwitchGroup, action, gameObject) == AKRESULT.AK_Success)
+                AkSoundEngine.PostEvent(JumpEvent, gameObject);
+        }
+
+        void PostFootstep(string surface)
+        {
+            nextStepTime = Time.time + MinStepInterval;
+            if (!AkSoundEngine.IsInitialized()) return;
+            if (AkSoundEngine.SetSwitch(SurfaceGroup, surface, gameObject) == AKRESULT.AK_Success)
+                footstepEvent.Post(gameObject);
+        }
+    }
+}

@@ -17,585 +17,6 @@
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
-						<BlendContainer Name="Exterior" ID="{5B20755A-D985-4D83-9119-7923A89C64BE}" ShortID="473875968">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-								</Reference>
-								<Reference Name="UserAuxSend0">
-									<ObjectRef Name="Reverb_Fabrica" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<RandomSequenceContainer Name="Ramas" ID="{0458CB15-51A7-49B0-BC55-79454BC36FDB}" ShortID="135082668">
-									<PropertyList>
-										<Property Name="PlayMechanismLoop" Type="bool" Value="True"/>
-										<Property Name="PlayMechanismSpecialTransitions" Type="bool" Value="True"/>
-										<Property Name="PlayMechanismSpecialTransitionsType" Type="int16" Value="1"/>
-										<Property Name="PlayMechanismSpecialTransitionsValue" Type="Real64" Value="8">
-											<ModifierList>
-												<ModifierInfo>
-													<Modifier Name="" ID="{31EB9A6F-569E-4742-8775-D33B015441E4}">
-														<PropertyList>
-															<Property Name="Enabled" Type="bool" Value="True"/>
-															<Property Name="Max" Type="Real64" Value="4"/>
-															<Property Name="Min" Type="Real64" Value="-3"/>
-														</PropertyList>
-													</Modifier>
-												</ModifierInfo>
-											</ModifierList>
-										</Property>
-										<Property Name="PlayMechanismStepOrContinuous" Type="int16" Value="0"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-15</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<Sound Name="Rama Crujiente 1" ID="{ECBDE572-D834-45F9-91E4-ADCEE5F12998}" ShortID="210051214">
-											<ReferenceList>
-												<Reference Name="Conversion">
-													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Rama Crujiente 1" ID="{648A1817-2843-4C24-A925-4DDFF9C79B1C}">
-													<Language>SFX</Language>
-													<AudioFile>Rama Crujiente 1.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="685188482"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="Rama Crujiente 1" ID="{648A1817-2843-4C24-A925-4DDFF9C79B1C}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
-										<Sound Name="Rama crujiente 2" ID="{CC263C34-EAA9-4A27-AA74-3208D9034C2F}" ShortID="502172814">
-											<ReferenceList>
-												<Reference Name="Conversion">
-													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Rama crujiente 2" ID="{573F54AD-A20E-4773-B580-139E1DC6F67B}">
-													<Language>SFX</Language>
-													<AudioFile>Rama crujiente 2.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="738605407"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="Rama crujiente 2" ID="{573F54AD-A20E-4773-B580-139E1DC6F67B}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
-									</ChildrenList>
-								</RandomSequenceContainer>
-								<RandomSequenceContainer Name="Trueno" ID="{5327A21E-D701-41EC-8D37-01806D9C22EC}" ShortID="474251578">
-									<PropertyList>
-										<Property Name="PlayMechanismLoop" Type="bool" Value="True"/>
-										<Property Name="PlayMechanismSpecialTransitions" Type="bool" Value="True"/>
-										<Property Name="PlayMechanismSpecialTransitionsType" Type="int16" Value="1"/>
-										<Property Name="PlayMechanismSpecialTransitionsValue" Type="Real64" Value="15">
-											<ModifierList>
-												<ModifierInfo>
-													<Modifier Name="" ID="{B9C6C66A-67F3-4DBE-B232-40CC9B6EF80E}">
-														<PropertyList>
-															<Property Name="Enabled" Type="bool" Value="True"/>
-															<Property Name="Max" Type="Real64" Value="5"/>
-															<Property Name="Min" Type="Real64" Value="-5"/>
-														</PropertyList>
-													</Modifier>
-												</ModifierInfo>
-											</ModifierList>
-										</Property>
-										<Property Name="PlayMechanismStepOrContinuous" Type="int16" Value="0"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<Sound Name="Trueno Cercano" ID="{B19280A8-3534-441C-AF95-84FCA045FC77}" ShortID="164572462">
-											<ReferenceList>
-												<Reference Name="Conversion">
-													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Trueno Cercano" ID="{DB72F1FE-1B0B-4722-AF7E-1F2990C4192C}">
-													<Language>SFX</Language>
-													<AudioFile>Trueno Cercano.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="114917220"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="Trueno Cercano" ID="{DB72F1FE-1B0B-4722-AF7E-1F2990C4192C}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
-										<Sound Name="Trueno Medio" ID="{53D5D89B-E916-4632-BF6A-ADF6921778D9}" ShortID="970232691">
-											<ReferenceList>
-												<Reference Name="Conversion">
-													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Trueno Medio" ID="{DA32AA86-47F4-4DC8-837C-2981450E7119}">
-													<Language>SFX</Language>
-													<AudioFile>Trueno Medio.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="949960510"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="Trueno Medio" ID="{DA32AA86-47F4-4DC8-837C-2981450E7119}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
-									</ChildrenList>
-									<ObjectLists>
-										<ObjectList Name="RTPC">
-											<Reference>
-												<Local>
-													<RTPC Name="" ID="{91F345AA-FD97-412A-8E6C-EB0902B311AC}" ShortID="1044512960">
-														<PropertyList>
-															<Property Name="PropertyName" Type="string" Value="Volume"/>
-														</PropertyList>
-														<ReferenceList>
-															<Reference Name="ControlInput">
-																<ObjectRef Name="Intensidad_Clima" ID="{481659D6-F269-4C4B-BB39-D2C6CFB574D0}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
-															</Reference>
-															<Reference Name="Curve">
-																<Custom>
-																	<Curve Name="" ID="{9C2F8EBD-3E39-4438-A722-51B2CE8DE065}">
-																		<PropertyList>
-																			<Property Name="Flags" Type="int32" Value="3"/>
-																		</PropertyList>
-																		<PointList>
-																			<Point>
-																				<XPos>0</XPos>
-																				<YPos>-96</YPos>
-																				<Flags>5</Flags>
-																			</Point>
-																			<Point>
-																				<XPos>60</XPos>
-																				<YPos>-96</YPos>
-																				<Flags>0</Flags>
-																			</Point>
-																			<Point>
-																				<XPos>80</XPos>
-																				<YPos>-8</YPos>
-																				<Flags>0</Flags>
-																			</Point>
-																			<Point>
-																				<XPos>100</XPos>
-																				<YPos>-3</YPos>
-																				<Flags>37</Flags>
-																			</Point>
-																		</PointList>
-																	</Curve>
-																</Custom>
-															</Reference>
-														</ReferenceList>
-													</RTPC>
-												</Local>
-											</Reference>
-										</ObjectList>
-									</ObjectLists>
-								</RandomSequenceContainer>
-								<Sound Name="Lluvia" ID="{6EA6F4C6-4BEA-44DE-A816-B9B085C72B79}" ShortID="339918117">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="Rain_Full" ID="{E2C3AD52-47D7-41F1-BB17-9819FDE9E5A1}">
-											<PropertyList>
-												<Property Name="CrossfadeDuration" Type="Real64" Value="3000"/>
-												<Property Name="LoopBegin" Type="Real64" Value="12.7086007702182"/>
-												<Property Name="LoopEnd" Type="Real64" Value="67.6444159178434"/>
-												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-												<Property Name="TrimEnd" Type="Real64" Value="69.204107830552"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>Rain_Full.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="230165572"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ObjectLists>
-										<ObjectList Name="RTPC">
-											<Reference>
-												<Local>
-													<RTPC Name="" ID="{82C8E604-7693-4976-B789-0FECD492787D}" ShortID="444020703">
-														<PropertyList>
-															<Property Name="PropertyName" Type="string" Value="Volume"/>
-														</PropertyList>
-														<ReferenceList>
-															<Reference Name="ControlInput">
-																<ObjectRef Name="Intensidad_Clima" ID="{481659D6-F269-4C4B-BB39-D2C6CFB574D0}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
-															</Reference>
-															<Reference Name="Curve">
-																<Custom>
-																	<Curve Name="" ID="{DFDF01E7-60FB-4DD5-A7D3-93C13EFA67E0}">
-																		<PropertyList>
-																			<Property Name="Flags" Type="int32" Value="3"/>
-																		</PropertyList>
-																		<PointList>
-																			<Point>
-																				<XPos>0</XPos>
-																				<YPos>-96</YPos>
-																				<Flags>5</Flags>
-																			</Point>
-																			<Point>
-																				<XPos>50</XPos>
-																				<YPos>-12</YPos>
-																				<Flags>0</Flags>
-																			</Point>
-																			<Point>
-																				<XPos>100</XPos>
-																				<YPos>-3</YPos>
-																				<Flags>37</Flags>
-																			</Point>
-																		</PointList>
-																	</Curve>
-																</Custom>
-															</Reference>
-														</ReferenceList>
-													</RTPC>
-												</Local>
-											</Reference>
-										</ObjectList>
-									</ObjectLists>
-									<ActiveSourceList>
-										<ActiveSource Name="Rain_Full" ID="{E2C3AD52-47D7-41F1-BB17-9819FDE9E5A1}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="Viento" ID="{4CDF64D6-AB0A-439C-9762-A3C534DB4E8A}" ShortID="992468112">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="Viento" ID="{7CB586E1-B90C-4E80-B828-A5ED7FC522BA}">
-											<PropertyList>
-												<Property Name="CrossfadeDuration" Type="Real64" Value="256.73940949936"/>
-												<Property Name="LoopBegin" Type="Real64" Value="0.301668806161746"/>
-												<Property Name="LoopEnd" Type="Real64" Value="9.74967907573813"/>
-												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-												<Property Name="TrimBegin" Type="Real64" Value="0.0962772785622593"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>Viento.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="693442966"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ObjectLists>
-										<ObjectList Name="RTPC">
-											<Reference>
-												<Local>
-													<RTPC Name="" ID="{F9771173-2441-4692-B37F-9627A7F0C6AC}" ShortID="1756493">
-														<PropertyList>
-															<Property Name="PropertyName" Type="string" Value="Volume"/>
-														</PropertyList>
-														<ReferenceList>
-															<Reference Name="ControlInput">
-																<ObjectRef Name="Intensidad_Clima" ID="{481659D6-F269-4C4B-BB39-D2C6CFB574D0}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
-															</Reference>
-															<Reference Name="Curve">
-																<Custom>
-																	<Curve Name="" ID="{387FF45B-3788-4CA2-AE79-996C180922CA}">
-																		<PropertyList>
-																			<Property Name="Flags" Type="int32" Value="3"/>
-																		</PropertyList>
-																		<PointList>
-																			<Point>
-																				<XPos>0</XPos>
-																				<YPos>-15</YPos>
-																				<Flags>5</Flags>
-																			</Point>
-																			<Point>
-																				<XPos>100</XPos>
-																				<YPos>-6</YPos>
-																				<Flags>37</Flags>
-																			</Point>
-																		</PointList>
-																	</Curve>
-																</Custom>
-															</Reference>
-														</ReferenceList>
-													</RTPC>
-												</Local>
-											</Reference>
-										</ObjectList>
-									</ObjectLists>
-									<ActiveSourceList>
-										<ActiveSource Name="Viento" ID="{7CB586E1-B90C-4E80-B828-A5ED7FC522BA}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-							<StateInfo>
-								<StateGroupList>
-									<StateGroupInfo>
-										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
-									</StateGroupInfo>
-								</StateGroupList>
-								<CustomStateList>
-									<CustomState>
-										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
-										<CustomState Name="" ID="{9288F763-A77D-4E1F-B951-38C432B8E536}" ShortID="739265573">
-											<PropertyList>
-												<Property Name="Volume" Type="Real64" Value="-96"/>
-											</PropertyList>
-										</CustomState>
-									</CustomState>
-									<CustomState>
-										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
-										<CustomState Name="" ID="{8473ED62-0A1A-4446-9E69-0760E72B9DEA}" ShortID="876366989"/>
-									</CustomState>
-									<CustomState>
-										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
-										<CustomState Name="" ID="{74EDFA84-97C1-457B-B5C7-97C02B7653BD}" ShortID="282994723"/>
-									</CustomState>
-								</CustomStateList>
-							</StateInfo>
-						</BlendContainer>
-						<BlendContainer Name="Interior" ID="{CD95101B-9EBC-4336-A891-37865BC2E0E1}" ShortID="988716136">
-							<PropertyList>
-								<Property Name="Color" Type="int16" Value="24"/>
-								<Property Name="OverrideColor" Type="bool" Value="True"/>
-								<Property Name="OverrideUserAuxSends" Type="bool" Value="True"/>
-								<Property Name="UserAuxSendVolume0" Type="Real64">
-									<ValueList>
-										<Value>-12</Value>
-									</ValueList>
-								</Property>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-								</Reference>
-								<Reference Name="UserAuxSend0">
-									<ObjectRef Name="Reverb_Fabrica" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="Base_ambiente" ID="{7272A58D-F38A-40A9-8FF4-496149C4F2F7}" ShortID="702632953">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="Base_ambiente" ID="{08C93E7C-0C36-4EE8-AD7A-377C44AA3BB0}">
-											<PropertyList>
-												<Property Name="CrossfadeDuration" Type="Real64" Value="966.212"/>
-												<Property Name="LoopBegin" Type="Real64" Value="1"/>
-												<Property Name="LoopEnd" Type="Real64" Value="10"/>
-												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-												<Property Name="TrimEnd" Type="Real64" Value="10.520599326059"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>Base_ambiente.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="195275752"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="Base_ambiente" ID="{08C93E7C-0C36-4EE8-AD7A-377C44AA3BB0}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<RandomSequenceContainer Name="Crujidos_Metal" ID="{CD98C277-63BD-47A4-8C81-2DC4630FC874}" ShortID="77989774">
-									<PropertyList>
-										<Property Name="PlayMechanismLoop" Type="bool" Value="True"/>
-										<Property Name="PlayMechanismSpecialTransitions" Type="bool" Value="True"/>
-										<Property Name="PlayMechanismSpecialTransitionsType" Type="int16" Value="1"/>
-										<Property Name="PlayMechanismSpecialTransitionsValue" Type="Real64" Value="10">
-											<ModifierList>
-												<ModifierInfo>
-													<Modifier Name="" ID="{80E163A0-22F2-4207-B2A1-F52869FE03F5}">
-														<PropertyList>
-															<Property Name="Enabled" Type="bool" Value="True"/>
-															<Property Name="Max" Type="Real64" Value="5"/>
-															<Property Name="Min" Type="Real64" Value="-5"/>
-														</PropertyList>
-													</Modifier>
-												</ModifierInfo>
-											</ModifierList>
-										</Property>
-										<Property Name="PlayMechanismStepOrContinuous" Type="int16" Value="0"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-15</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<Sound Name="Golpe 1" ID="{61F0E780-079E-4EFA-B8D6-DD38228139AE}" ShortID="246656519">
-											<ReferenceList>
-												<Reference Name="Conversion">
-													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Golpe 1" ID="{D260F441-DB00-49F9-8467-C8DE02A9AC05}">
-													<Language>SFX</Language>
-													<AudioFile>Golpe 1.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="1018262364"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="Golpe 1" ID="{D260F441-DB00-49F9-8467-C8DE02A9AC05}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
-										<Sound Name="Golpe 2" ID="{5A708C10-BD82-4071-A405-F84A0F6FA249}" ShortID="1012746498">
-											<ReferenceList>
-												<Reference Name="Conversion">
-													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Golpe 2" ID="{00890176-6FC3-4F6F-BA29-35DBF43BF7C9}">
-													<Language>SFX</Language>
-													<AudioFile>Golpe 2.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="437147958"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="Golpe 2" ID="{00890176-6FC3-4F6F-BA29-35DBF43BF7C9}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
-										<Sound Name="Golpe 3" ID="{2BC833CC-DB4B-4BE8-8DF4-5F90646336A4}" ShortID="386074012">
-											<ReferenceList>
-												<Reference Name="Conversion">
-													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Golpe 3" ID="{A39506B1-3505-4F8B-8DAB-1F33DB59E306}">
-													<Language>SFX</Language>
-													<AudioFile>Golpe 3.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="663539423"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="Golpe 3" ID="{A39506B1-3505-4F8B-8DAB-1F33DB59E306}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
-									</ChildrenList>
-								</RandomSequenceContainer>
-							</ChildrenList>
-							<StateInfo>
-								<StateGroupList>
-									<StateGroupInfo>
-										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
-									</StateGroupInfo>
-								</StateGroupList>
-								<CustomStateList>
-									<CustomState>
-										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
-										<CustomState Name="" ID="{E673E5F2-303E-4C7E-B1B0-748C83DE1278}" ShortID="395231323"/>
-									</CustomState>
-									<CustomState>
-										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
-										<CustomState Name="" ID="{2BEF4397-0C5D-4966-91DF-BED5589EAC51}" ShortID="769413302">
-											<PropertyList>
-												<Property Name="Volume" Type="Real64" Value="-96"/>
-											</PropertyList>
-										</CustomState>
-									</CustomState>
-									<CustomState>
-										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
-										<CustomState Name="" ID="{752F1540-D7C7-4B98-9962-F33C7C14CA56}" ShortID="638629996">
-											<PropertyList>
-												<Property Name="Volume" Type="Real64" Value="-96"/>
-											</PropertyList>
-										</CustomState>
-									</CustomState>
-								</CustomStateList>
-							</StateInfo>
-						</BlendContainer>
 						<BlendContainer Name="Ambiente 3" ID="{3312BD24-F97E-4E23-A91E-400002F0D0C4}" ShortID="92322549">
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -668,21 +89,194 @@
 								</CustomStateList>
 							</StateInfo>
 						</BlendContainer>
+						<BlendContainer Name="Ambiente 1" ID="{078DF0F6-9E77-4201-BCA7-C182AF094EBA}" ShortID="420122519">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+								<Reference Name="UserAuxSend0">
+									<ObjectRef Name="Reverb_Fabrica" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<BlendContainer Name="Ambiente + Pajaros" ID="{61C99C1D-35A6-43A8-AACE-5512DC652058}" ShortID="142086662">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Pajaros_sn" ID="{B212C189-17FB-45D8-9A5B-56EAC65F7EF9}" ShortID="53498198">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="S_Bird_01_01" ID="{E8C87F76-4281-4323-825E-9035AA568DDD}">
+													<PropertyList>
+														<Property Name="CrossfadeDuration" Type="Real64" Value="882.038"/>
+														<Property Name="LoopBegin" Type="Real64" Value="0.704219732237126"/>
+														<Property Name="LoopEnd" Type="Real64" Value="14.7542621949193"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>S_Bird_01_01.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="982381525"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="S_Bird_01_01" ID="{E8C87F76-4281-4323-825E-9035AA568DDD}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Ambiente_sn" ID="{DDF2CD99-0636-45BF-9793-62B8D4D8FD77}" ShortID="708665163">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="S_Ambient_01_01_SwampForestNightLoop" ID="{B8CD35BE-9C82-4A1E-B2AF-A52CF6DC5E72}">
+													<PropertyList>
+														<Property Name="CrossfadeDuration" Type="Real64" Value="5671.512"/>
+														<Property Name="LoopBegin" Type="Real64" Value="5.15391736515711"/>
+														<Property Name="LoopEnd" Type="Real64" Value="37.1285801247266"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="40.9032801668134"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>S_Ambient_01_01_SwampForestNightLoop.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="287934259"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="S_Ambient_01_01_SwampForestNightLoop" ID="{B8CD35BE-9C82-4A1E-B2AF-A52CF6DC5E72}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</BlendContainer>
+							</ChildrenList>
+							<StateInfo>
+								<StateGroupList>
+									<StateGroupInfo>
+										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+									</StateGroupInfo>
+								</StateGroupList>
+								<CustomStateList>
+									<CustomState>
+										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+										<CustomState Name="" ID="{25576A0E-FF6B-4FDB-BB98-1A53F4666E76}" ShortID="436706481">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64" Value="-96"/>
+											</PropertyList>
+										</CustomState>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+										<CustomState Name="" ID="{14D79104-4458-4B05-9598-141E18B45178}" ShortID="938906779"/>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+										<CustomState Name="" ID="{83EBE65E-0EE6-41F8-83CE-E16D55C2BE6C}" ShortID="472887766"/>
+									</CustomState>
+								</CustomStateList>
+							</StateInfo>
+						</BlendContainer>
+						<BlendContainer Name="Ambiente 2" ID="{4A6E27C2-DFA6-40A2-AA13-4F8054B10FD0}" ShortID="628056584">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+								<Reference Name="UserAuxSend0">
+									<ObjectRef Name="Reverb_Fabrica" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="LLuvia Area 3" ID="{DF763028-7079-423F-8EC0-4BC240B0F011}" ShortID="290682040">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="LLuvia Area 3" ID="{FAD99DC2-BF4F-40BA-AD0E-FFBC7B8235BB}">
+											<PropertyList>
+												<Property Name="CrossfadeDuration" Type="Real64" Value="907.895"/>
+												<Property Name="LoopBegin" Type="Real64" Value="0.666243654822335"/>
+												<Property Name="LoopEnd" Type="Real64" Value="11.1167512690355"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="12.5253807106599"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>LLuvia Area 3.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="236914591"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="LLuvia Area 3" ID="{FAD99DC2-BF4F-40BA-AD0E-FFBC7B8235BB}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<StateInfo>
+								<StateGroupList>
+									<StateGroupInfo>
+										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+									</StateGroupInfo>
+								</StateGroupList>
+								<CustomStateList>
+									<CustomState>
+										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+										<CustomState Name="" ID="{08AD3ADC-1244-4943-AC16-70B300B0B5D4}" ShortID="588358303">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64" Value="-96"/>
+											</PropertyList>
+										</CustomState>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+										<CustomState Name="" ID="{609E4E6A-35E0-4C24-AADA-05A5A511B1D0}" ShortID="368455304"/>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+										<CustomState Name="" ID="{9E9790F3-0C2A-4F48-A267-1CFEDF82F5D3}" ShortID="670033737"/>
+									</CustomState>
+								</CustomStateList>
+							</StateInfo>
+						</BlendContainer>
 					</ChildrenList>
-				</ActorMixer>
-				<ActorMixer Name="Sonidos SFX" ID="{EAA2B5D3-D07A-4A8E-B418-7FCF2C7C0CC7}" ShortID="733491367">
-					<PropertyList>
-						<Property Name="Color" Type="int16" Value="3"/>
-						<Property Name="OverrideColor" Type="bool" Value="True"/>
-					</PropertyList>
-					<ReferenceList>
-						<Reference Name="Conversion">
-							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-						</Reference>
-						<Reference Name="OutputBus">
-							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-						</Reference>
-					</ReferenceList>
 				</ActorMixer>
 			</ChildrenList>
 		</WorkUnit>

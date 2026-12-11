@@ -1,0 +1,24 @@
+Event	ID	Name			Wwise Object Path	Notes
+	3492280279	Play_Saltos_Switch			\Default Work Unit\Play_Saltos_Switch	
+	4031831520	Play_Pasos			\Default Work Unit\Play_Pasos	
+
+Switch Group	ID	Name			Wwise Object Path	Notes
+	1870412715	Saltos			\Default Work Unit\Saltos	
+	3001233698	Superficie			\Default Work Unit\Superficie	
+
+Switch	ID	Name	Switch Group			Notes
+	461049699	Caida	Saltos			
+	2948438984	Salto	Saltos			
+	1229166555	Pasos_Tierra	Superficie			
+	3617604177	Pasos_Piedra	Superficie			
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	164426590	Salto	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Salto_403EA4D2.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Saltos_Caidas\Saltos Switch\Caida\Salto		67540
+	291536871	Pasco Piedra 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Pasco Piedra 3_7EB1F819.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Pasco Piedra 3		141256
+	326013690	Paso Pasto 2	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 2_DA8C2805.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 2		119080
+	420456674	Salto	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Salto_6B7ED030.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Saltos_Caidas\Saltos Switch\Saltos_Random\Salto		121788
+	512495562	Paso Piedra 2	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Piedra 2_C330D504.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Paso Piedra 2		150452
+	738134793	Paso Pasto 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 3_B1DA966A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 3		113672
+	820348052	Paso Piedra 1	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Piedra 1_28C28094.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Paso Piedra 1		128816
+	1064948307	Paso Pasto 1	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 1_2E4D63E7.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 1		120704
+

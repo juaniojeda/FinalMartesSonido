@@ -117,7 +117,7 @@ namespace GuardianesDelUmbral
             }
         }
 
-        int GroundLanding()
+        internal int GroundLanding()
         {
             if (!player || player.VerticalSpeed > .1f) return -1;
             Vector3 foot = player.transform.position;
