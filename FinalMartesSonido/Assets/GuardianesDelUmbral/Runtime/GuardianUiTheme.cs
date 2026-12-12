@@ -86,8 +86,9 @@ namespace GuardianesDelUmbral
             shadow.fontStyle = style.fontStyle;
             shadow.alignment = style.alignment;
             shadow.normal.textColor = new Color(.015f, .025f, .018f, .95f);
-            GUI.Label(new Rect(rect.x + 1, rect.y + 2, rect.width, rect.height), text, shadow);
-            GUI.Label(rect, text, style);
+            // GUI.Label applies the skin's hover color even to the shadow. Keep both passes passive.
+            shadow.Draw(new Rect(rect.x + 1, rect.y + 2, rect.width, rect.height), text, false, false, false, false);
+            style.Draw(rect, text, false, false, false, false);
         }
 
         internal static void Fill(Rect rect, Color color)

@@ -4,13 +4,14 @@
         <ui:VisualElement name="shade" class="lobby-shade" picking-mode="Ignore" />
         <ui:VisualElement name="menu-content" class="menu-content" picking-mode="Ignore">
             <ui:VisualElement name="home-view" class="menu-view home" picking-mode="Ignore">
-                <ui:VisualElement class="ornament" picking-mode="Ignore">
-                    <ui:VisualElement class="ornament-line" picking-mode="Ignore" />
-                    <ui:VisualElement class="ornament-diamond" picking-mode="Ignore" />
-                    <ui:VisualElement class="ornament-line ornament-line-short" picking-mode="Ignore" />
+                <ui:VisualElement class="title-block" picking-mode="Ignore">
+                    <ui:VisualElement class="ornament" picking-mode="Ignore">
+                        <ui:VisualElement class="ornament-line" picking-mode="Ignore" />
+                        <ui:VisualElement class="ornament-diamond" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label text="Guardianes" class="title" picking-mode="Ignore" />
+                    <ui:Label text="del Umbral" class="title title-second" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:Label text="Guardianes" class="title" picking-mode="Ignore" />
-                <ui:Label text="del Umbral" class="title title-second" picking-mode="Ignore" />
                 <ui:VisualElement class="menu-actions" picking-mode="Ignore">
                     <ui:Button name="play-button" text="Jugar" class="menu-button primary-button" />
                     <ui:Button name="settings-button" text="Configuración" class="menu-button" />

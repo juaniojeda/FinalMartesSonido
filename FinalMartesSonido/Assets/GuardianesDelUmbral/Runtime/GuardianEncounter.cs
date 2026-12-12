@@ -33,6 +33,8 @@ namespace GuardianesDelUmbral
         [Min(.2f)] public float revealSeconds = 4.8f;
         [Tooltip("Safe ground before the first support, outside all emerging geometry.")]
         public Transform introductionPoint;
+        [Tooltip("Scenery hidden during the transfer and restored when the trial ends.")]
+        public Transform[] approachScenery = Array.Empty<Transform>();
         [Min(1f)] public float orbitSeconds = 3.2f;
         [Min(.2f)] public float retireSeconds = 2f;
         public bool IsStarting { get; private set; }
@@ -54,7 +56,7 @@ namespace GuardianesDelUmbral
         int resetVersion;
         GuardianPlayer lockedPlayer;
         bool controlBeforeIntro;
-        Quaternion cameraRotationBeforeIntro;
+        Vector3 lookBeforeIntro;
         GameObject dialogueEmitter;
         uint dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
 
@@ -112,7 +114,7 @@ namespace GuardianesDelUmbral
             controlBeforeIntro = lockedPlayer && lockedPlayer.CanControl;
             if (lockedPlayer)
             {
-                if (lockedPlayer.viewCamera) cameraRotationBeforeIntro = lockedPlayer.viewCamera.transform.localRotation;
+                lookBeforeIntro = lockedPlayer.viewCamera ? lockedPlayer.viewCamera.transform.forward : lockedPlayer.transform.forward;
                 lockedPlayer.CanControl = false;
             }
             if (actor) yield return actor.PrepareConversationRoutine();
@@ -202,44 +204,75 @@ namespace GuardianesDelUmbral
             level.SummonGuide(soulOrigin);
         }
 
+        void SetApproachScenery(bool visible)
+        {
+            foreach (var item in approachScenery)
+                if (item) item.gameObject.SetActive(visible);
+        }
+
+        IEnumerator OrbitGuide(GuardianPlayer player)
+        {
+            const float radius = 1.5f;
+            const float approachSeconds = 1.1f;
+            // LookAt turns the whole player. Keep the orbit fixed in the original frame.
+            Vector3 forward = player.transform.forward;
+            Vector3 right = player.transform.right;
+            Vector3 eye = player.viewCamera ? player.viewCamera.transform.position : player.transform.position + Vector3.up * 1.65f;
+            Vector3 center = eye - Vector3.up * .12f;
+            Vector3 front = center + forward * radius;
+            Vector3 flightStart = level.wisp ? level.wisp.position : front;
+            Vector3 lookFrom = player.viewCamera ? player.viewCamera.transform.forward : forward;
+            for (float t = 0; t < approachSeconds; t += Time.deltaTime)
+            {
+                float eased = Mathf.SmoothStep(0, 1, t / approachSeconds);
+                PresentGuide(Vector3.Lerp(flightStart, front, eased) + Vector3.up * Mathf.Sin(eased * Mathf.PI) * .22f);
+                player.LookAt(eye + Vector3.Slerp(lookFrom, front - eye, eased));
+                yield return null;
+            }
+
+            PresentationPhase = "orbit";
+            float duration = Mathf.Max(1f, orbitSeconds);
+            for (float t = 0; t < duration; t += Time.deltaTime)
+            {
+                float progress = t / duration;
+                float angle = Mathf.SmoothStep(0f, 2f * Mathf.PI, progress);
+                Vector3 radial = forward * Mathf.Cos(angle) + right * Mathf.Sin(angle);
+                PresentGuide(center + radial * radius + Vector3.up * (.08f * Mathf.Sin(2f * angle)));
+
+                // Turn toward the next pass while Lumbre is behind us. Keep the horizon steady.
+                float yaw = OrbitLookYaw(progress);
+                player.LookAt(center + Quaternion.AngleAxis(yaw, Vector3.up) * forward * radius);
+                yield return null;
+            }
+            PresentGuide(front);
+            player.LookAt(front);
+        }
+
+        static float OrbitLookYaw(float progress)
+        {
+            const float glance = 60f;
+            if (progress < .3f) return Mathf.SmoothStep(0f, glance, progress / .3f);
+            if (progress < .7f) return Mathf.SmoothStep(glance, -glance, (progress - .3f) / .4f);
+            return Mathf.SmoothStep(-glance, 0f, (progress - .7f) / .3f);
+        }
+
         IEnumerator GuideTransferRoutine()
         {
             var player = lockedPlayer;
             if (!player)
             {
+                SetApproachScenery(false);
                 PresentationPhase = "reveal";
                 yield return RevealRoutine();
                 IsPresentingGuide = false; PresentationPhase = null;
                 yield break;
             }
-            Vector3 forward = player.transform.forward;
-            Vector3 right = player.transform.right;
-            Vector3 eye = player.viewCamera ? player.viewCamera.transform.position : player.transform.position + Vector3.up * 1.65f;
-            Vector3 lookFrom = eye + (player.viewCamera ? player.viewCamera.transform.forward : forward) * 4f;
-            // A small circle above the head stays within the upward-facing camera; it never spins the camera in yaw.
-            Vector3 orbitCenter = player.transform.position + Vector3.up * 3f + forward * .28f;
-            Vector3 orbitStart = orbitCenter + forward * .58f;
-            Vector3 flightStart = level.wisp ? level.wisp.position : orbitStart;
-            for (float t = 0; t < 1.1f; t += Time.deltaTime)
-            {
-                float eased = Mathf.SmoothStep(0, 1, t / 1.1f);
-                PresentGuide(Vector3.Lerp(flightStart, orbitStart, eased) + Vector3.up * Mathf.Sin(eased * Mathf.PI) * .45f);
-                player.LookAt(Vector3.Lerp(lookFrom, orbitCenter, eased));
-                yield return null;
-            }
-            PresentationPhase = "orbit";
-            player.LookAt(orbitCenter);
-            for (float t = 0; t < orbitSeconds; t += Time.deltaTime)
-            {
-                float angle = t / Mathf.Max(1f, orbitSeconds) * Mathf.PI * 4f;
-                Vector3 circle = forward * Mathf.Cos(angle) + right * Mathf.Sin(angle);
-                PresentGuide(orbitCenter + circle * .58f + Vector3.up * Mathf.Sin(angle * 2f) * .08f);
-                yield return null;
-            }
+            yield return OrbitGuide(player);
             PresentationPhase = "transfer";
             for (float t = 0; t < .4f; t += Time.deltaTime)
             { TransitFade = Mathf.SmoothStep(0, 1, t / .4f); yield return null; }
             TransitFade = 1;
+            SetApproachScenery(false);
             Vector3 destination = IntroductionPosition();
             Vector3 viewTarget = RevealLookTarget();
             Vector3 facing = viewTarget - destination; facing.y = 0;
@@ -304,9 +337,11 @@ namespace GuardianesDelUmbral
             if (level && level.wisp) level.wisp.position = position;
         }
 
-        void RestorePlayerControl()
+        void RestorePlayerControl(bool restoreView = false)
         {
             if (!lockedPlayer) return;
+            if (restoreView && lockedPlayer.viewCamera)
+                lockedPlayer.LookAt(lockedPlayer.viewCamera.transform.position + lookBeforeIntro);
             lockedPlayer.CanControl = controlBeforeIntro;
             lockedPlayer = null;
         }
@@ -388,7 +423,9 @@ namespace GuardianesDelUmbral
             if (run != resetVersion) yield break;
             for (int i = 0; i < revealRoots.Length; i++) if (revealRoots[i])
             { revealRoots[i].position = homePositions[i] + buriedOffset; revealRoots[i].gameObject.SetActive(false); }
-            IsRetiring = false; IsRetired = true; Physics.SyncTransforms();
+            IsRetiring = false; IsRetired = true;
+            SetApproachScenery(true);
+            Physics.SyncTransforms();
             if (level) level.RefreshInteractionContacts();
         }
 
@@ -396,17 +433,12 @@ namespace GuardianesDelUmbral
         {
             Initialize(); resetVersion++; StopAllCoroutines();
             CloseDialogueSound();
-            if (lockedPlayer && lockedPlayer.viewCamera)
-            {
-                // Keep the controller pitch synchronized if restart cancels a presentation.
-                lockedPlayer.viewCamera.transform.localRotation = cameraRotationBeforeIntro;
-                lockedPlayer.LookAt(lockedPlayer.viewCamera.transform.position + lockedPlayer.viewCamera.transform.forward * 5f);
-            }
-            RestorePlayerControl();
+            RestorePlayerControl(restoreView: true);
             IsPresentingGuide = false; PresentationPhase = null; TransitFade = 0;
             CanAdvanceDialogue = false; DialogueProgress = 0;
             IsStarting = IsReady = revealStarted = false; DialogueIndex = -1; approachIndex = 0;
             IsRetired = IsRetiring = false;
+            SetApproachScenery(true);
             for (int i = 0; i < revealColliders.Length; i++) if (revealColliders[i]) revealColliders[i].enabled = false;
             for (int i = 0; i < rewardObjects.Length; i++) if (rewardObjects[i]) rewardObjects[i].SetActive(false);
             for (int i = 0; i < revealRoots.Length; i++) if (revealRoots[i])
@@ -419,7 +451,7 @@ namespace GuardianesDelUmbral
         {
             StopAllCoroutines();
             CloseDialogueSound();
-            RestorePlayerControl();
+            RestorePlayerControl(restoreView: true);
             IsPresentingGuide = false; TransitFade = 0;
         }
 

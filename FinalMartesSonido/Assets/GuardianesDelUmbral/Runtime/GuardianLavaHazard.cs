@@ -15,8 +15,63 @@ namespace GuardianesDelUmbral
             && course.IsReady && (!course.encounter || !course.encounter.IsRetired)
             && !course.level.IsReleasingGuardian;
 
-        MaterialPropertyBlock block;
+        Mesh surfaceMesh;
+        Material surfaceMaterial;
         readonly Collider[] contacts = new Collider[32];
+
+        void Awake()
+        {
+            if (!lavaRenderer || !lavaRenderer.sharedMaterial || !lavaRenderer.TryGetComponent(out MeshFilter filter)) return;
+            var shader = Resources.Load<Shader>("GuardianMagma");
+            var crust = lavaRenderer.sharedMaterial.GetTexture("_UnlitColorMap");
+            if (!shader || !shader.isSupported || !crust) return; // Leave the original quad and material intact.
+
+            surfaceMaterial = new Material(shader) { name = "Magma del bosque" };
+            surfaceMaterial.mainTexture = crust;
+            surfaceMaterial.mainTextureScale = textureTiling;
+            surfaceMaterial.SetFloat("_DecodeHeat", crust.isDataSRGB && QualitySettings.activeColorSpace == ColorSpace.Linear ? 1f : 0f);
+            surfaceMesh = CreateSurfaceMesh();
+            filter.sharedMesh = surfaceMesh;
+            lavaRenderer.sharedMaterial = surfaceMaterial;
+        }
+
+        // Subdivide the original XY quad. Its transform defines the footprint, independently of the trigger.
+        static Mesh CreateSurfaceMesh()
+        {
+            const int columns = 112, rows = 136, stride = columns + 1;
+            var vertices = new Vector3[stride * (rows + 1)];
+            var uv = new Vector2[vertices.Length];
+            var indices = new int[columns * rows * 6];
+            int index = 0;
+            for (int y = 0; y <= rows; y++)
+            for (int x = 0; x <= columns; x++)
+            {
+                int i = y * stride + x;
+                uv[i] = new Vector2((float)x / columns, (float)y / rows);
+                vertices[i] = new Vector3(uv[i].x - .5f, uv[i].y - .5f, 0f);
+                if (x == columns || y == rows) continue;
+                indices[index++] = i;
+                indices[index++] = i + stride;
+                indices[index++] = i + 1;
+                indices[index++] = i + 1;
+                indices[index++] = i + stride;
+                indices[index++] = i + stride + 1;
+            }
+            var mesh = new Mesh
+            {
+                name = "Ondulaciones de magma",
+                vertices = vertices, uv = uv, triangles = indices,
+                bounds = new Bounds(Vector3.zero, new Vector3(1f, 1f, .12f))
+            };
+            mesh.UploadMeshData(true);
+            return mesh;
+        }
+
+        void OnDestroy()
+        {
+            if (surfaceMesh) Destroy(surfaceMesh);
+            if (surfaceMaterial) Destroy(surfaceMaterial);
+        }
 
         void Update()
         {
@@ -24,16 +79,6 @@ namespace GuardianesDelUmbral
             if (lavaVolume) lavaVolume.enabled = burning;
             if (surfaceAndEmbers && surfaceAndEmbers.activeSelf != burning) surfaceAndEmbers.SetActive(burning);
             if (!burning) return;
-            if (lavaRenderer)
-            {
-                if (block == null) block = new MaterialPropertyBlock();
-                lavaRenderer.GetPropertyBlock(block);
-                block.SetVector("_UnlitColorMap_ST", new Vector4(textureTiling.x, textureTiling.y,
-                    Time.time * .006f, Time.time * -.009f));
-                block.SetVector("_EmissiveColorMap_ST", new Vector4(textureTiling.x, textureTiling.y,
-                    Time.time * .006f, Time.time * -.009f));
-                lavaRenderer.SetPropertyBlock(block);
-            }
             if (IsTouchingPlayer()) course.RespawnFromLava(this);
         }
 

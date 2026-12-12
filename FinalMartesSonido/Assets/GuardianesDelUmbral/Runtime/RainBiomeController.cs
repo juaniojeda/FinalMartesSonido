@@ -4,7 +4,7 @@ using UnityEngine;
 namespace GuardianesDelUmbral
 {
     /// <summary>
-    /// Local weather for the sanctuary. Exposed properties are gameplay state for later audio authoring;
+    /// Local weather for the forest and sanctuary. Exposed properties are gameplay state for later audio authoring;
     /// this component intentionally creates no AudioSources and sends no Wwise events.
     /// </summary>
     [DisallowMultipleComponent]
@@ -13,6 +13,7 @@ namespace GuardianesDelUmbral
         public GuardianPlayer player;
         public GuardianBiomeZone[] zones = Array.Empty<GuardianBiomeZone>();
         public ParticleSystem rain;
+        public ParticleSystem forestLeaves;
         public ParticleSystem groundMist;
         public Light stormFill;
         [Min(.05f)] public float fadeSeconds = 2f;
@@ -30,6 +31,9 @@ namespace GuardianesDelUmbral
 
         GuardianBiomeZone activeRainZone;
         GuardianBiomeZone lastRainZone;
+        GuardianBiomeZone activeForestZone;
+        GuardianBiomeZone cryptZone;
+        ParticleSystem.Particle[] leafParticles;
         ParticleSystem.Particle[] rainParticles;
         ParticleSystem.Particle[] mistParticles;
         readonly RaycastHit[] roofHits = new RaycastHit[16];
@@ -42,7 +46,15 @@ namespace GuardianesDelUmbral
             if (!player) player = FindFirstObjectByType<GuardianPlayer>();
             if (zones == null || zones.Length == 0)
                 zones = FindObjectsByType<GuardianBiomeZone>(FindObjectsSortMode.None);
+            cryptZone = Array.Find(zones, zone => zone && zone.biome == GuardianBiome.Crypt);
             if (stormFill) stormIntensity = stormFill.intensity;
+            if (forestLeaves)
+            {
+                var main = forestLeaves.main;
+                main.simulationSpace = ParticleSystemSimulationSpace.World;
+                main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
+                main.prewarm = false;
+            }
             ConfigureWorldSimulation(rain);
             ConfigureWorldSimulation(groundMist);
             ConfigureRainCollision();
@@ -69,6 +81,7 @@ namespace GuardianesDelUmbral
             if (!player)
             {
                 RainIntensity = 0;
+                activeForestZone = null;
                 StopAndClear(rain);
                 StopAndClear(groundMist);
                 if (stormFill) stormFill.intensity = 0;
@@ -97,6 +110,7 @@ namespace GuardianesDelUmbral
                 : Mathf.MoveTowards(RainIntensity, shouldRain ? 1f : 0f,
                     Time.deltaTime / Mathf.Max(.05f, fadeSeconds));
             if (stormFill) stormFill.intensity = stormIntensity * RainIntensity;
+            activeForestZone = CurrentBiome == GuardianBiome.Forest && RainIntensity <= 0f ? selected : null;
 
             if (shouldRain)
             {
@@ -130,6 +144,20 @@ namespace GuardianesDelUmbral
 
         void LateUpdate()
         {
+            // Keep the lobby wind and spin. The forest and crypt volumes overlap at the gate.
+            if (forestLeaves && activeForestZone)
+            {
+                if (!forestLeaves.isPlaying)
+                {
+                    // Fill the canopy on entry, including when starting directly in the forest.
+                    forestLeaves.Simulate(5f, false, true, true);
+                    forestLeaves.Play(false);
+                }
+                ClipParticles(forestLeaves, ref leafParticles, activeForestZone, .15f, cryptZone);
+            }
+            else if (forestLeaves && forestLeaves.isPlaying)
+                forestLeaves.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+
             if (!player || !lastRainZone) return;
             // Retain only particles in the actual zone footprint. This also handles fast travel or
             // restarting the level without leaving a curtain of rain in the forest/crypt.
@@ -224,7 +252,8 @@ namespace GuardianesDelUmbral
             if (buffer == null || buffer.Length != capacity) buffer = new ParticleSystem.Particle[capacity];
         }
 
-        static void ClipParticles(ParticleSystem system, ref ParticleSystem.Particle[] buffer, GuardianBiomeZone zone, float minimumY)
+        static void ClipParticles(ParticleSystem system, ref ParticleSystem.Particle[] buffer, GuardianBiomeZone zone,
+            float minimumY, GuardianBiomeZone excludedZone = null)
         {
             if (!system || system.particleCount == 0) return;
             EnsureBuffer(system, ref buffer);
@@ -232,7 +261,9 @@ namespace GuardianesDelUmbral
             bool changed = false;
             for (int i = 0; i < count; i++)
             {
-                if (buffer[i].position.y < minimumY || !zone.ContainsHorizontal(buffer[i].position))
+                Vector3 position = buffer[i].position;
+                if (position.y < minimumY || !zone.ContainsHorizontal(position)
+                    || (excludedZone && excludedZone.ContainsHorizontal(position)))
                 { buffer[i].remainingLifetime = 0f; changed = true; }
             }
             if (changed) system.SetParticles(buffer, count);
@@ -240,6 +271,8 @@ namespace GuardianesDelUmbral
 
         void OnDisable()
         {
+            activeForestZone = null;
+            if (forestLeaves) forestLeaves.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             StopAndClear(rain);
             StopAndClear(groundMist);
             RainIntensity = 0f;

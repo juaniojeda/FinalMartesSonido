@@ -39,28 +39,31 @@
     max-width: 500px;
 }
 
+.title-block {
+    align-self: flex-start;
+}
+
 .ornament {
     height: 16px;
     margin-bottom: 24px;
-    flex-direction: row;
+    justify-content: center;
     align-items: center;
 }
 
 .ornament-line {
-    width: 66px;
-    height: 1px;
-    background-color: rgba(218, 177, 102, 0.58);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7px;
+    height: 2px;
+    background-color: rgba(218, 177, 102, 0.82);
 }
 
-.ornament-line-short { width: 28px; }
-
 .ornament-diamond {
-    width: 8px;
-    height: 8px;
-    margin-left: 10px;
-    margin-right: 10px;
+    width: 10px;
+    height: 10px;
     rotate: 45deg;
-    background-color: #e2bb76;
+    background-color: #f6cc84;
 }
 
 .title, .heading {
@@ -92,8 +95,17 @@
     -unity-text-align: middle-left;
     -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-Regular");
     background-image: none;
-    transition-property: background-color, border-left-color, color;
-    transition-duration: 160ms;
+    transform-origin: left center;
+    scale: 1 1;
+    transition-property: background-color, border-left-color, color, scale;
+    transition-duration: 160ms, 160ms, 160ms, 190ms;
+    transition-timing-function: ease, ease, ease, ease-out;
+}
+
+.menu-button:hover, .back-button:hover, .quiet-button:hover {
+    scale: 1.05 1.05;
+    transition-duration: 160ms, 160ms, 160ms, 320ms;
+    transition-timing-function: ease, ease, ease, ease-out-back;
 }
 
 .menu-button {
