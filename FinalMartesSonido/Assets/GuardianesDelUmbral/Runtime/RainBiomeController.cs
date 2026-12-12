@@ -4,8 +4,7 @@ using UnityEngine;
 namespace GuardianesDelUmbral
 {
     /// <summary>
-    /// Local weather for the forest and sanctuary. Exposed properties are gameplay state for later audio authoring;
-    /// this component intentionally creates no AudioSources and sends no Wwise events.
+    /// Controls local weather in the forest and sanctuary and exposes the player's biome to GuardianAmbience.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class RainBiomeController : MonoBehaviour

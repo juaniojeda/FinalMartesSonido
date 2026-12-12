@@ -14,6 +14,7 @@ namespace AK
     namespace EVENTS
     {
         static const AkUniqueID PLAY_AMBIENTE_PAJAROS_SWITCH = 820882995U;
+        static const AkUniqueID PLAY_AMBIENTES_SWITCH = 1567879925U;
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
         static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;
         static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
@@ -129,8 +130,7 @@ namespace AK
 
     namespace AUX_BUSSES
     {
-        static const AkUniqueID NEW_AUXILIARY_BUS = 373392551U;
-        static const AkUniqueID REVERB_FABRICA = 2249662104U;
+        static const AkUniqueID REVERB_AMBIENTE = 4215793221U;
     } // namespace AUX_BUSSES
 
     namespace AUDIO_DEVICES

@@ -29,8 +29,7 @@ Audio Bus	ID	Name			Wwise Object Path	Notes
 	3803692087	Master Audio Bus			\Default Work Unit\Master Audio Bus	
 
 Auxiliary Bus	ID	Name			Wwise Object Path	Notes
-	373392551	New_Auxiliary_Bus			\Default Work Unit\Master Audio Bus\New_Auxiliary_Bus	
-	2249662104	Reverb_Fabrica			\Default Work Unit\Master Audio Bus\Reverb_Fabrica	
+	4215793221	Reverb_Ambiente			\Default Work Unit\Master Audio Bus\Reverb_Ambiente	
 
 Effect plug-ins	ID	Name	Type				Notes
 	3020192163	Limitador_Master	Wwise Peak Limiter			
