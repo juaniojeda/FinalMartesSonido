@@ -58,6 +58,8 @@ namespace GuardianesDelUmbral
 
         GuardianInteractable focused;
         float holdProgress;
+        bool holdingRelease;
+        float HeldAmount => holdingRelease ? Mathf.Clamp01(holdProgress / Mathf.Max(.01f, guardianHoldSeconds)) : 0f;
         string notice;
         float noticeUntil;
         int guideIndex;
@@ -128,6 +130,7 @@ namespace GuardianesDelUmbral
 
         void Update()
         {
+            holdingRelease = false;
             if (!player || !player.viewCamera) return;
             if (Completed)
             {
@@ -141,7 +144,8 @@ namespace GuardianesDelUmbral
                 if (focused && focused.kind == InteractionKind.Guardian && focused.stage == 2 && Stage == 2 && WardCount >= 3
                     && TrialSatisfied && (!ActiveEncounter || ActiveEncounter.IsReady))
                 {
-                    holdProgress = InteractHeld() ? Mathf.Min(guardianHoldSeconds, holdProgress + Time.deltaTime)
+                    holdingRelease = InteractHeld();
+                    holdProgress = holdingRelease ? Mathf.Min(guardianHoldSeconds, holdProgress + Time.deltaTime)
                         : Mathf.Max(0f, holdProgress - Time.deltaTime * 2f);
                     if (holdProgress >= guardianHoldSeconds) ReleaseGuardian(focused);
                 }
@@ -153,6 +157,23 @@ namespace GuardianesDelUmbral
             }
             else { focused = null; holdProgress = 0f; }
             UpdateGuide();
+        }
+
+        void LateUpdate()
+        {
+            if (!player || !player.isActiveAndEnabled) return;
+            var actor = IsReleasingGuardian && Stage < actors.Length ? actors[Stage] : null;
+            var passage = actor ? actor.passage : null;
+            // The guardian walks and pushes before the passage actually moves.
+            float opening = passage && passage.IsOpening ? passage.OpenAmount : 0f;
+            player.ApplyReleaseFeedback(HeldAmount, opening);
+        }
+
+        void OnDisable()
+        {
+            holdingRelease = false;
+            holdProgress = 0f;
+            if (player) player.ClearReleaseFeedback();
         }
 
         GuardianInteractable FindFocus()
@@ -199,6 +220,8 @@ namespace GuardianesDelUmbral
             switch (item.kind)
             {
                 case InteractionKind.Memory:
+                    if (Stage == 0 && item.TryGetComponent<GuardianOrbVisual>(out var orb))
+                        orb.PlayPickupBurst();
                     item.SetResolved(true);
                     MemoryCount++;
                     if (ActiveCourse) ActiveCourse.RefreshCompletion();
@@ -795,6 +818,14 @@ namespace GuardianesDelUmbral
             GuardianUiTheme.Fill(new Rect(x - 1, y + 4, 2, 2), color);
         }
 
+        Vector2 ReleaseKeyOffset()
+        {
+            float amount = HeldAmount;
+            if (amount <= 0f) return Vector2.zero;
+            float strength = Mathf.Lerp(1.2f, 3.6f, amount);
+            return new Vector2(Mathf.Sin(Time.time * 59f), .7f * Mathf.Sin(Time.time * 83f)) * strength;
+        }
+
         void DrawInteraction(float width, float height)
         {
             bool showInteractionKey = focused.kind != InteractionKind.Trial || !ActiveTrial || ActiveTrial.ShowsInteractionKey(focused);
@@ -807,7 +838,12 @@ namespace GuardianesDelUmbral
             Rect box = new Rect((width - boxWidth) * .5f, height * .65f,
                 boxWidth, Mathf.Max(116, promptHeight + nameHeight + 57));
             ui.Panel(box, .9f);
-            if (showInteractionKey) ui.Keycap(new Rect(box.x + 28, box.y + 30, 47, 47), "E");
+            if (showInteractionKey)
+            {
+                var key = new Rect(box.x + 28, box.y + 30, 47, 47);
+                key.position += ReleaseKeyOffset();
+                ui.Keycap(key, "E");
+            }
             ui.Label(new Rect(box.x + textOffset, box.y + 24, textWidth, promptHeight), prompt, ui.Body);
             ui.Label(new Rect(box.x + textOffset, box.y + 28 + promptHeight, textWidth, nameHeight), focused.displayName, ui.Small);
             if (holdProgress > 0)

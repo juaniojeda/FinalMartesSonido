@@ -62,6 +62,7 @@ namespace GuardianesDelUmbral
         float checkpointTime, torchLightIntensity;
         float[] particleRates;
         Vector3 fireScale = Vector3.one;
+        Vector3 firePosition;
 
         void Awake() { Initialize(); ResetTrial(); }
         void Initialize()
@@ -70,7 +71,11 @@ namespace GuardianesDelUmbral
             particleRates = new float[carriedParticles.Length];
             for (int i = 0; i < carriedParticles.Length; i++)
                 if (carriedParticles[i]) particleRates[i] = carriedParticles[i].emission.rateOverTimeMultiplier;
-            if (carriedFireVisual) fireScale = carriedFireVisual.transform.localScale;
+            if (carriedFireVisual)
+            {
+                fireScale = carriedFireVisual.transform.localScale;
+                firePosition = carriedFireVisual.transform.localPosition;
+            }
             if (carriedLight) torchLightIntensity = carriedLight.intensity;
             initialized = true;
         }
@@ -109,7 +114,7 @@ namespace GuardianesDelUmbral
             var eye = level.player.viewCamera.transform;
             // The shaft stays solid and at hand height; only the actual fire weakens in the rain.
             float sway = Mathf.Sin(Time.time * 2.2f) * .008f;
-            carriedFlame.SetPositionAndRotation(eye.TransformPoint(new Vector3(.36f + sway, -.73f, .78f)),
+            carriedFlame.SetPositionAndRotation(eye.TransformPoint(new Vector3(.33f + sway, -.995f, .78f)),
                 eye.rotation * Quaternion.Euler(-6, 0, -12));
         }
         // Used by both Update and the deterministic regression fixture.
@@ -226,7 +231,10 @@ namespace GuardianesDelUmbral
             if (carriedFireVisual)
             {
                 carriedFireVisual.SetActive(active && IsCarrying && !complete);
-                carriedFireVisual.transform.localScale = fireScale * (.45f + Charge * .55f);
+                // The flame has a centered pivot. Lift it as it grows so its base stays in the cup.
+                var fire = carriedFireVisual.transform;
+                fire.localScale = fireScale * Mathf.Lerp(.55f, 2.2f, Charge);
+                fire.localPosition = firePosition + Vector3.up * Mathf.Lerp(.025f, .095f, Charge);
             }
             if (carriedLight) { carriedLight.enabled = active && IsCarrying && !complete; carriedLight.intensity = torchLightIntensity * Charge; }
             for (int i = 0; i < brazierFlames.Length; i++) if (brazierFlames[i])

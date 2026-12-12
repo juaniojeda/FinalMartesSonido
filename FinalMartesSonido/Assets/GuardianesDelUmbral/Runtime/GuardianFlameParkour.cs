@@ -32,7 +32,8 @@ namespace GuardianesDelUmbral
                 if (!HasStarted || !trial || !trial.IsCarrying) return null;
                 int targetBrazier = Mathf.Min(trial.CheckpointIndex + 1, brazierLandings.Length - 1);
                 if (targetBrazier < 0 || brazierLandings.Length == 0) return null;
-                int target = Mathf.Min(LastLandingIndex + 1, brazierLandings[targetBrazier]);
+                int target = brazierLandings[targetBrazier];
+                if (!IsFinalFork(LastLandingIndex)) target = Mathf.Min(LastLandingIndex + 1, target);
                 return target >= 0 && target < guideTargets.Length ? guideTargets[target] : null;
             }
         }
@@ -61,11 +62,8 @@ namespace GuardianesDelUmbral
             }
             if (CurrentLandingIndex >= 0)
             {
-                if (CurrentLandingIndex > LastLandingIndex + 1)
-                {
-                    Recover("Seguí las piedras hasta el próximo brasero."); return;
-                }
-                LastLandingIndex = Mathf.Max(LastLandingIndex, CurrentLandingIndex);
+                if (!TryReachLanding(CurrentLandingIndex))
+                    Recover("Seguí las piedras hasta el próximo brasero.");
                 return;
             }
             // Only a real landing off the course is a fall. Mid-air descent between stones is valid.
@@ -85,8 +83,23 @@ namespace GuardianesDelUmbral
             if (support != brazierLandings[index]) return false;
             if (!HasStarted) return index == 0;
             // Input runs before Update: accept physical contact with the next stone on the E frame.
-            if (support <= LastLandingIndex + 1) LastLandingIndex = Mathf.Max(LastLandingIndex, support);
-            return LastLandingIndex >= support;
+            return TryReachLanding(support);
+        }
+        // The two stones between the last shelter and the altar are parallel paths.
+        bool IsFinalFork(int index)
+        {
+            int end = brazierLandings.Length - 1;
+            if (end < 1) return false;
+            int shelter = brazierLandings[end - 1], altar = brazierLandings[end];
+            return altar - shelter == 3 && index > shelter && index < altar;
+        }
+        bool TryReachLanding(int index)
+        {
+            int next = LastLandingIndex + 1;
+            // Skip either stone, never both. Going back does not erase progress.
+            if (index > next && !(index == next + 1 && IsFinalFork(next))) return false;
+            LastLandingIndex = Mathf.Max(LastLandingIndex, index);
+            return true;
         }
         public int GroundSupport()
         {

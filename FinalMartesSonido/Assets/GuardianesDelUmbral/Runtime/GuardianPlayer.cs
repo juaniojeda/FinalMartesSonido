@@ -31,6 +31,9 @@ namespace GuardianesDelUmbral
         Quaternion initialRotation;
         float verticalSpeed;
         float pitch;
+        float zoom, normalFov;
+        bool shaking;
+        Quaternion steadyRotation;
         float lastGroundedTime = -100f;
         float lastJumpPressedTime = -100f;
 
@@ -47,6 +50,7 @@ namespace GuardianesDelUmbral
 
         void OnDisable()
         {
+            ClearReleaseFeedback();
             if (footsteps) footsteps.ResetMovement();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -68,6 +72,7 @@ namespace GuardianesDelUmbral
 
         public void RespawnAt(Vector3 position, Quaternion rotation)
         {
+            ClearReleaseFeedback();
             if (footsteps) footsteps.ResetMovement();
             if (!controller) controller = GetComponent<CharacterController>();
             bool wasEnabled = controller.enabled;
@@ -96,8 +101,44 @@ namespace GuardianesDelUmbral
         public void Teleport(Transform point)
         { if (point) RespawnAt(point.position, point.rotation); }
 
+        // Applied after input and interaction tests. Never add the vibration to the player's aim.
+        internal void ApplyReleaseFeedback(float hold, float opening)
+        {
+            if (!viewCamera) return;
+            if (hold > 0f || zoom > 0f)
+            {
+                if (zoom == 0f) normalFov = viewCamera.fieldOfView;
+                zoom = Mathf.MoveTowards(zoom, hold * (2f - hold), Time.deltaTime * 4f);
+                viewCamera.fieldOfView = normalFov * (1f - .1f * zoom);
+            }
+
+            if (opening <= 0f || opening >= 1f) return;
+            float strength = Mathf.Sqrt(4f * opening * (1f - opening));
+            float t = Time.time * 17f;
+            float vertical = Mathf.PerlinNoise(t, 1.7f) - .5f;
+            float lateral = Mathf.PerlinNoise(t, 7.3f) - .5f;
+            steadyRotation = viewCamera.transform.localRotation;
+            shaking = true;
+            viewCamera.transform.localRotation = steadyRotation *
+                Quaternion.Euler(new Vector3(vertical * 1.85f, lateral * 1.35f, lateral * .4f) * strength);
+        }
+
+        void ClearShake()
+        {
+            if (shaking && viewCamera) viewCamera.transform.localRotation = steadyRotation;
+            shaking = false;
+        }
+
+        internal void ClearReleaseFeedback()
+        {
+            ClearShake();
+            if (zoom > 0f && viewCamera) viewCamera.fieldOfView = normalFov;
+            zoom = 0f;
+        }
+
         void Update()
         {
+            ClearShake();
             if (transform.position.y < -20f) ResetToSpawn();
             // Cursor control remains available while a manually paced story locks movement.
 

@@ -1,10 +1,11 @@
 using System;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 namespace GuardianesDelUmbral
 {
-    /// <summary>Four remembered symbols, three short rounds. A mistake only repeats the current memory.</summary>
+    /// <summary>Four symbols, three randomized rounds. Only a deliberate replay keeps the same pattern.</summary>
     public sealed class GuardianEchoTrial : GuardianTrial
     {
         public enum EchoPhase { Dormant, AwaitingStart, ShowingSequence, AwaitingInput, CorrectFeedback, MistakeFeedback, Complete, Retired }
@@ -26,14 +27,15 @@ namespace GuardianesDelUmbral
         public int InputIndex { get; private set; }
         public int MistakeCount { get; private set; }
         public int ShownSymbol { get; private set; } = -1;
-        public int[] CurrentSequence => CompletedRounds < sequences.Length ? (int[])sequences[CompletedRounds].Clone() : Array.Empty<int>();
+        public int[] CurrentSequence => active && !complete ? (int[])sequences[CompletedRounds].Clone() : Array.Empty<int>();
         public override bool IsActive => active;
         public override bool IsComplete => complete;
         public override Transform GuideTarget => complete && encounter && encounter.guardian ? encounter.guardian.transform : guideAnchor;
         public override string Objective => complete ? "Liberar a Nara." : Phase == EchoPhase.AwaitingStart ? "Despertar el recuerdo en el atril." : Phase == EchoPhase.ShowingSequence || Phase == EchoPhase.MistakeFeedback ? "Recordar los símbolos." : "Repetir el recuerdo.";
         public override string ProgressLabel => complete ? "Recuerdo restaurado" : "Ecos " + CompletedRounds + " / 3" + (Phase == EchoPhase.AwaitingInput ? " · " + InputIndex + " / " + sequences[CompletedRounds].Length : "");
 
-        static readonly int[][] sequences = { new[] { 0, 2, 1 }, new[] { 1, 3, 0, 2 }, new[] { 3, 1, 2, 0, 3 } };
+        static readonly int[] roundLengths = { 3, 4, 5 };
+        readonly int[][] sequences = new int[roundLengths.Length][];
         static readonly string[] memoryNames = { "EL ORIGEN", "LA PÉRDIDA", "EL REGRESO" };
         static readonly string[] stoneEvents =
         {
@@ -67,7 +69,8 @@ namespace GuardianesDelUmbral
         public override void BeginTrial()
         {
             Initialize();
-            if (active || complete) return;
+            if (active || complete || stones.Length == 0) return;
+            DrawSequence();
             active = true; Phase = EchoPhase.AwaitingStart; InputIndex = 0;
             SetInscription("LOS ECOS DE NARA"); RefreshVisuals();
         }
@@ -120,7 +123,7 @@ namespace GuardianesDelUmbral
                 // The completed rounds stay intact; only this round's input is cleared.
                 for (int i=0;i<glyphs.Length;i++) Flash(i,mistakeColor,.7f);
                 level.ShowNotice("El recuerdo se desordenó.",2f);
-                StartCoroutine(ReplayAfterMistake()); return true;
+                StartCoroutine(PrepareNextAttempt()); return true;
             }
             PlayStone(index);
             Flash(index, rememberedColor, .42f); InputIndex++;
@@ -140,15 +143,34 @@ namespace GuardianesDelUmbral
                 {
                     Phase=EchoPhase.CorrectFeedback;
                     level.ShowNotice(CompletedRounds==1 ? "El origen permanece." : "La pérdida encontró su lugar.",2f);
-                    StartCoroutine(NextRound());
+                    StartCoroutine(PrepareNextAttempt());
                 }
             }
             return true;
         }
-        IEnumerator ReplayAfterMistake()
-        { yield return new WaitForSeconds(roundDelay); Phase=EchoPhase.AwaitingStart; SetInscription(memoryNames[CompletedRounds]); }
-        IEnumerator NextRound()
-        { yield return new WaitForSeconds(roundDelay); Phase=EchoPhase.AwaitingStart; SetInscription(memoryNames[CompletedRounds]); }
+        IEnumerator PrepareNextAttempt()
+        {
+            DrawSequence();
+            yield return new WaitForSeconds(roundDelay);
+            Phase = EchoPhase.AwaitingStart;
+            SetInscription(memoryNames[CompletedRounds]);
+        }
+        void DrawSequence()
+        {
+            var previous = sequences[CompletedRounds];
+            var sequence = new int[roundLengths[CompletedRounds]];
+            do
+            {
+                sequence[0] = UnityEngine.Random.Range(0, stones.Length);
+                for (int i = 1; i < sequence.Length && stones.Length > 1; i++)
+                {
+                    // Skip the last stone so consecutive pulses are easy to distinguish.
+                    int pick = UnityEngine.Random.Range(0, stones.Length - 1);
+                    sequence[i] = pick >= sequence[i - 1] ? pick + 1 : pick;
+                }
+            } while (stones.Length > 1 && previous != null && sequence.SequenceEqual(previous));
+            sequences[CompletedRounds] = sequence;
+        }
         void FrameSymbols()
         {
             if (!level || !level.player) return;
