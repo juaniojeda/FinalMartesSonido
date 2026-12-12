@@ -555,6 +555,195 @@
 						</SwitchContainer>
 					</ChildrenList>
 				</ActorMixer>
+				<ActorMixer Name="Item" ID="{9F4B6E0F-2914-4D30-AC7E-0828B2B9B677}" ShortID="687261952">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<ActorMixer Name="Antorcha" ID="{F2069B10-0A3A-4A4A-8FB2-BBC7D6A7D72E}" ShortID="445523231">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<RandomSequenceContainer Name="Sequence Container Antorcha" ID="{FCCC8C0F-8947-42A9-BAB8-7B81DEB025AF}" ShortID="960450316">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="PlayMechanismSpecialTransitions" Type="bool" Value="True"/>
+										<Property Name="PlayMechanismStepOrContinuous" Type="int16" Value="0"/>
+										<Property Name="RandomOrSequence" Type="int16" Value="0"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="ATT_Antorchas_Lobby" ID="{EA7359FF-278A-4FAC-854B-5C68F12A8C8C}" WorkUnitID="{0DA8D458-BA3E-4CC3-9AF1-05B73CFF5D9A}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Inicio quema fuego" ID="{32E59D05-859D-452B-AF95-ADADDD7BBF59}" ShortID="703341573">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Inicio quema fuego" ID="{83E4B082-1FFB-4446-9DFF-22CCA41D5470}">
+													<Language>SFX</Language>
+													<AudioFile>Inicio quema fuego.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="409354203"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Inicio quema fuego" ID="{83E4B082-1FFB-4446-9DFF-22CCA41D5470}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Antorcha_sn" ID="{C57A2BDC-63F5-4E65-88E2-BAF56003559E}" ShortID="180348952">
+											<PropertyList>
+												<Property Name="3DSpatialization" Type="int16" Value="1"/>
+												<Property Name="Color" Type="int16" Value="10"/>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+												<Property Name="OverrideOutput" Type="bool" Value="True"/>
+												<Property Name="OverridePositioning" Type="bool" Value="True"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>10</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Attenuation">
+													<ObjectRef Name="ATT_Antorchas_Lobby" ID="{EA7359FF-278A-4FAC-854B-5C68F12A8C8C}" WorkUnitID="{0DA8D458-BA3E-4CC3-9AF1-05B73CFF5D9A}"/>
+												</Reference>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="S_Torch_01_01_LoopMono" ID="{0A73D6E7-79A2-409A-A52A-3B1A8FB580C3}">
+													<PropertyList>
+														<Property Name="CrossfadeDuration" Type="Real64" Value="2779.788"/>
+														<Property Name="LoopBegin" Type="Real64" Value="2.24988130857597"/>
+														<Property Name="LoopEnd" Type="Real64" Value="23.4703527417357"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="26.3338380435596"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>S_Torch_01_01_LoopMono.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="202582417"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ObjectLists>
+												<ObjectList Name="RTPC">
+													<Reference>
+														<Local>
+															<RTPC Name="" ID="{7F5F195E-4116-46DA-9595-02A34B795AC1}" ShortID="528275997">
+																<PropertyList>
+																	<Property Name="PropertyName" Type="string" Value="Volume"/>
+																</PropertyList>
+																<ReferenceList>
+																	<Reference Name="ControlInput">
+																		<ObjectRef Name="Vida_Antorcha" ID="{4E423696-708A-4D67-9A70-7238FA635095}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
+																	</Reference>
+																	<Reference Name="Curve">
+																		<Custom>
+																			<Curve Name="" ID="{078A7E8E-E1A0-4643-9329-1AE63A81680F}">
+																				<PropertyList>
+																					<Property Name="Flags" Type="int32" Value="3"/>
+																				</PropertyList>
+																				<PointList>
+																					<Point>
+																						<XPos>0</XPos>
+																						<YPos>-96</YPos>
+																						<Flags>5</Flags>
+																					</Point>
+																					<Point>
+																						<XPos>50</XPos>
+																						<YPos>-8</YPos>
+																						<Flags>0</Flags>
+																					</Point>
+																					<Point>
+																						<XPos>100</XPos>
+																						<YPos>0</YPos>
+																						<Flags>37</Flags>
+																					</Point>
+																				</PointList>
+																			</Curve>
+																		</Custom>
+																	</Reference>
+																</ReferenceList>
+															</RTPC>
+														</Local>
+													</Reference>
+												</ObjectList>
+											</ObjectLists>
+											<ActiveSourceList>
+												<ActiveSource Name="S_Torch_01_01_LoopMono" ID="{0A73D6E7-79A2-409A-A52A-3B1A8FB580C3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Playlist">
+											<Reference>
+												<ObjectRef Name="Inicio quema fuego" ID="{32E59D05-859D-452B-AF95-ADADDD7BBF59}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
+											</Reference>
+											<Reference>
+												<ObjectRef Name="Antorcha_sn" ID="{C57A2BDC-63F5-4E65-88E2-BAF56003559E}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</RandomSequenceContainer>
+								<Sound Name="Fuego apagandose antorcha" ID="{9EBD03BD-9EEB-4A2B-AD8C-ACF501910E63}" ShortID="620556471">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Fuego apagandose antorcha" ID="{BF4F4238-739D-49B8-AD00-AB22B92A30A3}">
+											<Language>SFX</Language>
+											<AudioFile>Fuego apagandose antorcha.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="103682352"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Fuego apagandose antorcha" ID="{BF4F4238-739D-49B8-AD00-AB22B92A30A3}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</ActorMixer>
+					</ChildrenList>
+				</ActorMixer>
 			</ChildrenList>
 		</WorkUnit>
 	</AudioObjects>

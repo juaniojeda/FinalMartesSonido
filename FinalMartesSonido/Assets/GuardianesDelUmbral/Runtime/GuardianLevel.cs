@@ -18,6 +18,9 @@ namespace GuardianesDelUmbral
 
     public sealed class GuardianLevel : MonoBehaviour
     {
+        const string ParticlePickupEvent = "Play_Particula_pick_up";
+        const string GuardianFocusEvent = "Play_LiberarGuardianes";
+
         public GuardianPlayer player;
         public GuardianGalaxyPortal finalPortal;
         public RainBiomeController weather;
@@ -34,7 +37,7 @@ namespace GuardianesDelUmbral
         public GameObject[] gates = Array.Empty<GameObject>();
         public Transform spawnPoint;
         public float interactionDistance = 3.4f;
-        public float guardianHoldSeconds = 3f;
+        public float guardianHoldSeconds = 2.1f;
         public float guideSpeed = 4.8f;
         public float guideWaitDistance = 9f;
         public bool useNavigation = true;
@@ -59,6 +62,7 @@ namespace GuardianesDelUmbral
         GuardianInteractable focused;
         float holdProgress;
         bool holdingRelease;
+        uint? focusPlayingId;
         float HeldAmount => holdingRelease ? Mathf.Clamp01(holdProgress / Mathf.Max(.01f, guardianHoldSeconds)) : 0f;
         string notice;
         float noticeUntil;
@@ -160,18 +164,37 @@ namespace GuardianesDelUmbral
 
         void LateUpdate()
         {
-            if (!player || !player.isActiveAndEnabled) return;
+            if (!player || !player.isActiveAndEnabled)
+            {
+                StopFocusAudio();
+                return;
+            }
             var actor = IsReleasingGuardian && Stage < actors.Length ? actors[Stage] : null;
             var passage = actor ? actor.passage : null;
             // The guardian walks and pushes before the passage actually moves.
             float opening = passage && passage.IsOpening ? passage.OpenAmount : 0f;
-            player.ApplyReleaseFeedback(HeldAmount, opening);
+            float held = HeldAmount;
+            player.ApplyReleaseFeedback(held, opening);
+            if (held > 0f && player.viewCamera)
+            {
+                if (!focusPlayingId.HasValue && AkSoundEngine.IsInitialized())
+                    focusPlayingId = AkSoundEngine.PostEvent(GuardianFocusEvent, player.viewCamera.gameObject);
+            }
+            else StopFocusAudio();
+        }
+
+        void StopFocusAudio()
+        {
+            if (focusPlayingId is uint id && id != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(id, 80);
+            focusPlayingId = null;
         }
 
         void OnDisable()
         {
             holdingRelease = false;
             holdProgress = 0f;
+            StopFocusAudio();
             if (player) player.ClearReleaseFeedback();
         }
 
@@ -220,7 +243,11 @@ namespace GuardianesDelUmbral
             {
                 case InteractionKind.Memory:
                     if (Stage == 0 && item.TryGetComponent<GuardianOrbVisual>(out var orb))
+                    {
                         orb.PlayPickupBurst();
+                        if (AkSoundEngine.IsInitialized())
+                            AkSoundEngine.PostEvent(ParticlePickupEvent, item.gameObject);
+                    }
                     item.SetResolved(true);
                     MemoryCount++;
                     if (ActiveCourse) ActiveCourse.RefreshCompletion();

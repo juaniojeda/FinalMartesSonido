@@ -28,6 +28,7 @@
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 				</GameParameter>
+				<GameParameter Name="Vida_Antorcha" ID="{4E423696-708A-4D67-9A70-7238FA635095}"/>
 			</ChildrenList>
 		</WorkUnit>
 	</GameParameters>

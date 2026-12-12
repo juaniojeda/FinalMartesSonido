@@ -300,7 +300,7 @@
 														<CustomState Name="" ID="{EAB78F2B-2222-4A99-AB52-26B99885398F}" ShortID="24195215">
 															<PropertyList>
 																<Property Name="Lowpass" Type="int16" Value="20"/>
-														<Property Name="Volume" Type="Real64" Value="-6"/>
+																<Property Name="Volume" Type="Real64" Value="-15"/>
 															</PropertyList>
 														</CustomState>
 													</CustomState>
@@ -370,22 +370,46 @@
 									<GroupingBehavior>
 										<ItemRef Name="Ambiente 3" ID="{3312BD24-F97E-4E23-A91E-400002F0D0C4}"/>
 										<PropertyList>
-											<Property Name="FadeInTime" Type="Real64" Value="1.8"/>
-											<Property Name="FadeOutTime" Type="Real64" Value="1.8"/>
+											<Property Name="FadeInTime" Type="Real64">
+												<ValueList>
+													<Value>1.8</Value>
+												</ValueList>
+											</Property>
+											<Property Name="FadeOutTime" Type="Real64">
+												<ValueList>
+													<Value>1.8</Value>
+												</ValueList>
+											</Property>
 										</PropertyList>
 									</GroupingBehavior>
 									<GroupingBehavior>
 										<ItemRef Name="Ambiente 2" ID="{4A6E27C2-DFA6-40A2-AA13-4F8054B10FD0}"/>
 										<PropertyList>
-											<Property Name="FadeInTime" Type="Real64" Value="1.2"/>
-											<Property Name="FadeOutTime" Type="Real64" Value="1.2"/>
+											<Property Name="FadeInTime" Type="Real64">
+												<ValueList>
+													<Value>1.2</Value>
+												</ValueList>
+											</Property>
+											<Property Name="FadeOutTime" Type="Real64">
+												<ValueList>
+													<Value>1.2</Value>
+												</ValueList>
+											</Property>
 										</PropertyList>
 									</GroupingBehavior>
 									<GroupingBehavior>
 										<ItemRef Name="Ambiente 1" ID="{078DF0F6-9E77-4201-BCA7-C182AF094EBA}"/>
 										<PropertyList>
-											<Property Name="FadeInTime" Type="Real64" Value="1.2"/>
-											<Property Name="FadeOutTime" Type="Real64" Value="1.2"/>
+											<Property Name="FadeInTime" Type="Real64">
+												<ValueList>
+													<Value>1.2</Value>
+												</ValueList>
+											</Property>
+											<Property Name="FadeOutTime" Type="Real64">
+												<ValueList>
+													<Value>1.2</Value>
+												</ValueList>
+											</Property>
 										</PropertyList>
 									</GroupingBehavior>
 								</GroupingBehaviorList>
@@ -411,6 +435,178 @@
 								</GroupingList>
 							</GroupingInfo>
 						</SwitchContainer>
+					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="SonidoSFX" ID="{2966BED9-C218-4CAE-A59A-5FC52BAE2C75}" ShortID="1036213742">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<ActorMixer Name="Caldero" ID="{D30AE42C-E2F0-4B5E-A5D7-26CA5699765F}" ShortID="189943369">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<RandomSequenceContainer Name="Sequence Container Caldero" ID="{BBC08371-0CB3-4016-81D4-C2BBE8B5671C}" ShortID="824320146">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+										<Property Name="PlayMechanismSpecialTransitions" Type="bool" Value="True"/>
+										<Property Name="PlayMechanismStepOrContinuous" Type="int16" Value="0"/>
+										<Property Name="RandomOrSequence" Type="int16" Value="0"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="ATT_Antorchas_Lobby" ID="{EA7359FF-278A-4FAC-854B-5C68F12A8C8C}" WorkUnitID="{0DA8D458-BA3E-4CC3-9AF1-05B73CFF5D9A}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Inicio quema fuego" ID="{BCAE769B-CA54-4E24-A18B-2062189B84E6}" ShortID="649531305">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Inicio quema fuego" ID="{3FB4D99F-70D6-4D15-A344-58E461E9CDB5}">
+													<Language>SFX</Language>
+													<AudioFile>Inicio quema fuego.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="409354203"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Inicio quema fuego" ID="{3FB4D99F-70D6-4D15-A344-58E461E9CDB5}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Quema de fuego" ID="{A109D396-2449-495E-9FFA-B746771E9851}" ShortID="511200865">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Quema de fuego" ID="{BD935E25-760C-4E89-9C71-4E9BF187E643}">
+													<PropertyList>
+														<Property Name="CrossfadeDuration" Type="Real64" Value="276.316"/>
+														<Property Name="LoopBegin" Type="Real64" Value="0.407040704070407"/>
+														<Property Name="LoopEnd" Type="Real64" Value="4.75797579757976"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>Quema de fuego.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="791335776"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Quema de fuego" ID="{BD935E25-760C-4E89-9C71-4E9BF187E643}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Playlist">
+											<Reference>
+												<ObjectRef Name="Inicio quema fuego" ID="{BCAE769B-CA54-4E24-A18B-2062189B84E6}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+											</Reference>
+											<Reference>
+												<ObjectRef Name="Quema de fuego" ID="{A109D396-2449-495E-9FFA-B746771E9851}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</RandomSequenceContainer>
+							</ChildrenList>
+						</ActorMixer>
+						<ActorMixer Name="Particula" ID="{89B113A1-E5B3-4923-8064-43B502DD22E8}" ShortID="586901926">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Particula pick up" ID="{3BCF6EFB-8C1A-4950-9411-92715DD10C38}" ShortID="507715910">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Particula pick up" ID="{56D07C5B-AE8F-40CF-A67D-CA9A82291D21}">
+											<Language>SFX</Language>
+											<AudioFile>Particula pick up.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="636447094"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Particula pick up" ID="{56D07C5B-AE8F-40CF-A67D-CA9A82291D21}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="LiberarGuardianes" ID="{249F0CBF-6F62-41DC-8FB4-53AE65037FB8}" ShortID="186202093">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ValueList>
+												<Value>-600</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="LiberarGuardianes" ID="{412B899A-8504-4CCD-949B-B114B84B2A3D}">
+											<Language>SFX</Language>
+											<AudioFile>LiberarGuardianes.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="365369637"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="LiberarGuardianes" ID="{412B899A-8504-4CCD-949B-B114B84B2A3D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</ActorMixer>
 					</ChildrenList>
 				</ActorMixer>
 			</ChildrenList>

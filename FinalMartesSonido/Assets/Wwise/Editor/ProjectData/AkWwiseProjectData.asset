@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: b0403f5f469c2044b4ce7cbaa46b9f08
     GuidInternal: 
-    m_lastTime: -8584046738258448876
+    m_lastTime: -8584045223256357337
     List:
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
@@ -336,26 +336,9 @@ MonoBehaviour:
         ObjectType: 2
         guid: a312fb7ce01d0a4ebcbb66ae9b9781c6
       Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Musica
-    - name: New_Auxiliary_Bus
-      guid: 09b259d9f139294bb644feddac6c1623
-      id: 373392551
-      PathAndIcons:
-      - ElementName: Master-Mixer Hierarchy
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: b0403f5f469c2044b4ce7cbaa46b9f08
-      - ElementName: Master Audio Bus
-        ObjectType: 2
-        guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: New_Auxiliary_Bus
-        ObjectType: 1
-        guid: 09b259d9f139294bb644feddac6c1623
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\New_Auxiliary_Bus
-    - name: Reverb_Fabrica
+    - name: Reverb_Ambiente
       guid: 3af3820ce5deff4c92eb7adb30f69515
-      id: 2249662104
+      id: 4215793221
       PathAndIcons:
       - ElementName: Master-Mixer Hierarchy
         ObjectType: 5
@@ -366,10 +349,10 @@ MonoBehaviour:
       - ElementName: Master Audio Bus
         ObjectType: 2
         guid: d8a41415a61d2a41a17e75ca0c2149f3
-      - ElementName: Reverb_Fabrica
+      - ElementName: Reverb_Ambiente
         ObjectType: 1
         guid: 3af3820ce5deff4c92eb7adb30f69515
-      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Reverb_Fabrica
+      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Reverb_Ambiente
     - name: SFX
       guid: 615aa04fa0828741b4e2ef2d65206d2f
       id: 393239870
@@ -399,7 +382,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584046682906888881
+    m_lastTime: -8584045204919738739
     List:
     - name: SB_Ambience
       guid: 58746fce1854264f84896f94b8b9616a
@@ -415,6 +398,20 @@ MonoBehaviour:
         ObjectType: 7
         guid: 58746fce1854264f84896f94b8b9616a
       Path: SoundBanks\Default Work Unit\SB_Ambience
+    - name: SB_IA
+      guid: 44493c74c0a0124f8ebe2d11917f2aad
+      id: 759356955
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: da138dcc65870242a1182584d63b6536
+      - ElementName: SB_IA
+        ObjectType: 7
+        guid: 44493c74c0a0124f8ebe2d11917f2aad
+      Path: SoundBanks\Default Work Unit\SB_IA
     - name: SB_Lobby
       guid: 377025fae65a40408521e865e413e680
       id: 2871799415
@@ -429,6 +426,20 @@ MonoBehaviour:
         ObjectType: 7
         guid: 377025fae65a40408521e865e413e680
       Path: SoundBanks\Default Work Unit\SB_Lobby
+    - name: SB_Minijuegos
+      guid: 9ce2e4685ad5a84090ace352a7cd9159
+      id: 944215857
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: da138dcc65870242a1182584d63b6536
+      - ElementName: SB_Minijuegos
+        ObjectType: 7
+        guid: 9ce2e4685ad5a84090ace352a7cd9159
+      Path: SoundBanks\Default Work Unit\SB_Minijuegos
     - name: SB_Player
       guid: d2e9c1b288f7284eb4e3f91cf26763d4
       id: 2103316850
@@ -443,6 +454,20 @@ MonoBehaviour:
         ObjectType: 7
         guid: d2e9c1b288f7284eb4e3f91cf26763d4
       Path: SoundBanks\Default Work Unit\SB_Player
+    - name: SB_SFX
+      guid: 4770bf36ca267e4fa0179f34d37e2cd7
+      id: 1006919462
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: da138dcc65870242a1182584d63b6536
+      - ElementName: SB_SFX
+        ObjectType: 7
+        guid: 4770bf36ca267e4fa0179f34d37e2cd7
+      Path: SoundBanks\Default Work Unit\SB_SFX
   EventWwu:
   - PhysicalPath: Events\Default Work Unit.wwu
     PathAndIcons:
@@ -455,7 +480,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584046673630891649
+    m_lastTime: -8584045204919673488
     List:
     - name: Play_Ambiente_Pajaros_Switch
       guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
@@ -471,6 +496,23 @@ MonoBehaviour:
         ObjectType: 3
         guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
       Path: Events\Default Work Unit\Play_Ambiente_Pajaros_Switch
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Ambientes_Switch
+      guid: 0cc0cecc86303a40aeefda2cc0cb5c6b
+      id: 1567879925
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Ambientes_Switch
+        ObjectType: 3
+        guid: 0cc0cecc86303a40aeefda2cc0cb5c6b
+      Path: Events\Default Work Unit\Play_Ambientes_Switch
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
@@ -508,6 +550,40 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
+    - name: Play_Cambio_de_txt
+      guid: dd6f0266839afb458443aef9a1eb1455
+      id: 2495655006
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Cambio_de_txt
+        ObjectType: 3
+        guid: dd6f0266839afb458443aef9a1eb1455
+      Path: Events\Default Work Unit\Play_Cambio_de_txt
+      maxAttenuation: 0
+      maxDuration: 0.76901406
+      minDuration: 0.76901406
+    - name: Play_Error_Combinacion_Minigame
+      guid: f6e0afaaedba5f4cbc0b5e4a64ae2588
+      id: 1058438403
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Error_Combinacion_Minigame
+        ObjectType: 3
+        guid: f6e0afaaedba5f4cbc0b5e4a64ae2588
+      Path: Events\Default Work Unit\Play_Error_Combinacion_Minigame
+      maxAttenuation: 0
+      maxDuration: 1
+      minDuration: 1
     - name: Play_Exterior
       guid: da608ec941d71745b7abc2950889eaa3
       id: 2890489828
@@ -574,8 +650,161 @@ MonoBehaviour:
         guid: 1ecaed218339d647b35d73280ea4b6ed
       Path: Events\Default Work Unit\Play_Pasos
       maxAttenuation: 0
+      maxDuration: 0.6956103
+      minDuration: 0.45352113
+    - name: Play_Puzzle_completado_correctamente
+      guid: e0634ec7673c67498853ba08226a7a65
+      id: 3677043170
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Puzzle_completado_correctamente
+        ObjectType: 3
+        guid: e0634ec7673c67498853ba08226a7a65
+      Path: Events\Default Work Unit\Play_Puzzle_completado_correctamente
+      maxAttenuation: 0
+      maxDuration: 1
+      minDuration: 1
+    - name: Play_Random_Container_Accion
+      guid: 095a681e5d67774ea5586666d37eb07f
+      id: 2723791025
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Random_Container_Accion
+        ObjectType: 3
+        guid: 095a681e5d67774ea5586666d37eb07f
+      Path: Events\Default Work Unit\Play_Random_Container_Accion
+      maxAttenuation: 0
+      maxDuration: 1
+      minDuration: 1
+    - name: Play_Saltos_Switch
+      guid: 85de895074966649af233a1151a9b919
+      id: 3492280279
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Saltos_Switch
+        ObjectType: 3
+        guid: 85de895074966649af233a1151a9b919
+      Path: Events\Default Work Unit\Play_Saltos_Switch
+      maxAttenuation: 0
+      maxDuration: 0.63380283
+      minDuration: 0.3512743
+    - name: Play_Sequence_Container_Caldero
+      guid: c36022c7e637cf4a995f9ad1e27cb6ec
+      id: 666003760
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Sequence_Container_Caldero
+        ObjectType: 3
+        guid: c36022c7e637cf4a995f9ad1e27cb6ec
+      Path: Events\Default Work Unit\Play_Sequence_Container_Caldero
+      maxAttenuation: 12
       maxDuration: -1
       minDuration: -1
+    - name: Play_Sequence_Container_Charla
+      guid: 6f9846621d456649a2bb2e29866542cd
+      id: 1919365761
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Sequence_Container_Charla
+        ObjectType: 3
+        guid: 6f9846621d456649a2bb2e29866542cd
+      Path: Events\Default Work Unit\Play_Sequence_Container_Charla
+      maxAttenuation: 0
+      maxDuration: 2.4888124
+      minDuration: 2.242875
+    - name: Play_Sonido_Piedra
+      guid: 5c71bb793d483449a07f2fb9f8afe489
+      id: 3709850674
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Sonido_Piedra
+        ObjectType: 3
+        guid: 5c71bb793d483449a07f2fb9f8afe489
+      Path: Events\Default Work Unit\Play_Sonido_Piedra
+      maxAttenuation: 0
+      maxDuration: 1.7838106
+      minDuration: 1.7838106
+    - name: Play_Sonido_Piedra_01
+      guid: 2e190492d067084b9c125ca44bc843a5
+      id: 2367475472
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Sonido_Piedra_01
+        ObjectType: 3
+        guid: 2e190492d067084b9c125ca44bc843a5
+      Path: Events\Default Work Unit\Play_Sonido_Piedra_01
+      maxAttenuation: 0
+      maxDuration: 2.5226893
+      minDuration: 2.5226893
+    - name: Play_Sonido_Piedra_02
+      guid: b8ff76ff890ce046b67bfca83b1a7e17
+      id: 2367475475
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Sonido_Piedra_02
+        ObjectType: 3
+        guid: b8ff76ff890ce046b67bfca83b1a7e17
+      Path: Events\Default Work Unit\Play_Sonido_Piedra_02
+      maxAttenuation: 0
+      maxDuration: 3
+      minDuration: 3
+    - name: Play_Sonido_Piedra_03
+      guid: 3732016b3c84fd49af290a29d79aede2
+      id: 2367475474
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Sonido_Piedra_03
+        ObjectType: 3
+        guid: 3732016b3c84fd49af290a29d79aede2
+      Path: Events\Default Work Unit\Play_Sonido_Piedra_03
+      maxAttenuation: 0
+      maxDuration: 4.0045195
+      minDuration: 4.0045195
     - name: Stop_Exterior
       guid: 111ebd8393611e4cacf0bad3e3f11989
       id: 2458626854
@@ -639,7 +868,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: 18fae09003e5dd438ca99075793704fb
     GuidInternal: 
-    m_lastTime: -8584046738259701072
+    m_lastTime: -8584045648489963799
     List:
     - name: Intensidad_Clima
       guid: d659164869f24b4cbb39d2c6cfb574d0
@@ -928,8 +1157,74 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584046725616295066
+    m_lastTime: -8584045648482016627
     List:
+    - name: Ambientes
+      guid: 02a3813d94cec444bb27deb1bda4fe5f
+      id: 1014953671
+      PathAndIcons:
+      - ElementName: Switches
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 9920f5efee56634895854e8db469d80b
+      - ElementName: Ambientes
+        ObjectType: 11
+        guid: 02a3813d94cec444bb27deb1bda4fe5f
+      Path: Switches\Default Work Unit\Ambientes
+      values:
+      - name: Ambiente1
+        guid: 4529718db339924c9c65310c5421e3be
+        id: 1014953605
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Ambientes
+          ObjectType: 11
+          guid: 02a3813d94cec444bb27deb1bda4fe5f
+        - ElementName: Ambiente1
+          ObjectType: 10
+          guid: 4529718db339924c9c65310c5421e3be
+      - name: Ambiente2
+        guid: f2664a7d9f74ca48a4e402986197ffdb
+        id: 1014953606
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Ambientes
+          ObjectType: 11
+          guid: 02a3813d94cec444bb27deb1bda4fe5f
+        - ElementName: Ambiente2
+          ObjectType: 10
+          guid: f2664a7d9f74ca48a4e402986197ffdb
+      - name: Ambiente3
+        guid: b805fac56b80bb4a836e3e9e69f80b08
+        id: 1014953607
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Ambientes
+          ObjectType: 11
+          guid: 02a3813d94cec444bb27deb1bda4fe5f
+        - ElementName: Ambiente3
+          ObjectType: 10
+          guid: b805fac56b80bb4a836e3e9e69f80b08
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
     - name: Lobby
       guid: a7967b0d4cbbaa4daf4355d4b4bf0f76
       id: 290285391
@@ -977,6 +1272,56 @@ MonoBehaviour:
         - ElementName: Interior
           ObjectType: 10
           guid: 2bf3006bd6de7f4c97172b3b2cbc0843
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
+    - name: Saltos
+      guid: c4e6014e4649f24da8373aa63ce8594b
+      id: 1870412715
+      PathAndIcons:
+      - ElementName: Switches
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 9920f5efee56634895854e8db469d80b
+      - ElementName: Saltos
+        ObjectType: 11
+        guid: c4e6014e4649f24da8373aa63ce8594b
+      Path: Switches\Default Work Unit\Saltos
+      values:
+      - name: Caida
+        guid: 0f613de6bc2c7a4aa3deb9a2c945189f
+        id: 461049699
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Saltos
+          ObjectType: 11
+          guid: c4e6014e4649f24da8373aa63ce8594b
+        - ElementName: Caida
+          ObjectType: 10
+          guid: 0f613de6bc2c7a4aa3deb9a2c945189f
+      - name: Salto
+        guid: 527d51b705eedf4b837a8ec56298f3af
+        id: 2948438984
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Saltos
+          ObjectType: 11
+          guid: c4e6014e4649f24da8373aa63ce8594b
+        - ElementName: Salto
+          ObjectType: 10
+          guid: 527d51b705eedf4b837a8ec56298f3af
       ValueGuids: []
       ValueIcons: []
       valuesInternal: []

@@ -6,9 +6,14 @@ namespace GuardianesDelUmbral
     /// <summary>Protect a carried torch and deliberately light each sheltered brazier in order.</summary>
     public sealed class GuardianFlameTrial : GuardianTrial
     {
+        const string TorchFireEvent = "Play_Sequence_Container_Antorcha";
+        const string TorchExtinguishEvent = "Play_Fuego_apagandose_antorcha";
+        const string TorchLifeParameter = "Vida_Antorcha";
+
         public GuardianFlameParkour parkour;
         public GuardianInteractable[] braziers = Array.Empty<GuardianInteractable>();
         public GameObject[] brazierFlames = Array.Empty<GameObject>();
+        [SerializeField] AK.Wwise.Event brazierFireEvent = new AK.Wwise.Event();
         public Transform[] shelterAnchors = Array.Empty<Transform>();
         public Vector3[] shelterSizes = Array.Empty<Vector3>();
         public Transform finalShelterAnchor;
@@ -61,13 +66,26 @@ namespace GuardianesDelUmbral
         bool active, complete, initialized;
         float checkpointTime, torchLightIntensity;
         float[] particleRates;
+        uint?[] brazierPlayingIds = Array.Empty<uint?>();
+        uint? torchFirePlayingId, torchExtinguishPlayingId;
+        float sentTorchCharge = float.NaN;
         Vector3 fireScale = Vector3.one;
         Vector3 firePosition;
 
         void Awake() { Initialize(); ResetTrial(); }
+        void OnEnable()
+        {
+            if (active || complete) RefreshVisuals();
+        }
+        void OnDisable()
+        {
+            StopTorchAudio();
+            for (int i = 0; i < brazierPlayingIds.Length; i++) StopAudio(ref brazierPlayingIds[i]);
+        }
         void Initialize()
         {
             if (initialized) return;
+            brazierPlayingIds = new uint?[brazierFlames.Length];
             particleRates = new float[carriedParticles.Length];
             for (int i = 0; i < carriedParticles.Length; i++)
                 if (carriedParticles[i]) particleRates[i] = carriedParticles[i].emission.rateOverTimeMultiplier;
@@ -159,11 +177,18 @@ namespace GuardianesDelUmbral
         public void ReturnToSafeBrazier()
         {
             IsCarrying = false; Charge = 0; checkpointTime = 0;
+            StopTorchAudio();
             RefreshVisuals();
         }
         void Extinguish()
         {
             IsCarrying = false; Charge = 0; checkpointTime = 0; ExtinctionCount++;
+            StopAudio(ref torchFirePlayingId);
+            if (TryGetTorchEmitter(out var emitter))
+            {
+                SendTorchCharge(emitter);
+                torchExtinguishPlayingId = AkSoundEngine.PostEvent(TorchExtinguishEvent, emitter);
+            }
             level.ShowNotice("Se apagó la antorcha. Volvé al último brasero encendido.", 4f);
         }
         void LightCheckpoint()
@@ -237,13 +262,21 @@ namespace GuardianesDelUmbral
                 fire.localPosition = firePosition + Vector3.up * Mathf.Lerp(.025f, .095f, Charge);
             }
             if (carriedLight) { carriedLight.enabled = active && IsCarrying && !complete; carriedLight.intensity = torchLightIntensity * Charge; }
+            RefreshTorchAudio();
             for (int i = 0; i < brazierFlames.Length; i++) if (brazierFlames[i])
             {
                 bool lit = (active || complete) && (complete || i <= CheckpointIndex);
-                if (brazierFlames[i].activeSelf == lit) continue;
-                brazierFlames[i].SetActive(lit);
-                if (lit)
-                    foreach (var ps in brazierFlames[i].GetComponentsInChildren<ParticleSystem>(true)) PrimeFire(ps);
+                GameObject flame = brazierFlames[i];
+                if (!lit) StopAudio(ref brazierPlayingIds[i]);
+                if (flame.activeSelf != lit)
+                {
+                    flame.SetActive(lit);
+                    if (lit)
+                        foreach (var ps in flame.GetComponentsInChildren<ParticleSystem>(true)) PrimeFire(ps);
+                }
+                if (lit && isActiveAndEnabled && flame.activeInHierarchy && !brazierPlayingIds[i].HasValue
+                    && brazierFireEvent.IsValid() && AkSoundEngine.IsInitialized())
+                    brazierPlayingIds[i] = brazierFireEvent.Post(flame);
             }
             // A physical stone roof is persistent scenery, not a summoned wire canopy.
             if (finalShelterVisual) finalShelterVisual.SetActive(true);
@@ -260,6 +293,44 @@ namespace GuardianesDelUmbral
                 var e = windParticles.emission; e.enabled = false;
             }
             foreach (var r in windRunes) if (r) r.enabled = false;
+        }
+        void RefreshTorchAudio()
+        {
+            if (!active || complete || !isActiveAndEnabled)
+            {
+                StopTorchAudio();
+                return;
+            }
+            if (!IsCarrying || !TryGetTorchEmitter(out var emitter)) return;
+
+            SendTorchCharge(emitter);
+            if (torchFirePlayingId.HasValue) return;
+
+            StopAudio(ref torchExtinguishPlayingId);
+            torchFirePlayingId = AkSoundEngine.PostEvent(TorchFireEvent, emitter);
+        }
+        bool TryGetTorchEmitter(out GameObject emitter)
+        {
+            emitter = carriedFlame ? carriedFlame.gameObject : null;
+            return emitter && emitter.activeInHierarchy && isActiveAndEnabled && AkSoundEngine.IsInitialized();
+        }
+        void SendTorchCharge(GameObject emitter)
+        {
+            if (sentTorchCharge == Charge) return;
+            if (AkSoundEngine.SetRTPCValue(TorchLifeParameter, Charge * 100f, emitter) == AKRESULT.AK_Success)
+                sentTorchCharge = Charge;
+        }
+        void StopTorchAudio()
+        {
+            StopAudio(ref torchFirePlayingId);
+            StopAudio(ref torchExtinguishPlayingId);
+            sentTorchCharge = float.NaN;
+        }
+        static void StopAudio(ref uint? playingId)
+        {
+            if (playingId is uint id && id != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(id);
+            playingId = null;
         }
         static void PrimeFire(ParticleSystem particles)
         {

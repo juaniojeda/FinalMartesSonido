@@ -18,15 +18,21 @@ namespace AK
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
         static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;
         static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
+        static const AkUniqueID PLAY_FUEGO_APAGANDOSE_ANTORCHA = 624168971U;
+        static const AkUniqueID PLAY_LIBERARGUARDIANES = 1961482442U;
+        static const AkUniqueID PLAY_PARTICULA_PICK_UP = 507614219U;
         static const AkUniqueID PLAY_PASOS = 4031831520U;
         static const AkUniqueID PLAY_PUZZLE_COMPLETADO_CORRECTAMENTE = 3677043170U;
         static const AkUniqueID PLAY_RANDOM_CONTAINER_ACCION = 2723791025U;
         static const AkUniqueID PLAY_SALTOS_SWITCH = 3492280279U;
+        static const AkUniqueID PLAY_SEQUENCE_CONTAINER_ANTORCHA = 3679334994U;
+        static const AkUniqueID PLAY_SEQUENCE_CONTAINER_CALDERO = 666003760U;
         static const AkUniqueID PLAY_SEQUENCE_CONTAINER_CHARLA = 1919365761U;
         static const AkUniqueID PLAY_SONIDO_PIEDRA = 3709850674U;
         static const AkUniqueID PLAY_SONIDO_PIEDRA_01 = 2367475472U;
         static const AkUniqueID PLAY_SONIDO_PIEDRA_02 = 2367475475U;
         static const AkUniqueID PLAY_SONIDO_PIEDRA_03 = 2367475474U;
+        static const AkUniqueID STOP_FUEGO_APAGANDOSE_ANTORCHA = 3274378137U;
     } // namespace EVENTS
 
     namespace STATES
@@ -108,6 +114,7 @@ namespace AK
         static const AkUniqueID SS_AIR_TIMEOFDAY = 3203397129U;
         static const AkUniqueID SS_AIR_TURBULENCE = 4160247818U;
         static const AkUniqueID VIDA = 3219177127U;
+        static const AkUniqueID VIDA_ANTORCHA = 1736585500U;
         static const AkUniqueID VOLUMEN_MASTER = 1384037596U;
     } // namespace GAME_PARAMETERS
 
@@ -119,6 +126,7 @@ namespace AK
         static const AkUniqueID SB_LOBBY = 2871799415U;
         static const AkUniqueID SB_MINIJUEGOS = 944215857U;
         static const AkUniqueID SB_PLAYER = 2103316850U;
+        static const AkUniqueID SB_SFX = 1006919462U;
     } // namespace BANKS
 
     namespace BUSSES

@@ -271,6 +271,75 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Sequence_Container_Caldero" ID="{C72260C3-37E6-4ACF-995F-9AD1E27CB6EC}">
+					<ChildrenList>
+						<Action Name="" ID="{FC106BD6-5F23-43F2-85AA-1C70B70325AD}" ShortID="1071693869">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Sequence Container Caldero" ID="{BBC08371-0CB3-4016-81D4-C2BBE8B5671C}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Sequence_Container_Antorcha" ID="{3521815E-D649-465C-B65B-FE90BD015AF0}">
+					<ChildrenList>
+						<Action Name="" ID="{26BDDE66-F6CE-4A2A-8C0C-60F86331B749}" ShortID="242289621">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Sequence Container Antorcha" ID="{FCCC8C0F-8947-42A9-BAB8-7B81DEB025AF}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Fuego_apagandose_antorcha" ID="{5F657005-92DC-4BE2-AB8F-C6EFCB08A8BB}">
+					<ChildrenList>
+						<Action Name="" ID="{A3A6499E-BC4F-4718-AAD0-AA0FEF664DBE}" ShortID="1008930855">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Fuego apagandose antorcha" ID="{9EBD03BD-9EEB-4A2B-AD8C-ACF501910E63}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_Fuego_apagandose_antorcha" ID="{3C1C4D1D-D683-4343-89C7-40D0FE21DF18}">
+					<ChildrenList>
+						<Action Name="" ID="{8BA76064-28DE-4F7A-9B1D-FB32A21A7013}" ShortID="381865026">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Fuego apagandose antorcha" ID="{9EBD03BD-9EEB-4A2B-AD8C-ACF501910E63}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_LiberarGuardianes" ID="{F4677E24-11C3-4685-BB99-D62A05B17424}">
+					<ChildrenList>
+						<Action Name="" ID="{74AF5799-E0AB-48A5-BFD5-F342C946B874}" ShortID="204963282">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="LiberarGuardianes" ID="{249F0CBF-6F62-41DC-8FB4-53AE65037FB8}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Particula_pick_up" ID="{3963E708-202B-409B-AC74-179E969B5139}">
+					<ChildrenList>
+						<Action Name="" ID="{D680683B-06E5-4D60-98A1-E8168D5A8985}" ShortID="62457554">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Particula pick up" ID="{3BCF6EFB-8C1A-4950-9411-92715DD10C38}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
