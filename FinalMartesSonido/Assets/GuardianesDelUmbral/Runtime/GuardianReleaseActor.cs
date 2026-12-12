@@ -7,6 +7,8 @@ namespace GuardianesDelUmbral
     [DisallowMultipleComponent]
     public sealed class GuardianReleaseActor : MonoBehaviour
     {
+        const string ActionEvent = "Play_Random_Container_Accion";
+
         public Animator animator;
         public GameObject captivity;
         public Transform[] approachPoints = Array.Empty<Transform>();
@@ -82,9 +84,11 @@ namespace GuardianesDelUmbral
             if (HasIntroduced || IsIntroducing || IsReleasing || IsReleased) yield break;
             int run = version; IsIntroducing = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            PlayActionSound();
             if (!startsSeated)
             {
                 Play("TalkWake"); yield return Wait(talkWakeSeconds, run); if (run != version) yield break;
+                PlayActionSound();
                 Play("TalkSit"); yield return Wait(talkSitSeconds, run); if (run != version) yield break;
             }
             Play("Talk");
@@ -116,6 +120,7 @@ namespace GuardianesDelUmbral
             IsProtectingFlame = false;
             IsReleasing = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            PlayActionSound();
             Play(wasProtectingFlame ? "PushEnd" : "Stand");
             float elapsed = 0;
             float riseDuration = wasProtectingFlame ? Mathf.Max(.8f,pushEndSeconds) : standSeconds;
@@ -128,12 +133,14 @@ namespace GuardianesDelUmbral
             Play("PushStart"); yield return Wait(pushStartSeconds, run); if (run != version) yield break;
             Play("Push");
             yield return Wait(Mathf.Max(.1f, castSeconds * passageMoment), run); if (run != version) yield break;
+            PlayActionSound();
             if (passage) yield return passage.OpenRoutine();
             else yield return Wait(castSeconds, run);
             if (run != version) yield break;
             PassageOpened = true; openPassage?.Invoke();
             Play("PushEnd"); yield return Wait(pushEndSeconds, run); if (run != version) yield break;
             if (restPoint) { yield return WalkTo(restPoint, run); if (run != version) yield break; }
+            PlayActionSound();
             Play("RestEnter"); yield return Wait(restEnterSeconds, run); if (run != version) yield break;
             Play("Rest"); IsReleasing = false; IsReleased = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
@@ -141,6 +148,8 @@ namespace GuardianesDelUmbral
 
         IEnumerator WalkTo(Transform target, int run)
         {
+            if (CurrentAction != "Walk" && target && Vector3.Distance(transform.position, target.position) > .025f)
+                PlayActionSound();
             Play("Walk");
             while (target && Vector3.Distance(transform.position, target.position) > .025f && run == version)
             {
@@ -155,6 +164,12 @@ namespace GuardianesDelUmbral
             while (Quaternion.Angle(transform.rotation, target.rotation) > 2f && run == version)
             { transform.rotation = Quaternion.RotateTowards(transform.rotation, target.rotation, turnSpeed * Time.deltaTime); yield return null; }
             if (run == version) transform.rotation = target.rotation;
+        }
+
+        void PlayActionSound()
+        {
+            if (AkSoundEngine.IsInitialized())
+                AkSoundEngine.PostEvent(ActionEvent, gameObject);
         }
 
         IEnumerator Wait(float seconds, int run)

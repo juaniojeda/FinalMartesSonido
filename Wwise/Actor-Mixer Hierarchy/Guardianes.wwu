@@ -3,7 +3,7 @@
 	<AudioObjects>
 		<WorkUnit Name="Guardianes" ID="{BE5998B3-93FC-415A-8651-7850315FAF66}" OwnerID="{1B6E40C0-3CE2-4B40-8F89-BE5D591F12BF}" PersistMode="Nested">
 			<ChildrenList>
-				<ActorMixer Name="Guardan Bosque" ID="{6A8E39DF-850B-4C89-8D65-7601BD650EEE}" ShortID="823527829">
+				<ActorMixer Name="Guardan Accion" ID="{6A8E39DF-850B-4C89-8D65-7601BD650EEE}" ShortID="823527829">
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -13,7 +13,7 @@
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
-						<ActorMixer Name="Guardan _Sector_1" ID="{1494ED71-35BA-4C18-BB71-87AE28AD5C8C}" ShortID="916944280">
+						<RandomSequenceContainer Name="Random Container Accion" ID="{F6B9FCCE-BFFF-4C03-855B-700DD06E65EF}" ShortID="73346174">
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -45,28 +45,6 @@
 										<ActiveSource Name="Golem Accion 2" ID="{C829D36B-16CF-4BC5-8569-7D02C16AB3F7}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
-								<Sound Name="Golem Accion 3" ID="{176DBA9A-5C1A-4250-A335-431FA72BE609}" ShortID="256598169">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="Golem Accion 3" ID="{6ACFBFC0-A4F6-4215-8B8E-4AF16048E090}">
-											<Language>SFX</Language>
-											<AudioFile>Golem Accion 3.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="754909215"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="Golem Accion 3" ID="{6ACFBFC0-A4F6-4215-8B8E-4AF16048E090}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
 								<Sound Name="Golem Accion 4" ID="{3E915A11-9A47-44B3-AC24-6E154914F0B6}" ShortID="723110923">
 									<ReferenceList>
 										<Reference Name="Conversion">
@@ -87,6 +65,28 @@
 									</ChildrenList>
 									<ActiveSourceList>
 										<ActiveSource Name="Golem Accion 4" ID="{6017462D-8F2A-4487-A16E-32FA9D7ED9B1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Golem Accion 3" ID="{176DBA9A-5C1A-4250-A335-431FA72BE609}" ShortID="256598169">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Golem Accion 3" ID="{6ACFBFC0-A4F6-4215-8B8E-4AF16048E090}">
+											<Language>SFX</Language>
+											<AudioFile>Golem Accion 3.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="754909215"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Golem Accion 3" ID="{6ACFBFC0-A4F6-4215-8B8E-4AF16048E090}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 								<Sound Name="Golem acción 1" ID="{5A1FBFFF-C4E9-43CE-99C6-8CFBE04679C4}" ShortID="321326295">
@@ -112,8 +112,25 @@
 									</ActiveSourceList>
 								</Sound>
 							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="Guardan _Sector_2" ID="{DCF344F2-05EB-42DD-AB4F-025C4E15FB05}" ShortID="718892112">
+						</RandomSequenceContainer>
+					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="Guardian Charla" ID="{0B28DE37-4701-432A-B910-E1D0FD342CE8}" ShortID="164948498">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<RandomSequenceContainer Name="Sequence Container Charla" ID="{D53A8B24-E1F6-466C-9980-97C6DC2EC2A2}" ShortID="1065334646">
+							<PropertyList>
+								<Property Name="GlobalOrPerObject" Type="int16" Value="0"/>
+								<Property Name="PlayMechanismResetPlaylistEachPlay" Type="bool" Value="False"/>
+								<Property Name="RandomOrSequence" Type="int16" Value="0"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -123,7 +140,7 @@
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<Sound Name="Golem Accion 2" ID="{79F7802F-AF6B-4209-9AC2-2DAC9445EC80}" ShortID="538209859">
+								<Sound Name="Golem_01_Saludo" ID="{01510B2B-ADC7-4117-91F6-352DC698D42A}" ShortID="1028923199">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -133,19 +150,19 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="Golem Accion 2" ID="{07A75F17-CF4D-4700-8622-422F21B58775}">
+										<AudioFileSource Name="Golem_01_Saludo" ID="{DF2C1A6A-D905-434D-A973-155943C776EC}">
 											<Language>SFX</Language>
-											<AudioFile>Golem Accion 2.wav</AudioFile>
+											<AudioFile>Golem_01_Saludo.wav</AudioFile>
 											<MediaIDList>
-												<MediaID ID="172088339"/>
+												<MediaID ID="881283331"/>
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="Golem Accion 2" ID="{07A75F17-CF4D-4700-8622-422F21B58775}" Platform="Linked"/>
+										<ActiveSource Name="Golem_01_Saludo" ID="{DF2C1A6A-D905-434D-A973-155943C776EC}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
-								<Sound Name="Golem Accion 3" ID="{AD42451A-1838-46F7-A093-97C0EFE6FE4A}" ShortID="537260547">
+								<Sound Name="Golem_02_Advertencia" ID="{70124A34-0966-4683-B9AA-5EE2559F2A4C}" ShortID="273085448">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -155,19 +172,26 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="Golem Accion 3" ID="{67EDABBA-3464-4539-90C1-B7B37159EACA}">
+										<AudioFileSource Name="Golem_02_Advertencia" ID="{723FA1DF-D193-4ED0-B22C-BCD193811727}">
 											<Language>SFX</Language>
-											<AudioFile>Golem Accion 3.wav</AudioFile>
+											<AudioFile>Golem_02_Advertencia.wav</AudioFile>
 											<MediaIDList>
-												<MediaID ID="754909215"/>
+												<MediaID ID="943748936"/>
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="Golem Accion 3" ID="{67EDABBA-3464-4539-90C1-B7B37159EACA}" Platform="Linked"/>
+										<ActiveSource Name="Golem_02_Advertencia" ID="{723FA1DF-D193-4ED0-B22C-BCD193811727}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
-								<Sound Name="Golem Accion 4" ID="{D614C938-5369-4F08-89B5-4ACD2C74DCF5}" ShortID="368085184">
+								<Sound Name="Golem_cuidador" ID="{1FED7B87-0760-4E87-92B2-C43C6A7EB026}" ShortID="40095878">
+									<PropertyList>
+										<Property Name="Inclusion" Type="bool">
+											<ValueList>
+												<Value>False</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -177,19 +201,55 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="Golem Accion 4" ID="{2E218060-D195-47CC-92CA-3971553EE16A}">
+										<AudioFileSource Name="Golem_cuidador" ID="{4C50CFE6-0546-4F36-9574-038AF524BAD9}">
+											<PropertyList>
+												<Property Name="MarkerInputMode" Type="int16" Value="2"/>
+											</PropertyList>
 											<Language>SFX</Language>
-											<AudioFile>Golem Accion 4.wav</AudioFile>
+											<AudioFile>Golem_cuidador.wav</AudioFile>
 											<MediaIDList>
-												<MediaID ID="889493368"/>
+												<MediaID ID="402182190"/>
 											</MediaIDList>
+											<ObjectLists>
+												<ObjectList Name="Markers">
+													<Reference>
+														<Local>
+															<Marker Name="" ID="{A29883B0-6052-43AC-A8C5-F4AA42BCC8D3}">
+																<PropertyList>
+																	<Property Name="Label" Type="string" Value="Saludo"/>
+																</PropertyList>
+															</Marker>
+														</Local>
+													</Reference>
+													<Reference>
+														<Local>
+															<Marker Name="" ID="{713F0DC9-CA5D-4205-A9BC-F38BF562E567}">
+																<PropertyList>
+																	<Property Name="Label" Type="string" Value="Advertencia"/>
+																	<Property Name="Time" Type="Real64" Value="2.532875"/>
+																</PropertyList>
+															</Marker>
+														</Local>
+													</Reference>
+													<Reference>
+														<Local>
+															<Marker Name="" ID="{58A8E3CA-9B1B-49E4-9128-E2F76A5CCC7A}">
+																<PropertyList>
+																	<Property Name="Label" Type="string" Value="Consuelo"/>
+																	<Property Name="Time" Type="Real64" Value="5.070625"/>
+																</PropertyList>
+															</Marker>
+														</Local>
+													</Reference>
+												</ObjectList>
+											</ObjectLists>
 										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="Golem Accion 4" ID="{2E218060-D195-47CC-92CA-3971553EE16A}" Platform="Linked"/>
+										<ActiveSource Name="Golem_cuidador" ID="{4C50CFE6-0546-4F36-9574-038AF524BAD9}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
-								<Sound Name="Golem acción 1" ID="{DEC57B23-ABA5-4895-86FD-26EACFBF856C}" ShortID="382461928">
+								<Sound Name="Golem_03_Consuelo" ID="{B2AF21E6-7B42-4A2E-94F9-26FEB7B0FD47}" ShortID="532235777">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -199,21 +259,46 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="Golem acción 1" ID="{FDC80A02-E989-4BFF-8132-F44C7BE83DEC}">
+										<AudioFileSource Name="Golem_03_Consuelo" ID="{8AF3DF74-EDD9-49B2-98F4-32F985755F7B}">
 											<Language>SFX</Language>
-											<AudioFile>Golem acción 1.wav</AudioFile>
+											<AudioFile>Golem_03_Consuelo.wav</AudioFile>
 											<MediaIDList>
-												<MediaID ID="76272432"/>
+												<MediaID ID="977743295"/>
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="Golem acción 1" ID="{FDC80A02-E989-4BFF-8132-F44C7BE83DEC}" Platform="Linked"/>
+										<ActiveSource Name="Golem_03_Consuelo" ID="{8AF3DF74-EDD9-49B2-98F4-32F985755F7B}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="Guardan _Sector_3" ID="{4DF473A2-B83F-4987-9FC0-0AC76289788F}" ShortID="212112943">
+							<ObjectLists>
+								<ObjectList Name="Playlist">
+									<Reference>
+										<ObjectRef Name="Golem_01_Saludo" ID="{01510B2B-ADC7-4117-91F6-352DC698D42A}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+									</Reference>
+									<Reference>
+										<ObjectRef Name="Golem_02_Advertencia" ID="{70124A34-0966-4683-B9AA-5EE2559F2A4C}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+									</Reference>
+									<Reference>
+										<ObjectRef Name="Golem_03_Consuelo" ID="{B2AF21E6-7B42-4A2E-94F9-26FEB7B0FD47}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</RandomSequenceContainer>
+					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="Skip" ID="{B1F9FBBD-EBC9-4280-8EFD-24A21C4B5787}" ShortID="642840663">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="Cambio de txt" ID="{EA4FF4BE-8808-4D2F-B63D-8A0F278798FD}" ShortID="495852812">
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -223,96 +308,23 @@
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<Sound Name="Golem Accion 2" ID="{4ACF3EF5-0376-4875-89A8-08857FB76828}" ShortID="650875580">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="Golem Accion 2" ID="{A4A7D935-2361-47C9-B95F-3295027392C4}">
-											<Language>SFX</Language>
-											<AudioFile>Golem Accion 2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="172088339"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="Golem Accion 2" ID="{A4A7D935-2361-47C9-B95F-3295027392C4}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="Golem Accion 3" ID="{1427DE14-DA8F-4A34-A07A-C188730AC822}" ShortID="567106693">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="Golem Accion 3" ID="{C6830F71-6A6F-4727-9BF0-A4CBE2596737}">
-											<Language>SFX</Language>
-											<AudioFile>Golem Accion 3.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="754909215"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="Golem Accion 3" ID="{C6830F71-6A6F-4727-9BF0-A4CBE2596737}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="Golem Accion 4" ID="{95C1C218-1DDF-473E-B941-C7B9FF12D0C1}" ShortID="1044599762">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="Golem Accion 4" ID="{CF14B71B-648B-43EA-93D2-D87969547E9F}">
-											<Language>SFX</Language>
-											<AudioFile>Golem Accion 4.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="889493368"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="Golem Accion 4" ID="{CF14B71B-648B-43EA-93D2-D87969547E9F}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="Golem acción 1" ID="{25DACFB5-C139-49F6-827B-371FBB1D1B9F}" ShortID="344259926">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="Golem acción 1" ID="{C87ABC3B-A5CB-40FF-A7C6-D05469BBDE5D}">
-											<Language>SFX</Language>
-											<AudioFile>Golem acción 1.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="76272432"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="Golem acción 1" ID="{C87ABC3B-A5CB-40FF-A7C6-D05469BBDE5D}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
+								<AudioFileSource Name="Cambio de txt (1)" ID="{45CF4D01-D2EA-4F85-9321-2D7C74832273}">
+									<PropertyList>
+										<Property Name="LoopBegin" Type="Real64" Value="0"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.769014084507042"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>Cambio de txt (1).wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="517645851"/>
+									</MediaIDList>
+								</AudioFileSource>
 							</ChildrenList>
-						</ActorMixer>
+							<ActiveSourceList>
+								<ActiveSource Name="Cambio de txt (1)" ID="{45CF4D01-D2EA-4F85-9321-2D7C74832273}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
 					</ChildrenList>
 				</ActorMixer>
 			</ChildrenList>

@@ -315276,6 +315276,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1629604380}
   - component: {fileID: 1629604379}
+  - component: {fileID: 1629604381}
   m_Layer: 0
   m_Name: "Nara \xB7 patio de los recuerdos"
   m_TagString: Untagged
@@ -315322,6 +315323,31 @@ MonoBehaviour:
   echoColor: {r: 0.45, g: 0.9, b: 0.8, a: 1}
   rememberedColor: {r: 1, g: 0.64, b: 0.23, a: 1}
   mistakeColor: {r: 0.85, g: 0.16, b: 0.08, a: 1}
+--- !u!114 &1629604381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629604378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ac59d70ac20f6e488dcdbf56065b03a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkBank
+  triggerList: f7e1664c
+  useOtherObject: 0
+  data:
+    idInternal: 0
+    valueGuidInternal:
+    WwiseObjectReference: {fileID: 11400000, guid: 8a945e2535844c30b0c1f5096dc120d4, type: 2}
+  decodeBank: 0
+  overrideLoadSetting: 1
+  loadAsynchronous: 0
+  saveDecodedBank: 0
+  unloadTriggerList: 958ca0ea
+  bankNameInternal:
+  valueGuidInternal:
 --- !u!4 &1629604380
 Transform:
   m_ObjectHideFlags: 0
@@ -400598,6 +400624,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2134043193}
   - component: {fileID: 2134043192}
+  - component: {fileID: 2134043194}
   m_Layer: 0
   m_Name: "05 \xB7 JUGABILIDAD Y GU\xCDA"
   m_TagString: Untagged
@@ -400605,6 +400632,31 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &2134043194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134043191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ac59d70ac20f6e488dcdbf56065b03a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkBank
+  triggerList: f7e1664c
+  useOtherObject: 0
+  data:
+    idInternal: 0
+    valueGuidInternal:
+    WwiseObjectReference: {fileID: 11400000, guid: f21ea7eeea3f4951b6634891fa08bc78, type: 2}
+  decodeBank: 0
+  overrideLoadSetting: 1
+  loadAsynchronous: 0
+  saveDecodedBank: 0
+  unloadTriggerList: 958ca0ea
+  bankNameInternal:
+  valueGuidInternal:
 --- !u!114 &2134043192
 MonoBehaviour:
   m_ObjectHideFlags: 0

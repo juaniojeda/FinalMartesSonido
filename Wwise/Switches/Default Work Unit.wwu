@@ -25,6 +25,13 @@
 						<Switch Name="Caida" ID="{E63D610F-2CBC-4A7A-A3DE-B9A2C945189F}"/>
 					</ChildrenList>
 				</SwitchGroup>
+				<SwitchGroup Name="Ambientes" ID="{3D81A302-CE94-44C4-BB27-DEB1BDA4FE5F}">
+					<ChildrenList>
+						<Switch Name="Ambiente1" ID="{8D712945-39B3-4C92-9C65-310C5421E3BE}"/>
+						<Switch Name="Ambiente2" ID="{7D4A66F2-749F-48CA-A4E4-02986197FFDB}"/>
+						<Switch Name="Ambiente3" ID="{C5FA05B8-806B-4ABB-836E-3E9E69F80B08}"/>
+					</ChildrenList>
+				</SwitchGroup>
 			</ChildrenList>
 		</WorkUnit>
 	</Switches>

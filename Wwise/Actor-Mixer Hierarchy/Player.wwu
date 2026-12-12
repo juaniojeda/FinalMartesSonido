@@ -90,8 +90,8 @@
 											<ChildrenList>
 												<AudioFileSource Name="Paso Pasto 1" ID="{C4D6894F-4412-4243-A07F-42B0F6EFB821}">
 													<PropertyList>
-														<Property Name="LoopBegin" Type="Real64" Value="0"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.0225352112676056"/>
 														<Property Name="TrimEnd" Type="Real64" Value="0.628169014084507"/>
 													</PropertyList>
 													<Language>SFX</Language>
@@ -183,8 +183,8 @@
 											<ChildrenList>
 												<AudioFileSource Name="Pasco Piedra 3" ID="{11B7820F-BA02-4DEF-8C71-3D93496B9541}">
 													<PropertyList>
-														<Property Name="LoopBegin" Type="Real64" Value="0"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.28169014084507"/>
 														<Property Name="TrimEnd" Type="Real64" Value="0.735211267605634"/>
 													</PropertyList>
 													<Language>SFX</Language>
@@ -210,8 +210,8 @@
 											<ChildrenList>
 												<AudioFileSource Name="Paso Piedra 1" ID="{4988124D-F717-4875-BADD-2897C47806F6}">
 													<PropertyList>
-														<Property Name="LoopBegin" Type="Real64" Value="0"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.0901408450704225"/>
 														<Property Name="TrimEnd" Type="Real64" Value="0.670422535211268"/>
 													</PropertyList>
 													<Language>SFX</Language>
@@ -237,8 +237,8 @@
 											<ChildrenList>
 												<AudioFileSource Name="Paso Piedra 2" ID="{A291A09D-C479-466F-9F97-24D3FA17E74D}">
 													<PropertyList>
-														<Property Name="LoopBegin" Type="Real64" Value="0"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.264788732394366"/>
 														<Property Name="TrimEnd" Type="Real64" Value="0.783098591549296"/>
 													</PropertyList>
 													<Language>SFX</Language>

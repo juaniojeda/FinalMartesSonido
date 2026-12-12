@@ -25,12 +25,23 @@
 					<GameSyncExclusionList/>
 				</SoundBank>
 				<SoundBank Name="SB_IA" ID="{743C4944-A0C0-4F12-8EBE-2D11917F2AAD}">
-					<ObjectInclusionList/>
+					<ObjectInclusionList>
+						<ObjectRef Name="Play_Cambio_de_txt" ID="{66026FDD-9A83-45FB-8443-AEF9A1EB1455}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Sequence_Container_Charla" ID="{6246986F-451D-4966-A2BB-2E29866542CD}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Random_Container_Accion" ID="{1E685A09-675D-4E77-A558-6666D37EB07F}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>
 				</SoundBank>
 				<SoundBank Name="SB_Minijuegos" ID="{68E4E29C-D55A-40A8-90AC-E352A7CD9159}">
-					<ObjectInclusionList/>
+					<ObjectInclusionList>
+						<ObjectRef Name="Play_Sonido_Piedra_02" ID="{FF76FFB8-0C89-46E0-B67B-FCA83B1A7E17}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Sonido_Piedra" ID="{79BB715C-483D-4934-A07F-2FB9F8AFE489}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Puzzle_completado_correctamente" ID="{C74E63E0-3C67-4967-8853-BA08226A7A65}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Sonido_Piedra_03" ID="{6B013237-843C-49FD-AF29-0A29D79AEDE2}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Sonido_Piedra_01" ID="{9204192E-67D0-4B08-9C12-5CA44BC843A5}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Error_Combinacion_Minigame" ID="{AAAFE0F6-BAED-4C5F-BC0B-5E4A64AE2588}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>
 				</SoundBank>

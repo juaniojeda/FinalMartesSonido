@@ -35,6 +35,18 @@ namespace GuardianesDelUmbral
 
         static readonly int[][] sequences = { new[] { 0, 2, 1 }, new[] { 1, 3, 0, 2 }, new[] { 3, 1, 2, 0, 3 } };
         static readonly string[] memoryNames = { "EL ORIGEN", "LA PÉRDIDA", "EL REGRESO" };
+        static readonly string[] stoneEvents =
+        {
+            "Play_Sonido_Piedra",
+            "Play_Sonido_Piedra_01",
+            "Play_Sonido_Piedra_02",
+            "Play_Sonido_Piedra_03"
+        };
+        const string mistakeEvent = "Play_Error_Combinacion_Minigame";
+        const string completedEvent = "Play_Puzzle_completado_correctamente";
+        const int stoneFadeMilliseconds = 100;
+
+        uint stonePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         Renderer[][] symbolRenderers;
         float[] flashUntil;
         Color[] flashColors;
@@ -62,6 +74,7 @@ namespace GuardianesDelUmbral
         public override void ResetTrial()
         {
             Initialize(); StopAllCoroutines();
+            StopStoneSound();
             active = complete = false; Phase = EchoPhase.Dormant;
             CompletedRounds = InputIndex = MistakeCount = 0; ShownSymbol = -1; nextInput = 0;
             Array.Clear(flashUntil, 0, flashUntil.Length);
@@ -72,6 +85,7 @@ namespace GuardianesDelUmbral
         public override void RetireTrial()
         {
             StopAllCoroutines(); active = false; ShownSymbol = -1; Phase = EchoPhase.Retired;
+            StopStoneSound();
             RefreshVisuals();
         }
         public override string Prompt(GuardianInteractable item)
@@ -93,23 +107,29 @@ namespace GuardianesDelUmbral
             nextInput = Time.time + .12f;
             if (item == replayStone)
             {
+                StopStoneSound();
                 StopAllCoroutines(); InputIndex = 0; FrameSymbols(); StartCoroutine(ShowRound()); return true;
             }
             if (Phase != EchoPhase.AwaitingInput) return true;
             int index = Array.IndexOf(stones, item);
             if (index != sequences[CompletedRounds][InputIndex])
             {
+                StopStoneSound();
+                PlayFeedback(mistakeEvent);
                 MistakeCount++; InputIndex=0; Phase=EchoPhase.MistakeFeedback;
                 // The completed rounds stay intact; only this round's input is cleared.
                 for (int i=0;i<glyphs.Length;i++) Flash(i,mistakeColor,.7f);
                 level.ShowNotice("El recuerdo se desordenó.",2f);
                 StartCoroutine(ReplayAfterMistake()); return true;
             }
+            PlayStone(index);
             Flash(index, rememberedColor, .42f); InputIndex++;
             if (InputIndex == sequences[CompletedRounds].Length)
             {
                 CompletedRounds++; InputIndex=0;
                 level.SetTrialProgress(stage,CompletedRounds);
+                if (CompletedRounds == 1 || CompletedRounds == sequences.Length)
+                    PlayFeedback(completedEvent);
                 if (CompletedRounds==sequences.Length)
                 {
                     complete=true; Phase=EchoPhase.Complete; ShownSymbol=-1;
@@ -143,13 +163,37 @@ namespace GuardianesDelUmbral
             yield return new WaitForSeconds(roundDelay);
             foreach(int symbol in sequences[CompletedRounds])
             {
+                PlayStone(symbol);
                 ShownSymbol=symbol; Flash(symbol,echoColor,pulseSeconds);
                 yield return new WaitForSeconds(pulseSeconds); ShownSymbol=-1;
                 yield return new WaitForSeconds(gapSeconds);
             }
+            StopStoneSound();
             Phase=EchoPhase.AwaitingInput;
             SetInscription(memoryNames[CompletedRounds]);
         }
+
+        void PlayStone(int index)
+        {
+            StopStoneSound();
+            if (index >= stoneEvents.Length || index >= stones.Length || !stones[index] || !AkSoundEngine.IsInitialized())
+                return;
+            stonePlayingId = AkSoundEngine.PostEvent(stoneEvents[index], stones[index].gameObject);
+        }
+
+        void StopStoneSound()
+        {
+            if (stonePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID) return;
+            if (AkSoundEngine.IsInitialized()) AkSoundEngine.StopPlayingID(stonePlayingId, stoneFadeMilliseconds);
+            stonePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        }
+
+        void PlayFeedback(string eventName)
+        {
+            if (AkSoundEngine.IsInitialized())
+                AkSoundEngine.PostEvent(eventName, replayStone ? replayStone.gameObject : gameObject);
+        }
+
         void Flash(int index,Color color,float seconds)
         { if(index<0||index>=flashUntil.Length)return; flashColors[index]=color; flashUntil[index]=Time.time+seconds; }
         void RefreshVisuals()
@@ -172,6 +216,10 @@ namespace GuardianesDelUmbral
             block.SetColor("_EmissiveColor",color*intensity);renderer.SetPropertyBlock(block);
         }
         void SetInscription(string text) { if(inscription)inscription.text=text; }
-        void OnDisable() { StopAllCoroutines(); }
+        void OnDisable()
+        {
+            StopAllCoroutines();
+            StopStoneSound();
+        }
     }
 }

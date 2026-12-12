@@ -1,0 +1,16 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1058438403	Play_Error_Combinacion_Minigame			\Default Work Unit\Play_Error_Combinacion_Minigame	
+	2367475472	Play_Sonido_Piedra_01			\Default Work Unit\Play_Sonido_Piedra_01	
+	2367475474	Play_Sonido_Piedra_03			\Default Work Unit\Play_Sonido_Piedra_03	
+	2367475475	Play_Sonido_Piedra_02			\Default Work Unit\Play_Sonido_Piedra_02	
+	3677043170	Play_Puzzle_completado_correctamente			\Default Work Unit\Play_Puzzle_completado_correctamente	
+	3709850674	Play_Sonido_Piedra			\Default Work Unit\Play_Sonido_Piedra	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	21375293	Sonido Piedra	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Sonido Piedra_AA90CC40.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Minijuegos\Area 2\Piedra 4\Sonido Piedra		529296
+	215768912	Puzzle completado correctamente	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Puzzle completado correctamente_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Minijuegos\Area 2\Completado\Puzzle completado correctamente		192096
+	292782056	Sonido Piedra	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Sonido Piedra_FDAC204D.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Minijuegos\Area 2\Piedra 3\Sonido Piedra		529296
+	315741459	Error Combinacion Minigame	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Error Combinacion Minigame_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Minijuegos\Area 2\Error\Error Combinacion Minigame		192096
+	1036862240	Sonido Piedra	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Sonido Piedra_283BCE53.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Minijuegos\Area 2\Piedra 2\Sonido Piedra		529296
+	1050542631	Sonido Piedra	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Sonido Piedra_8A366856.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Minijuegos\Area 2\Piedra 1\Sonido Piedra		529296
+

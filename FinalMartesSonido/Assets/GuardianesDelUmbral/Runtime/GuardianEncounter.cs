@@ -12,6 +12,9 @@ namespace GuardianesDelUmbral
     [DefaultExecutionOrder(100)]
     public sealed class GuardianEncounter : MonoBehaviour
     {
+        const string DialogueEvent = "Play_Sequence_Container_Charla";
+        const string AdvanceEvent = "Play_Cambio_de_txt";
+
         [Range(0, 2)] public int stage;
         public GuardianLevel level;
         public GuardianInteractable guardian;
@@ -52,6 +55,8 @@ namespace GuardianesDelUmbral
         GuardianPlayer lockedPlayer;
         bool controlBeforeIntro;
         Quaternion cameraRotationBeforeIntro;
+        GameObject dialogueEmitter;
+        uint dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
 
         void Awake() { Initialize(); ResetEncounter(); }
 
@@ -116,6 +121,7 @@ namespace GuardianesDelUmbral
                 DialogueIndex = line;
                 CanAdvanceDialogue = false;
                 DialogueProgress = 0;
+                PlayDialoguePage();
                 float elapsed = 0;
                 bool released = false;
                 while (true)
@@ -126,10 +132,15 @@ namespace GuardianesDelUmbral
                     DialogueProgress = Mathf.Clamp01(elapsed / Mathf.Max(.3f, minimumDialogueSeconds));
                     CanAdvanceDialogue = released && DialogueProgress >= 1f;
                     // A held E/Space cannot skip pages or carry through into the next page.
-                    if (CanAdvanceDialogue && AdvancePressed()) break;
+                    if (CanAdvanceDialogue && AdvancePressed())
+                    {
+                        PlayAdvanceSound();
+                        break;
+                    }
                     if (dialogueAutoSeconds > 0 && elapsed >= Mathf.Max(dialogueAutoSeconds, minimumDialogueSeconds)) break;
                 }
             }
+            CloseDialogueSound();
             DialogueIndex = -1;
             CanAdvanceDialogue = false;
             if (actor) yield return actor.FinishConversationRoutine(Summon);
@@ -144,6 +155,40 @@ namespace GuardianesDelUmbral
             level.RefreshInteractionContacts();
             IsStarting = false;
             RestorePlayerControl();
+        }
+
+        void PlayDialoguePage()
+        {
+            if (!AkSoundEngine.IsInitialized()) return;
+            StopDialoguePage();
+            if (!dialogueEmitter)
+            {
+                // Keep Wwise's playlist history local to this conversation, including after a reset.
+                dialogueEmitter = new GameObject("Voz del guardián");
+                dialogueEmitter.transform.SetParent(actor ? actor.transform : transform, false);
+            }
+            dialoguePlayingId = AkSoundEngine.PostEvent(DialogueEvent, dialogueEmitter);
+        }
+
+        void PlayAdvanceSound()
+        {
+            if (!AkSoundEngine.IsInitialized()) return;
+            var emitter = lockedPlayer && lockedPlayer.viewCamera ? lockedPlayer.viewCamera.gameObject : gameObject;
+            AkSoundEngine.PostEvent(AdvanceEvent, emitter);
+        }
+
+        void StopDialoguePage()
+        {
+            if (dialoguePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID) return;
+            if (AkSoundEngine.IsInitialized()) AkSoundEngine.StopPlayingID(dialoguePlayingId, 80);
+            dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        }
+
+        void CloseDialogueSound()
+        {
+            StopDialoguePage();
+            if (dialogueEmitter) Destroy(dialogueEmitter);
+            dialogueEmitter = null;
         }
 
         void Summon()
@@ -350,6 +395,7 @@ namespace GuardianesDelUmbral
         public void ResetEncounter()
         {
             Initialize(); resetVersion++; StopAllCoroutines();
+            CloseDialogueSound();
             if (lockedPlayer && lockedPlayer.viewCamera)
             {
                 // Keep the controller pitch synchronized if restart cancels a presentation.
@@ -372,6 +418,7 @@ namespace GuardianesDelUmbral
         void OnDisable()
         {
             StopAllCoroutines();
+            CloseDialogueSound();
             RestorePlayerControl();
             IsPresentingGuide = false; TransitFade = 0;
         }

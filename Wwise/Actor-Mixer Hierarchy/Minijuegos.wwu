@@ -13,7 +13,7 @@
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
-						<Sound Name="Error Combinacion Minigame" ID="{6FDE7DE4-C203-4ACB-97D0-DECCF4A7D30D}" ShortID="148198538">
+						<ActorMixer Name="Piedra 1" ID="{7BD4D174-ACBA-4DF5-AF9E-AC8229FF7EF1}" ShortID="431041974">
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -23,19 +23,43 @@
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<AudioFileSource Name="Error Combinacion Minigame" ID="{61D996D7-0FB5-4AD4-B471-F877064211D6}">
-									<Language>SFX</Language>
-									<AudioFile>Error Combinacion Minigame.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="315741459"/>
-									</MediaIDList>
-								</AudioFileSource>
+								<Sound Name="Sonido Piedra" ID="{D7B64E46-9266-408A-8A53-7DD71A0EBC0D}" ShortID="131522074">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ValueList>
+												<Value>900</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Sonido Piedra" ID="{AA1BC968-8C11-4D47-B333-15ED79473CD0}">
+											<PropertyList>
+												<Property Name="FadeOutDuration" Type="Real64" Value="1.91390728476821"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="3"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Sonido Piedra.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1050542631"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Sonido Piedra" ID="{AA1BC968-8C11-4D47-B333-15ED79473CD0}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
 							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Error Combinacion Minigame" ID="{61D996D7-0FB5-4AD4-B471-F877064211D6}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Puzzle completado correctamente" ID="{F72F2F57-2B5D-40B8-A373-8750DE5EBDFF}" ShortID="246888849">
+						</ActorMixer>
+						<ActorMixer Name="Piedra 2" ID="{49247EC5-A8AC-4B36-AAE2-8D8150F9FF23}" ShortID="564944567">
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -45,19 +69,44 @@
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<AudioFileSource Name="Puzzle completado correctamente" ID="{BE2E263E-F569-4B2A-9143-4C763B8DC7E2}">
-									<Language>SFX</Language>
-									<AudioFile>Puzzle completado correctamente.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="215768912"/>
-									</MediaIDList>
-								</AudioFileSource>
+								<Sound Name="Sonido Piedra" ID="{3B913A57-45CF-4856-AD2A-45E45848A131}" ShortID="446421702">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ValueList>
+												<Value>300</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Sonido Piedra" ID="{C50F06F8-6663-4191-B739-7E744C267A30}">
+											<PropertyList>
+												<Property Name="FadeOutDuration" Type="Real64" Value="1.87637969094922"/>
+												<Property Name="LoopBegin" Type="Real64" Value="0"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="3"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Sonido Piedra.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1036862240"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Sonido Piedra" ID="{C50F06F8-6663-4191-B739-7E744C267A30}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
 							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Puzzle completado correctamente" ID="{BE2E263E-F569-4B2A-9143-4C763B8DC7E2}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
-						<Sound Name="Sonido Piedra" ID="{D7B64E46-9266-408A-8A53-7DD71A0EBC0D}" ShortID="131522074">
+						</ActorMixer>
+						<ActorMixer Name="Piedra 3" ID="{507D6393-E9C1-46D9-9DE6-0BF7B32183E2}" ShortID="454131680">
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -67,18 +116,162 @@
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<AudioFileSource Name="Sonido Piedra" ID="{AA1BC968-8C11-4D47-B333-15ED79473CD0}">
-									<Language>SFX</Language>
-									<AudioFile>Sonido Piedra.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="21375293"/>
-									</MediaIDList>
-								</AudioFileSource>
+								<Sound Name="Sonido Piedra" ID="{29B164A8-7F16-42BD-9D99-65E68709A86E}" ShortID="9401404">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Sonido Piedra" ID="{A46871C7-64FC-4C02-AA5A-49A5AF5FB7C4}">
+											<PropertyList>
+												<Property Name="FadeOutDuration" Type="Real64" Value="1.9326710816777"/>
+												<Property Name="LoopBegin" Type="Real64" Value="0"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="3"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Sonido Piedra.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="292782056"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Sonido Piedra" ID="{A46871C7-64FC-4C02-AA5A-49A5AF5FB7C4}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
 							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Sonido Piedra" ID="{AA1BC968-8C11-4D47-B333-15ED79473CD0}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
+						</ActorMixer>
+						<ActorMixer Name="Piedra 4" ID="{9E7CB684-4B90-48B7-8A1A-5C54E6E6C9F6}" ShortID="429857763">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Sonido Piedra" ID="{2D5CD7F5-6701-466B-9A54-DF485BA270BB}" ShortID="815286537">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ValueList>
+												<Value>-500</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Sonido Piedra" ID="{5E24DFE6-6BE5-4C84-A9A8-99318919B50C}">
+											<PropertyList>
+												<Property Name="FadeOutDuration" Type="Real64" Value="1.89514348785872"/>
+												<Property Name="LoopBegin" Type="Real64" Value="0"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="3"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Sonido Piedra.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="21375293"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Sonido Piedra" ID="{5E24DFE6-6BE5-4C84-A9A8-99318919B50C}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</ActorMixer>
+						<ActorMixer Name="Error" ID="{955106E2-AECE-415D-A349-55E15B28EECD}" ShortID="937642485">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Error Combinacion Minigame" ID="{6FDE7DE4-C203-4ACB-97D0-DECCF4A7D30D}" ShortID="148198538">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Error Combinacion Minigame" ID="{61D996D7-0FB5-4AD4-B471-F877064211D6}">
+											<Language>SFX</Language>
+											<AudioFile>Error Combinacion Minigame.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="315741459"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Error Combinacion Minigame" ID="{61D996D7-0FB5-4AD4-B471-F877064211D6}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</ActorMixer>
+						<ActorMixer Name="Completado" ID="{7A3E6D33-413F-4389-A635-6139425D0528}" ShortID="361787701">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Puzzle completado correctamente" ID="{F72F2F57-2B5D-40B8-A373-8750DE5EBDFF}" ShortID="246888849">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>5</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Puzzle completado correctamente" ID="{BE2E263E-F569-4B2A-9143-4C763B8DC7E2}">
+											<PropertyList>
+												<Property Name="LoopBegin" Type="Real64" Value="0"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Puzzle completado correctamente.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="215768912"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Puzzle completado correctamente" ID="{BE2E263E-F569-4B2A-9143-4C763B8DC7E2}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</ActorMixer>
 					</ChildrenList>
 				</ActorMixer>
 				<ActorMixer Name="Area 3" ID="{A5540B94-AD90-403E-AF7C-D8BF6D2F7119}" ShortID="1022200651">

@@ -161,6 +161,105 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Puzzle_completado_correctamente" ID="{C74E63E0-3C67-4967-8853-BA08226A7A65}">
+					<ChildrenList>
+						<Action Name="" ID="{4B8DF53B-747B-4069-ABBD-BCECF3AF8BA4}" ShortID="597753513">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Puzzle completado correctamente" ID="{F72F2F57-2B5D-40B8-A373-8750DE5EBDFF}" WorkUnitID="{0604A7BD-6CC0-4AB5-A831-73DA9B0B7F50}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Error_Combinacion_Minigame" ID="{AAAFE0F6-BAED-4C5F-BC0B-5E4A64AE2588}">
+					<ChildrenList>
+						<Action Name="" ID="{EDFAB5CF-6E60-4721-804A-C475A5E008A6}" ShortID="580969371">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Error Combinacion Minigame" ID="{6FDE7DE4-C203-4ACB-97D0-DECCF4A7D30D}" WorkUnitID="{0604A7BD-6CC0-4AB5-A831-73DA9B0B7F50}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Sonido_Piedra" ID="{79BB715C-483D-4934-A07F-2FB9F8AFE489}">
+					<ChildrenList>
+						<Action Name="" ID="{10CC207D-27FF-457F-B040-2161B6DEC981}" ShortID="835152615">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Sonido Piedra" ID="{D7B64E46-9266-408A-8A53-7DD71A0EBC0D}" WorkUnitID="{0604A7BD-6CC0-4AB5-A831-73DA9B0B7F50}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Sonido_Piedra_01" ID="{9204192E-67D0-4B08-9C12-5CA44BC843A5}">
+					<ChildrenList>
+						<Action Name="" ID="{A561B1CA-EEFD-46CF-816E-606F3AA4CAB7}" ShortID="101408513">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Sonido Piedra" ID="{3B913A57-45CF-4856-AD2A-45E45848A131}" WorkUnitID="{0604A7BD-6CC0-4AB5-A831-73DA9B0B7F50}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Sonido_Piedra_02" ID="{FF76FFB8-0C89-46E0-B67B-FCA83B1A7E17}">
+					<ChildrenList>
+						<Action Name="" ID="{B1E9B25E-9819-44A7-B367-591CB596DC25}" ShortID="119973903">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Sonido Piedra" ID="{29B164A8-7F16-42BD-9D99-65E68709A86E}" WorkUnitID="{0604A7BD-6CC0-4AB5-A831-73DA9B0B7F50}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Sonido_Piedra_03" ID="{6B013237-843C-49FD-AF29-0A29D79AEDE2}">
+					<ChildrenList>
+						<Action Name="" ID="{3B6111BD-5548-40F5-8001-62C2CBD30623}" ShortID="624781279">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Sonido Piedra" ID="{2D5CD7F5-6701-466B-9A54-DF485BA270BB}" WorkUnitID="{0604A7BD-6CC0-4AB5-A831-73DA9B0B7F50}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Cambio_de_txt" ID="{66026FDD-9A83-45FB-8443-AEF9A1EB1455}">
+					<ChildrenList>
+						<Action Name="" ID="{3A688C3E-4509-4049-BF8D-F6D4BCD86721}" ShortID="496910998">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Cambio de txt" ID="{EA4FF4BE-8808-4D2F-B63D-8A0F278798FD}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Sequence_Container_Charla" ID="{6246986F-451D-4966-A2BB-2E29866542CD}">
+					<ChildrenList>
+						<Action Name="" ID="{E4AFB31C-6446-4510-939A-2257E7FAAE10}" ShortID="744882930">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Sequence Container Charla" ID="{D53A8B24-E1F6-466C-9980-97C6DC2EC2A2}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Random_Container_Accion" ID="{1E685A09-675D-4E77-A558-6666D37EB07F}">
+					<ChildrenList>
+						<Action Name="" ID="{76868B62-6EF4-4DB9-8015-FA9A08F8B2EE}" ShortID="187838305">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Random Container Accion" ID="{F6B9FCCE-BFFF-4C03-855B-700DD06E65EF}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

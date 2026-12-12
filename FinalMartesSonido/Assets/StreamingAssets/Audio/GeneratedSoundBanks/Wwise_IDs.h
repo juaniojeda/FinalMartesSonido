@@ -15,8 +15,17 @@ namespace AK
     {
         static const AkUniqueID PLAY_AMBIENTE_PAJAROS_SWITCH = 820882995U;
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
+        static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;
+        static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
         static const AkUniqueID PLAY_PASOS = 4031831520U;
+        static const AkUniqueID PLAY_PUZZLE_COMPLETADO_CORRECTAMENTE = 3677043170U;
+        static const AkUniqueID PLAY_RANDOM_CONTAINER_ACCION = 2723791025U;
         static const AkUniqueID PLAY_SALTOS_SWITCH = 3492280279U;
+        static const AkUniqueID PLAY_SEQUENCE_CONTAINER_CHARLA = 1919365761U;
+        static const AkUniqueID PLAY_SONIDO_PIEDRA = 3709850674U;
+        static const AkUniqueID PLAY_SONIDO_PIEDRA_01 = 2367475472U;
+        static const AkUniqueID PLAY_SONIDO_PIEDRA_02 = 2367475475U;
+        static const AkUniqueID PLAY_SONIDO_PIEDRA_03 = 2367475474U;
     } // namespace EVENTS
 
     namespace STATES
@@ -37,6 +46,18 @@ namespace AK
 
     namespace SWITCHES
     {
+        namespace AMBIENTES
+        {
+            static const AkUniqueID GROUP = 1014953671U;
+
+            namespace SWITCH
+            {
+                static const AkUniqueID AMBIENTE1 = 1014953605U;
+                static const AkUniqueID AMBIENTE2 = 1014953606U;
+                static const AkUniqueID AMBIENTE3 = 1014953607U;
+            } // namespace SWITCH
+        } // namespace AMBIENTES
+
         namespace LOBBY
         {
             static const AkUniqueID GROUP = 290285391U;
