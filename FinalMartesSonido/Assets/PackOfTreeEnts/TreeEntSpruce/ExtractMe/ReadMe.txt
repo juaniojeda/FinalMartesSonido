@@ -1,1 +1,0 @@
-To apply URP or HDRP materials, simply unpack them with a double click.

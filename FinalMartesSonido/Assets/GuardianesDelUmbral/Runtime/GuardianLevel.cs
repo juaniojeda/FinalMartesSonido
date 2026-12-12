@@ -141,13 +141,12 @@ namespace GuardianesDelUmbral
                 && !(ActiveCourse && ActiveCourse.IsRespawning))
             {
                 focused = FindFocus();
-                if (focused && focused.kind == InteractionKind.Guardian && focused.stage == 2 && Stage == 2 && WardCount >= 3
-                    && TrialSatisfied && (!ActiveEncounter || ActiveEncounter.IsReady))
+                if (CanReleaseGuardian(focused))
                 {
                     holdingRelease = InteractHeld();
                     holdProgress = holdingRelease ? Mathf.Min(guardianHoldSeconds, holdProgress + Time.deltaTime)
                         : Mathf.Max(0f, holdProgress - Time.deltaTime * 2f);
-                    if (holdProgress >= guardianHoldSeconds) ReleaseGuardian(focused);
+                    if (holdingRelease && holdProgress >= guardianHoldSeconds) StartCoroutine(ReleaseSequence(focused));
                 }
                 else
                 {
@@ -256,20 +255,18 @@ namespace GuardianesDelUmbral
                     else if (!TrialSatisfied) Notify(Stage == 1 ? "La memoria sigue incompleta." : Stage == 2 ? "La llama todavía no llegó al altar." : "Todavía falta una luz.");
                     else if (Stage == 1 && SequenceCount < 3) Notify("Faltan ecos.");
                     else if (Stage == 2 && WardCount < 3) Notify("Falta encender el altar.");
-                    else if (Stage == 2) Notify("Mantené E para liberar al último guardián.");
-                    else ReleaseGuardian(item);
+                    else Notify("Mantené E para liberar al guardián.");
                     break;
             }
         }
 
-        void ReleaseGuardian(GuardianInteractable guardian)
+        bool CanReleaseGuardian(GuardianInteractable guardian)
         {
-            if (!guardian || guardian.Resolved || guardian.stage != Stage || IsReleasingGuardian) return;
-            if (IsIntroducingGuardian || (ActiveEncounter && !ActiveEncounter.IsReady) || !TrialSatisfied) return;
-            if (Stage == 0 && MemoryCount < 3) return;
-            if (Stage == 1 && SequenceCount < 3) return;
-            if (Stage == 2 && WardCount < 3) return;
-            StartCoroutine(ReleaseSequence(guardian));
+            if (!guardian || guardian.kind != InteractionKind.Guardian || guardian.Resolved || guardian.stage != Stage)
+                return false;
+            if (IsReleasingGuardian || IsIntroducingGuardian || (ActiveEncounter && !ActiveEncounter.IsReady) || !TrialSatisfied)
+                return false;
+            return (Stage == 0 && MemoryCount >= 3) || (Stage == 1 && SequenceCount >= 3) || (Stage == 2 && WardCount >= 3);
         }
 
         IEnumerator ReleaseSequence(GuardianInteractable guardian)
@@ -554,14 +551,24 @@ namespace GuardianesDelUmbral
                         }
         }
 
-        public void ResetCourseGuide(Vector3 position)
+        public void ResetCourseGuide(Vector3 position, bool moveParticles = false)
         {
             InvalidateGuideNavigation();
             guideStage = -1;
             if (!wisp) return;
+            Vector3 offset = position - wisp.position;
             wisp.position = wispBase = position;
             foreach (var trail in wisp.GetComponentsInChildren<TrailRenderer>()) trail.Clear();
-            foreach (var particle in wisp.GetComponentsInChildren<ParticleSystem>()) particle.Clear();
+            foreach (var system in wisp.GetComponentsInChildren<ParticleSystem>())
+            {
+                if (!moveParticles) { system.Clear(false); continue; }
+                // Local particles already follow Lumbre. Shift the world-space glow without restarting it.
+                if (system.main.simulationSpace != ParticleSystemSimulationSpace.World || system.particleCount == 0) continue;
+                var particles = new ParticleSystem.Particle[system.particleCount];
+                int count = system.GetParticles(particles);
+                for (int i = 0; i < count; i++) particles[i].position += offset;
+                system.SetParticles(particles, count);
+            }
         }
 
         public void SummonGuide(Vector3 position)
@@ -687,7 +694,7 @@ namespace GuardianesDelUmbral
             if (ActiveCourse && !ActiveCourse.IsComplete) return "Faltan luces por recuperar";
             if (Stage == 1 && SequenceCount < 3) return "Ecos · " + SequenceCount + " / 3";
             if (Stage == 2 && WardCount < 3) return "Braseros · " + WardCount + " / 3";
-            return Stage == 2 ? "Mantener E · liberar al guardián" : "Liberar al guardián";
+            return "Mantener E · liberar al guardián";
         }
 
         void OnGUI()
@@ -705,7 +712,7 @@ namespace GuardianesDelUmbral
                 float scale = Mathf.Max(.1f, Mathf.Min(Screen.width / 1600f, Screen.height / 900f));
                 GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
                 GUI.color = GUI.contentColor = Color.white;
-                GUI.depth = 0; // GuardianEncounter's -1000 transition fade remains above the HUD.
+                GUI.depth = 0;
                 float width = Screen.width / scale;
                 float height = Screen.height / scale;
                 if (Completed)
@@ -783,10 +790,10 @@ namespace GuardianesDelUmbral
                 ui.Label(new Rect(80, top + 33, textWidth, bodyHeight), objective, ui.Body);
                 ui.Divider(new Rect(78, top + bodyHeight + 39, 320, 28), .7f);
             }
-            string progress = ActiveTrial ? ActiveTrial.ProgressLabel : Stage == 0 ? "Brasas  " + MemoryCount + " / 3"
+            string progress = CanReleaseGuardian(focused) ? "Sostené E durante " + guardianHoldSeconds.ToString("0.#") + " segundos"
+                : ActiveTrial ? ActiveTrial.ProgressLabel : Stage == 0 ? "Brasas  " + MemoryCount + " / 3"
                 : Stage == 1 ? "Sellos  " + SequenceCount + " / 3"
-                : Stage == 2 ? (WardCount < 3 ? "Braseros  " + WardCount + " / 3"
-                    : "Sostené E durante " + guardianHoldSeconds.ToString("0.#") + " segundos")
+                : Stage == 2 ? "Braseros  " + WardCount + " / 3"
                 : "Un último paso hacia el amanecer";
             ui.Label(new Rect(35, height - 61, 620, 25), "WASD  mover     ESPACIO  saltar     SHIFT  correr", ui.Small);
             ui.Label(new Rect(35, height - 35, 620, 25), "MOUSE  mirar     E  interactuar     ESC  cursor", ui.Small);

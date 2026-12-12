@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -57,6 +58,8 @@ namespace GuardianesDelUmbral
         GuardianPlayer lockedPlayer;
         bool controlBeforeIntro;
         Vector3 lookBeforeIntro;
+        Camera captureCamera;
+        RenderTexture outgoingView;
         GameObject dialogueEmitter;
         uint dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
 
@@ -216,7 +219,6 @@ namespace GuardianesDelUmbral
             const float approachSeconds = 1.1f;
             // LookAt turns the whole player. Keep the orbit fixed in the original frame.
             Vector3 forward = player.transform.forward;
-            Vector3 right = player.transform.right;
             Vector3 eye = player.viewCamera ? player.viewCamera.transform.position : player.transform.position + Vector3.up * 1.65f;
             Vector3 center = eye - Vector3.up * .12f;
             Vector3 front = center + forward * radius;
@@ -232,20 +234,76 @@ namespace GuardianesDelUmbral
 
             PresentationPhase = "orbit";
             float duration = Mathf.Max(1f, orbitSeconds);
-            for (float t = 0; t < duration; t += Time.deltaTime)
-            {
-                float progress = t / duration;
-                float angle = Mathf.SmoothStep(0f, 2f * Mathf.PI, progress);
-                Vector3 radial = forward * Mathf.Cos(angle) + right * Mathf.Sin(angle);
-                PresentGuide(center + radial * radius + Vector3.up * (.08f * Mathf.Sin(2f * angle)));
+            const float riseSeconds = 1.3f;
+            float riseStart = duration - .48f;
+            const float centerOffset = .22f; // Within the player's 82 degree pitch limit.
+            Vector3 apex = Vector3.up * 1.45f + forward * centerOffset;
 
-                // Turn toward the next pass while Lumbre is behind us. Keep the horizon steady.
-                float yaw = OrbitLookYaw(progress);
-                player.LookAt(center + Quaternion.AngleAxis(yaw, Vector3.up) * forward * radius);
+            // Keep both side passes. As the second one ends, tilt up without spinning the horizon.
+            for (float t = 0; t < riseStart + riseSeconds; t += Time.deltaTime)
+            {
+                float progress = Mathf.Clamp01(t / duration);
+                float angle = Mathf.SmoothStep(0f, 360f, progress);
+                Vector3 radial = Quaternion.AngleAxis(angle, Vector3.up) * forward;
+                Vector3 orb = center + radial * radius + Vector3.up * (.08f * Mathf.Sin(2f * angle * Mathf.Deg2Rad));
+                Vector3 look = center + Quaternion.AngleAxis(OrbitLookYaw(progress), Vector3.up) * forward * radius;
+                float lift = Mathf.SmoothStep(0f, 1f, (t - riseStart) / riseSeconds);
+                PresentGuide(eye + Vector3.Slerp(orb - eye, apex, lift));
+                player.LookAt(eye + Vector3.Slerp(look - eye, apex, lift));
                 yield return null;
             }
-            PresentGuide(front);
-            player.LookAt(front);
+
+            // Capture the upward view as soon as Lumbre reaches the center of the frame.
+            player.LookAt(eye + apex);
+            PresentGuide(eye + apex);
+            if (player.viewCamera && CameraCaptureBridge.enabled)
+            {
+                captureCamera = player.viewCamera;
+                CameraCaptureBridge.AddCaptureAction(captureCamera, CaptureView);
+            }
+            yield return null;
+            StopCapture();
+
+            yield return EnterTrial(player, forward, apex);
+        }
+
+        IEnumerator EnterTrial(GuardianPlayer player, Vector3 forward, Vector3 apex)
+        {
+            PresentationPhase = "transfer";
+            SetApproachScenery(false);
+            Vector3 destination = IntroductionPosition();
+            Vector3 viewTarget = RevealLookTarget();
+            // Keep the sky and the light aligned. Turn toward the trial only on the way down.
+            player.RespawnAt(destination, Quaternion.LookRotation(forward));
+            Vector3 eye = player.viewCamera ? player.viewCamera.transform.position : destination + Vector3.up * 1.65f;
+            player.LookAt(eye + apex);
+            level.ResetCourseGuide(eye + apex, moveParticles: true);
+            level.RefreshInteractionContacts();
+
+            const float blendSeconds = .32f;
+            for (float t = 0; outgoingView && t < blendSeconds; t += Time.deltaTime)
+            {
+                TransitFade = Mathf.SmoothStep(1f, 0f, t / blendSeconds);
+                yield return null;
+            }
+            ClearTransition();
+
+            Vector3 facing = Vector3.ProjectOnPlane(viewTarget - eye, Vector3.up);
+            if (facing.sqrMagnitude < .01f) facing = forward;
+            float turn = Vector3.SignedAngle(forward, facing, Vector3.up);
+            Vector3 arrival = destination + facing.normalized * 2.1f + Vector3.up * 1.9f;
+            Vector3 endApex = Quaternion.AngleAxis(turn, Vector3.up) * apex;
+            float descentSeconds = Mathf.Max(1.35f, Mathf.Abs(turn) / 75f);
+            for (float t = 0; t < descentSeconds; t += Time.deltaTime)
+            {
+                float eased = Mathf.SmoothStep(0f, 1f, t / descentSeconds);
+                Quaternion yaw = Quaternion.AngleAxis((eased - 1f) * turn, Vector3.up);
+                PresentGuide(eye + yaw * Vector3.Slerp(endApex, arrival - eye, eased));
+                player.LookAt(eye + yaw * Vector3.Slerp(endApex, viewTarget - eye, eased));
+                yield return null;
+            }
+            PresentGuide(arrival);
+            player.LookAt(viewTarget);
         }
 
         static float OrbitLookYaw(float progress)
@@ -268,24 +326,6 @@ namespace GuardianesDelUmbral
                 yield break;
             }
             yield return OrbitGuide(player);
-            PresentationPhase = "transfer";
-            for (float t = 0; t < .4f; t += Time.deltaTime)
-            { TransitFade = Mathf.SmoothStep(0, 1, t / .4f); yield return null; }
-            TransitFade = 1;
-            SetApproachScenery(false);
-            Vector3 destination = IntroductionPosition();
-            Vector3 viewTarget = RevealLookTarget();
-            Vector3 facing = viewTarget - destination; facing.y = 0;
-            Quaternion rotation = facing.sqrMagnitude > .01f ? Quaternion.LookRotation(facing) : player.transform.rotation;
-            // This is the one intentional teleport: it happens before any stone begins rising.
-            player.RespawnAt(destination, rotation);
-            player.LookAt(viewTarget);
-            Vector3 guideArrival = destination + player.transform.forward * 2.1f + Vector3.up * 1.9f;
-            level.ResetCourseGuide(guideArrival);
-            level.RefreshInteractionContacts();
-            for (float t = 0; t < .6f; t += Time.deltaTime)
-            { TransitFade = 1f - Mathf.SmoothStep(0, 1, t / .6f); yield return null; }
-            TransitFade = 0;
             PresentationPhase = "reveal";
             yield return new WaitForSeconds(.7f);
             yield return RevealRoutine();
@@ -434,7 +474,8 @@ namespace GuardianesDelUmbral
             Initialize(); resetVersion++; StopAllCoroutines();
             CloseDialogueSound();
             RestorePlayerControl(restoreView: true);
-            IsPresentingGuide = false; PresentationPhase = null; TransitFade = 0;
+            ClearTransition();
+            IsPresentingGuide = false; PresentationPhase = null;
             CanAdvanceDialogue = false; DialogueProgress = 0;
             IsStarting = IsReady = revealStarted = false; DialogueIndex = -1; approachIndex = 0;
             IsRetired = IsRetiring = false;
@@ -452,17 +493,39 @@ namespace GuardianesDelUmbral
             StopAllCoroutines();
             CloseDialogueSound();
             RestorePlayerControl(restoreView: true);
-            IsPresentingGuide = false; TransitFade = 0;
+            ClearTransition();
+            IsPresentingGuide = false; PresentationPhase = null;
+        }
+
+        void CaptureView(RenderTargetIdentifier source, CommandBuffer commands)
+        {
+            if (!captureCamera || outgoingView) return;
+            outgoingView = RenderTexture.GetTemporary(captureCamera.pixelWidth, captureCamera.pixelHeight, 0);
+            commands.Blit(source, outgoingView);
+        }
+
+        void StopCapture()
+        {
+            if (captureCamera) CameraCaptureBridge.RemoveCaptureAction(captureCamera, CaptureView);
+            captureCamera = null;
+        }
+
+        void ClearTransition()
+        {
+            StopCapture();
+            TransitFade = 0f;
+            if (outgoingView) RenderTexture.ReleaseTemporary(outgoingView);
+            outgoingView = null;
         }
 
         void OnGUI()
         {
-            if (TransitFade <= 0) return;
-            int depth = GUI.depth; Color color = GUI.color; Matrix4x4 matrix = GUI.matrix;
-            GUI.matrix = Matrix4x4.identity;
-            GUI.depth = -1000; GUI.color = new Color(.018f, .038f, .043f, TransitFade);
-            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
-            GUI.color = color; GUI.depth = depth; GUI.matrix = matrix;
+            if (!outgoingView || TransitFade <= 0f || Event.current.type != EventType.Repaint) return;
+            int depth = GUI.depth;
+            GUI.depth = 1000;
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), outgoingView,
+                ScaleMode.StretchToFill, true, 0, new Color(1f, 1f, 1f, TransitFade), 0, 0);
+            GUI.depth = depth;
         }
 
         static bool AdvanceHeld()
