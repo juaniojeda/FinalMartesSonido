@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -21,6 +23,14 @@ namespace GuardianesDelUmbral
         const string ParticlePickupEvent = "Play_Particula_pick_up";
         const string GuardianFocusEvent = "Play_LiberarGuardianes";
 
+        internal static bool ArrivingFromLobby;
+        const string FinaleScene = "ConcilioDelAlba";
+        [Header("Marcas del desenlace · asignación opcional")]
+        public UnityEvent onAltarLit = new UnityEvent();
+        public UnityEvent onElianFreed = new UnityEvent();
+        public UnityEvent onPortalCrossed = new UnityEvent();
+        public UnityEvent onJourneyReset = new UnityEvent();
+        [Header("Recorrido")]
         public GuardianPlayer player;
         public GuardianGalaxyPortal finalPortal;
         public RainBiomeController weather;
@@ -87,11 +97,16 @@ namespace GuardianesDelUmbral
         MaterialPropertyBlock[][] gatePropertyBlocks;
         static readonly string[] gateColorProperties = { "_UnlitColor", "_BaseColor", "_Color" };
         GuardianUiTheme ui;
+        GuardianFinale finale;
+        bool crossing;
+        float lobbyVeil, portalVeil, originalFov;
         static readonly string[] uiAreaNames = { "JARDÍN DE LAS BRASAS", "CRIPTA DE LOS ECOS", "SANTUARIO DEL ALBA", "EL UMBRAL DESPIERTA" };
 
         void Start()
         {
             if (!player) player = FindFirstObjectByType<GuardianPlayer>();
+            if (ArrivingFromLobby && player) StartCoroutine(EnterForest());
+            ArrivingFromLobby = false;
             if (!platformCourse) platformCourse = FindFirstObjectByType<GuardianPlatformCourse>();
             if (player && spawnPoint) player.spawnPoint = spawnPoint;
             if (interactions == null || interactions.Length == 0)
@@ -132,15 +147,24 @@ namespace GuardianesDelUmbral
 
         }
 
+        IEnumerator EnterForest()
+        {
+            player.CanControl = false;
+            lobbyVeil = 1;
+            yield return null;
+            for (float t = 0; t < 1.9f; t += Time.deltaTime)
+            {
+                lobbyVeil = 1 - Mathf.SmoothStep(0, 1, t / 1.9f);
+                yield return null;
+            }
+            lobbyVeil = 0;
+            player.CanControl = true;
+        }
+
         void Update()
         {
             holdingRelease = false;
-            if (!player || !player.viewCamera) return;
-            if (Completed)
-            {
-                if (RestartPressed()) RestartJourney();
-                return;
-            }
+            if (!player || !player.viewCamera || player.SoundMenuOpen || crossing || lobbyVeil > 0) return;
             if (player.PointerLocked && player.CanControl && !IsReleasingGuardian && !IsIntroducingGuardian
                 && !(ActiveCourse && ActiveCourse.IsRespawning))
             {
@@ -174,7 +198,8 @@ namespace GuardianesDelUmbral
             // The guardian walks and pushes before the passage actually moves.
             float opening = passage && passage.IsOpening ? passage.OpenAmount : 0f;
             float held = HeldAmount;
-            player.ApplyReleaseFeedback(held, opening);
+            float rise = ActiveEncounter ? ActiveEncounter.RiseProgress : 0f;
+            player.ApplyReleaseFeedback(held, opening, rise);
             if (held > 0f && player.viewCamera)
             {
                 if (!focusPlayingId.HasValue && AkSoundEngine.IsInitialized())
@@ -221,7 +246,7 @@ namespace GuardianesDelUmbral
             if (!item || item.Resolved || IsReleasingGuardian || IsIntroducingGuardian) return;
             if (item.kind == InteractionKind.Exit)
             {
-                if (finalPortal && finalPortal.exit == item && finalPortal.CanFinish(this)) CompleteJourney();
+                if (finalPortal && finalPortal.exit == item && finalPortal.CanFinish(this)) StartCoroutine(CrossPortal());
                 else Notify(finalPortal ? finalPortal.ExitPrompt(this) : "Primero liberá a los tres guardianes.");
                 return;
             }
@@ -273,7 +298,7 @@ namespace GuardianesDelUmbral
                     break;
                 case InteractionKind.Ward:
                     item.SetResolved(true);
-                    WardCount++;
+                    SetTrialProgress(2, WardCount + 1);
                     if (ActiveCourse) ActiveCourse.RefreshCompletion();
                     Notify("Farol " + WardCount + " / 3", 2.5f);
                     break;
@@ -302,6 +327,7 @@ namespace GuardianesDelUmbral
             holdProgress = 0;
             focused = null;
             int releasedStage = guardian.stage;
+            if (releasedStage == 2) onElianFreed.Invoke();
             var actor = releasedStage < actors.Length ? actors[releasedStage] : null;
             bool gateMoment = false;
             Action openPassage = () =>
@@ -312,7 +338,7 @@ namespace GuardianesDelUmbral
             };
             Notify(releasedStage == 0 ? "Aren despierta y reúne su fuerza para abrir la cripta."
                 : releasedStage == 1 ? "Nara rompe el sello que cierra el santuario."
-                : "La última llama despierta el altar. Elian puede abrir el paso.", 12f);
+                : "Elian · «Seguí a Lumbre. Los tres te esperamos del otro lado.»", 12f);
             if (releasedStage < encounters.Length && encounters[releasedStage])
                 yield return encounters[releasedStage].RetireTrialRoutine();
             if (actor) yield return actor.ReleaseRoutine(openPassage);
@@ -324,7 +350,6 @@ namespace GuardianesDelUmbral
             InvalidateGuideNavigation();
             IsReleasingGuardian = false;
             Notify(FreedCount == 3 ? "El Umbral está abierto." : FreedCount == 1 ? "La cripta está abierta." : "El santuario está abierto.", 4f);
-            // Stage and FreedCount provide stable gameplay state for a later audio integration.
         }
 
         IEnumerator OpenGate(int index)
@@ -541,7 +566,12 @@ namespace GuardianesDelUmbral
         public void SetTrialProgress(int stage, int count)
         {
             if (stage == 1) SequenceCount = Mathf.Clamp(count,0,3);
-            else if (stage == 2) WardCount = Mathf.Clamp(count,0,3);
+            else if (stage == 2)
+            {
+                int before = WardCount;
+                WardCount = Mathf.Clamp(count, 0, 3);
+                if (before < 3 && WardCount == 3) onAltarLit.Invoke();
+            }
         }
 
         public void ResetPlatformTrial()
@@ -606,17 +636,99 @@ namespace GuardianesDelUmbral
             if (wisp) foreach (var particles in wisp.GetComponentsInChildren<ParticleSystem>()) particles.Play();
         }
 
-        void CompleteJourney()
+        IEnumerator CrossPortal()
         {
-            Completed = true;
+            if (crossing || Completed) yield break;
+            if (!Application.CanStreamedLevelBeLoaded(FinaleScene) || !Application.CanStreamedLevelBeLoaded("Lobby"))
+            {
+                Notify("Habilitá ConcilioDelAlba y Lobby en las escenas de compilación.");
+                yield break;
+            }
+            crossing = true;
             focused = null;
             player.CanControl = false;
-            player.SetPointerLock(false);
+            originalFov = player.viewCamera.fieldOfView;
+            // The listener, the guide and any music emitter on the main level stay alive.
+            var scene = SceneManager.GetSceneByName(FinaleScene);
+            var loading = scene.isLoaded ? null : SceneManager.LoadSceneAsync(FinaleScene, LoadSceneMode.Additive);
+            for (float t = 0; t < 1.2f; t += Time.deltaTime)
+            {
+                portalVeil = Mathf.SmoothStep(0, 1, t / 1.2f);
+                player.viewCamera.fieldOfView = originalFov + 12 * portalVeil;
+                yield return null;
+            }
+            portalVeil = 1;
+            if (loading != null) yield return loading;
+            scene = SceneManager.GetSceneByName(FinaleScene);
+            if (scene.isLoaded)
+                foreach (var root in scene.GetRootGameObjects())
+                    if (root.TryGetComponent(out finale)) break;
+            if (!finale || !finale.IsReady || !wisp)
+            {
+                if (scene.isLoaded) SceneManager.UnloadSceneAsync(scene);
+                player.viewCamera.fieldOfView = originalFov;
+                player.CanControl = true;
+                crossing = false;
+                portalVeil = 0;
+                finale = null;
+                Notify("Revisá las referencias de Lumbre y del Concilio del Alba.");
+                yield break;
+            }
+            while (player.SoundMenuOpen) yield return null;
+            onPortalCrossed.Invoke();
+            portalVeil = 0;
+            yield return finale.Perform(this);
+            // Keep both scenes covered until the lobby can reveal its own white curtain.
+            Completed = true;
+            player.enabled = false;
+            yield return null;
+            onJourneyReset.Invoke();
+            LobbyController.ArrivingFromFinale = true;
+            SceneManager.LoadSceneAsync("Lobby", LoadSceneMode.Single);
         }
+
+#if UNITY_EDITOR
+        const string RehearsalMenu = "Guardianes/Ensayar el Concilio en Play";
+
+        [UnityEditor.MenuItem(RehearsalMenu, true)]
+        static bool CanRehearseFromMenu() => Application.isPlaying && FindFirstObjectByType<GuardianLevel>();
+
+        [UnityEditor.MenuItem(RehearsalMenu)]
+        static void RehearseFromMenu()
+        {
+            var level = FindFirstObjectByType<GuardianLevel>();
+            if (level) level.RehearseFinale();
+        }
+
+        [ContextMenu("Ensayar el Concilio en Play")]
+        void RehearseFinale()
+        {
+            if (!Application.isPlaying || !player || !player.CanControl
+                || Completed || crossing || IsReleasingGuardian || IsIntroducingGuardian) return;
+            if (Stage != 0 || (ActiveEncounter && ActiveEncounter.IsReady))
+            {
+                Notify("Para ensayar el final, usá esta opción al comenzar, antes de hablar con Aren.");
+                return;
+            }
+            if (player.SoundMenuOpen) player.CloseSoundMenu();
+            onAltarLit.Invoke();
+            onElianFreed.Invoke();
+            StartCoroutine(CrossPortal());
+        }
+#endif
 
         public void RestartJourney()
         {
+            if (crossing) return;
             StopAllCoroutines();
+            onJourneyReset.Invoke();
+            if (finale)
+            {
+                player.viewCamera.fieldOfView = originalFov;
+                SceneManager.UnloadSceneAsync(finale.gameObject.scene);
+                finale = null;
+            }
+            noticeUntil = lobbyVeil = 0;
             Stage = FreedCount = MemoryCount = SequenceCount = WardCount = 0;
             Completed = false;
             IsReleasingGuardian = false;
@@ -684,15 +796,6 @@ namespace GuardianesDelUmbral
 #endif
         }
 
-        static bool RestartPressed()
-        {
-#if ENABLE_INPUT_SYSTEM
-            return Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame;
-#else
-            return Input.GetKeyDown(KeyCode.R);
-#endif
-        }
-
         string Objective()
         {
             if (IsReleasingGuardian || IsIntroducingGuardian) return "";
@@ -702,7 +805,7 @@ namespace GuardianesDelUmbral
             if (Stage == 0) return MemoryCount < 3 ? "Recuperar las tres brasas." : "Liberar a Aren.";
             if (Stage == 1) return SequenceCount < 3 ? "Recuperar los ecos: I → II → III." : "Liberar a Nara.";
             if (Stage == 2) return WardCount < 3 ? "Encender los braseros y el altar." : "Liberar a Elian.";
-            return "Finalizar en el portal · E.";
+            return "Cruzar el umbral con Lumbre · E.";
         }
 
         string Prompt()
@@ -726,6 +829,7 @@ namespace GuardianesDelUmbral
 
         void OnGUI()
         {
+            if (player && player.SoundMenuOpen) return;
             // This HUD has no IMGUI input controls. Rendering only on Repaint avoids
             // repeating font measurements and atlas draws during layout/input passes.
             if (Event.current == null || Event.current.type != EventType.Repaint) return;
@@ -742,9 +846,19 @@ namespace GuardianesDelUmbral
                 GUI.depth = 0;
                 float width = Screen.width / scale;
                 float height = Screen.height / scale;
-                if (Completed)
+                if (lobbyVeil > 0)
                 {
-                    DrawJourneyComplete(width, height);
+                    GuardianUiTheme.Fill(new Rect(0, 0, width, height), new Color(5/255f, 8/255f, 6/255f, lobbyVeil));
+                    GUI.color = new Color(1, 1, 1, Mathf.Sin(lobbyVeil * Mathf.PI));
+                    ui.Label(new Rect(0, height * .49f - 36, width, 62), "Bosque de las brasas", ui.CenterTitle);
+                    ui.Divider(new Rect(width / 2 - 180, height * .49f + 33, 360, 36));
+                    return;
+                }
+                if (crossing)
+                {
+                    if (portalVeil > 0)
+                        GuardianFinale.DrawLight(width, height, portalVeil);
+                    else if (finale) finale.Draw(ui, width, height);
                     return;
                 }
 
@@ -823,7 +937,7 @@ namespace GuardianesDelUmbral
                 : Stage == 2 ? "Braseros  " + WardCount + " / 3"
                 : "Un último paso hacia el amanecer";
             ui.Label(new Rect(35, height - 61, 620, 25), "WASD  mover     ESPACIO  saltar     SHIFT  correr", ui.Small);
-            ui.Label(new Rect(35, height - 35, 620, 25), "MOUSE  mirar     E  interactuar     ESC  cursor", ui.Small);
+            ui.Label(new Rect(35, height - 35, 620, 25), "MOUSE  mirar     E  interactuar     ESC  pausa y sonido", ui.Small);
             ui.Divider(new Rect(width - 321, height - 106, 285, 28), .6f);
             ui.Label(new Rect(width - 456, height - 75, 420, 51), progress, ui.RightSmall);
         }
@@ -925,27 +1039,6 @@ namespace GuardianesDelUmbral
             ui.Label(new Rect(panel.x + 40, footer + 5, innerWidth - 115, 30), advance, ui.Small);
             ui.Label(new Rect(panel.xMax - 140, footer + 5, 100, 30),
                 (ActiveEncounter.DialogueIndex + 1) + " / " + ActiveEncounter.dialogueLines.Length, ui.RightSmall);
-        }
-
-        void DrawJourneyComplete(float width, float height)
-        {
-            GuardianUiTheme.Fill(new Rect(0, 0, width, height), new Color(.014f, .036f, .028f, .82f));
-            Rect panel = new Rect((width - 840) * .5f, (height - 490) * .5f, 840, 490);
-            ui.Panel(panel);
-            ui.Label(new Rect(panel.x + 50, panel.y + 36, 740, 30), "TRES LUCES · UN NUEVO AMANECER", ui.CenterEyebrow);
-            ui.Label(new Rect(panel.x + 50, panel.y + 79, 740, 70), "El umbral es libre", ui.CenterTitle);
-            ui.Divider(new Rect(panel.center.x - 190, panel.y + 153, 380, 38));
-            ui.Label(new Rect(panel.x + 65, panel.y + 202, 710, 80),
-                "Reuniste las brasas, recuperaste los recuerdos y protegiste la última llama. Los tres guardianes son libres.", ui.CenterBody);
-            for (int i = 0; i < 3; i++)
-            {
-                Rect medal = new Rect(panel.center.x - 97 + i * 74, panel.y + 295, 46, 46);
-                ui.Image(GuardianUiTheme.Art.Medallion, medal, Color.white);
-                ui.Image(GuardianArt(i), new Rect(medal.x + 13, medal.y + 9, 20, 28), Color.white);
-            }
-            Rect restart = new Rect(panel.center.x - 260, panel.y + 355, 520, 104);
-            ui.Image(GuardianUiTheme.Art.ActiveButton, restart, Color.white);
-            ui.Label(new Rect(restart.x, restart.y + 30, restart.width, 44), "R  ·  Volver a recorrer el santuario", ui.CenterBody);
         }
     }
 }

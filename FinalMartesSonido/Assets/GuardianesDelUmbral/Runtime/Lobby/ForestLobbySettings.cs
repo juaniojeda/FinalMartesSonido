@@ -6,15 +6,21 @@ public static class ForestLobbySettings
     public const float MaxMouseSensitivity = 2.5f;
 
     private const float DefaultMouseSensitivity = 1f;
-    private const float DefaultMasterVolume = 1f;
-    private const float MinimumMasterVolumeDb = -96f;
+    private const float DefaultVolume = 1f;
+    private const float MinimumDb = -96f;
     private const string MasterVolumeParameter = "Volumen_Master";
+    private const string MusicVolumeParameter = "Volumen_Musica";
+    private const string SfxVolumeParameter = "Volumen_SFX";
     private const string MouseSensitivityKey = "ForestLobby.MouseSensitivity";
     private const string MasterVolumeKey = "ForestLobby.MasterVolume";
+    private const string MusicVolumeKey = "ForestLobby.MusicVolume";
+    private const string SfxVolumeKey = "ForestLobby.SfxVolume";
     private const string InvertMouseYKey = "ForestLobby.InvertMouseY";
 
     private static float mouseSensitivity = DefaultMouseSensitivity;
-    private static float masterVolume = DefaultMasterVolume;
+    private static float masterVolume = DefaultVolume;
+    private static float musicVolume = DefaultVolume;
+    private static float sfxVolume = DefaultVolume;
     private static bool invertMouseY;
 
     public static float MouseSensitivity
@@ -33,8 +39,31 @@ public static class ForestLobbySettings
         set
         {
             masterVolume = Mathf.Clamp01(value);
-            ApplyMasterVolume();
+            AudioListener.volume = masterVolume;
+            ApplyBus(MasterVolumeParameter, masterVolume);
             PlayerPrefs.SetFloat(MasterVolumeKey, masterVolume);
+        }
+    }
+
+    public static float MusicVolume
+    {
+        get => musicVolume;
+        set
+        {
+            musicVolume = Mathf.Clamp01(value);
+            ApplyBus(MusicVolumeParameter, musicVolume);
+            PlayerPrefs.SetFloat(MusicVolumeKey, musicVolume);
+        }
+    }
+
+    public static float SfxVolume
+    {
+        get => sfxVolume;
+        set
+        {
+            sfxVolume = Mathf.Clamp01(value);
+            ApplyBus(SfxVolumeParameter, sfxVolume);
+            PlayerPrefs.SetFloat(SfxVolumeKey, sfxVolume);
         }
     }
 
@@ -53,25 +82,30 @@ public static class ForestLobbySettings
     {
         mouseSensitivity = Mathf.Clamp(PlayerPrefs.GetFloat(MouseSensitivityKey, DefaultMouseSensitivity),
             MinMouseSensitivity, MaxMouseSensitivity);
-        masterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, DefaultMasterVolume));
+        masterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, DefaultVolume));
+        musicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumeKey, DefaultVolume));
+        sfxVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(SfxVolumeKey, DefaultVolume));
         invertMouseY = PlayerPrefs.GetInt(InvertMouseYKey, 0) == 1;
         var wwise = AkSoundEngineInitialization.Instance;
-        wwise.initializationDelegate -= ApplyMasterVolume;
-        wwise.initializationDelegate += ApplyMasterVolume;
-        ApplyMasterVolume();
+        wwise.initializationDelegate -= ApplyVolumes;
+        wwise.initializationDelegate += ApplyVolumes;
+        ApplyVolumes();
     }
 
-    private static void ApplyMasterVolume()
+    private static void ApplyVolumes()
     {
         AudioListener.volume = masterVolume;
+        ApplyBus(MasterVolumeParameter, masterVolume, 0);
+        ApplyBus(MusicVolumeParameter, musicVolume, 0);
+        ApplyBus(SfxVolumeParameter, sfxVolume, 0);
+    }
 
-        if (!AkSoundEngine.IsInitialized())
-            return;
-
-        var decibels = masterVolume > 0f
-            ? Mathf.Max(MinimumMasterVolumeDb, 20f * Mathf.Log10(masterVolume))
-            : MinimumMasterVolumeDb;
-        AkSoundEngine.SetRTPCValue(MasterVolumeParameter, decibels);
+    private static void ApplyBus(string parameter, float volume, int fadeMilliseconds = 40)
+    {
+        if (!AkSoundEngine.IsInitialized()) return;
+        float db = volume > 0f ? Mathf.Max(MinimumDb, 20f * Mathf.Log10(volume)) : MinimumDb;
+        // Wwise sums each child bus with Master, so each slider sends only its own gain.
+        AkSoundEngine.SetRTPCValue(parameter, db, AkSoundEngine.AK_INVALID_GAME_OBJECT, fadeMilliseconds);
     }
 
     public static void Save() => PlayerPrefs.Save();
@@ -79,7 +113,7 @@ public static class ForestLobbySettings
     public static void ResetDefaults()
     {
         MouseSensitivity = DefaultMouseSensitivity;
-        MasterVolume = DefaultMasterVolume;
+        MasterVolume = MusicVolume = SfxVolume = DefaultVolume;
         InvertMouseY = false;
         Save();
     }

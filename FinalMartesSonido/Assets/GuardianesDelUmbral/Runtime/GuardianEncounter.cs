@@ -15,6 +15,9 @@ namespace GuardianesDelUmbral
     {
         const string DialogueEvent = "Play_Sequence_Container_Charla";
         const string AdvanceEvent = "Play_Cambio_de_txt";
+        const string OrbitEvent = "Play_Giro_Lumbre";
+        // The last voiced syllable in the three SB_IA lines ends at 1.98 s.
+        const float VoiceMinimumSeconds = 2.05f;
 
         [Range(0, 2)] public int stage;
         public GuardianLevel level;
@@ -48,6 +51,7 @@ namespace GuardianesDelUmbral
         public bool IsPresentingGuide { get; private set; }
         public string PresentationPhase { get; private set; }
         public float TransitFade { get; private set; }
+        public float RiseProgress { get; private set; }
         public string CurrentDialogue => DialogueIndex >= 0 && DialogueIndex < dialogueLines.Length ? dialogueLines[DialogueIndex] : null;
 
         Vector3[] homePositions;
@@ -62,6 +66,7 @@ namespace GuardianesDelUmbral
         RenderTexture outgoingView;
         GameObject dialogueEmitter;
         uint dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        uint orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
 
         void Awake() { Initialize(); ResetEncounter(); }
 
@@ -121,28 +126,35 @@ namespace GuardianesDelUmbral
                 lockedPlayer.CanControl = false;
             }
             if (actor) yield return actor.PrepareConversationRoutine();
+            bool playedPageTurn = false;
             for (int line = 0; line < dialogueLines.Length; line++)
             {
                 DialogueIndex = line;
                 CanAdvanceDialogue = false;
                 DialogueProgress = 0;
+                // The second click in Cambio de txt falls at 140 ms. Let it clear before the next voice.
+                if (playedPageTurn) yield return new WaitForSeconds(.18f);
+                playedPageTurn = false;
                 PlayDialoguePage();
+                float minimum = Mathf.Max(minimumDialogueSeconds,
+                    dialoguePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID ? .3f : VoiceMinimumSeconds);
                 float elapsed = 0;
                 bool released = false;
                 while (true)
                 {
                     yield return null;
+                    if (Time.deltaTime <= 0f) continue;
                     elapsed += Time.deltaTime;
                     if (!AdvanceHeld()) released = true;
-                    DialogueProgress = Mathf.Clamp01(elapsed / Mathf.Max(.3f, minimumDialogueSeconds));
+                    DialogueProgress = Mathf.Clamp01(elapsed / minimum);
                     CanAdvanceDialogue = released && DialogueProgress >= 1f;
                     // A held E/Space cannot skip pages or carry through into the next page.
                     if (CanAdvanceDialogue && AdvancePressed())
                     {
-                        PlayAdvanceSound();
+                        playedPageTurn = PlayAdvanceSound();
                         break;
                     }
-                    if (dialogueAutoSeconds > 0 && elapsed >= Mathf.Max(dialogueAutoSeconds, minimumDialogueSeconds)) break;
+                    if (dialogueAutoSeconds > 0 && elapsed >= Mathf.Max(dialogueAutoSeconds, minimum)) break;
                 }
             }
             CloseDialogueSound();
@@ -175,11 +187,11 @@ namespace GuardianesDelUmbral
             dialoguePlayingId = AkSoundEngine.PostEvent(DialogueEvent, dialogueEmitter);
         }
 
-        void PlayAdvanceSound()
+        bool PlayAdvanceSound()
         {
-            if (!AkSoundEngine.IsInitialized()) return;
+            if (!AkSoundEngine.IsInitialized()) return false;
             var emitter = lockedPlayer && lockedPlayer.viewCamera ? lockedPlayer.viewCamera.gameObject : gameObject;
-            AkSoundEngine.PostEvent(AdvanceEvent, emitter);
+            return AkSoundEngine.PostEvent(AdvanceEvent, emitter) != AkSoundEngine.AK_INVALID_PLAYING_ID;
         }
 
         void StopDialoguePage()
@@ -213,6 +225,13 @@ namespace GuardianesDelUmbral
                 if (item) item.gameObject.SetActive(visible);
         }
 
+        void StopOrbit()
+        {
+            if (orbitPlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(orbitPlayingId, 45);
+            orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        }
+
         IEnumerator OrbitGuide(GuardianPlayer player)
         {
             const float radius = 1.5f;
@@ -233,6 +252,15 @@ namespace GuardianesDelUmbral
             }
 
             PresentationPhase = "orbit";
+            // A single mono sound follows Lumbre in 3D through both side passes and the lift.
+            if (level.wisp && AkSoundEngine.IsInitialized())
+            {
+                var emitter = level.wisp.gameObject;
+                if (!emitter.TryGetComponent<AkGameObj>(out _)) emitter.AddComponent<AkGameObj>();
+                AkSoundEngine.SetObjectPosition(emitter, level.wisp);
+                orbitPlayingId = AkSoundEngine.PostEvent(OrbitEvent, emitter);
+            }
+            bool orbitPaused = false;
             float duration = Mathf.Max(1f, orbitSeconds);
             const float riseSeconds = 1.3f;
             float riseStart = duration - .48f;
@@ -242,6 +270,12 @@ namespace GuardianesDelUmbral
             // Keep both side passes. As the second one ends, tilt up without spinning the horizon.
             for (float t = 0; t < riseStart + riseSeconds; t += Time.deltaTime)
             {
+                if (player.SoundMenuOpen != orbitPaused && orbitPlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID)
+                {
+                    orbitPaused = player.SoundMenuOpen;
+                    AkSoundEngine.ExecuteActionOnPlayingID(orbitPaused ? AkActionOnEventType.AkActionOnEventType_Pause
+                        : AkActionOnEventType.AkActionOnEventType_Resume, orbitPlayingId, 20);
+                }
                 float progress = Mathf.Clamp01(t / duration);
                 float angle = Mathf.SmoothStep(0f, 360f, progress);
                 Vector3 radial = Quaternion.AngleAxis(angle, Vector3.up) * forward;
@@ -253,6 +287,7 @@ namespace GuardianesDelUmbral
                 yield return null;
             }
 
+            StopOrbit();
             // Capture the upward view as soon as Lumbre reaches the center of the frame.
             player.LookAt(eye + apex);
             PresentGuide(eye + apex);
@@ -379,6 +414,8 @@ namespace GuardianesDelUmbral
 
         void RestorePlayerControl(bool restoreView = false)
         {
+            RiseProgress = 0f;
+            StopOrbit();
             if (!lockedPlayer) return;
             if (restoreView && lockedPlayer.viewCamera)
                 lockedPlayer.LookAt(lockedPlayer.viewCamera.transform.position + lookBeforeIntro);
@@ -410,17 +447,21 @@ namespace GuardianesDelUmbral
 
         IEnumerator RevealRoutine()
         {
+            bool raisingPlatforms = revealRoots.Length > 0 && (course || trial is GuardianFlameTrial);
             foreach (var root in revealRoots) if (root) root.gameObject.SetActive(true);
             for (float elapsed = 0; elapsed < revealSeconds; elapsed += Time.deltaTime)
             {
+                float progress = elapsed / revealSeconds;
+                if (raisingPlatforms) RiseProgress = progress;
                 for (int i = 0; i < revealRoots.Length; i++) if (revealRoots[i])
                 {
                     float stagger = revealRoots.Length > 1 ? (float)i / (revealRoots.Length - 1) * .3f : 0f;
-                    float amount = Mathf.SmoothStep(0, 1, Mathf.Clamp01((elapsed / revealSeconds - stagger) / (1f - stagger)));
+                    float amount = Mathf.SmoothStep(0, 1, (progress - stagger) / (1f - stagger));
                     revealRoots[i].position = homePositions[i] + buriedOffset * (1f - amount);
                 }
                 yield return null;
             }
+            RiseProgress = 0f;
             for (int i = 0; i < revealRoots.Length; i++) if (revealRoots[i]) revealRoots[i].position = homePositions[i];
             for (int i = 0; i < revealColliders.Length; i++) if (revealColliders[i]) revealColliders[i].enabled = colliderStates[i];
             for (int i = 0; i < rewardObjects.Length; i++) if (rewardObjects[i]) rewardObjects[i].SetActive(rewardStates[i]);

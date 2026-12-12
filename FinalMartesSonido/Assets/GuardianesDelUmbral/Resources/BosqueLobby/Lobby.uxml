@@ -25,11 +25,23 @@
                 <ui:Label text="Configuración" class="heading" picking-mode="Ignore" />
                 <ui:VisualElement class="section-rule" picking-mode="Ignore" />
                 <ui:VisualElement class="settings-group" picking-mode="Ignore">
-                    <ui:VisualElement class="setting-label-row" picking-mode="Ignore">
-                        <ui:Label text="Volumen general" class="setting-label" picking-mode="Ignore" />
+                    <ui:Label text="Volumen" class="settings-heading" picking-mode="Ignore" />
+                    <ui:VisualElement class="volume-row" picking-mode="Ignore">
+                        <ui:Label text="General" class="setting-label" picking-mode="Ignore" />
+                        <ui:Slider name="volume-slider" low-value="0" high-value="1" value="1" class="setting-slider" tooltip="Volumen general" />
                         <ui:Label name="volume-value" text="100 %" class="setting-value" picking-mode="Ignore" />
                     </ui:VisualElement>
-                    <ui:Slider name="volume-slider" low-value="0" high-value="1" value="1" class="setting-slider" tooltip="Volumen general" />
+                    <ui:VisualElement class="volume-row" picking-mode="Ignore">
+                        <ui:Label text="Música" class="setting-label" picking-mode="Ignore" />
+                        <ui:Slider name="music-slider" low-value="0" high-value="1" value="1" class="setting-slider" tooltip="Volumen de la música" />
+                        <ui:Label name="music-value" text="100 %" class="setting-value" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="volume-row" picking-mode="Ignore">
+                        <ui:Label text="Efectos" class="setting-label" picking-mode="Ignore" />
+                        <ui:Slider name="sfx-slider" low-value="0" high-value="1" value="1" class="setting-slider" tooltip="Volumen de los efectos" />
+                        <ui:Label name="sfx-value" text="100 %" class="setting-value" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="section-rule settings-rule" picking-mode="Ignore" />
                     <ui:VisualElement class="setting-label-row" picking-mode="Ignore">
                         <ui:Label text="Sensibilidad del mouse" class="setting-label" picking-mode="Ignore" />
                         <ui:Label name="sensitivity-value" text="1,00×" class="setting-value" picking-mode="Ignore" />

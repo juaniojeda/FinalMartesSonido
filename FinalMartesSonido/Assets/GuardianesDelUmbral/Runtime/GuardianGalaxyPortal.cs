@@ -11,7 +11,7 @@ namespace GuardianesDelUmbral
         public Renderer[] rims = new Renderer[0];
         public Light portalLight;
         public ParticleSystem stardust;
-        [Header("The journey ends with E; the galaxy always remains a physical boundary")]
+        [Header("E abre el Concilio. El portal conserva su límite físico.")]
         public GuardianInteractable exit;
         public BoxCollider boundary;
         MaterialPropertyBlock properties;
@@ -35,7 +35,7 @@ namespace GuardianesDelUmbral
         {
             if (!level || level.FreedCount < 3) return "Liberá a los tres guardianes";
             if (!passage || !passage.IsOpen) return "Esperá a que Elian abra el umbral";
-            return CanFinish(level) ? "Entrar al portal y finalizar" : "Acercate al frente del portal";
+            return CanFinish(level) ? "Cruzar el umbral con Lumbre" : "Acercate al frente del portal";
         }
 
         void Refresh()

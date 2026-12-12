@@ -8,6 +8,8 @@ using UnityEngine.UIElements;
 [DisallowMultipleComponent]
 public sealed class LobbyController : MonoBehaviour
 {
+    internal static bool ArrivingFromFinale;
+
     private enum Page { Home, Settings, Credits, Quit }
 
     private static readonly CultureInfo MenuCulture = CultureInfo.GetCultureInfo("es-AR");
@@ -27,10 +29,11 @@ public sealed class LobbyController : MonoBehaviour
     private VisualElement curtain;
     private Label status;
     private Slider sensitivity;
-    private Slider volume;
     private Toggle invertY;
     private Page currentPage;
     private bool busy;
+    private readonly GuardianesDelUmbral.GuardianButtonWaves waves = new();
+    private Button hovered;
 
     private void Start()
     {
@@ -64,6 +67,8 @@ public sealed class LobbyController : MonoBehaviour
         Show(Page.Home);
         curtain.pickingMode = PickingMode.Ignore;
         curtain.style.opacity = 1f;
+        if (ArrivingFromFinale) curtain.style.backgroundColor = Color.white;
+        ArrivingFromFinale = false;
         StartCoroutine(RevealLobby());
     }
 
@@ -100,6 +105,14 @@ public sealed class LobbyController : MonoBehaviour
 
     private void RegisterControls()
     {
+        root.Query<Button>().ForEach(button =>
+        {
+            button.RegisterCallback<PointerEnterEvent>(_ => SetHover(button));
+            button.RegisterCallback<PointerLeaveEvent>(_ =>
+            {
+                if (hovered == button) SetHover(null);
+            });
+        });
         root.Q<Button>("play-button").clicked += Play;
         root.Q<Button>("settings-button").clicked += () => Navigate(Page.Settings);
         root.Q<Button>("credits-button").clicked += () => Navigate(Page.Credits);
@@ -123,14 +136,9 @@ public sealed class LobbyController : MonoBehaviour
             ShowSensitivity();
         });
 
-        volume = root.Q<Slider>("volume-slider");
-        volume.lowValue = 0f;
-        volume.highValue = 1f;
-        volume.RegisterValueChangedCallback(change =>
-        {
-            ForestLobbySettings.MasterVolume = change.newValue;
-            ShowVolume();
-        });
+        BindVolume("volume", value => ForestLobbySettings.MasterVolume = value);
+        BindVolume("music", value => ForestLobbySettings.MusicVolume = value);
+        BindVolume("sfx", value => ForestLobbySettings.SfxVolume = value);
 
         invertY = root.Q<Toggle>("invert-toggle");
         invertY?.RegisterValueChangedCallback(change => ForestLobbySettings.InvertMouseY = change.newValue);
@@ -145,10 +153,11 @@ public sealed class LobbyController : MonoBehaviour
     private void RefreshSettings()
     {
         sensitivity.SetValueWithoutNotify(ForestLobbySettings.MouseSensitivity);
-        volume.SetValueWithoutNotify(ForestLobbySettings.MasterVolume);
+        RefreshVolume("volume", ForestLobbySettings.MasterVolume);
+        RefreshVolume("music", ForestLobbySettings.MusicVolume);
+        RefreshVolume("sfx", ForestLobbySettings.SfxVolume);
         invertY?.SetValueWithoutNotify(ForestLobbySettings.InvertMouseY);
         ShowSensitivity();
-        ShowVolume();
     }
 
     private void ShowSensitivity()
@@ -157,8 +166,23 @@ public sealed class LobbyController : MonoBehaviour
         root.Q<Label>("sensitivity-value").text = $"{value}×";
     }
 
-    private void ShowVolume() =>
-        root.Q<Label>("volume-value").text = $"{Mathf.RoundToInt(ForestLobbySettings.MasterVolume * 100f)} %";
+    private void BindVolume(string key, System.Action<float> setVolume)
+    {
+        var label = root.Q<Label>(key + "-value");
+        root.Q<Slider>(key + "-slider").RegisterValueChangedCallback(change =>
+        {
+            setVolume(change.newValue);
+            label.text = FormatVolume(change.newValue);
+        });
+    }
+
+    private void RefreshVolume(string key, float value)
+    {
+        root.Q<Slider>(key + "-slider").SetValueWithoutNotify(value);
+        root.Q<Label>(key + "-value").text = FormatVolume(value);
+    }
+
+    private static string FormatVolume(float value) => $"{Mathf.RoundToInt(value * 100f)} %";
 
     private void SetStatus(string message)
     {
@@ -171,8 +195,20 @@ public sealed class LobbyController : MonoBehaviour
 
     private void Update()
     {
+        if (hovered != null) waves.Tick(false);
         if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             Back();
+    }
+
+    private void SetHover(Button button)
+    {
+        if (hovered == button) return;
+        if (hovered != null) hovered.style.backgroundImage = StyleKeyword.Null;
+        waves.Stop();
+        hovered = button;
+        if (hovered == null) return;
+        waves.Tick(false);
+        if (waves.Texture) hovered.style.backgroundImage = Background.FromRenderTexture(waves.Texture);
     }
 
     private void Back() => Navigate(Page.Home);
@@ -189,6 +225,7 @@ public sealed class LobbyController : MonoBehaviour
     {
         busy = true;
         yield return Fade(curtain, 1f, 0f, 0.65f);
+        curtain.style.backgroundColor = StyleKeyword.Null;
         busy = false;
         Focus("play-button");
     }
@@ -240,6 +277,7 @@ public sealed class LobbyController : MonoBehaviour
 
     private void Show(Page page)
     {
+        SetHover(null);
         currentPage = page;
         for (int i = 0; i < views.Length; i++)
             views[i].style.display = i == (int)page ? DisplayStyle.Flex : DisplayStyle.None;
@@ -253,7 +291,7 @@ public sealed class LobbyController : MonoBehaviour
 
     private static string FirstControlFor(Page page) => page switch
     {
-        Page.Settings => "sensitivity-slider",
+        Page.Settings => "volume-slider",
         Page.Credits => "credits-back-button",
         Page.Quit => "quit-back-button",
         _ => "play-button"
@@ -325,7 +363,9 @@ public sealed class LobbyController : MonoBehaviour
         busy = true;
         ForestLobbySettings.Save();
         SetStatus("Entrando al bosque…");
-        yield return Fade(curtain, 0f, 1f, 0.55f);
+        yield return Fade(views[(int)Page.Home], 1f, 0f, .24f);
+        yield return Fade(curtain, 0f, 1f, .85f);
+        GuardianesDelUmbral.GuardianLevel.ArrivingFromLobby = true;
         var operation = SceneManager.LoadSceneAsync(buildIndex);
         if (operation != null)
         {
@@ -333,6 +373,8 @@ public sealed class LobbyController : MonoBehaviour
             yield break;
         }
 
+        GuardianesDelUmbral.GuardianLevel.ArrivingFromLobby = false;
+        views[(int)Page.Home].style.opacity = 1f;
         SetStatus("No se pudo abrir la escena de juego.");
         yield return Fade(curtain, 1f, 0f, 0.35f);
         busy = false;
@@ -363,6 +405,8 @@ public sealed class LobbyController : MonoBehaviour
 
     private void OnDestroy()
     {
+        SetHover(null);
+        waves.Dispose();
         if (runtimePanel != null)
             Destroy(runtimePanel);
     }

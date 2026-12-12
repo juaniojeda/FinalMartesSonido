@@ -8,6 +8,14 @@ namespace GuardianesDelUmbral
     public sealed class GuardianReleaseActor : MonoBehaviour
     {
         const string ActionEvent = "Play_Random_Container_Accion";
+        const string StepEvent = "Play_Pisada_Golem";
+        static readonly int WalkState = Animator.StringToHash("Walk");
+
+        // In all three Walk_Loop clips the toes settle at frames 9 and 81 of 141–142.
+        const float LeftContact = .0636f, RightContact = .5724f;
+        float previousWalkTime;
+        bool? hasStepEvent;
+        uint actionPlayingId, stepPlayingId;
 
         public Animator animator;
         public GameObject captivity;
@@ -84,11 +92,11 @@ namespace GuardianesDelUmbral
             if (HasIntroduced || IsIntroducing || IsReleasing || IsReleased) yield break;
             int run = version; IsIntroducing = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            PlayActionSound();
             if (!startsSeated)
             {
-                Play("TalkWake"); yield return Wait(talkWakeSeconds, run); if (run != version) yield break;
+                // A seated guardian speaks immediately. Leave room for the first line.
                 PlayActionSound();
+                Play("TalkWake"); yield return Wait(talkWakeSeconds, run); if (run != version) yield break;
                 Play("TalkSit"); yield return Wait(talkSitSeconds, run); if (run != version) yield break;
             }
             Play("Talk");
@@ -120,7 +128,7 @@ namespace GuardianesDelUmbral
             IsProtectingFlame = false;
             IsReleasing = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            PlayActionSound();
+            if (!wasProtectingFlame) PlayActionSound();
             Play(wasProtectingFlame ? "PushEnd" : "Stand");
             float elapsed = 0;
             float riseDuration = wasProtectingFlame ? Mathf.Max(.8f,pushEndSeconds) : standSeconds;
@@ -148,9 +156,12 @@ namespace GuardianesDelUmbral
 
         IEnumerator WalkTo(Transform target, int run)
         {
+            // Continue the same gait through waypoints instead of restarting the left foot.
             if (CurrentAction != "Walk" && target && Vector3.Distance(transform.position, target.position) > .025f)
-                PlayActionSound();
-            Play("Walk");
+            {
+                previousWalkTime = 0f;
+                Play("Walk");
+            }
             while (target && Vector3.Distance(transform.position, target.position) > .025f && run == version)
             {
                 Vector3 direction = target.position - transform.position; direction.y = 0;
@@ -169,8 +180,54 @@ namespace GuardianesDelUmbral
         void PlayActionSound()
         {
             if (AkSoundEngine.IsInitialized())
-                AkSoundEngine.PostEvent(ActionEvent, gameObject);
+                actionPlayingId = AkSoundEngine.PostEvent(ActionEvent, gameObject);
         }
+
+        void LateUpdate()
+        {
+            if (CurrentAction != "Walk" || !animator || !animator.isActiveAndEnabled || Time.deltaTime <= 0f) return;
+            var state = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
+            if (state.shortNameHash != WalkState) return;
+            float now = state.normalizedTime;
+            if (CrossedContact(previousWalkTime, now, LeftContact) || CrossedContact(previousWalkTime, now, RightContact))
+                PlayFootstep();
+            previousWalkTime = now;
+        }
+
+        // normalizedTime includes the loop count. A frame can straddle a contact or a loop boundary.
+        static bool CrossedContact(float previous, float current, float phase) =>
+            Mathf.FloorToInt(current - phase) > Mathf.FloorToInt(previous - phase);
+
+        void PlayFootstep()
+        {
+            if (!AkSoundEngine.IsInitialized()) return;
+            // The shipped SB_IA predates the dedicated footsteps. Check once per guardian
+            // and use the existing stone steps on this emitter until the new bank is loaded.
+            if (!hasStepEvent.HasValue)
+            {
+                uint count = 16;
+                using var objects = new AkObjectInfoArray((int)count);
+                var result = AkSoundEngine.QueryAudioObjectIDs(StepEvent, ref count, objects);
+                hasStepEvent = count > 0 && (result == AKRESULT.AK_Success || result == AKRESULT.AK_PartialSuccess);
+            }
+            if (hasStepEvent.Value)
+                stepPlayingId = AkSoundEngine.PostEvent(StepEvent, gameObject);
+            else if (AkSoundEngine.SetSwitch("Superficie", "Pasos_Piedra", gameObject) == AKRESULT.AK_Success)
+                stepPlayingId = AkSoundEngine.PostEvent("Play_Pasos", gameObject);
+        }
+
+        void StopActorSounds()
+        {
+            if (AkSoundEngine.IsInitialized())
+            {
+                if (actionPlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID) AkSoundEngine.StopPlayingID(actionPlayingId, 80);
+                if (stepPlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID) AkSoundEngine.StopPlayingID(stepPlayingId, 80);
+            }
+            actionPlayingId = stepPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+            hasStepEvent = null;
+        }
+
+        void OnDisable() => StopActorSounds();
 
         IEnumerator Wait(float seconds, int run)
         { float elapsed = 0; while (elapsed < Mathf.Max(0, seconds) && run == version) { elapsed += Time.deltaTime; yield return null; } }
@@ -178,6 +235,7 @@ namespace GuardianesDelUmbral
         public void ResetCaptivity()
         {
             Initialize(); version++; StopAllCoroutines();
+            StopActorSounds();
             IsReleased = IsReleasing = PassageOpened = HasIntroduced = IsIntroducing = false;
             conversationPrepared = false; IsProtectingFlame = false; protectionRoutine = null;
             transform.SetPositionAndRotation(homePosition, homeRotation);
@@ -215,6 +273,7 @@ namespace GuardianesDelUmbral
         {
             int run = version;
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            PlayActionSound();
             Play("Stand"); yield return Wait(standSeconds,run);
             if (run != version || !IsProtectingFlame) yield break;
             Play("PushStart"); yield return Wait(pushStartSeconds,run);

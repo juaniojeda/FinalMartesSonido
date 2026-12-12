@@ -18,8 +18,8 @@ State	ID	Name	State Group			Notes
 	2213992659	Exterior	Recinto			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	236914591	LLuvia Area 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\LLuvia Area 3_F749677E.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 3\LLuvia Area 3		2405016
-	287934259	Ambiente_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Ambient_01_01_SwampForestNightLoop_84C38943.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente + Pajaros\Ambiente_sn		7215480
-	339612288	Ambiente Cueva Lobby	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Ambiente Cueva Lobby_318A1F39.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente Cueva Lobby		2880144
-	982381525	Pajaros_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Bird_01_01_7A7541DC.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 1\Ambiente + Pajaros\Pajaros_sn		2687632
+	236914591	LLuvia Area 3	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\LLuvia Area 3_F749677E.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 3\LLuvia Area 3		2405016
+	287934259	Ambiente_sn	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Ambient_01_01_SwampForestNightLoop_84C38943.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente + Pajaros\Ambiente_sn		7215480
+	339612288	Ambiente Cueva Lobby	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Ambiente Cueva Lobby_318A1F39.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente Cueva Lobby		2880144
+	982381525	Pajaros_sn	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Bird_01_01_7A7541DC.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 1\Ambiente + Pajaros\Pajaros_sn		2687632
 

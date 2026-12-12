@@ -2,10 +2,12 @@ Event	ID	Name			Wwise Object Path	Notes
 	507614219	Play_Particula_pick_up			\Default Work Unit\Play_Particula_pick_up	
 	666003760	Play_Sequence_Container_Caldero			\Default Work Unit\Play_Sequence_Container_Caldero	
 	1961482442	Play_LiberarGuardianes			\Default Work Unit\Play_LiberarGuardianes	
+	4103551025	Play_Giro_Lumbre			\Default Work Unit\Play_Giro_Lumbre	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	365369637	LiberarGuardianes	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\LiberarGuardianes_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\LiberarGuardianes		288096
-	409354203	Inicio quema fuego	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Inicio quema fuego_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Inicio quema fuego		576096
-	636447094	Particula pick up	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Particula pick up_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\Particula pick up		192096
-	791335776	Quema de fuego	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Quema de fuego_8DE34777.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Quema de fuego		960144
+	365369637	LiberarGuardianes	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\LiberarGuardianes_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\LiberarGuardianes		288096
+	409354203	Inicio quema fuego	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Inicio quema fuego_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Inicio quema fuego		576096
+	636447094	Particula pick up	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Particula pick up_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\Particula pick up		192096
+	687724350	Giro_Lumbre	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Giro_Lumbre_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\Giro_Lumbre		386016
+	791335776	Quema de fuego	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Quema de fuego_287ED729.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Quema de fuego		960144
 

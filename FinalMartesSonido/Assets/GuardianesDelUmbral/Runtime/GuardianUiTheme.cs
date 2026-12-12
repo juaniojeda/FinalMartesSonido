@@ -110,13 +110,15 @@ namespace GuardianesDelUmbral
             GUI.color = previous;
         }
 
-        internal void Image(Art art, Rect box, Color tint)
+        internal static Rect Fit(Art art, Rect box)
         {
             Rect source = atlasRects[(int)art];
             float scale = Mathf.Min(box.width / source.width, box.height / source.height);
             Vector2 size = source.size * scale;
-            Region(new Rect(box.center.x - size.x * .5f, box.center.y - size.y * .5f, size.x, size.y), source, tint);
+            return new Rect(box.center - size * .5f, size);
         }
+
+        internal void Image(Art art, Rect box, Color tint) => Region(Fit(art, box), atlasRects[(int)art], tint);
 
         internal void Divider(Rect box, float opacity = .85f)
         {

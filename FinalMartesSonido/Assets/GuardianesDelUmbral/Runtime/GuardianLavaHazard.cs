@@ -17,10 +17,27 @@ namespace GuardianesDelUmbral
 
         Mesh surfaceMesh;
         Material surfaceMaterial;
+        static readonly int Flood = Shader.PropertyToID("_Flood");
+        Vector3 raisedPosition;
+        Light[] reflections;
+        float[] peakIntensities;
+        ParticleSystem embers;
+        float sparkRate, flood;
         readonly Collider[] contacts = new Collider[32];
 
         void Awake()
         {
+            if (lavaVolume) lavaVolume.enabled = false;
+            if (surfaceAndEmbers)
+            {
+                raisedPosition = surfaceAndEmbers.transform.localPosition;
+                reflections = surfaceAndEmbers.GetComponentsInChildren<Light>(true);
+                peakIntensities = new float[reflections.Length];
+                for (int i = 0; i < reflections.Length; i++) peakIntensities[i] = reflections[i].intensity;
+                embers = surfaceAndEmbers.GetComponentInChildren<ParticleSystem>(true);
+                if (embers) sparkRate = embers.emission.rateOverTimeMultiplier;
+                surfaceAndEmbers.SetActive(false);
+            }
             if (!lavaRenderer || !lavaRenderer.sharedMaterial || !lavaRenderer.TryGetComponent(out MeshFilter filter)) return;
             var shader = Resources.Load<Shader>("GuardianMagma");
             var crust = lavaRenderer.sharedMaterial.GetTexture("_UnlitColorMap");
@@ -76,10 +93,35 @@ namespace GuardianesDelUmbral
         void Update()
         {
             bool burning = IsBurning;
-            if (lavaVolume) lavaVolume.enabled = burning;
-            if (surfaceAndEmbers && surfaceAndEmbers.activeSelf != burning) surfaceAndEmbers.SetActive(burning);
-            if (!burning) return;
-            if (IsTouchingPlayer()) course.RespawnFromLava(this);
+            // Reveal under the stones while the introductory camera is still locked.
+            // Damage starts only when control is returned and the whole footprint is visible.
+            var encounter = course ? course.encounter : null;
+            bool rising = encounter && encounter.IsStarting && encounter.PresentationPhase == "reveal";
+            if (surfaceAndEmbers)
+            {
+                float seconds = encounter ? (rising ? encounter.revealSeconds : encounter.retireSeconds) : 1f;
+                float next = burning ? 1f : Mathf.MoveTowards(flood, rising ? 1f : 0f, Time.deltaTime / Mathf.Max(.2f, seconds));
+                if (next != flood) SetFlood(next);
+            }
+            if (lavaVolume && lavaVolume.enabled != burning) lavaVolume.enabled = burning;
+            if (burning && IsTouchingPlayer()) course.RespawnFromLava(this);
+        }
+
+        void SetFlood(float value)
+        {
+            flood = value;
+            if (surfaceMaterial) surfaceMaterial.SetFloat(Flood, value);
+            float glow = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.12f, .92f, value));
+            // Only the art moves. The trigger stays on the original gameplay plane.
+            surfaceAndEmbers.transform.localPosition = raisedPosition - Vector3.up * (.105f * (1f - glow));
+            for (int i = 0; i < reflections.Length; i++)
+                if (reflections[i]) reflections[i].intensity = peakIntensities[i] * glow;
+            if (embers)
+            {
+                var emission = embers.emission;
+                emission.rateOverTimeMultiplier = sparkRate * Mathf.InverseLerp(.38f, .93f, value);
+            }
+            if (surfaceAndEmbers.activeSelf != (value > 0f)) surfaceAndEmbers.SetActive(value > 0f);
         }
 
         public bool IsTouchingPlayer()

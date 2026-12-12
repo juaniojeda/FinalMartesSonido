@@ -53,6 +53,7 @@
 				<SoundBank Name="SB_SFX" ID="{36BF7047-26CA-4F7E-A017-9F34D37E2CD7}">
 					<ObjectInclusionList>
 						<ObjectRef Name="Play_Particula_pick_up" ID="{3963E708-202B-409B-AC74-179E969B5139}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Giro_Lumbre" ID="{04ECDA07-9499-4C18-BC78-ACF37F9842E4}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_LiberarGuardianes" ID="{F4677E24-11C3-4685-BB99-D62A05B17424}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Sequence_Container_Caldero" ID="{C72260C3-37E6-4ACF-995F-9AD1E27CB6EC}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>

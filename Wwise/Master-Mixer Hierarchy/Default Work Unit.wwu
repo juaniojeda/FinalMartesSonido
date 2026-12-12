@@ -18,73 +18,155 @@
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
-						<AuxBus Name="Reverb_Ambiente" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}">
-							<PropertyList>
-								<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
-							</PropertyList>
-							<StateInfo>
-								<StateGroupList>
-									<StateGroupInfo>
-										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
-									</StateGroupInfo>
-								</StateGroupList>
-								<CustomStateList>
-									<CustomState>
-										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
-										<CustomState Name="" ID="{6F8AEBD3-5FA4-4EFE-9D21-ACD2EC851C52}" ShortID="454856001"/>
-									</CustomState>
-									<CustomState>
-										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
-										<CustomState Name="" ID="{50F5D919-9F08-46D1-A2CF-B41B54E77CF4}" ShortID="481617584">
-											<PropertyList>
-												<Property Name="BusVolume" Type="Real64" Value="-96"/>
-											</PropertyList>
-										</CustomState>
-									</CustomState>
-									<CustomState>
-										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
-										<CustomState Name="" ID="{753AAFEA-F529-4325-B93F-CC81F3DAF1EA}" ShortID="1029893424">
-											<PropertyList>
-												<Property Name="BusVolume" Type="Real64" Value="-96"/>
-											</PropertyList>
-										</CustomState>
-									</CustomState>
-								</CustomStateList>
-							</StateInfo>
+						<Bus Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}">
+							<ChildrenList>
+								<AuxBus Name="Reverb_Ambiente" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}">
+									<PropertyList>
+										<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+									</PropertyList>
+									<StateInfo>
+										<StateGroupList>
+											<StateGroupInfo>
+												<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+											</StateGroupInfo>
+										</StateGroupList>
+										<CustomStateList>
+											<CustomState>
+												<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+												<CustomState Name="" ID="{6F8AEBD3-5FA4-4EFE-9D21-ACD2EC851C52}" ShortID="454856001"/>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+												<CustomState Name="" ID="{50F5D919-9F08-46D1-A2CF-B41B54E77CF4}" ShortID="481617584">
+													<PropertyList>
+														<Property Name="BusVolume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+												<CustomState Name="" ID="{753AAFEA-F529-4325-B93F-CC81F3DAF1EA}" ShortID="1029893424">
+													<PropertyList>
+														<Property Name="BusVolume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+										</CustomStateList>
+									</StateInfo>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{FBFBA19A-5ED8-4545-8854-98DA717E7511}" ShortID="587366177">
+														<ReferenceList>
+															<Reference Name="Effect" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+																<ObjectRef Name="Reverb_Interior" ID="{257CB444-7DE6-4EB3-B404-FAFEA1CDD74A}" WorkUnitID="{D7F95069-1B3E-4FF7-AEAC-CB8AAA08663B}"/>
+															</Reference>
+														</ReferenceList>
+														<StateInfo>
+															<CustomStateList>
+																<CustomState>
+																	<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+																	<CustomState Name="" ID="{D8964B11-0CD8-47FA-A140-45A97AF9FC1B}" ShortID="883626718"/>
+																</CustomState>
+																<CustomState>
+																	<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+																	<CustomState Name="" ID="{BC3B41B1-8F8E-4CC2-8864-A9AB78FD141D}" ShortID="479429694"/>
+																</CustomState>
+																<CustomState>
+																	<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+																	<CustomState Name="" ID="{1DA5D2ED-3626-4D95-9C5C-D12C7792FCA2}" ShortID="512306278"/>
+																</CustomState>
+															</CustomStateList>
+														</StateInfo>
+													</EffectSlot>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</AuxBus>
+							</ChildrenList>
 							<ObjectLists>
-								<ObjectList Name="Effects">
+								<ObjectList Name="RTPC">
 									<Reference>
 										<Local>
-											<EffectSlot Name="" ID="{FBFBA19A-5ED8-4545-8854-98DA717E7511}" ShortID="587366177">
+											<RTPC Name="" ID="{12A51F46-04A3-4FFA-A205-61081B65A165}" ShortID="524149828">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="BusVolume"/>
+												</PropertyList>
 												<ReferenceList>
-													<Reference Name="Effect" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
-														<ObjectRef Name="Reverb_Interior" ID="{257CB444-7DE6-4EB3-B404-FAFEA1CDD74A}" WorkUnitID="{D7F95069-1B3E-4FF7-AEAC-CB8AAA08663B}"/>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="Volumen_SFX" ID="{69707429-358F-4F46-B32F-11EA172BD315}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{D04416B5-B8F7-44D8-8FDB-3580EEDC3E1C}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>-96</XPos>
+																		<YPos>-96</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
 													</Reference>
 												</ReferenceList>
-												<StateInfo>
-													<CustomStateList>
-														<CustomState>
-															<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
-															<CustomState Name="" ID="{D8964B11-0CD8-47FA-A140-45A97AF9FC1B}" ShortID="883626718"/>
-														</CustomState>
-														<CustomState>
-															<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
-															<CustomState Name="" ID="{BC3B41B1-8F8E-4CC2-8864-A9AB78FD141D}" ShortID="479429694"/>
-														</CustomState>
-														<CustomState>
-															<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
-															<CustomState Name="" ID="{1DA5D2ED-3626-4D95-9C5C-D12C7792FCA2}" ShortID="512306278"/>
-														</CustomState>
-													</CustomStateList>
-												</StateInfo>
-											</EffectSlot>
+											</RTPC>
 										</Local>
 									</Reference>
 								</ObjectList>
 							</ObjectLists>
-						</AuxBus>
-						<Bus Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}"/>
-						<Bus Name="Musica" ID="{7CFB12A3-1DE0-4E0A-BCBB-66AE9B9781C6}"/>
+						</Bus>
+						<Bus Name="Musica" ID="{7CFB12A3-1DE0-4E0A-BCBB-66AE9B9781C6}">
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{05449FF1-DE4D-4B19-A8B1-7B3279C6B7F7}" ShortID="510712943">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="BusVolume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="Volumen_Musica" ID="{C512791D-1BE0-4137-A81E-3E457E285A1D}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{A79BDACF-0355-45D2-916F-38DDEF163EDC}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>-96</XPos>
+																		<YPos>-96</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</Bus>
 					</ChildrenList>
 					<ObjectLists>
 						<ObjectList Name="Effects">

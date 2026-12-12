@@ -17,7 +17,9 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 	2058049674	Wood			\Factory Acoustic Textures\Textures\Wood	
 	2412606308	Carpet			\Factory Acoustic Textures\Textures\Carpet	
 	2637588553	Tile			\Factory Acoustic Textures\Textures\Tile	
+	2916995675	Volumen_SFX			\Default Work Unit\Volumen_SFX	
 	2928161104	Curtains			\Factory Acoustic Textures\Textures\Curtains	
+	2975884740	Volumen_Musica			\Default Work Unit\Volumen_Musica	
 	3195498748	Cork_Tiles			\Factory Acoustic Textures\Textures\Cork_Tiles	
 	3670307564	Drywall			\Factory Acoustic Textures\Textures\Drywall	
 	4168643977	Acoustic_Banner			\Factory Acoustic Textures\Textures\Acoustic_Banner	
@@ -29,7 +31,7 @@ Audio Bus	ID	Name			Wwise Object Path	Notes
 	3803692087	Master Audio Bus			\Default Work Unit\Master Audio Bus	
 
 Auxiliary Bus	ID	Name			Wwise Object Path	Notes
-	4215793221	Reverb_Ambiente			\Default Work Unit\Master Audio Bus\Reverb_Ambiente	
+	4215793221	Reverb_Ambiente			\Default Work Unit\Master Audio Bus\SFX\Reverb_Ambiente	
 
 Effect plug-ins	ID	Name	Type				Notes
 	3020192163	Limitador_Master	Wwise Peak Limiter			

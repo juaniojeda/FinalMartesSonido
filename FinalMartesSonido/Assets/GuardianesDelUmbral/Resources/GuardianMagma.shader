@@ -4,6 +4,7 @@ Shader "GuardianesDelUmbral/Magma"
     {
         _MainTex ("Costra y grietas", 2D) = "black" {}
         [HideInInspector] _DecodeHeat ("Decode heat", Float) = 0
+        _Flood ("Avance de la lava", Range(0, 1)) = 1
     }
     SubShader
     {
@@ -21,6 +22,7 @@ Shader "GuardianesDelUmbral/Magma"
         CBUFFER_START(UnityPerMaterial)
             float4 _MainTex_ST;
             float _DecodeHeat;
+            float _Flood;
         CBUFFER_END
 
         struct Attributes { float3 positionOS : POSITION; float2 uv : TEXCOORD0; };
@@ -42,12 +44,28 @@ Shader "GuardianesDelUmbral/Magma"
             float3 waves = sin(phase + _Time.y * float3(0.83, -0.62, 1.27));
 
             // The quad faces local -Z. Its rim stays fixed and crests stop at the trigger top (Y = 0.11 m).
-            input.positionOS.z += shore * (0.020 - dot(waves, float3(0.016, 0.009, 0.005)));
+            input.positionOS.z += shore * smoothstep(0.36, 1.0, _Flood) * (0.020 - dot(waves, float3(0.016, 0.009, 0.005)));
             output.positionCS = TransformObjectToHClip(input.positionOS);
             output.uv = p;
             output.waves = waves;
             output.shore = shore;
             return output;
+        }
+
+        float Heat(float2 uv)
+        {
+            float value = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).r;
+            // The original color texture stores the fissure mask in its red channel.
+            return lerp(value, sqrt(value), _DecodeHeat);
+        }
+
+        // Open the hottest veins first. The front crosses from the player's bank
+        // toward Aren, using exactly the same coverage in both HDRP passes.
+        void OpenFissures(float2 uv)
+        {
+            if (_Flood >= 1.0) return;
+            float front = (uv.y - _MainTex_ST.w) / _MainTex_ST.y;
+            clip(Heat(uv) + 1.6 * _Flood - (1.05 + 0.45 * front));
         }
         ENDHLSL
 
@@ -63,9 +81,9 @@ Shader "GuardianesDelUmbral/Magma"
             #pragma fragment FragDepth
             #pragma multi_compile_fragment _ WRITE_MSAA_DEPTH
             #ifdef WRITE_MSAA_DEPTH
-                float4 FragDepth(Varyings input) : SV_Target { return float4(input.positionCS.zzz, 1.0); }
+                float4 FragDepth(Varyings input) : SV_Target { OpenFissures(input.uv); return float4(input.positionCS.zzz, 1.0); }
             #else
-                void FragDepth(Varyings input) {}
+                void FragDepth(Varyings input) { OpenFissures(input.uv); }
             #endif
             ENDHLSL
         }
@@ -79,15 +97,9 @@ Shader "GuardianesDelUmbral/Magma"
             #pragma vertex Vert
             #pragma fragment Frag
 
-            float Heat(float2 uv)
-            {
-                float value = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).r;
-                // The original color texture stores the fissure mask in its red channel.
-                return lerp(value, sqrt(value), _DecodeHeat);
-            }
-
             float4 Frag(Varyings input) : SV_Target
             {
+                OpenFissures(input.uv);
                 float t = _Time.y;
                 float2 p = input.uv;
                 float3 w = input.waves;
@@ -101,6 +113,7 @@ Shader "GuardianesDelUmbral/Magma"
                 float current = Heat(p * 0.67 + w.zx * 0.04 + t * float2(-0.023, 0.015));
                 float heat = max(cracks + 0.22 * (crust - 0.3), crust * 0.58)
                            + 0.24 * (current - 0.3) + 0.055 * w.x - 0.14 * (1.0 - input.shore);
+                heat = lerp(0.82, heat, smoothstep(0.20, 0.94, _Flood));
 
                 float3 color = float3(0.021, 0.012, 0.009) * (0.5 + crust + 0.24 * w.y);
                 color += float3(0.36, 0.012, 0.001) * smoothstep(0.16, 0.48, heat);

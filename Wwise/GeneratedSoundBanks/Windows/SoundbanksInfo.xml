@@ -9,7 +9,7 @@
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
-		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{99711A3E-224A-B421-3EB5-B84AFF57FE43}">
+		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{4FE74966-9D43-0420-96D8-878B776CDB90}">
 			<ShortName>SB_IA</ShortName>
 			<Path>SB_IA.bnk</Path>
 			<Media>
@@ -69,7 +69,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="944215857" Type="User" Language="SFX" Hash="{E71BB5A2-C231-4BE9-2560-5BF3711D6166}">
+		<SoundBank Id="944215857" Type="User" Language="SFX" Hash="{A50A2814-AB42-7494-227D-975AE2A3BDEB}">
 			<ShortName>SB_Minijuegos</ShortName>
 			<Path>SB_Minijuegos.bnk</Path>
 			<Media>
@@ -131,7 +131,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{5F0E3441-B8DB-A730-5E07-17117BB45DC0}">
+		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{123B32BC-6AA7-D71A-F4AB-BD5E04975AC7}">
 			<ShortName>SB_SFX</ShortName>
 			<Path>SB_SFX.bnk</Path>
 			<Media>
@@ -147,12 +147,21 @@
 					<ShortName>Particula pick up.wav</ShortName>
 					<CachePath>SFX/Particula pick up_818F3B66.wem</CachePath>
 				</File>
+				<File Id="687724350" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Giro_Lumbre.wav</ShortName>
+					<CachePath>SFX/Giro_Lumbre_818F3B66.wem</CachePath>
+				</File>
 				<File Id="791335776" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Quema de fuego.wav</ShortName>
-					<CachePath>SFX/Quema de fuego_8DE34777.wem</CachePath>
+					<CachePath>SFX/Quema de fuego_287ED729.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
+				<Event Id="4103551025" Name="Play_Giro_Lumbre" DurationType="OneShot" DurationMin="4.02" DurationMax="4.02">
+					<MediaRefs>
+						<MediaRef Id="687724350"/>
+					</MediaRefs>
+				</Event>
 				<Event Id="1961482442" Name="Play_LiberarGuardianes" DurationType="OneShot" DurationMin="2.1213202" DurationMax="2.1213202">
 					<MediaRefs>
 						<MediaRef Id="365369637"/>
@@ -171,7 +180,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{A9DF7814-5F73-3E21-D038-7B58B1136BE2}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{6F9C323F-EA99-2E3C-782A-2C698F8F6FB7}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -212,6 +221,8 @@
 				<GameParameter Id="1736585500" Name="Vida_Antorcha"/>
 				<GameParameter Id="2648548617" Name="SS_Air_Month"/>
 				<GameParameter Id="2795525845" Name="Intensidad_Clima"/>
+				<GameParameter Id="2916995675" Name="Volumen_SFX"/>
+				<GameParameter Id="2975884740" Name="Volumen_Musica"/>
 				<GameParameter Id="3002758120" Name="SS_Air_Freefall"/>
 				<GameParameter Id="3074696722" Name="SS_Air_Size"/>
 				<GameParameter Id="3203397129" Name="SS_Air_TimeOfDay"/>
@@ -385,7 +396,7 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{89B2A2A9-E257-0FAB-BF40-AB913381398E}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{5E789D9A-E8BD-33F6-99B0-D18B81CEFB17}">
 			<ShortName>SB_Player</ShortName>
 			<Path>SB_Player.bnk</Path>
 			<Media>
@@ -502,7 +513,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{37831494-6C18-5381-ED88-24D89D376C5B}">
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{7773F07F-E95C-D1C8-9B2A-2A0E90C16913}">
 			<ShortName>SB_Ambience</ShortName>
 			<Path>SB_Ambience.bnk</Path>
 			<Media>
@@ -563,7 +574,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{02022577-FFF3-70B2-BA4F-0BE884907320}">
+		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{95D16B32-EC30-D54A-7F6B-6611CDC729BA}">
 			<ShortName>SB_Lobby</ShortName>
 			<Path>SB_Lobby.bnk</Path>
 			<Media>
@@ -608,5 +619,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{C2AF8C7E-0656-1D79-5DD3-0B56C555C572}</FileHash>
+	<FileHash>{99F19DFF-197E-134A-881F-76F8E71032DC}</FileHash>
 </SoundBanksInfo>

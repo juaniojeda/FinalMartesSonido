@@ -21,6 +21,10 @@ namespace GuardianesDelUmbral
         [Range(0f, .25f)] public float jumpBufferTime = .12f;
         public bool CanControl { get; set; } = true;
         public bool PointerLocked { get; private set; }
+        public bool SoundMenuOpen { get; private set; }
+        readonly GuardianSoundMenu soundMenu = new GuardianSoundMenu();
+        float previousTimeScale;
+        bool restoreLock;
         public bool IsGrounded => controller && controller.enabled && controller.isGrounded;
         public int JumpSerial { get; private set; }
         public float VerticalSpeed => verticalSpeed;
@@ -48,9 +52,12 @@ namespace GuardianesDelUmbral
 
         void Start() => SetPointerLock(true);
 
+        void OnDestroy() => soundMenu.Dispose();
+
         void OnDisable()
         {
             ClearReleaseFeedback();
+            if (SoundMenuOpen) CloseSoundMenu();
             if (footsteps) footsteps.ResetMovement();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -59,10 +66,57 @@ namespace GuardianesDelUmbral
 
         public void SetPointerLock(bool locked)
         {
+            if (SoundMenuOpen) { restoreLock = locked; locked = false; }
             PointerLocked = locked;
             Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !locked;
         }
+
+        void OpenSoundMenu()
+        {
+            restoreLock = PointerLocked;
+            previousTimeScale = Time.timeScale;
+            SetPointerLock(false);
+            SoundMenuOpen = true;
+            // Keep the sound engine running so volume changes can be heard immediately.
+            Time.timeScale = 0f;
+            if (footsteps) footsteps.ResetMovement();
+        }
+
+        internal void CloseSoundMenu()
+        {
+            soundMenu.Hide();
+            SoundMenuOpen = false;
+            Time.timeScale = previousTimeScale;
+            ForestLobbySettings.Save();
+            SetPointerLock(restoreLock);
+        }
+
+        void OnGUI()
+        {
+#if UNITY_EDITOR
+            // The Game view can consume Escape to release its cursor before the Input System sees it.
+            var e = Event.current;
+            if (e.rawType == EventType.KeyDown && e.keyCode == KeyCode.Escape)
+                HandleEditorEscape();
+#endif
+            if (SoundMenuOpen) soundMenu.Draw();
+        }
+
+#if UNITY_EDITOR
+        float lastEscape = -1f;
+        bool hadCursorLock;
+
+        void HandleEditorEscape()
+        {
+            // IMGUI, the keyboard and the cursor release may all report the same press.
+            if (Time.realtimeSinceStartup - lastEscape < .15f) return;
+            lastEscape = Time.realtimeSinceStartup;
+            hadCursorLock = false;
+            if (SoundMenuOpen) CloseSoundMenu();
+            else OpenSoundMenu();
+        }
+#endif
 
         public void ResetToSpawn()
         {
@@ -102,7 +156,7 @@ namespace GuardianesDelUmbral
         { if (point) RespawnAt(point.position, point.rotation); }
 
         // Applied after input and interaction tests. Never add the vibration to the player's aim.
-        internal void ApplyReleaseFeedback(float hold, float opening)
+        internal void ApplyReleaseFeedback(float hold, float opening, float rise)
         {
             if (!viewCamera) return;
             if (hold > 0f || zoom > 0f)
@@ -112,8 +166,17 @@ namespace GuardianesDelUmbral
                 viewCamera.fieldOfView = normalFov * (1f - .1f * zoom);
             }
 
-            if (opening <= 0f || opening >= 1f) return;
-            float strength = Mathf.Sqrt(4f * opening * (1f - opening));
+            // Sample the actual lift. Ease in as the supports start moving and settle
+            // with a short impact just before they lock into place.
+            float strength = 0f;
+            if (rise > 0f && rise < 1f)
+            {
+                float rumble = Mathf.SmoothStep(0f, .82f, rise / .16f) * Mathf.SmoothStep(1f, 0f, (rise - .65f) / .35f);
+                float impact = Mathf.Max(0f, 1f - Mathf.Abs(rise - .94f) / .06f);
+                strength = rumble + impact;
+            }
+            else if (opening > 0f && opening < 1f) strength = Mathf.Sqrt(4f * opening * (1f - opening));
+            if (strength <= 0f) return;
             float t = Time.time * 17f;
             float vertical = Mathf.PerlinNoise(t, 1.7f) - .5f;
             float lateral = Mathf.PerlinNoise(t, 7.3f) - .5f;
@@ -169,10 +232,31 @@ namespace GuardianesDelUmbral
             escape = Input.GetKeyDown(KeyCode.Escape);
             click = Input.GetMouseButtonDown(0);
 #endif
+#if UNITY_EDITOR
+            bool captured = PointerLocked && Cursor.lockState == CursorLockMode.Locked;
+            bool releasedInGame = hadCursorLock && PointerLocked && !captured && Application.isFocused;
+            hadCursorLock = captured;
+            if (escape || releasedInGame)
+            {
+                HandleEditorEscape();
+                return;
+            }
+#else
+            if (escape)
+            {
+                if (SoundMenuOpen) CloseSoundMenu();
+                else OpenSoundMenu();
+                return;
+            }
+#endif
+            if (SoundMenuOpen)
+            {
+                if (soundMenu.HandleInput()) CloseSoundMenu();
+                return;
+            }
             // Unity also releases the pointer when the editor loses focus.
             if (Cursor.lockState != CursorLockMode.Locked) PointerLocked = false;
-            if (escape) SetPointerLock(!PointerLocked);
-            else if (!PointerLocked && click) SetPointerLock(true);
+            if (!PointerLocked && click && CanControl) SetPointerLock(true);
             if (!CanControl || !PointerLocked)
             {
                 if (footsteps) footsteps.ResetMovement();

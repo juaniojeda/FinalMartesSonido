@@ -19,6 +19,7 @@ namespace AK
         static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;
         static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
         static const AkUniqueID PLAY_FUEGO_APAGANDOSE_ANTORCHA = 624168971U;
+        static const AkUniqueID PLAY_GIRO_LUMBRE = 4103551025U;
         static const AkUniqueID PLAY_LIBERARGUARDIANES = 1961482442U;
         static const AkUniqueID PLAY_PARTICULA_PICK_UP = 507614219U;
         static const AkUniqueID PLAY_PASOS = 4031831520U;
@@ -116,6 +117,8 @@ namespace AK
         static const AkUniqueID VIDA = 3219177127U;
         static const AkUniqueID VIDA_ANTORCHA = 1736585500U;
         static const AkUniqueID VOLUMEN_MASTER = 1384037596U;
+        static const AkUniqueID VOLUMEN_MUSICA = 2975884740U;
+        static const AkUniqueID VOLUMEN_SFX = 2916995675U;
     } // namespace GAME_PARAMETERS
 
     namespace BANKS

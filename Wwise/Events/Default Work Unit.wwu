@@ -340,6 +340,17 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Giro_Lumbre" ID="{04ECDA07-9499-4C18-BC78-ACF37F9842E4}">
+					<ChildrenList>
+						<Action Name="" ID="{03D311AF-EEAB-4A32-B521-A4F4F5D62E3B}" ShortID="92252784">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Giro_Lumbre" ID="{57469FA6-CAD3-4EFE-A8DD-CF6723FC29B0}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
