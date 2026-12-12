@@ -29027,6 +29027,9 @@ GameObject:
   m_Component:
   - component: {fileID: 203000096}
   - component: {fileID: 203000097}
+  - component: {fileID: 203000098}
+  - component: {fileID: 203000099}
+  - component: {fileID: 203000100}
   m_Layer: 0
   m_Name: "Clima \xB7 lluvia localizada"
   m_TagString: Untagged
@@ -29078,6 +29081,66 @@ MonoBehaviour:
   shelterLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &203000098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203000095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 349f022bcc8d9c84789029e8364d6c2b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkGameObj
+  m_listeners:
+    initialListenerList: []
+    useDefaultListeners: 1
+  isEnvironmentAware: 0
+  isStaticObject: 1
+  m_positionOffsetData:
+    KeepMe: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+  scalingFactor: 1
+  m_posOffsetData: {fileID: 0}
+  listenerMask: 1
+--- !u!114 &203000099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203000095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ac59d70ac20f6e488dcdbf56065b03a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkBank
+  triggerList: f7e1664c
+  useOtherObject: 0
+  data:
+    idInternal: 0
+    valueGuidInternal:
+    WwiseObjectReference: {fileID: 11400000, guid: 96a23ebf90aa486ca6f3b5d555777cfc, type: 2}
+  decodeBank: 0
+  overrideLoadSetting: 1
+  loadAsynchronous: 0
+  saveDecodedBank: 0
+  unloadTriggerList: 958ca0ea
+  bankNameInternal:
+  valueGuidInternal:
+--- !u!114 &203000100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203000095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f91d847652c4ed8985a48b150741d51, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GuardianesDelUmbral.GuardianAmbience
 --- !u!1001 &203085904
 PrefabInstance:
   m_ObjectHideFlags: 0

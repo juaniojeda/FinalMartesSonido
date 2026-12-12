@@ -9,7 +9,7 @@
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
-		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{138A37C6-62BB-C507-817A-27F7E2F306C7}">
+		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{99711A3E-224A-B421-3EB5-B84AFF57FE43}">
 			<ShortName>SB_IA</ShortName>
 			<Path>SB_IA.bnk</Path>
 			<Media>
@@ -23,7 +23,7 @@
 				</File>
 				<File Id="517645851" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Cambio de txt (1).wav</ShortName>
-					<CachePath>SFX/Cambio de txt (1)_7BAC8FE3.wem</CachePath>
+					<CachePath>SFX/Cambio de txt (1)_8700D9BD.wem</CachePath>
 				</File>
 				<File Id="754909215" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem Accion 3.wav</ShortName>
@@ -69,13 +69,13 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="944215857" Type="User" Language="SFX" Hash="{D104410E-6C66-528B-4C40-31031FEE58A7}">
+		<SoundBank Id="944215857" Type="User" Language="SFX" Hash="{E71BB5A2-C231-4BE9-2560-5BF3711D6166}">
 			<ShortName>SB_Minijuegos</ShortName>
 			<Path>SB_Minijuegos.bnk</Path>
 			<Media>
 				<File Id="21375293" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Sonido Piedra.wav</ShortName>
-					<CachePath>SFX/Sonido Piedra_AA90CC40.wem</CachePath>
+					<CachePath>SFX/Sonido Piedra_2DD0D2BD.wem</CachePath>
 				</File>
 				<File Id="215768912" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Puzzle completado correctamente.wav</ShortName>
@@ -83,7 +83,7 @@
 				</File>
 				<File Id="292782056" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Sonido Piedra.wav</ShortName>
-					<CachePath>SFX/Sonido Piedra_FDAC204D.wem</CachePath>
+					<CachePath>SFX/Sonido Piedra_9D24668E.wem</CachePath>
 				</File>
 				<File Id="315741459" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Error Combinacion Minigame.wav</ShortName>
@@ -91,11 +91,11 @@
 				</File>
 				<File Id="1036862240" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Sonido Piedra.wav</ShortName>
-					<CachePath>SFX/Sonido Piedra_283BCE53.wem</CachePath>
+					<CachePath>SFX/Sonido Piedra_DB6C2343.wem</CachePath>
 				</File>
 				<File Id="1050542631" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Sonido Piedra.wav</ShortName>
-					<CachePath>SFX/Sonido Piedra_8A366856.wem</CachePath>
+					<CachePath>SFX/Sonido Piedra_67CD4E48.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
@@ -131,7 +131,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{09FF75B0-69E3-7566-A2E1-E08830040A1E}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{86A61993-6619-7F5C-92F2-810088730DA6}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -156,8 +156,7 @@
 				</Bus>
 			</Busses>
 			<AuxBusses>
-				<AuxBus Id="373392551" Name="New_Auxiliary_Bus"/>
-				<AuxBus Id="2249662104" Name="Reverb_Fabrica">
+				<AuxBus Id="4215793221" Name="Reverb_Ambiente">
 					<PluginRefs>
 						<ShareSets>
 							<PluginRef Id="3602187456"/>
@@ -345,17 +344,17 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{78A8868D-B602-2626-781A-1BF38945BB2A}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{A66EA561-57B3-D4E1-A922-F1D5A03C1B0A}">
 			<ShortName>SB_Player</ShortName>
 			<Path>SB_Player.bnk</Path>
 			<Media>
 				<File Id="164426590" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Salto.wav</ShortName>
-					<CachePath>SFX/Salto_403EA4D2.wem</CachePath>
+					<CachePath>SFX/Salto_11EE77BF.wem</CachePath>
 				</File>
 				<File Id="291536871" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Pasco Piedra 3.wav</ShortName>
-					<CachePath>SFX/Pasco Piedra 3_F36E7CB2.wem</CachePath>
+					<CachePath>SFX/Pasco Piedra 3_ABBF4BE7.wem</CachePath>
 				</File>
 				<File Id="326013690" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Pasto 2.wav</ShortName>
@@ -363,11 +362,11 @@
 				</File>
 				<File Id="420456674" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Salto.wav</ShortName>
-					<CachePath>SFX/Salto_6B7ED030.wem</CachePath>
+					<CachePath>SFX/Salto_8E12992C.wem</CachePath>
 				</File>
 				<File Id="512495562" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Piedra 2.wav</ShortName>
-					<CachePath>SFX/Paso Piedra 2_FBFEF43C.wem</CachePath>
+					<CachePath>SFX/Paso Piedra 2_08FFF679.wem</CachePath>
 				</File>
 				<File Id="738134793" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Pasto 3.wav</ShortName>
@@ -375,11 +374,11 @@
 				</File>
 				<File Id="820348052" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Piedra 1.wav</ShortName>
-					<CachePath>SFX/Paso Piedra 1_A49F35AC.wem</CachePath>
+					<CachePath>SFX/Paso Piedra 1_B35FCC68.wem</CachePath>
 				</File>
 				<File Id="1064948307" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Pasto 1.wav</ShortName>
-					<CachePath>SFX/Paso Pasto 1_E322C9ED.wem</CachePath>
+					<CachePath>SFX/Paso Pasto 1_98F712AA.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
@@ -435,17 +434,13 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{8A4C98AD-6EDD-9676-2950-409F98DEF086}">
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{0BC00EBD-22A4-12C8-D0C3-CA9D5A0D9567}">
 			<ShortName>SB_Ambience</ShortName>
 			<Path>SB_Ambience.bnk</Path>
-		</SoundBank>
-		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{91E15D2C-3010-0907-0481-D0958BFD78AE}">
-			<ShortName>SB_Lobby</ShortName>
-			<Path>SB_Lobby.bnk</Path>
 			<Media>
-				<File Id="202582417" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>S_Torch_01_01_LoopMono.wav</ShortName>
-					<CachePath>SFX/S_Torch_01_01_LoopMono_4D13132A.wem</CachePath>
+				<File Id="236914591" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>LLuvia Area 3.wav</ShortName>
+					<CachePath>SFX/LLuvia Area 3_F749677E.wem</CachePath>
 				</File>
 				<File Id="287934259" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
@@ -461,14 +456,65 @@
 				</File>
 			</Media>
 			<Events>
-				<Event Id="820882995" Name="Play_Ambiente_Pajaros_Switch" DurationType="Infinite">
+				<Event Id="1567879925" Name="Play_Ambientes_Switch" DurationType="Infinite">
+					<AuxBusRefs>
+						<AuxBusRef Id="4215793221" Name="Reverb_Ambiente"/>
+					</AuxBusRefs>
 					<SwitchContainers>
 						<SwitchContainer>
-							<SwitchValue GroupType="Switch" GroupId="290285391" Id="1132214669"/>
+							<SwitchValue GroupType="Switch" GroupId="1014953671" Id="1014953605" Default="true"/>
 							<MediaRefs>
-								<MediaRef Id="339612288"/>
+								<MediaRef Id="287934259"/>
+								<MediaRef Id="982381525"/>
 							</MediaRefs>
 						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1014953671" Id="1014953607"/>
+							<MediaRefs>
+								<MediaRef Id="236914591"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1014953671" Id="1014953606"/>
+							<MediaRefs>
+								<MediaRef Id="287934259"/>
+								<MediaRef Id="339612288"/>
+								<MediaRef Id="982381525"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
+			</Events>
+			<SwitchGroups>
+				<SwitchGroup Id="1014953671" Name="Ambientes">
+					<Switches>
+						<Switch Id="1014953605" Name="Ambiente1"/>
+						<Switch Id="1014953606" Name="Ambiente2"/>
+						<Switch Id="1014953607" Name="Ambiente3"/>
+					</Switches>
+				</SwitchGroup>
+			</SwitchGroups>
+		</SoundBank>
+		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{02022577-FFF3-70B2-BA4F-0BE884907320}">
+			<ShortName>SB_Lobby</ShortName>
+			<Path>SB_Lobby.bnk</Path>
+			<Media>
+				<File Id="202582417" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>S_Torch_01_01_LoopMono.wav</ShortName>
+					<CachePath>SFX/S_Torch_01_01_LoopMono_4D13132A.wem</CachePath>
+				</File>
+				<File Id="287934259" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
+					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_84C38943.wem</CachePath>
+				</File>
+				<File Id="982381525" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>S_Bird_01_01.wav</ShortName>
+					<CachePath>SFX/S_Bird_01_01_7A7541DC.wem</CachePath>
+				</File>
+			</Media>
+			<Events>
+				<Event Id="820882995" Name="Play_Ambiente_Pajaros_Switch" DurationType="Infinite">
+					<SwitchContainers>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="290285391" Id="2213992659" Default="true"/>
 							<MediaRefs>
@@ -494,5 +540,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{D7CD9259-1D7F-D130-DED5-C7D515944B56}</FileHash>
+	<FileHash>{7A935E30-DEF4-D0C8-87FE-A7C09E695090}</FileHash>
 </SoundBanksInfo>

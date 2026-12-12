@@ -12,6 +12,5 @@ Switch	ID	Name	Switch Group			Notes
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	202582417	Antorcha_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Torch_01_01_LoopMono_4D13132A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Lobby\Antorcha_sn		2322788
 	287934259	Ambiente_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Ambient_01_01_SwampForestNightLoop_84C38943.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Lobby\Ambiente\Switch Container Ambientes\Ambiente + Pajaros\Ambiente_sn		7215480
-	339612288	Ambiente Cueva Lobby	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Ambiente Cueva Lobby_318A1F39.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Lobby\Ambiente\Switch Container Ambientes\Creditos\Ambiente Cueva Lobby		2880144
 	982381525	Pajaros_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Bird_01_01_7A7541DC.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Lobby\Ambiente\Switch Container Ambientes\Ambiente + Pajaros\Pajaros_sn		2687632
 
