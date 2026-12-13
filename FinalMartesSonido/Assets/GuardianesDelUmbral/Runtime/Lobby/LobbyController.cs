@@ -386,6 +386,13 @@ public sealed class LobbyController : MonoBehaviour
         var operation = SceneManager.LoadSceneAsync(buildIndex);
         if (operation != null)
         {
+            if (AkSoundEngine.IsInitialized() && ambienceEmitter != null &&
+                ambienceEmitter.TryGetComponent<AkEvent>(out var ambienceEvent) &&
+                ambienceEvent.playingId != AkSoundEngine.AK_INVALID_PLAYING_ID)
+            {
+                AkSoundEngine.StopPlayingID(ambienceEvent.playingId, 150);
+            }
+
             yield return operation;
             yield break;
         }

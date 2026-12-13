@@ -209,7 +209,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{D35B12EE-93F6-9A84-7A7D-EF1634D8947E}">
+		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{96B21FD7-630A-AFBF-22AE-47C7B776B696}">
 			<ShortName>SB_SFX</ShortName>
 			<Path>SB_SFX.bnk</Path>
 			<Media>
@@ -303,7 +303,7 @@
 				<GameParameter Id="272577324" Name="Movimiento_Lumen"/>
 			</GameParameters>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{98EA84B9-7BB7-DC24-6D22-15AC021E3C61}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{1B6ABCB6-6609-1E33-19FA-54CB05C01555}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -686,7 +686,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{815EB96D-3543-8C11-9E2E-ED6CE922CDF7}">
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{F7A0F01B-89E5-BD02-A1D4-018AC361F2FB}">
 			<ShortName>SB_Ambience</ShortName>
 			<Path>SB_Ambience.bnk</Path>
 			<Media>
@@ -747,7 +747,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{95D16B32-EC30-D54A-7F6B-6611CDC729BA}">
+		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{5A61D373-4F57-CBA4-7E8B-420F3FA3F99B}">
 			<ShortName>SB_Lobby</ShortName>
 			<Path>SB_Lobby.bnk</Path>
 			<Media>
@@ -759,6 +759,10 @@
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
 					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_84C38943.wem</CachePath>
 				</File>
+				<File Id="339612288" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Ambiente Cueva Lobby.wav</ShortName>
+					<CachePath>SFX/Ambiente Cueva Lobby_318A1F39.wem</CachePath>
+				</File>
 				<File Id="982381525" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
 					<CachePath>SFX/S_Bird_01_01_7A7541DC.wem</CachePath>
@@ -767,6 +771,12 @@
 			<Events>
 				<Event Id="820882995" Name="Play_Ambiente_Pajaros_Switch" DurationType="Infinite">
 					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="290285391" Id="1132214669"/>
+							<MediaRefs>
+								<MediaRef Id="339612288"/>
+							</MediaRefs>
+						</SwitchContainer>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="290285391" Id="2213992659" Default="true"/>
 							<MediaRefs>
@@ -792,5 +802,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{5E412E2F-CCD8-D7CA-32A9-C020CD950292}</FileHash>
+	<FileHash>{51DD44A8-79CA-1A54-4A0C-68DAC74CB68E}</FileHash>
 </SoundBanksInfo>

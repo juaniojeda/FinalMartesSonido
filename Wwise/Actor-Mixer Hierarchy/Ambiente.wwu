@@ -183,7 +183,7 @@
 												<Property Name="OverrideOutput" Type="bool" Value="True"/>
 												<Property Name="Volume" Type="Real64">
 													<ValueList>
-														<Value>-31</Value>
+														<Value>-20</Value>
 													</ValueList>
 												</Property>
 											</PropertyList>
@@ -300,7 +300,7 @@
 														<CustomState Name="" ID="{EAB78F2B-2222-4A99-AB52-26B99885398F}" ShortID="24195215">
 															<PropertyList>
 																<Property Name="Lowpass" Type="int16" Value="25"/>
-																<Property Name="Volume" Type="Real64" Value="-15"/>
+																<Property Name="Volume" Type="Real64" Value="-20"/>
 															</PropertyList>
 														</CustomState>
 													</CustomState>
@@ -642,11 +642,6 @@
 										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 										<Property Name="OverrideOutput" Type="bool" Value="True"/>
 										<Property Name="OverridePositioning" Type="bool" Value="True"/>
-										<Property Name="Pitch" Type="int32">
-											<ValueList>
-												<Value>-300</Value>
-											</ValueList>
-										</Property>
 										<Property Name="Volume" Type="Real64">
 											<ValueList>
 												<Value>-10</Value>
