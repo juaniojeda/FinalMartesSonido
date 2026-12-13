@@ -2,12 +2,19 @@ Event	ID	Name			Wwise Object Path	Notes
 	507614219	Play_Particula_pick_up			\Default Work Unit\Play_Particula_pick_up	
 	666003760	Play_Sequence_Container_Caldero			\Default Work Unit\Play_Sequence_Container_Caldero	
 	1961482442	Play_LiberarGuardianes			\Default Work Unit\Play_LiberarGuardianes	
+	2489240771	Play_Blend_Container_Parkur			\Default Work Unit\Play_Blend_Container_Parkur	
 	4103551025	Play_Giro_Lumbre			\Default Work Unit\Play_Giro_Lumbre	
+	4151061776	Play_Lava			\Default Work Unit\Play_Lava	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	365369637	LiberarGuardianes	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\LiberarGuardianes_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\LiberarGuardianes		288096
-	409354203	Inicio quema fuego	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Inicio quema fuego_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Inicio quema fuego		576096
-	636447094	Particula pick up	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Particula pick up_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\Particula pick up		192096
-	687724350	Giro_Lumbre	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Giro_Lumbre_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\Giro_Lumbre		386016
-	791335776	Quema de fuego	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Quema de fuego_287ED729.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Quema de fuego		960144
+	120041195	Lava	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lava_08C5859A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Lava\Lava		1536144
+	365369637	LiberarGuardianes	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\LiberarGuardianes_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\LiberarGuardianes		288096
+	409354203	Inicio quema fuego	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Inicio quema fuego_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Inicio quema fuego		576096
+	429482473	Piedra subiendo 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Piedra subiendo 3_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Parkur-Subida\Blend Container Parkur\Piedra subiendo 3		384096
+	636447094	Particula pick up	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Particula pick up_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\Particula pick up		192096
+	687724350	Giro_Lumbre	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Giro_Lumbre_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\Giro_Lumbre		386016
+	691915643	Piedra subiendo 4	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Piedra subiendo 4_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Parkur-Subida\Blend Container Parkur\Piedra subiendo 4		384096
+	782676770	Piedra subiendo 1	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Piedra subiendo 1_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Parkur-Subida\Blend Container Parkur\Piedra subiendo 1		384096
+	791335776	Quema de fuego	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Quema de fuego_287ED729.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Quema de fuego		960144
+	904874141	Piedra subiendo 2	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Piedra subiendo 2_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Parkur-Subida\Blend Container Parkur\Piedra subiendo 2		384096
 

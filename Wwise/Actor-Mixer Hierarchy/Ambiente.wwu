@@ -579,8 +579,8 @@
 								<Sound Name="Giro_Lumbre" ID="{57469FA6-CAD3-4EFE-A8DD-CF6723FC29B0}" ShortID="701096389">
 									<PropertyList>
 										<Property Name="3DSpatialization" Type="int16" Value="1"/>
-										<Property Name="OverridePositioning" Type="bool" Value="True"/>
 										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
@@ -632,6 +632,200 @@
 										<ActiveSource Name="LiberarGuardianes" ID="{412B899A-8504-4CCD-949B-B114B84B2A3D}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
+								<Sound Name="Particula En Movimiento" ID="{2FA46A93-D815-441C-841A-38829A5E0D07}" ShortID="189866037">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ValueList>
+												<Value>-300</Value>
+											</ValueList>
+										</Property>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Particula En Movimiento" ID="{F0C155B4-857F-4DA3-89E1-D107EC7CA164}">
+											<Language>SFX</Language>
+											<AudioFile>Particula En Movimiento.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="333926267"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Particula En Movimiento" ID="{F0C155B4-857F-4DA3-89E1-D107EC7CA164}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</ActorMixer>
+						<ActorMixer Name="Lava" ID="{52C3A8BF-D0B6-4CF5-93C1-05CA19EAF450}" ShortID="380410801">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Lava" ID="{5EA45E64-E1FC-4A4C-8456-A3F81FF1E6BF}" ShortID="995387651">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="ATT_Antorchas_Lobby" ID="{EA7359FF-278A-4FAC-854B-5C68F12A8C8C}" WorkUnitID="{0DA8D458-BA3E-4CC3-9AF1-05B73CFF5D9A}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Lava" ID="{5013BEA7-D652-49F2-B547-E06897599C0C}">
+											<PropertyList>
+												<Property Name="CrossfadeDuration" Type="Real64" Value="484.21"/>
+												<Property Name="LoopBegin" Type="Real64" Value="0.271662763466042"/>
+												<Property Name="LoopEnd" Type="Real64" Value="7.49414519906323"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Lava.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="120041195"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Lava" ID="{5013BEA7-D652-49F2-B547-E06897599C0C}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</ActorMixer>
+						<ActorMixer Name="Parkur-Subida" ID="{B867CFCF-1A1E-4194-B507-1AF107DB22BB}" ShortID="666812560">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<BlendContainer Name="Blend Container Parkur" ID="{43034D05-C767-4C43-84EF-3E160A1EEE80}" ShortID="148554388">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Piedra subiendo 1" ID="{FB6CA25B-EC53-4D21-A17D-16E93930623E}" ShortID="908301203">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Piedra subiendo 1" ID="{C153B964-1BE0-4DA1-A408-1D3C077D7720}">
+													<Language>SFX</Language>
+													<AudioFile>Piedra subiendo 1.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="782676770"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Piedra subiendo 1" ID="{C153B964-1BE0-4DA1-A408-1D3C077D7720}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Piedra subiendo 2" ID="{6795AF7B-E477-430E-B760-48CE4528A72C}" ShortID="390825264">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Piedra subiendo 2" ID="{7A1D21C5-3F2E-454F-A392-24D13256249C}">
+													<Language>SFX</Language>
+													<AudioFile>Piedra subiendo 2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="904874141"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Piedra subiendo 2" ID="{7A1D21C5-3F2E-454F-A392-24D13256249C}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Piedra subiendo 3" ID="{5F684228-B9A1-42F3-A3E2-304588C26CF8}" ShortID="900176110">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Piedra subiendo 3" ID="{D1FC634A-AB03-497B-84A9-D54AD48F2022}">
+													<Language>SFX</Language>
+													<AudioFile>Piedra subiendo 3.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="429482473"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Piedra subiendo 3" ID="{D1FC634A-AB03-497B-84A9-D54AD48F2022}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="Piedra subiendo 4" ID="{862BE4C3-C6EF-4EF1-9503-C456DE3E324B}" ShortID="196118703">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Piedra subiendo 4" ID="{42585BAE-8587-4439-BD11-38EC3D4F003B}">
+													<Language>SFX</Language>
+													<AudioFile>Piedra subiendo 4.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="691915643"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Piedra subiendo 4" ID="{42585BAE-8587-4439-BD11-38EC3D4F003B}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</BlendContainer>
 							</ChildrenList>
 						</ActorMixer>
 					</ChildrenList>

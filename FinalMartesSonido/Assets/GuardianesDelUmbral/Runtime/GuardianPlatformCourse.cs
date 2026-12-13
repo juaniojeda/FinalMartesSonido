@@ -8,6 +8,8 @@ namespace GuardianesDelUmbral
     [DefaultExecutionOrder(200)]
     public sealed class GuardianPlatformCourse : MonoBehaviour
     {
+        const string LavaFallEvent = "Play_Jugador_cae_en_lava";
+
         public GuardianLevel level;
         public GuardianPlayer player;
         [Range(0, 2)] public int stage;
@@ -413,6 +415,8 @@ namespace GuardianesDelUmbral
             recoveryDetour = Array.Empty<Vector3>(); recoveryDetourIndex = 0;
             recoveryRejoined = false;
             EntryRouteIndex = entryRoute.Length;
+            if (AkSoundEngine.IsInitialized())
+                AkSoundEngine.PostEvent(LavaFallEvent, player.gameObject);
             player.RespawnAt(startPoint.position + Vector3.up * .04f, startPoint.rotation);
             level.ShowNotice("Tocaste la lava. Volvés al primer apoyo; tus brasas siguen guardadas.", 3.5f);
         }

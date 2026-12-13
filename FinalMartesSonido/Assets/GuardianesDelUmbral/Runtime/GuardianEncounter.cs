@@ -16,6 +16,9 @@ namespace GuardianesDelUmbral
         const string DialogueEvent = "Play_Sequence_Container_Charla";
         const string AdvanceEvent = "Play_Cambio_de_txt";
         const string OrbitEvent = "Play_Giro_Lumbre";
+        const string PlatformRiseEvent = "Play_Blend_Container_Parkur";
+        // The platforms spend the first part of the reveal moving below ground.
+        const float PlatformRiseSoundProgress = .6f;
         // The last voiced syllable in the three SB_IA lines ends at 1.98 s.
         const float VoiceMinimumSeconds = 2.05f;
 
@@ -65,8 +68,10 @@ namespace GuardianesDelUmbral
         Camera captureCamera;
         RenderTexture outgoingView;
         GameObject dialogueEmitter;
+        GameObject platformRiseEmitter;
         uint dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         uint orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        uint platformRisePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
 
         void Awake() { Initialize(); ResetEncounter(); }
 
@@ -416,6 +421,7 @@ namespace GuardianesDelUmbral
         {
             RiseProgress = 0f;
             StopOrbit();
+            StopPlatformRise();
             if (!lockedPlayer) return;
             if (restoreView && lockedPlayer.viewCamera)
                 lockedPlayer.LookAt(lockedPlayer.viewCamera.transform.position + lookBeforeIntro);
@@ -448,6 +454,7 @@ namespace GuardianesDelUmbral
         IEnumerator RevealRoutine()
         {
             bool raisingPlatforms = revealRoots.Length > 0 && (course || trial is GuardianFlameTrial);
+            bool playRiseSound = raisingPlatforms;
             foreach (var root in revealRoots) if (root) root.gameObject.SetActive(true);
             for (float elapsed = 0; elapsed < revealSeconds; elapsed += Time.deltaTime)
             {
@@ -459,6 +466,11 @@ namespace GuardianesDelUmbral
                     float amount = Mathf.SmoothStep(0, 1, (progress - stagger) / (1f - stagger));
                     revealRoots[i].position = homePositions[i] + buriedOffset * (1f - amount);
                 }
+                if (playRiseSound && progress >= PlatformRiseSoundProgress)
+                {
+                    playRiseSound = false;
+                    PlayPlatformRise();
+                }
                 yield return null;
             }
             RiseProgress = 0f;
@@ -468,6 +480,39 @@ namespace GuardianesDelUmbral
             Physics.SyncTransforms();
             if (course) { course.ResetCourse(); course.PrepareCourseFromStart(); }
             level.RefreshInteractionContacts();
+        }
+
+        void PlayPlatformRise()
+        {
+            if (!AkSoundEngine.IsInitialized()) return;
+
+            using var positions = new AkPositionArray((uint)revealRoots.Length);
+            for (int i = 0; i < revealRoots.Length; i++)
+            {
+                var root = revealRoots[i];
+                if (root) positions.Add(homePositions[i], root.forward, root.up);
+            }
+            if (positions.Count == 0) return;
+
+            if (!platformRiseEmitter)
+            {
+                platformRiseEmitter = new GameObject("Subida de plataformas");
+                platformRiseEmitter.transform.SetParent(transform, false);
+                platformRiseEmitter.AddComponent<AkGameObj>();
+            }
+
+            // Give the whole course one playback of the layered event, with a position for each platform.
+            var result = AkSoundEngine.SetMultiplePositions(platformRiseEmitter, positions, (ushort)positions.Count,
+                AkMultiPositionType.MultiPositionType_MultiDirections);
+            if (result == AKRESULT.AK_Success)
+                platformRisePlayingId = AkSoundEngine.PostEvent(PlatformRiseEvent, platformRiseEmitter);
+        }
+
+        void StopPlatformRise()
+        {
+            if (platformRisePlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(platformRisePlayingId, 80);
+            platformRisePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         }
 
         public Transform ApproachTarget(Vector3 playerPosition)

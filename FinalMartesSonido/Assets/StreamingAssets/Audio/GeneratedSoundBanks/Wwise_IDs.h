@@ -16,10 +16,13 @@ namespace AK
         static const AkUniqueID PLAY_AMBIENTE_PAJAROS_SWITCH = 820882995U;
         static const AkUniqueID PLAY_AMBIENTES_SWITCH = 1567879925U;
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
+        static const AkUniqueID PLAY_BLEND_CONTAINER_PARKUR = 2489240771U;
         static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;
         static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
         static const AkUniqueID PLAY_FUEGO_APAGANDOSE_ANTORCHA = 624168971U;
         static const AkUniqueID PLAY_GIRO_LUMBRE = 4103551025U;
+        static const AkUniqueID PLAY_JUGADOR_CAE_EN_LAVA = 3204918391U;
+        static const AkUniqueID PLAY_LAVA = 4151061776U;
         static const AkUniqueID PLAY_LIBERARGUARDIANES = 1961482442U;
         static const AkUniqueID PLAY_PARTICULA_PICK_UP = 507614219U;
         static const AkUniqueID PLAY_PASOS = 4031831520U;
@@ -94,6 +97,7 @@ namespace AK
 
             namespace SWITCH
             {
+                static const AkUniqueID PASOS_LLUVIA = 164935079U;
                 static const AkUniqueID PASOS_PIEDRA = 3617604177U;
                 static const AkUniqueID PASOS_TIERRA = 1229166555U;
             } // namespace SWITCH

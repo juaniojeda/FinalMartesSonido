@@ -9,6 +9,7 @@ namespace GuardianesDelUmbral
         const string SurfaceGroup = "Superficie";
         const string GrassSwitch = "Pasos_Tierra";
         const string StoneSwitch = "Pasos_Piedra";
+        const string RainSwitch = "Pasos_Lluvia";
         const string JumpEvent = "Play_Saltos_Switch";
         const string JumpSwitchGroup = "Saltos";
         const string TakeoffSwitch = "Salto";
@@ -18,6 +19,8 @@ namespace GuardianesDelUmbral
         [SerializeField] AK.Wwise.Event footstepEvent = new AK.Wwise.Event();
         [SerializeField] GuardianBiomeZone stoneZone;
         [SerializeField] GuardianPlatformCourse stoneCourse;
+        [SerializeField] GuardianBiomeZone rainZone;
+        [SerializeField] GuardianFlameParkour rainCourse;
         [SerializeField, Min(.1f)] float stepDistance = 2.6f;
 
         float distanceUntilStep;
@@ -53,6 +56,7 @@ namespace GuardianesDelUmbral
                 nextStepTime = Time.time + MinStepInterval;
                 PostJumpEvent(LandingSwitch);
                 if (IsOnStonePlatform()) PostFootstep(StoneSwitch);
+                else if (IsInRainZone()) PostFootstep(RainSwitch);
                 return;
             }
 
@@ -73,10 +77,13 @@ namespace GuardianesDelUmbral
 
             distanceUntilStep = Mathf.Max(0f, distanceUntilStep + stepDistance);
             bool stone = (stoneZone && stoneZone.Contains(transform.position)) || IsOnStonePlatform();
-            PostFootstep(stone ? StoneSwitch : GrassSwitch);
+            PostFootstep(stone ? StoneSwitch : IsInRainZone() ? RainSwitch : GrassSwitch);
         }
 
-        bool IsOnStonePlatform() => stoneCourse && stoneCourse.GroundLanding() >= 0;
+        bool IsOnStonePlatform() => (stoneCourse && stoneCourse.GroundLanding() >= 0)
+            || (rainCourse && rainCourse.GroundSupport() >= 0);
+
+        bool IsInRainZone() => rainZone && rainZone.Contains(transform.position + Vector3.up * .9f);
 
         void PostJumpEvent(string action)
         {

@@ -4,8 +4,13 @@ namespace GuardianesDelUmbral
 {
     /// <summary>The visible lava and the damaging volume share one authored footprint.</summary>
     [DefaultExecutionOrder(250)]
+    [RequireComponent(typeof(AkGameObj))]
     public sealed class GuardianLavaHazard : MonoBehaviour
     {
+        const string LavaEvent = "Play_Lava";
+        const float AudioPointSpacing = 7f;
+        const int AudioFadeMilliseconds = 350;
+
         public GuardianPlatformCourse course;
         public BoxCollider lavaVolume;
         public GameObject surfaceAndEmbers;
@@ -23,6 +28,7 @@ namespace GuardianesDelUmbral
         float[] peakIntensities;
         ParticleSystem embers;
         float sparkRate, flood;
+        uint? lavaPlayingId;
         readonly Collider[] contacts = new Collider[32];
 
         void Awake()
@@ -103,8 +109,51 @@ namespace GuardianesDelUmbral
                 float next = burning ? 1f : Mathf.MoveTowards(flood, rising ? 1f : 0f, Time.deltaTime / Mathf.Max(.2f, seconds));
                 if (next != flood) SetFlood(next);
             }
+            UpdateLavaAudio();
             if (lavaVolume && lavaVolume.enabled != burning) lavaVolume.enabled = burning;
             if (burning && IsTouchingPlayer()) course.RespawnFromLava(this);
+        }
+
+        void UpdateLavaAudio()
+        {
+            if (flood <= 0f)
+            {
+                StopLavaAudio();
+                return;
+            }
+            if (lavaPlayingId.HasValue || !lavaVolume || !AkSoundEngine.IsInitialized()
+                || !AkSoundEngine.IsGameObjectRegistered(gameObject)) return;
+
+            Transform volumeTransform = lavaVolume.transform;
+            Vector3 size = lavaVolume.size;
+            Vector3 center = lavaVolume.center;
+            int columns = 1 + Mathf.Max(1, Mathf.CeilToInt(volumeTransform.TransformVector(Vector3.right * size.x).magnitude / AudioPointSpacing));
+            int rows = 1 + Mathf.Max(1, Mathf.CeilToInt(volumeTransform.TransformVector(Vector3.forward * size.z).magnitude / AudioPointSpacing));
+            using var positions = new AkPositionArray((uint)(columns * rows));
+            for (int row = 0; row < rows; row++)
+            for (int column = 0; column < columns; column++)
+            {
+                var offset = new Vector3(
+                    (column / (float)(columns - 1) - .5f) * size.x,
+                    size.y * .5f,
+                    (row / (float)(rows - 1) - .5f) * size.z);
+                positions.Add(volumeTransform.TransformPoint(center + offset), volumeTransform.forward, volumeTransform.up);
+            }
+
+            // Feed the whole surface to one Wwise voice, using its authored 3D attenuation at every point.
+            var result = AkSoundEngine.SetMultiplePositions(gameObject, positions, (ushort)positions.Count,
+                AkMultiPositionType.MultiPositionType_MultiDirections);
+            if (result == AKRESULT.AK_Success)
+                lavaPlayingId = AkSoundEngine.PostEvent(LavaEvent, gameObject);
+        }
+
+        void OnDisable() => StopLavaAudio();
+
+        void StopLavaAudio()
+        {
+            if (lavaPlayingId is uint id && id != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(id, AudioFadeMilliseconds);
+            lavaPlayingId = null;
         }
 
         void SetFlood(float value)

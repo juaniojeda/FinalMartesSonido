@@ -1,5 +1,6 @@
 Event	ID	Name			Wwise Object Path	Notes
 	624168971	Play_Fuego_apagandose_antorcha			\Default Work Unit\Play_Fuego_apagandose_antorcha	
+	3204918391	Play_Jugador_cae_en_lava			\Default Work Unit\Play_Jugador_cae_en_lava	
 	3274378137	Stop_Fuego_apagandose_antorcha			\Default Work Unit\Stop_Fuego_apagandose_antorcha	
 	3492280279	Play_Saltos_Switch			\Default Work Unit\Play_Saltos_Switch	
 	3679334994	Play_Sequence_Container_Antorcha			\Default Work Unit\Play_Sequence_Container_Antorcha	
@@ -12,6 +13,7 @@ Switch Group	ID	Name			Wwise Object Path	Notes
 Switch	ID	Name	Switch Group			Notes
 	461049699	Caida	Saltos			
 	2948438984	Salto	Saltos			
+	164935079	Pasos_Lluvia	Superficie			
 	1229166555	Pasos_Tierra	Superficie			
 	3617604177	Pasos_Piedra	Superficie			
 
@@ -19,15 +21,20 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 	1736585500	Vida_Antorcha			\Default Work Unit\Vida_Antorcha	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	103682352	Fuego apagandose antorcha	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Fuego apagandose antorcha_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Item\Antorcha\Fuego apagandose antorcha		384096
-	164426590	Salto	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Salto_11EE77BF.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Saltos_Caidas\Saltos Switch\Caida\Salto		67540
-	202582417	Antorcha_sn	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Torch_01_01_LoopMono_4D13132A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Item\Antorcha\Sequence Container Antorcha\Antorcha_sn		2322788
-	291536871	Pasco Piedra 3	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Pasco Piedra 3_ABBF4BE7.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Pasco Piedra 3		87172
-	326013690	Paso Pasto 2	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 2_DA8C2805.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 2		119080
-	409354203	Inicio quema fuego	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Inicio quema fuego_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Item\Antorcha\Sequence Container Antorcha\Inicio quema fuego		576096
-	420456674	Salto	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Salto_8E12992C.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Saltos_Caidas\Saltos Switch\Saltos_Random\Salto		121788
-	512495562	Paso Piedra 2	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Piedra 2_08FFF679.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Paso Piedra 2		99612
-	738134793	Paso Pasto 3	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 3_B1DA966A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 3		113672
-	820348052	Paso Piedra 1	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Piedra 1_B35FCC68.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Paso Piedra 1		111508
-	1064948307	Paso Pasto 1	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 1_98F712AA.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 1		116376
+	11764623	Varioaciones caminar mojado 4	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Varioaciones caminar mojado 2_4D8EC4C6.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Lluvia\Varioaciones caminar mojado 4		55960
+	103682352	Fuego apagandose antorcha	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Fuego apagandose antorcha_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Item\Antorcha\Fuego apagandose antorcha		384096
+	164426590	Salto	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Salto_11EE77BF.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Saltos_Caidas\Saltos Switch\Caida\Salto		67540
+	202582417	Antorcha_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Torch_01_01_LoopMono_4D13132A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Item\Antorcha\Sequence Container Antorcha\Antorcha_sn		2322788
+	291536871	Pasco Piedra 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Pasco Piedra 3_ABBF4BE7.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Pasco Piedra 3		87172
+	326013690	Paso Pasto 2	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 2_DA8C2805.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 2		119080
+	409354203	Inicio quema fuego	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Inicio quema fuego_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Item\Antorcha\Sequence Container Antorcha\Inicio quema fuego		576096
+	420456674	Salto	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Salto_8E12992C.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Saltos_Caidas\Saltos Switch\Saltos_Random\Salto		121788
+	512495562	Paso Piedra 2	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Piedra 2_08FFF679.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Paso Piedra 2		99612
+	681707172	Varioaciones caminar mojado 1	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Varioaciones caminar mojado 1_B6E4E6D7.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Lluvia\Varioaciones caminar mojado 1		69376
+	738134793	Paso Pasto 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 3_B1DA966A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 3		113672
+	778025043	Varioaciones caminar mojado 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Varioaciones caminar mojado 1_CAD71C5A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Lluvia\Varioaciones caminar mojado 3		61236
+	820348052	Paso Piedra 1	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Piedra 1_B35FCC68.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Piedra\Paso Piedra 1		111508
+	887896259	Varioaciones caminar mojado 2	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Varioaciones caminar mojado 2_7382DC93.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Lluvia\Varioaciones caminar mojado 2		64536
+	1031692958	Jugador cae en lava	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Jugador cae en lava_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Corazon\Jugador cae en lava		384096
+	1064948307	Paso Pasto 1	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Paso Pasto 1_98F712AA.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Player\Pasos_Generales\Pasos\Pasos_Pasto\Paso Pasto 1		116376
 

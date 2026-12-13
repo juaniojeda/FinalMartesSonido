@@ -351,6 +351,39 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Lava" ID="{41DE01FB-B704-49BB-8136-F60F831E6169}">
+					<ChildrenList>
+						<Action Name="" ID="{6CBA0856-071E-4D9C-ADEA-11C1355741C6}" ShortID="195215680">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Lava" ID="{5EA45E64-E1FC-4A4C-8456-A3F81FF1E6BF}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Jugador_cae_en_lava" ID="{B83A8DFF-4991-47DD-B407-55C9F255963D}">
+					<ChildrenList>
+						<Action Name="" ID="{E31BA9B2-D3E7-45CD-8013-668568DB0DCD}" ShortID="980953713">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Jugador cae en lava" ID="{CDC36AE4-112C-4B83-BF46-9DEC86101FE7}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Blend_Container_Parkur" ID="{487FD5B1-6070-480F-911F-0E67E577304C}">
+					<ChildrenList>
+						<Action Name="" ID="{B217CDC0-DE81-495C-B338-A710743CB97F}" ShortID="927526620">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Blend Container Parkur" ID="{43034D05-C767-4C43-84EF-3E160A1EEE80}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

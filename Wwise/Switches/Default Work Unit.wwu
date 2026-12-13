@@ -11,6 +11,7 @@
 					<ChildrenList>
 						<Switch Name="Pasos_Piedra" ID="{45AD9DDC-AB75-4931-A4A7-4930656CD497}"/>
 						<Switch Name="Pasos_Tierra" ID="{BB9AEEBC-7B6A-4F15-AF6B-51A0EC973F86}"/>
+						<Switch Name="Pasos_Lluvia" ID="{AFAA426A-BCDA-4E4C-84C7-58520D4F41F9}"/>
 					</ChildrenList>
 				</SwitchGroup>
 				<SwitchGroup Name="Lobby" ID="{0D7B96A7-BB4C-4DAA-AF43-55D4B4BF0F76}">
