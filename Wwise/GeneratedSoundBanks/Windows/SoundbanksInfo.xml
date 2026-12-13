@@ -9,6 +9,32 @@
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
+		<SoundBank Id="289583631" Type="User" Language="SFX" Hash="{F41722FA-64C1-E714-A932-AFEDCABD9F03}">
+			<ShortName>SB_UI</ShortName>
+			<Path>SB_UI.bnk</Path>
+			<Media>
+				<File Id="618287549" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Hover Button.wav</ShortName>
+					<CachePath>SFX/Hover Button_818F3B66.wem</CachePath>
+				</File>
+				<File Id="915353602" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Click Button.wav</ShortName>
+					<CachePath>SFX/Click Button_818F3B66.wem</CachePath>
+				</File>
+			</Media>
+			<Events>
+				<Event Id="1619866993" Name="Play_Click_Button" DurationType="OneShot" DurationMin="1" DurationMax="1">
+					<MediaRefs>
+						<MediaRef Id="915353602"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2407781483" Name="Play_Hover_Button" DurationType="OneShot" DurationMin="1" DurationMax="1">
+					<MediaRefs>
+						<MediaRef Id="618287549"/>
+					</MediaRefs>
+				</Event>
+			</Events>
+		</SoundBank>
 		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{4FE74966-9D43-0420-96D8-878B776CDB90}">
 			<ShortName>SB_IA</ShortName>
 			<Path>SB_IA.bnk</Path>
@@ -131,13 +157,17 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{CF7E66CA-757B-8BDA-8399-2AA06B0773AA}">
+		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{D35B12EE-93F6-9A84-7A7D-EF1634D8947E}">
 			<ShortName>SB_SFX</ShortName>
 			<Path>SB_SFX.bnk</Path>
 			<Media>
 				<File Id="120041195" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lava.wav</ShortName>
-					<CachePath>SFX/Lava_08C5859A.wem</CachePath>
+					<CachePath>SFX/Lava_A52B13F5.wem</CachePath>
+				</File>
+				<File Id="333926267" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Particula En Movimiento.wav</ShortName>
+					<CachePath>SFX/Particula En Movimiento_FBC78EF0.wem</CachePath>
 				</File>
 				<File Id="365369637" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>LiberarGuardianes.wav</ShortName>
@@ -200,6 +230,11 @@
 						<MediaRef Id="365369637"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="1431696185" Name="Play_Particula_En_Movimiento" MaxAttenuation="12" DurationType="Infinite">
+					<MediaRefs>
+						<MediaRef Id="333926267"/>
+					</MediaRefs>
+				</Event>
 				<Event Id="507614219" Name="Play_Particula_pick_up" DurationType="OneShot" DurationMin="1" DurationMax="1">
 					<MediaRefs>
 						<MediaRef Id="636447094"/>
@@ -212,8 +247,11 @@
 					</MediaRefs>
 				</Event>
 			</Events>
+			<GameParameters>
+				<GameParameter Id="272577324" Name="Movimiento_Lumen"/>
+			</GameParameters>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{6F9C323F-EA99-2E3C-782A-2C698F8F6FB7}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{7195A46D-253F-396A-6B13-277A1E7A285D}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -247,6 +285,7 @@
 				</AuxBus>
 			</AuxBusses>
 			<GameParameters>
+				<GameParameter Id="272577324" Name="Movimiento_Lumen"/>
 				<GameParameter Id="822163944" Name="SS_Air_RPM"/>
 				<GameParameter Id="1029930033" Name="SS_Air_Fury"/>
 				<GameParameter Id="1351367891" Name="SS_Air_Fear"/>
@@ -430,13 +469,13 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{B6FF51AB-EDC7-D523-7708-1FD7B345CB3E}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{0A33D237-C7D6-8CF7-C0BA-3D67E76895CC}">
 			<ShortName>SB_Player</ShortName>
 			<Path>SB_Player.bnk</Path>
 			<Media>
 				<File Id="11764623" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Varioaciones caminar mojado 2.wav</ShortName>
-					<CachePath>SFX/Varioaciones caminar mojado 2_4D8EC4C6.wem</CachePath>
+					<CachePath>SFX/Varioaciones caminar mojado 2_6E19181D.wem</CachePath>
 				</File>
 				<File Id="103682352" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Fuego apagandose antorcha.wav</ShortName>
@@ -472,7 +511,7 @@
 				</File>
 				<File Id="681707172" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Varioaciones caminar mojado 1.wav</ShortName>
-					<CachePath>SFX/Varioaciones caminar mojado 1_B6E4E6D7.wem</CachePath>
+					<CachePath>SFX/Varioaciones caminar mojado 1_DAF7711F.wem</CachePath>
 				</File>
 				<File Id="738134793" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Pasto 3.wav</ShortName>
@@ -480,7 +519,7 @@
 				</File>
 				<File Id="778025043" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Varioaciones caminar mojado 1.wav</ShortName>
-					<CachePath>SFX/Varioaciones caminar mojado 1_CAD71C5A.wem</CachePath>
+					<CachePath>SFX/Varioaciones caminar mojado 1_D64B01BD.wem</CachePath>
 				</File>
 				<File Id="820348052" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Piedra 1.wav</ShortName>
@@ -488,7 +527,7 @@
 				</File>
 				<File Id="887896259" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Varioaciones caminar mojado 2.wav</ShortName>
-					<CachePath>SFX/Varioaciones caminar mojado 2_7382DC93.wem</CachePath>
+					<CachePath>SFX/Varioaciones caminar mojado 2_DB1253DA.wem</CachePath>
 				</File>
 				<File Id="1031692958" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Jugador cae en lava.wav</ShortName>
@@ -688,5 +727,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{7110AAA6-E3E6-1482-7895-33AD7D7689B5}</FileHash>
+	<FileHash>{0F4E204B-72F1-FFF4-E798-5908D37A307C}</FileHash>
 </SoundBanksInfo>

@@ -54,11 +54,20 @@
 				<SoundBank Name="SB_SFX" ID="{36BF7047-26CA-4F7E-A017-9F34D37E2CD7}">
 					<ObjectInclusionList>
 						<ObjectRef Name="Play_Particula_pick_up" ID="{3963E708-202B-409B-AC74-179E969B5139}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Particula_En_Movimiento" ID="{31793448-761C-40D8-9A36-1B51B9D7034D}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_LiberarGuardianes" ID="{F4677E24-11C3-4685-BB99-D62A05B17424}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Blend_Container_Parkur" ID="{487FD5B1-6070-480F-911F-0E67E577304C}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Lava" ID="{5EA45E64-E1FC-4A4C-8456-A3F81FF1E6BF}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Sequence_Container_Caldero" ID="{C72260C3-37E6-4ACF-995F-9AD1E27CB6EC}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Giro_Lumbre" ID="{04ECDA07-9499-4C18-BC78-ACF37F9842E4}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+					</ObjectInclusionList>
+					<ObjectExclusionList/>
+					<GameSyncExclusionList/>
+				</SoundBank>
+				<SoundBank Name="SB_UI" ID="{EC1B9256-216E-4A29-9E5D-EB44C951D5F4}">
+					<ObjectInclusionList>
+						<ObjectRef Name="Play_Click_Button" ID="{AFF29726-65DF-47FF-8606-D139A50D7454}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Hover_Button" ID="{24D5E918-F720-4918-88E8-9F5FD71AD904}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

@@ -18,12 +18,15 @@ namespace AK
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
         static const AkUniqueID PLAY_BLEND_CONTAINER_PARKUR = 2489240771U;
         static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;
+        static const AkUniqueID PLAY_CLICK_BUTTON = 1619866993U;
         static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
         static const AkUniqueID PLAY_FUEGO_APAGANDOSE_ANTORCHA = 624168971U;
         static const AkUniqueID PLAY_GIRO_LUMBRE = 4103551025U;
+        static const AkUniqueID PLAY_HOVER_BUTTON = 2407781483U;
         static const AkUniqueID PLAY_JUGADOR_CAE_EN_LAVA = 3204918391U;
         static const AkUniqueID PLAY_LAVA = 4151061776U;
         static const AkUniqueID PLAY_LIBERARGUARDIANES = 1961482442U;
+        static const AkUniqueID PLAY_PARTICULA_EN_MOVIMIENTO = 1431696185U;
         static const AkUniqueID PLAY_PARTICULA_PICK_UP = 507614219U;
         static const AkUniqueID PLAY_PASOS = 4031831520U;
         static const AkUniqueID PLAY_PUZZLE_COMPLETADO_CORRECTAMENTE = 3677043170U;
@@ -108,6 +111,7 @@ namespace AK
     namespace GAME_PARAMETERS
     {
         static const AkUniqueID INTENSIDAD_CLIMA = 2795525845U;
+        static const AkUniqueID MOVIMIENTO_LUMEN = 272577324U;
         static const AkUniqueID SS_AIR_FEAR = 1351367891U;
         static const AkUniqueID SS_AIR_FREEFALL = 3002758120U;
         static const AkUniqueID SS_AIR_FURY = 1029930033U;
@@ -134,6 +138,7 @@ namespace AK
         static const AkUniqueID SB_MINIJUEGOS = 944215857U;
         static const AkUniqueID SB_PLAYER = 2103316850U;
         static const AkUniqueID SB_SFX = 1006919462U;
+        static const AkUniqueID SB_UI = 289583631U;
     } // namespace BANKS
 
     namespace BUSSES

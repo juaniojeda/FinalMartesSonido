@@ -13,6 +13,9 @@ public sealed class LobbyController : MonoBehaviour
     private enum Page { Home, Settings, Credits, Quit }
 
     private static readonly CultureInfo MenuCulture = CultureInfo.GetCultureInfo("es-AR");
+    private const string UiSoundBank = "SB_UI";
+    private const string ClickSound = "Play_Click_Button";
+    private const string HoverSound = "Play_Hover_Button";
 
     [SerializeField] private UIDocument document;
     [SerializeField] private Camera lobbyCamera = null;
@@ -32,6 +35,7 @@ public sealed class LobbyController : MonoBehaviour
     private Toggle invertY;
     private Page currentPage;
     private bool busy;
+    private bool hasUiSoundBank;
     private readonly GuardianesDelUmbral.GuardianButtonWaves waves = new();
     private Button hovered;
 
@@ -60,6 +64,11 @@ public sealed class LobbyController : MonoBehaviour
         lobbySurface.RegisterCallback<GeometryChangedEvent>(ev =>
             lobbySurface.EnableInClassList("lobby--compact", ev.newRect.width < 1050f || ev.newRect.height < 650f));
 
+        if (AkSoundEngine.IsInitialized())
+        {
+            AkBankManager.LoadBank(UiSoundBank, false, false);
+            hasUiSoundBank = true;
+        }
         RegisterControls();
         SetStatus(string.Empty);
         SetShot(homeShot);
@@ -107,6 +116,7 @@ public sealed class LobbyController : MonoBehaviour
     {
         root.Query<Button>().ForEach(button =>
         {
+            button.clicked += () => PlayButtonSound(ClickSound);
             button.RegisterCallback<PointerEnterEvent>(_ => SetHover(button));
             button.RegisterCallback<PointerLeaveEvent>(_ =>
             {
@@ -207,8 +217,15 @@ public sealed class LobbyController : MonoBehaviour
         waves.Stop();
         hovered = button;
         if (hovered == null) return;
+        if (hovered.enabledInHierarchy) PlayButtonSound(HoverSound);
         waves.Tick(false);
         if (waves.Texture) hovered.style.backgroundImage = Background.FromRenderTexture(waves.Texture);
+    }
+
+    private void PlayButtonSound(string eventName)
+    {
+        if (!busy && isActiveAndEnabled && hasUiSoundBank && AkSoundEngine.IsInitialized())
+            AkSoundEngine.PostEvent(eventName, lobbyCamera.gameObject);
     }
 
     private void Back() => Navigate(Page.Home);
@@ -406,6 +423,7 @@ public sealed class LobbyController : MonoBehaviour
     private void OnDestroy()
     {
         SetHover(null);
+        if (hasUiSoundBank) AkBankManager.UnloadBank(UiSoundBank);
         waves.Dispose();
         if (runtimePanel != null)
             Destroy(runtimePanel);

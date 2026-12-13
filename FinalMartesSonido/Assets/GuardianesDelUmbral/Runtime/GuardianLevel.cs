@@ -22,6 +22,9 @@ namespace GuardianesDelUmbral
     {
         const string ParticlePickupEvent = "Play_Particula_pick_up";
         const string GuardianFocusEvent = "Play_LiberarGuardianes";
+        const string GuideFlightEvent = "Play_Particula_En_Movimiento";
+        const string GuideMovementParameter = "Movimiento_Lumen";
+        const int GuideMovementFadeMilliseconds = 180;
 
         internal static bool ArrivingFromLobby;
         const string FinaleScene = "ConcilioDelAlba";
@@ -80,6 +83,9 @@ namespace GuardianesDelUmbral
         int guideStage = -1;
         Vector3 wispBase;
         Vector3 wispHome;
+        uint? guidePlayingId;
+        int guideMovement;
+        int sentGuideMovement;
         NavMeshPath guidePath;
         Vector3[] guideCorners = Array.Empty<Vector3>();
         int guideCornerIndex;
@@ -164,6 +170,7 @@ namespace GuardianesDelUmbral
         void Update()
         {
             holdingRelease = false;
+            guideMovement = 0;
             if (!player || !player.viewCamera || player.SoundMenuOpen || crossing || lobbyVeil > 0) return;
             if (player.PointerLocked && player.CanControl && !IsReleasingGuardian && !IsIntroducingGuardian
                 && !(ActiveCourse && ActiveCourse.IsRespawning))
@@ -191,8 +198,10 @@ namespace GuardianesDelUmbral
             if (!player || !player.isActiveAndEnabled)
             {
                 StopFocusAudio();
+                StopGuideAudio();
                 return;
             }
+            UpdateGuideAudio();
             var actor = IsReleasingGuardian && Stage < actors.Length ? actors[Stage] : null;
             var passage = actor ? actor.passage : null;
             // The guardian walks and pushes before the passage actually moves.
@@ -215,11 +224,44 @@ namespace GuardianesDelUmbral
             focusPlayingId = null;
         }
 
+        void UpdateGuideAudio()
+        {
+            if (!GuideSummoned || crossing || !wisp || !wisp.gameObject.activeInHierarchy
+                || (ActiveEncounter && ActiveEncounter.IsPresentingGuide) || !AkSoundEngine.IsInitialized())
+            {
+                StopGuideAudio();
+                return;
+            }
+
+            var emitter = wisp.gameObject;
+            if (!guidePlayingId.HasValue)
+            {
+                if (!emitter.TryGetComponent<AkGameObj>(out _)) emitter.AddComponent<AkGameObj>();
+                AkSoundEngine.SetObjectPosition(emitter, wisp);
+                AkSoundEngine.SetRTPCValue(GuideMovementParameter, 0f, emitter);
+                sentGuideMovement = 0;
+                guidePlayingId = AkSoundEngine.PostEvent(GuideFlightEvent, emitter);
+            }
+
+            if (guidePlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && guideMovement != sentGuideMovement
+                && AkSoundEngine.SetRTPCValue(GuideMovementParameter, guideMovement, emitter,
+                    GuideMovementFadeMilliseconds) == AKRESULT.AK_Success)
+                sentGuideMovement = guideMovement;
+        }
+
+        void StopGuideAudio()
+        {
+            if (guidePlayingId is uint id && id != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(id, 80);
+            guidePlayingId = null;
+        }
+
         void OnDisable()
         {
             holdingRelease = false;
             holdProgress = 0f;
             StopFocusAudio();
+            StopGuideAudio();
             if (player) player.ClearReleaseFeedback();
         }
 
@@ -517,7 +559,8 @@ namespace GuardianesDelUmbral
 
         void MoveGuideToward(Vector3 destination)
         {
-            Vector3 proposed = Vector3.MoveTowards(wispBase, destination, guideSpeed * Time.deltaTime);
+            float maxTravel = guideSpeed * Time.deltaTime;
+            Vector3 proposed = Vector3.MoveTowards(wispBase, destination, maxTravel);
             Vector3 delta = proposed - wispBase;
             if (delta.sqrMagnitude > .0001f)
             {
@@ -532,6 +575,8 @@ namespace GuardianesDelUmbral
                 }
             }
             wispBase = proposed;
+            // Measure travel along the route before AnimateGuide adds the idle bob.
+            guideMovement = maxTravel > 0f ? Mathf.RoundToInt(Mathf.Clamp01(delta.magnitude / maxTravel) * 100f) : 0;
         }
 
         void InvalidateGuideNavigation()
@@ -612,6 +657,7 @@ namespace GuardianesDelUmbral
         {
             InvalidateGuideNavigation();
             guideStage = -1;
+            guideMovement = 0;
             if (!wisp) return;
             Vector3 offset = position - wisp.position;
             wisp.position = wispBase = position;
@@ -720,6 +766,8 @@ namespace GuardianesDelUmbral
         public void RestartJourney()
         {
             if (crossing) return;
+            StopGuideAudio();
+            guideMovement = 0;
             StopAllCoroutines();
             onJourneyReset.Invoke();
             if (finale)

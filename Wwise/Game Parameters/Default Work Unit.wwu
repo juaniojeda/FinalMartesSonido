@@ -43,6 +43,7 @@
 					</PropertyList>
 				</GameParameter>
 				<GameParameter Name="Vida_Antorcha" ID="{4E423696-708A-4D67-9A70-7238FA635095}"/>
+				<GameParameter Name="Movimiento_Lumen" ID="{0823F54B-EAE0-4E21-8B8C-9250FD3FA0EB}"/>
 			</ChildrenList>
 		</WorkUnit>
 	</GameParameters>

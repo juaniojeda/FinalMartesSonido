@@ -51,12 +51,16 @@
 							<GameParameterRef Name="Vida_Antorcha" ID="{4E423696-708A-4D67-9A70-7238FA635095}"/>
 							<Value>100</Value>
 						</RTPCValue>
+						<RTPCValue>
+							<GameParameterRef Name="Movimiento_Lumen" ID="{0823F54B-EAE0-4E21-8B8C-9250FD3FA0EB}"/>
+							<Value>0</Value>
+						</RTPCValue>
 					</RTPCValueList>
 					<CurrentStateList ShowAll="true">
 						<CurrentStateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
 					</CurrentStateList>
 					<CurrentSwitchList ShowAll="true">
-						<CurrentSwitchRef Name="Pasos_Piedra" ID="{45AD9DDC-AB75-4931-A4A7-4930656CD497}"/>
+						<CurrentSwitchRef Name="Pasos_Lluvia" ID="{AFAA426A-BCDA-4E4C-84C7-58520D4F41F9}"/>
 						<CurrentSwitchRef Name="Ambiente1" ID="{8D712945-39B3-4C92-9C65-310C5421E3BE}"/>
 						<CurrentSwitchRef Name="Exterior" ID="{CED1375E-B5C2-45C1-8F23-14B53F8D5DCE}"/>
 						<CurrentSwitchRef Name="Caida" ID="{E63D610F-2CBC-4A7A-A3DE-B9A2C945189F}"/>

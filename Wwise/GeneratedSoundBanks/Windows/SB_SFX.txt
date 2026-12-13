@@ -1,13 +1,18 @@
 Event	ID	Name			Wwise Object Path	Notes
 	507614219	Play_Particula_pick_up			\Default Work Unit\Play_Particula_pick_up	
 	666003760	Play_Sequence_Container_Caldero			\Default Work Unit\Play_Sequence_Container_Caldero	
+	1431696185	Play_Particula_En_Movimiento			\Default Work Unit\Play_Particula_En_Movimiento	
 	1961482442	Play_LiberarGuardianes			\Default Work Unit\Play_LiberarGuardianes	
 	2489240771	Play_Blend_Container_Parkur			\Default Work Unit\Play_Blend_Container_Parkur	
 	4103551025	Play_Giro_Lumbre			\Default Work Unit\Play_Giro_Lumbre	
 	4151061776	Play_Lava			\Default Work Unit\Play_Lava	
 
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	272577324	Movimiento_Lumen			\Default Work Unit\Movimiento_Lumen	
+
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	120041195	Lava	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lava_08C5859A.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Lava\Lava		1536144
+	120041195	Lava	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lava_A52B13F5.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Lava\Lava		1536144
+	333926267	Particula En Movimiento	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Particula En Movimiento_FBC78EF0.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\Particula En Movimiento		1536096
 	365369637	LiberarGuardianes	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\LiberarGuardianes_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Particula\LiberarGuardianes		288096
 	409354203	Inicio quema fuego	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Inicio quema fuego_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Caldero\Sequence Container Caldero\Inicio quema fuego		576096
 	429482473	Piedra subiendo 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Piedra subiendo 3_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Ambiente\SonidoSFX\Parkur-Subida\Blend Container Parkur\Piedra subiendo 3		384096

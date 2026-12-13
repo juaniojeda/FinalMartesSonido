@@ -1,0 +1,8 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1619866993	Play_Click_Button			\Default Work Unit\Play_Click_Button	
+	2407781483	Play_Hover_Button			\Default Work Unit\Play_Hover_Button	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	618287549	Hover Button	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Hover Button_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\UI\Boton\Hover Button		192096
+	915353602	Click Button	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Click Button_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\UI\Boton\Click Button		192096
+

@@ -384,6 +384,39 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Particula_En_Movimiento" ID="{31793448-761C-40D8-9A36-1B51B9D7034D}">
+					<ChildrenList>
+						<Action Name="" ID="{692DE481-2AF8-4DAB-82EC-69E106B425D1}" ShortID="383832622">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Particula En Movimiento" ID="{2FA46A93-D815-441C-841A-38829A5E0D07}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Click_Button" ID="{AFF29726-65DF-47FF-8606-D139A50D7454}">
+					<ChildrenList>
+						<Action Name="" ID="{9DB8991A-88A0-4CCA-A44F-4609ADA722D7}" ShortID="583101324">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Click Button" ID="{D5272B1A-D1BE-446B-A4EE-C6BEFDC11920}" WorkUnitID="{8349EDE9-458D-435C-9868-10C5089C77BF}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Hover_Button" ID="{24D5E918-F720-4918-88E8-9F5FD71AD904}">
+					<ChildrenList>
+						<Action Name="" ID="{1483BD90-F9BB-4C3A-815E-7D818EE9046F}" ShortID="32535366">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Hover Button" ID="{360AD3B2-1007-465D-A5F0-9A82F7648968}" WorkUnitID="{8349EDE9-458D-435C-9868-10C5089C77BF}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
