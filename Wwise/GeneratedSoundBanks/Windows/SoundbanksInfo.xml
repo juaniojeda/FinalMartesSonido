@@ -686,7 +686,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{7773F07F-E95C-D1C8-9B2A-2A0E90C16913}">
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{815EB96D-3543-8C11-9E2E-ED6CE922CDF7}">
 			<ShortName>SB_Ambience</ShortName>
 			<Path>SB_Ambience.bnk</Path>
 			<Media>
@@ -792,5 +792,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{DCDC1318-6578-1A72-AA2D-6AC47D78780E}</FileHash>
+	<FileHash>{568A45A1-538B-9736-57F0-BBEDBDCF2AEE}</FileHash>
 </SoundBanksInfo>

@@ -299,7 +299,7 @@
 														<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
 														<CustomState Name="" ID="{EAB78F2B-2222-4A99-AB52-26B99885398F}" ShortID="24195215">
 															<PropertyList>
-																<Property Name="Lowpass" Type="int16" Value="20"/>
+																<Property Name="Lowpass" Type="int16" Value="25"/>
 																<Property Name="Volume" Type="Real64" Value="-15"/>
 															</PropertyList>
 														</CustomState>

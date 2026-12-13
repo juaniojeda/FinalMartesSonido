@@ -1671,13 +1671,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 17896746}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.01663682, y: 0.98008185, z: -0.1744249, w: 0.09348117}
+  m_LocalRotation: {x: 0.01663682, y: 0.98008186, z: -0.1744249, w: 0.09348117}
   m_LocalPosition: {x: -0.36, y: 1.98, z: 1.87}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 726077079}
-  m_LocalEulerAnglesHint: {x: 20.1825176, y: 169.10310924, z: 0}
+  m_LocalEulerAnglesHint: {x: 20.182518, y: 169.1031, z: 0}
 --- !u!114 &17896748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285535,7 +285535,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 349f022bcc8d9c84789029e8364d6c2b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkGameObj
   m_listeners:
     initialListenerList: []
@@ -419854,10 +419854,10 @@ MonoBehaviour:
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine.CoreModule
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   onElianFreed:
@@ -419869,10 +419869,10 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 81234000000000201}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine.CoreModule
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   onPortalCrossed:
@@ -419884,10 +419884,10 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 81234000000000201}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine.CoreModule
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   onJourneyReset:
@@ -419899,10 +419899,10 @@ MonoBehaviour:
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine.CoreModule
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 81234000000000213}
@@ -419911,10 +419911,10 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 81234000000000201}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine.CoreModule
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   player: {fileID: 1844365309}
@@ -422235,13 +422235,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2147311000}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.01570775, y: 0.98282961, z: -0.15418974, w: 0.10012365}
+  m_LocalRotation: {x: 0.01570775, y: 0.98282963, z: -0.15418974, w: 0.10012365}
   m_LocalPosition: {x: -0.42, y: 2.05, z: 2.04}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1292235406}
-  m_LocalEulerAnglesHint: {x: 17.83217433, y: 168.366366, z: 0}
+  m_LocalEulerAnglesHint: {x: 17.832174, y: 168.36636, z: 0}
 --- !u!114 &2147311002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -422481,7 +422481,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1292235406}
-  m_LocalEulerAnglesHint: {x: 36.61734152, y: -18.43494882, z: 0}
+  m_LocalEulerAnglesHint: {x: 36.61734, y: -18.434948, z: 0}
 --- !u!114 &2147311006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -422715,13 +422715,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2147311020}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00900443, y: -0.99070511, z: 0.10726543, w: 0.08316506}
+  m_LocalRotation: {x: 0.00900443, y: -0.99070513, z: 0.10726543, w: 0.08316506}
   m_LocalPosition: {x: 0.35, y: 1.75, z: 2.07}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 714313645}
-  m_LocalEulerAnglesHint: {x: 12.35889168, y: -170.40307558, z: 0}
+  m_LocalEulerAnglesHint: {x: 12.3588915, y: -170.40308, z: 0}
 --- !u!114 &2147311022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -422955,13 +422955,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2147311024}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.17071573, y: 0.14890194, z: -0.02610773, w: 0.97365432}
+  m_LocalRotation: {x: 0.17071573, y: 0.14890194, z: -0.02610773, w: 0.9736543}
   m_LocalPosition: {x: -0.57, y: 2.09, z: -1.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 714313645}
-  m_LocalEulerAnglesHint: {x: 19.88974261, y: 17.3898681, z: 0}
+  m_LocalEulerAnglesHint: {x: 19.889742, y: 17.389868, z: 0}
 --- !u!114 &2147311026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423195,13 +423195,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2147311044}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.21515247, y: -0.13253264, z: 0.02948489, w: 0.96709625}
+  m_LocalRotation: {x: 0.21515247, y: -0.13253264, z: 0.02948489, w: 0.96709627}
   m_LocalPosition: {x: 0.5, y: 2.27, z: -1.79}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 726077079}
-  m_LocalEulerAnglesHint: {x: 25.08496052, y: -15.60662214, z: 0}
+  m_LocalEulerAnglesHint: {x: 25.08496, y: -15.606622, z: 0}
 --- !u!114 &2147311046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423456,13 +423456,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 349f022bcc8d9c84789029e8364d6c2b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkGameObj
   m_listeners:
     initialListenerList: []
     useDefaultListeners: 1
   isEnvironmentAware: 0
-  isStaticObject: 1
+  isStaticObject: 0
   m_positionOffsetData:
     KeepMe: 0
     positionOffset: {x: 0, y: 0, z: 0}
@@ -423479,7 +423479,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d46c0dda93cd434bb00845f64f53e960, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardianesDelUmbral.GuardianAlbaMusic
   altar: {fileID: 81234000000000210}
 --- !u!114 &81234000000000210
@@ -423492,16 +423492,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17cc51f6ca5452640ac6186136e52a48, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkState
-  triggerList:
+  triggerList: 
   useOtherObject: 0
   data:
     idInternal: 0
-    valueGuidInternal:
+    valueGuidInternal: 
     groupIdInternal: 0
-    groupGuidInternal:
+    groupGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: db783ba476fc49428d37bf9a5752152d, type: 2}
+  valueIdInternal: 0
+  groupIdInternal: 0
+  valueGuidInternal: 
+  groupGuidInternal: 
 --- !u!114 &81234000000000211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423512,16 +423516,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17cc51f6ca5452640ac6186136e52a48, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkState
-  triggerList:
+  triggerList: 
   useOtherObject: 0
   data:
     idInternal: 0
-    valueGuidInternal:
+    valueGuidInternal: 
     groupIdInternal: 0
-    groupGuidInternal:
+    groupGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 78c2ed6a2dd649aab6012f5f2428647c, type: 2}
+  valueIdInternal: 0
+  groupIdInternal: 0
+  valueGuidInternal: 
+  groupGuidInternal: 
 --- !u!114 &81234000000000212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423532,16 +423540,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17cc51f6ca5452640ac6186136e52a48, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkState
-  triggerList:
+  triggerList: 
   useOtherObject: 0
   data:
     idInternal: 0
-    valueGuidInternal:
+    valueGuidInternal: 
     groupIdInternal: 0
-    groupGuidInternal:
+    groupGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: ce10b9218de540c4a06a5e477b7c801d, type: 2}
+  valueIdInternal: 0
+  groupIdInternal: 0
+  valueGuidInternal: 
+  groupGuidInternal: 
 --- !u!114 &81234000000000213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423552,16 +423564,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17cc51f6ca5452640ac6186136e52a48, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkState
-  triggerList:
+  triggerList: 
   useOtherObject: 0
   data:
     idInternal: 0
-    valueGuidInternal:
+    valueGuidInternal: 
     groupIdInternal: 0
-    groupGuidInternal:
+    groupGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: bb320fc4f45541efab81af8fe7e6965d, type: 2}
+  valueIdInternal: 0
+  groupIdInternal: 0
+  valueGuidInternal: 
+  groupGuidInternal: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
