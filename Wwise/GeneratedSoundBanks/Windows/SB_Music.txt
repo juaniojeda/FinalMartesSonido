@@ -1,0 +1,26 @@
+Event	ID	Name			Wwise Object Path	Notes
+	399507960	Stop_Music_Alba			\Default Work Unit\Stop_Music_Alba	
+	3608323834	Play_Music_Alba			\Default Work Unit\Play_Music_Alba	
+
+State Group	ID	Name			Wwise Object Path	Notes
+	2832849729	Alba			\Default Work Unit\Alba	
+
+State	ID	Name	State Group			Notes
+	338315243	Altar	Alba			
+	748895195	None	Alba			
+	948652509	Nara	Alba			
+	1782872058	Elian	Alba			
+	2406023507	Reposo	Alba			
+	2641152620	Promesa	Alba			
+	2686292476	Vuelo	Alba			
+	2804807076	Umbral	Alba			
+	3686139465	Aren	Alba			
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	55285525	Cuerdas	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\06. Demo Ambient Music_Stem05_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Cuerdas		14745696
+	373318074	Melodia	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\07. Demo Ambient Music_Stem06_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Melodia		14745696
+	429881673	Arpa	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\04. Demo Ambient Music_Stem03_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Arpa		14745696
+	623558903	Piano	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\03. Demo Ambient Music_Stem02_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Piano		14745696
+	644454061	Percusion	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\05. Demo Ambient Music_Stem04_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Percusion		14745696
+	921580401	Pad_Piano	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\02. Demo Ambient Music_Stem01_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Pad_Piano		14745696
+

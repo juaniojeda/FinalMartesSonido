@@ -417,6 +417,47 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Guardian_Pasos_Random" ID="{61B0AC5D-F933-46CA-B499-7EC71ECC688A}">
+					<ChildrenList>
+						<Action Name="" ID="{402854AB-D589-4CE1-ACB6-A363A6FC4284}" ShortID="1027334565">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Guardian Pasos Random" ID="{D503DC73-85A7-4323-90C0-D60CA74BD582}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Music_Alba" ID="{0B3B955C-DB81-423D-8CE6-BC639C1AD65F}">
+					<ChildrenList>
+						<Action Name="" ID="{C95C5798-B5AA-4987-B21D-1B5B41C64BF9}" ShortID="471842731">
+							<PropertyList>
+								<Property Name="FadeTime" Type="Real64" Value="1.2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Music_Alba" ID="{257A7EAC-B79C-4386-BF12-CE9B5E35EB35}" WorkUnitID="{BA1A95A6-DC8B-44E5-9F7D-5BB921C11740}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_Music_Alba" ID="{0EC7F3A1-3E53-4E4F-8311-2F50C5F71E89}">
+					<ChildrenList>
+						<Action Name="" ID="{CA2FC290-83C1-4495-BF41-6A72B8C49E0D}" ShortID="685374907">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+								<Property Name="FadeTime" Type="Real64" Value="2.4"/>
+								<Property Name="Scope" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Music_Alba" ID="{257A7EAC-B79C-4386-BF12-CE9B5E35EB35}" WorkUnitID="{BA1A95A6-DC8B-44E5-9F7D-5BB921C11740}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

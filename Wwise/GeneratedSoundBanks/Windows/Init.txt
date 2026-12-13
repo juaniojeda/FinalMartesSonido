@@ -1,10 +1,20 @@
 State Group	ID	Name			Wwise Object Path	Notes
 	243029935	Recinto			\Default Work Unit\Recinto	
+	2832849729	Alba			\Default Work Unit\Alba	
 
 State	ID	Name	State Group			Notes
 	748895195	None	Recinto			
 	1132214669	Interior	Recinto			
 	2213992659	Exterior	Recinto			
+	338315243	Altar	Alba			
+	748895195	None	Alba			
+	948652509	Nara	Alba			
+	1782872058	Elian	Alba			
+	2406023507	Reposo	Alba			
+	2641152620	Promesa	Alba			
+	2686292476	Vuelo	Alba			
+	2804807076	Umbral	Alba			
+	3686139465	Aren	Alba			
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
 	504532776	Brick			\Factory Acoustic Textures\Textures\Brick	

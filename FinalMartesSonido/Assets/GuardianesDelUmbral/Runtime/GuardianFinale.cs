@@ -71,6 +71,12 @@ namespace GuardianesDelUmbral
 
         void OnDisable() => CloseDialogue();
 
+        public void StopAlbaMusic()
+        {
+            var albaMusic = FindFirstObjectByType<GuardianAlbaMusic>();
+            if (albaMusic) albaMusic.StopAtDawn();
+        }
+
         void LateUpdate()
         {
             if (!traveler || Time.deltaTime <= 0) return;

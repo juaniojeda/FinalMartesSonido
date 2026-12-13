@@ -35,7 +35,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{4FE74966-9D43-0420-96D8-878B776CDB90}">
+		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{C6DB3EFA-0876-2044-43F6-FEB61F34887E}">
 			<ShortName>SB_IA</ShortName>
 			<Path>SB_IA.bnk</Path>
 			<Media>
@@ -67,6 +67,10 @@
 					<ShortName>Golem_02_Advertencia.wav</ShortName>
 					<CachePath>SFX/Golem_02_Advertencia_818F3B66.wem</CachePath>
 				</File>
+				<File Id="951881267" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Pisada_Golem_01.wav</ShortName>
+					<CachePath>SFX/Pisada_Golem_01_818F3B66.wem</CachePath>
+				</File>
 				<File Id="977743295" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem_03_Consuelo.wav</ShortName>
 					<CachePath>SFX/Golem_03_Consuelo_818F3B66.wem</CachePath>
@@ -76,6 +80,11 @@
 				<Event Id="2495655006" Name="Play_Cambio_de_txt" DurationType="OneShot" DurationMin="0.76901406" DurationMax="0.76901406">
 					<MediaRefs>
 						<MediaRef Id="517645851"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3895181654" Name="Play_Guardian_Pasos_Random" DurationType="OneShot" DurationMin="0.57982755" DurationMax="1.1596551">
+					<MediaRefs>
+						<MediaRef Id="951881267"/>
 					</MediaRefs>
 				</Event>
 				<Event Id="2723791025" Name="Play_Random_Container_Accion" DurationType="OneShot" DurationMin="1" DurationMax="1">
@@ -93,6 +102,49 @@
 						<MediaRef Id="977743295"/>
 					</MediaRefs>
 				</Event>
+			</Events>
+		</SoundBank>
+		<SoundBank Id="779753582" Type="User" Language="SFX" Hash="{ED0C45BB-E49D-01A7-D696-A29D2A681761}">
+			<ShortName>SB_Music</ShortName>
+			<Path>SB_Music.bnk</Path>
+			<Media>
+				<File Id="55285525" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>06. Demo Ambient Music_Stem05.wav</ShortName>
+					<CachePath>SFX/06. Demo Ambient Music_Stem05_FBC78EF0.wem</CachePath>
+				</File>
+				<File Id="373318074" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>07. Demo Ambient Music_Stem06.wav</ShortName>
+					<CachePath>SFX/07. Demo Ambient Music_Stem06_FBC78EF0.wem</CachePath>
+				</File>
+				<File Id="429881673" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>04. Demo Ambient Music_Stem03.wav</ShortName>
+					<CachePath>SFX/04. Demo Ambient Music_Stem03_FBC78EF0.wem</CachePath>
+				</File>
+				<File Id="623558903" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>03. Demo Ambient Music_Stem02.wav</ShortName>
+					<CachePath>SFX/03. Demo Ambient Music_Stem02_FBC78EF0.wem</CachePath>
+				</File>
+				<File Id="644454061" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>05. Demo Ambient Music_Stem04.wav</ShortName>
+					<CachePath>SFX/05. Demo Ambient Music_Stem04_FBC78EF0.wem</CachePath>
+				</File>
+				<File Id="921580401" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>02. Demo Ambient Music_Stem01.wav</ShortName>
+					<CachePath>SFX/02. Demo Ambient Music_Stem01_FBC78EF0.wem</CachePath>
+				</File>
+			</Media>
+			<Events>
+				<Event Id="3608323834" Name="Play_Music_Alba" DurationType="Infinite">
+					<MediaRefs>
+						<MediaRef Id="55285525"/>
+						<MediaRef Id="373318074"/>
+						<MediaRef Id="429881673"/>
+						<MediaRef Id="623558903"/>
+						<MediaRef Id="644454061"/>
+						<MediaRef Id="921580401"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="399507960" Name="Stop_Music_Alba" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 			</Events>
 		</SoundBank>
 		<SoundBank Id="944215857" Type="User" Language="SFX" Hash="{A50A2814-AB42-7494-227D-975AE2A3BDEB}">
@@ -251,7 +303,7 @@
 				<GameParameter Id="272577324" Name="Movimiento_Lumen"/>
 			</GameParameters>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{7195A46D-253F-396A-6B13-277A1E7A285D}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{1B6ABCB6-6609-1E33-19FA-54CB05C01555}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -309,6 +361,19 @@
 						<State Id="748895195" Name="None"/>
 						<State Id="1132214669" Name="Interior"/>
 						<State Id="2213992659" Name="Exterior"/>
+					</States>
+				</StateGroup>
+				<StateGroup Id="2832849729" Name="Alba">
+					<States>
+						<State Id="338315243" Name="Altar"/>
+						<State Id="748895195" Name="None"/>
+						<State Id="948652509" Name="Nara"/>
+						<State Id="1782872058" Name="Elian"/>
+						<State Id="2406023507" Name="Reposo"/>
+						<State Id="2641152620" Name="Promesa"/>
+						<State Id="2686292476" Name="Vuelo"/>
+						<State Id="2804807076" Name="Umbral"/>
+						<State Id="3686139465" Name="Aren"/>
 					</States>
 				</StateGroup>
 			</StateGroups>
@@ -727,5 +792,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{0F4E204B-72F1-FFF4-E798-5908D37A307C}</FileHash>
+	<FileHash>{DCDC1318-6578-1A72-AA2D-6AC47D78780E}</FileHash>
 </SoundBanksInfo>

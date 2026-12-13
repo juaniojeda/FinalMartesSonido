@@ -33,6 +33,7 @@
 				<SoundBank Name="SB_IA" ID="{743C4944-A0C0-4F12-8EBE-2D11917F2AAD}">
 					<ObjectInclusionList>
 						<ObjectRef Name="Play_Cambio_de_txt" ID="{66026FDD-9A83-45FB-8443-AEF9A1EB1455}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Guardian_Pasos_Random" ID="{61B0AC5D-F933-46CA-B499-7EC71ECC688A}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Sequence_Container_Charla" ID="{6246986F-451D-4966-A2BB-2E29866542CD}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Random_Container_Accion" ID="{1E685A09-675D-4E77-A558-6666D37EB07F}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
@@ -68,6 +69,14 @@
 					<ObjectInclusionList>
 						<ObjectRef Name="Play_Click_Button" ID="{AFF29726-65DF-47FF-8606-D139A50D7454}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Hover_Button" ID="{24D5E918-F720-4918-88E8-9F5FD71AD904}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+					</ObjectInclusionList>
+					<ObjectExclusionList/>
+					<GameSyncExclusionList/>
+				</SoundBank>
+				<SoundBank Name="SB_Music" ID="{800B31DE-129E-4610-8C4C-A9E7BE9203C2}">
+					<ObjectInclusionList>
+						<ObjectRef Name="Play_Music_Alba" ID="{0B3B955C-DB81-423D-8CE6-BC639C1AD65F}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Stop_Music_Alba" ID="{0EC7F3A1-3E53-4E4F-8311-2F50C5F71E89}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

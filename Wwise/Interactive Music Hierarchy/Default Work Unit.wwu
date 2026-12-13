@@ -1,6 +1,1498 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{BA1A95A6-DC8B-44E5-9F7D-5BB921C11740}" SchemaVersion="119">
 	<InteractiveMusic>
-		<WorkUnit Name="Default Work Unit" ID="{BA1A95A6-DC8B-44E5-9F7D-5BB921C11740}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{BA1A95A6-DC8B-44E5-9F7D-5BB921C11740}" PersistMode="Standalone">
+			<ChildrenList>
+				<Folder Name="Musica" ID="{7F14F412-3211-40CB-BAEB-351E9428DEC5}" ShortID="1030311123">
+					<ChildrenList>
+						<MusicSegment Name="01_ Demo Ambient Music_full version" ID="{90C860DF-D84D-4D5E-B885-91C4F4B0F6E1}" ShortID="578716399">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<MusicTrack Name="01_ Demo Ambient Music_full version" ID="{DFD6D322-AFD2-4429-A06C-5D144289C069}" ShortID="171468250">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{1D221845-6C95-49F1-BB47-264AA27EE7B8}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="01_ Demo Ambient Music_full version" ID="{7C7E1B1C-5712-45FA-89B0-B5210225060F}">
+											<Language>SFX</Language>
+											<AudioFile>01. Demo Ambient Music_full version.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="121621852"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{28D3F34D-5140-4B70-A09C-20F035419434}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="01_ Demo Ambient Music_full version" ID="{86C25C6B-4D19-440C-9284-9A737A52E168}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="01_ Demo Ambient Music_full version" ID="{7C7E1B1C-5712-45FA-89B0-B5210225060F}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Reference>
+										<Local>
+											<MusicCue Name="Entry Cue" ID="{CD14835C-67B6-486F-B11D-6A6200CBC1C1}"/>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<MusicCue Name="Exit Cue" ID="{3FEBBEC5-DB07-44D1-89FE-B2A47693EF47}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="76800"/>
+												</PropertyList>
+											</MusicCue>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</MusicSegment>
+						<MusicSegment Name="02_ Demo Ambient Music_Stem01" ID="{B8943E30-66F2-4517-AD90-876BAB3C2ACA}" ShortID="676462487">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<MusicTrack Name="02_ Demo Ambient Music_Stem01" ID="{E7B2CD6E-580C-4FE1-A937-05A265C76CCD}" ShortID="228676923">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{ACC3F34E-F56C-403D-935A-17AAF9B73639}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="02_ Demo Ambient Music_Stem01" ID="{039F09E3-9483-4534-85AC-969AC54BC59B}">
+											<Language>SFX</Language>
+											<AudioFile>02. Demo Ambient Music_Stem01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="921580401"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{714A1D76-D3CA-4203-8DF3-0449417F6D96}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="02_ Demo Ambient Music_Stem01" ID="{52D64AD1-4145-43B6-A19E-F7482F60E4D9}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="02_ Demo Ambient Music_Stem01" ID="{039F09E3-9483-4534-85AC-969AC54BC59B}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Reference>
+										<Local>
+											<MusicCue Name="Entry Cue" ID="{7C8886B8-3C9F-42F0-9C76-7FD89BC64213}"/>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<MusicCue Name="Exit Cue" ID="{9AB4DD6D-7877-4E4D-8089-46F81A29FB53}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="76800"/>
+												</PropertyList>
+											</MusicCue>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</MusicSegment>
+						<MusicSegment Name="03_ Demo Ambient Music_Stem02" ID="{A6B9D33D-C9B7-436E-919D-A50B3E590A6E}" ShortID="517262825">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<MusicTrack Name="03_ Demo Ambient Music_Stem02" ID="{F041B705-83C0-4829-A352-DA25189BF57A}" ShortID="375471435">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{A3402206-2A99-4957-BC30-53050EF0955E}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="03_ Demo Ambient Music_Stem02" ID="{895E1696-F989-415C-A304-7D9F32795B59}">
+											<Language>SFX</Language>
+											<AudioFile>03. Demo Ambient Music_Stem02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="623558903"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{F688CFA3-5A00-4295-8960-70971B04666F}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="03_ Demo Ambient Music_Stem02" ID="{E4AC6677-9ECD-4C41-9FB0-3C799E396B12}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="03_ Demo Ambient Music_Stem02" ID="{895E1696-F989-415C-A304-7D9F32795B59}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Reference>
+										<Local>
+											<MusicCue Name="Entry Cue" ID="{EEA8D745-D51F-469A-90C2-07F053528059}"/>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<MusicCue Name="Exit Cue" ID="{81BB6AAA-9D83-4978-B5DD-2157FD8551AD}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="76800"/>
+												</PropertyList>
+											</MusicCue>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</MusicSegment>
+						<MusicSegment Name="04_ Demo Ambient Music_Stem03" ID="{1A29362A-9428-4FF1-9877-C35B9D8A1BB6}" ShortID="1014892090">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<MusicTrack Name="04_ Demo Ambient Music_Stem03" ID="{58D071DA-80AC-4A77-871C-7203F57E81E4}" ShortID="844468676">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{58D2B957-A2A2-4028-B0F9-D5497D78299E}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="04_ Demo Ambient Music_Stem03" ID="{95225804-87F3-44B9-8961-6FC2A3B92424}">
+											<Language>SFX</Language>
+											<AudioFile>04. Demo Ambient Music_Stem03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="429881673"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{4B52DE98-1F76-444B-99E6-4548786BF956}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="04_ Demo Ambient Music_Stem03" ID="{9FC1828D-7940-4F4F-B13C-DFFF4F7A59DE}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="04_ Demo Ambient Music_Stem03" ID="{95225804-87F3-44B9-8961-6FC2A3B92424}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Reference>
+										<Local>
+											<MusicCue Name="Entry Cue" ID="{F1289CD1-A2E5-4AD4-AED4-FFADC227DF6C}"/>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<MusicCue Name="Exit Cue" ID="{381E03A3-8951-4BA7-BAE5-26FB7BE91AEA}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="76800"/>
+												</PropertyList>
+											</MusicCue>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</MusicSegment>
+						<MusicSegment Name="05_ Demo Ambient Music_Stem04" ID="{685027B4-3966-42B1-BBDC-77E0B08D842D}" ShortID="797581333">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<MusicTrack Name="05_ Demo Ambient Music_Stem04" ID="{B9D66771-CCEB-4710-93FB-F6895DD7BDF2}" ShortID="683350880">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{038F788C-BB9A-4014-A7A7-03DA2F22503A}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="05_ Demo Ambient Music_Stem04" ID="{D593ADD5-45AF-4784-A1E5-F8495AD9D723}">
+											<Language>SFX</Language>
+											<AudioFile>05. Demo Ambient Music_Stem04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="644454061"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{C6528584-AD53-444D-9BE8-92287EACA922}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="05_ Demo Ambient Music_Stem04" ID="{D46CF903-8DBA-43D0-97C9-E318DCB7040E}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="05_ Demo Ambient Music_Stem04" ID="{D593ADD5-45AF-4784-A1E5-F8495AD9D723}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Reference>
+										<Local>
+											<MusicCue Name="Entry Cue" ID="{BA1618FD-2AB1-4983-9AA9-85F57BE16663}"/>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<MusicCue Name="Exit Cue" ID="{21C7CE9A-F4CF-40A3-B6ED-F3348E7ADC58}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="76800"/>
+												</PropertyList>
+											</MusicCue>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</MusicSegment>
+						<MusicSegment Name="06_ Demo Ambient Music_Stem05" ID="{04B9B504-6228-47EF-96FA-D1A3A4C3FA82}" ShortID="573112846">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<MusicTrack Name="06_ Demo Ambient Music_Stem05" ID="{F9426048-47D2-4426-9270-C751000EE76E}" ShortID="436122898">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{EF0CFCFB-BC5A-4531-9C63-917E388EAF86}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="06_ Demo Ambient Music_Stem05" ID="{65E9C31A-E00C-49EF-971D-086B2C6C3C49}">
+											<Language>SFX</Language>
+											<AudioFile>06. Demo Ambient Music_Stem05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="55285525"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{5CCF8E70-5E2D-4CA5-9CC7-DCF061BBEC86}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="06_ Demo Ambient Music_Stem05" ID="{482339A9-1655-4034-8C75-348E14655223}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="06_ Demo Ambient Music_Stem05" ID="{65E9C31A-E00C-49EF-971D-086B2C6C3C49}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Reference>
+										<Local>
+											<MusicCue Name="Entry Cue" ID="{BF551512-EE40-4587-BD34-8A319FB9FC1B}"/>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<MusicCue Name="Exit Cue" ID="{304B86FC-85FA-4CCB-A3E5-7DD8E94B23D2}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="76800"/>
+												</PropertyList>
+											</MusicCue>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</MusicSegment>
+						<MusicSegment Name="07_ Demo Ambient Music_Stem06" ID="{013D4D82-CAD1-4741-9CDF-1E337C7688DC}" ShortID="149874319">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<MusicTrack Name="07_ Demo Ambient Music_Stem06" ID="{A264AB13-A3DB-4750-AE55-F2C951829302}" ShortID="1046299474">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{125BCF16-F8B8-4713-9985-2CC26B85D096}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="07_ Demo Ambient Music_Stem06" ID="{956F64A5-7435-4A9B-BA18-DADC5B5130F1}">
+											<Language>SFX</Language>
+											<AudioFile>07. Demo Ambient Music_Stem06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="373318074"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{6DBA5113-36BE-4AF6-941A-D8812096C463}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="07_ Demo Ambient Music_Stem06" ID="{7A2F0079-3F05-4907-AE9D-744DA2CE4603}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="07_ Demo Ambient Music_Stem06" ID="{956F64A5-7435-4A9B-BA18-DADC5B5130F1}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Reference>
+										<Local>
+											<MusicCue Name="Entry Cue" ID="{49B1CBE1-AB98-46A5-9ACA-7CFFAA765BC6}"/>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<MusicCue Name="Exit Cue" ID="{93E5F017-81E3-40E1-B791-385C5D0C670A}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="76800"/>
+												</PropertyList>
+											</MusicCue>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</MusicSegment>
+					</ChildrenList>
+				</Folder>
+				<MusicPlaylistContainer Name="Music_Alba" ID="{257A7EAC-B79C-4386-BF12-CE9B5E35EB35}" ShortID="924771806">
+					<PropertyList>
+						<Property Name="Tempo" Type="Real64" Value="50"/>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Musica" ID="{7CFB12A3-1DE0-4E0A-BCBB-66AE9B9781C6}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+						<Reference Name="PlaylistRoot">
+							<Custom>
+								<MusicPlaylistItem Name="" ID="{A85EF78E-B19F-4AFE-8062-C1F7EBF8CB29}" ShortID="869125753">
+									<PropertyList>
+										<Property Name="LoopCount" Type="int16" Value="0"/>
+									</PropertyList>
+									<ChildrenList>
+										<MusicPlaylistItem Name="" ID="{4215FB99-197E-4C7F-9D30-B0A532974A0C}" ShortID="767230727">
+											<PropertyList>
+												<Property Name="PlaylistItemType" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Segment">
+													<ObjectRef Name="Alba_Loop" ID="{8FD14B3E-ABBF-4DF2-B410-4042C745185A}" WorkUnitID="{BA1A95A6-DC8B-44E5-9F7D-5BB921C11740}"/>
+												</Reference>
+											</ReferenceList>
+										</MusicPlaylistItem>
+									</ChildrenList>
+								</MusicPlaylistItem>
+							</Custom>
+						</Reference>
+						<Reference Name="TransitionRoot">
+							<Custom>
+								<MusicTransition Name="Root" ID="{8A385DAC-38A7-4A52-A69B-0DA7D5AA1EF9}">
+									<PropertyList>
+										<Property Name="IsFolder" Type="bool" Value="True"/>
+									</PropertyList>
+									<ChildrenList>
+										<MusicTransition Name="Transition" ID="{46202D0C-8BAA-4C34-9AD9-1AC44CA65F84}">
+											<TransitionInfo/>
+										</MusicTransition>
+									</ChildrenList>
+									<TransitionInfo/>
+								</MusicTransition>
+							</Custom>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<MusicSegment Name="Alba_Loop" ID="{8FD14B3E-ABBF-4DF2-B410-4042C745185A}" ShortID="670428033">
+							<PropertyList>
+								<Property Name="EndPosition" Type="Real64" Value="77166.8590272053"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<MusicTrack Name="Pad_Piano" ID="{15D66ADB-EE64-4169-A687-8286EA033483}" ShortID="623857746">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{1BFC8A62-5700-4ABC-BF98-D05FEAFCC711}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="02_ Demo Ambient Music_Stem01" ID="{D56EC595-D6A1-40EB-B902-9B40C96199BD}">
+											<Language>SFX</Language>
+											<AudioFile>02. Demo Ambient Music_Stem01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="921580401"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<StateInfo>
+										<StateGroupList>
+											<StateGroupInfo>
+												<StateGroupRef Name="Alba" ID="{A4FF2624-6BAC-4A75-93EB-74E060FAE8C2}"/>
+											</StateGroupInfo>
+										</StateGroupList>
+										<CustomStateList>
+											<CustomState>
+												<StateRef Name="Nara" ID="{6E545551-2E00-4392-8AA8-46618D3C95B6}"/>
+												<CustomState Name="" ID="{21AE8425-52D8-44BB-BB18-218BE2DBC9D4}" ShortID="396951222">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-4.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="None" ID="{0BD6C95F-5FFE-47A4-94C6-11FF2CBB30C9}"/>
+												<CustomState Name="" ID="{0CD57F9A-4476-43F5-8036-1840ACCF8370}" ShortID="643908557">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
+												<CustomState Name="" ID="{ED897571-2F29-4B42-848D-72421A744388}" ShortID="317483272">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-4.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Elian" ID="{0AB4D8B5-DF63-48C4-992D-1D08083767F9}"/>
+												<CustomState Name="" ID="{983A228D-BC64-4966-B5ED-624595357949}" ShortID="472193789">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-4.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Altar" ID="{4EECED6F-DF51-49BE-970E-D19CC274BBB6}"/>
+												<CustomState Name="" ID="{0B74A20C-2419-4208-AF8F-38B1EF6F1688}" ShortID="559675333">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-4.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Umbral" ID="{E2F1C2DB-1077-4A78-923B-3A97B71B876D}"/>
+												<CustomState Name="" ID="{965B2326-8075-47AF-BE65-9328C84B0F41}" ShortID="498920493">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-4.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Promesa" ID="{266D3979-9163-4AA8-8AAB-2C7835CBEB0C}"/>
+												<CustomState Name="" ID="{DFC0CA5E-9DCB-41B0-8625-A0A97ACAC2F6}" ShortID="420132922">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-4.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Aren" ID="{9BE0064E-CBB3-4D70-8D34-E7AAEA09AAFF}"/>
+												<CustomState Name="" ID="{F8A93CE4-5F56-4D20-9B75-BFD02713A6D5}" ShortID="725674611">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-4.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Reposo" ID="{38C1608E-54E7-4FA0-B352-CFC27994B7B8}"/>
+												<CustomState Name="" ID="{F887560E-43A5-43BA-BC7C-09F9E2988CD7}" ShortID="356479709">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+										</CustomStateList>
+									</StateInfo>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{56E038B7-BDEC-4BC7-B32A-A477B37387F5}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="02_ Demo Ambient Music_Stem01" ID="{8B6F4EFC-02A6-4923-84DF-911A1AB0DF45}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="02_ Demo Ambient Music_Stem01" ID="{D56EC595-D6A1-40EB-B902-9B40C96199BD}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+								<MusicTrack Name="Piano" ID="{05870F86-5B90-43E1-B4A6-8B5C1E50D242}" ShortID="418846583">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{CD62EE9B-AD89-4F56-BDFA-6866D7CAECF1}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="03_ Demo Ambient Music_Stem02" ID="{7AAEA608-9511-43FF-B013-7D36A31C87D4}">
+											<Language>SFX</Language>
+											<AudioFile>03. Demo Ambient Music_Stem02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="623558903"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<StateInfo>
+										<StateGroupList>
+											<StateGroupInfo>
+												<StateGroupRef Name="Alba" ID="{A4FF2624-6BAC-4A75-93EB-74E060FAE8C2}"/>
+											</StateGroupInfo>
+										</StateGroupList>
+										<CustomStateList>
+											<CustomState>
+												<StateRef Name="Nara" ID="{6E545551-2E00-4392-8AA8-46618D3C95B6}"/>
+												<CustomState Name="" ID="{2DFF281E-C33A-4850-A16A-D24D9967F711}" ShortID="633634117">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-9.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="None" ID="{0BD6C95F-5FFE-47A4-94C6-11FF2CBB30C9}"/>
+												<CustomState Name="" ID="{62809E9F-9818-40D8-8C51-7FCB6EC1B0B3}" ShortID="39827114">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
+												<CustomState Name="" ID="{3F0E4E5F-B12A-4AC3-B961-0A9F3085217A}" ShortID="369864199">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-9.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Elian" ID="{0AB4D8B5-DF63-48C4-992D-1D08083767F9}"/>
+												<CustomState Name="" ID="{F3674C01-8D4C-4ACD-8D59-ED159B576B35}" ShortID="912759987">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-9.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Altar" ID="{4EECED6F-DF51-49BE-970E-D19CC274BBB6}"/>
+												<CustomState Name="" ID="{3259412C-39BB-4208-B0DB-FA3F00BC3D7B}" ShortID="897161164">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Umbral" ID="{E2F1C2DB-1077-4A78-923B-3A97B71B876D}"/>
+												<CustomState Name="" ID="{464085EE-D84D-4AC1-8641-2A799AE3F043}" ShortID="248477746">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-9.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Promesa" ID="{266D3979-9163-4AA8-8AAB-2C7835CBEB0C}"/>
+												<CustomState Name="" ID="{3A684D45-A565-4518-8DBB-6C63CA2084C0}" ShortID="1001546259">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-15.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Aren" ID="{9BE0064E-CBB3-4D70-8D34-E7AAEA09AAFF}"/>
+												<CustomState Name="" ID="{541E6EAD-BAED-4083-BC14-6D1C3CCF122E}" ShortID="744429391">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-9.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Reposo" ID="{38C1608E-54E7-4FA0-B352-CFC27994B7B8}"/>
+												<CustomState Name="" ID="{7B56CEEC-B641-4618-8561-5D56AB694B9F}" ShortID="312764571">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+										</CustomStateList>
+									</StateInfo>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{A07D0797-A98A-490C-B8CA-19B58A6C4CE2}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="03_ Demo Ambient Music_Stem02" ID="{FA43AD95-82B3-4386-993D-0493140CE880}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="03_ Demo Ambient Music_Stem02" ID="{7AAEA608-9511-43FF-B013-7D36A31C87D4}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+								<MusicTrack Name="Arpa" ID="{2F0A62C0-26BE-434F-AAE9-35CFEB64B7CD}" ShortID="637855773">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{75FC5BAE-1E16-42CC-9B2E-790F6F9EE656}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="04_ Demo Ambient Music_Stem03" ID="{D7160D27-9337-4AA1-8BE2-DF53CBC1BDFE}">
+											<Language>SFX</Language>
+											<AudioFile>04. Demo Ambient Music_Stem03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="429881673"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<StateInfo>
+										<StateGroupList>
+											<StateGroupInfo>
+												<StateGroupRef Name="Alba" ID="{A4FF2624-6BAC-4A75-93EB-74E060FAE8C2}"/>
+											</StateGroupInfo>
+										</StateGroupList>
+										<CustomStateList>
+											<CustomState>
+												<StateRef Name="Nara" ID="{6E545551-2E00-4392-8AA8-46618D3C95B6}"/>
+												<CustomState Name="" ID="{76DB37AB-BDB1-4294-B38C-6E9A662958CB}" ShortID="635985183">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="None" ID="{0BD6C95F-5FFE-47A4-94C6-11FF2CBB30C9}"/>
+												<CustomState Name="" ID="{1B4F2F7C-583F-47FB-ACDA-8DC71F54C2CB}" ShortID="705348026">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
+												<CustomState Name="" ID="{EA474096-1205-4B28-9D36-DBA4017E7752}" ShortID="403232400">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Elian" ID="{0AB4D8B5-DF63-48C4-992D-1D08083767F9}"/>
+												<CustomState Name="" ID="{D0766764-5519-486D-B80F-A0F4CE3A0DEE}" ShortID="792410606">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Altar" ID="{4EECED6F-DF51-49BE-970E-D19CC274BBB6}"/>
+												<CustomState Name="" ID="{A6EAA8EB-3C37-4BAE-A999-46FBA460FBC4}" ShortID="786600342">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Umbral" ID="{E2F1C2DB-1077-4A78-923B-3A97B71B876D}"/>
+												<CustomState Name="" ID="{7FF73281-F236-4ECC-84D4-746F086C94DD}" ShortID="249839917">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Promesa" ID="{266D3979-9163-4AA8-8AAB-2C7835CBEB0C}"/>
+												<CustomState Name="" ID="{F15A8662-15DD-4518-A90F-DA5480004BA6}" ShortID="760232862">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Aren" ID="{9BE0064E-CBB3-4D70-8D34-E7AAEA09AAFF}"/>
+												<CustomState Name="" ID="{1F3FE1B6-A263-475A-A502-F96D16C35131}" ShortID="644930434">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Reposo" ID="{38C1608E-54E7-4FA0-B352-CFC27994B7B8}"/>
+												<CustomState Name="" ID="{7B89BDBE-D6B5-4CA5-9EE2-F887D99DBFFB}" ShortID="941099466">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+										</CustomStateList>
+									</StateInfo>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{D118BAEE-3F69-4D60-A9DD-B40E6DFA394F}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="04_ Demo Ambient Music_Stem03" ID="{37850131-50BC-4D4D-991A-617E5B2BC416}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="04_ Demo Ambient Music_Stem03" ID="{D7160D27-9337-4AA1-8BE2-DF53CBC1BDFE}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+								<MusicTrack Name="Percusion" ID="{693B1491-1D2F-440D-88EA-3EDBCFA7DDF1}" ShortID="734998935">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{C0408443-76EB-4D9C-8355-786AA88A6CE0}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="05_ Demo Ambient Music_Stem04" ID="{CC846A60-F2D1-4838-AC98-323028EB1693}">
+											<Language>SFX</Language>
+											<AudioFile>05. Demo Ambient Music_Stem04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="644454061"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<StateInfo>
+										<StateGroupList>
+											<StateGroupInfo>
+												<StateGroupRef Name="Alba" ID="{A4FF2624-6BAC-4A75-93EB-74E060FAE8C2}"/>
+											</StateGroupInfo>
+										</StateGroupList>
+										<CustomStateList>
+											<CustomState>
+												<StateRef Name="Nara" ID="{6E545551-2E00-4392-8AA8-46618D3C95B6}"/>
+												<CustomState Name="" ID="{DA2361D5-D7F0-44EE-A68F-7CA859DC8988}" ShortID="667266711">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="None" ID="{0BD6C95F-5FFE-47A4-94C6-11FF2CBB30C9}"/>
+												<CustomState Name="" ID="{EFB2B92C-BA73-4E44-8EE5-20BA7A1C16B0}" ShortID="820409565">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
+												<CustomState Name="" ID="{42198BDC-D2E5-4416-8A27-EF7F2E8BCB98}" ShortID="33866373">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Elian" ID="{0AB4D8B5-DF63-48C4-992D-1D08083767F9}"/>
+												<CustomState Name="" ID="{99D5AC20-8E9C-43A7-96E9-6883CF390232}" ShortID="977350546">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Altar" ID="{4EECED6F-DF51-49BE-970E-D19CC274BBB6}"/>
+												<CustomState Name="" ID="{B58E6A94-D2D7-47D1-8092-49CE0F006CD4}" ShortID="799557996">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Umbral" ID="{E2F1C2DB-1077-4A78-923B-3A97B71B876D}"/>
+												<CustomState Name="" ID="{DE06742A-22FD-405F-96A9-4B2B27DC406D}" ShortID="632307777">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Promesa" ID="{266D3979-9163-4AA8-8AAB-2C7835CBEB0C}"/>
+												<CustomState Name="" ID="{8AC05702-3DBE-4899-BE47-B8B463F0BE99}" ShortID="631339325">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Aren" ID="{9BE0064E-CBB3-4D70-8D34-E7AAEA09AAFF}"/>
+												<CustomState Name="" ID="{E90CDD87-E3BD-466F-981A-C00E5CBE8E0B}" ShortID="111988749">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Reposo" ID="{38C1608E-54E7-4FA0-B352-CFC27994B7B8}"/>
+												<CustomState Name="" ID="{EAAE32E8-072C-4B43-B835-04E078E64B42}" ShortID="958258182">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+										</CustomStateList>
+									</StateInfo>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{D3E934B4-97DF-4F46-BCEC-858C14F3A9C7}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="05_ Demo Ambient Music_Stem04" ID="{FC216692-5461-427E-8B85-929E133A46CA}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="05_ Demo Ambient Music_Stem04" ID="{CC846A60-F2D1-4838-AC98-323028EB1693}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+								<MusicTrack Name="Cuerdas" ID="{B94F7E2C-C15E-46D5-8F1D-81D27D3B422D}" ShortID="728464945">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{4A689F82-4D87-454C-BBCD-78348DBEE684}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="06_ Demo Ambient Music_Stem05" ID="{98927181-2C53-4908-8640-56C0CB658B83}">
+											<Language>SFX</Language>
+											<AudioFile>06. Demo Ambient Music_Stem05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="55285525"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<StateInfo>
+										<StateGroupList>
+											<StateGroupInfo>
+												<StateGroupRef Name="Alba" ID="{A4FF2624-6BAC-4A75-93EB-74E060FAE8C2}"/>
+											</StateGroupInfo>
+										</StateGroupList>
+										<CustomStateList>
+											<CustomState>
+												<StateRef Name="Nara" ID="{6E545551-2E00-4392-8AA8-46618D3C95B6}"/>
+												<CustomState Name="" ID="{DBDE0453-A14B-4CE5-90ED-20B229EC3EE1}" ShortID="761133882">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="None" ID="{0BD6C95F-5FFE-47A4-94C6-11FF2CBB30C9}"/>
+												<CustomState Name="" ID="{5C838785-2964-4292-A6EC-845229903FEE}" ShortID="903231926">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
+												<CustomState Name="" ID="{07821CD1-F39C-42FA-A98E-9A28A4518474}" ShortID="540009237">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-9.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Elian" ID="{0AB4D8B5-DF63-48C4-992D-1D08083767F9}"/>
+												<CustomState Name="" ID="{B595C7C9-68DB-47CC-A4EF-DF8DF5E50172}" ShortID="997876836">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-9.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Altar" ID="{4EECED6F-DF51-49BE-970E-D19CC274BBB6}"/>
+												<CustomState Name="" ID="{490D8ABD-E7AA-4EFD-84D9-27291B4177BF}" ShortID="86570733">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Umbral" ID="{E2F1C2DB-1077-4A78-923B-3A97B71B876D}"/>
+												<CustomState Name="" ID="{7A8F00ED-F8E2-4A83-ACA3-35B20D22F1DA}" ShortID="55421226">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Promesa" ID="{266D3979-9163-4AA8-8AAB-2C7835CBEB0C}"/>
+												<CustomState Name="" ID="{D6D22F75-3D17-4945-9C71-9EF92C6077A9}" ShortID="294133649">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Aren" ID="{9BE0064E-CBB3-4D70-8D34-E7AAEA09AAFF}"/>
+												<CustomState Name="" ID="{34D0AEA7-3798-488A-BF0D-A11BE59DF856}" ShortID="293108756">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Reposo" ID="{38C1608E-54E7-4FA0-B352-CFC27994B7B8}"/>
+												<CustomState Name="" ID="{828F7BE3-B93D-4658-9C25-7ABDFAAD2ED3}" ShortID="644516414">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+										</CustomStateList>
+									</StateInfo>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{EB2CFEC1-81DD-401A-AF22-2A3F2C5C0755}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="06_ Demo Ambient Music_Stem05" ID="{64680AB9-4D90-4BDD-8007-C2D2EB2A682F}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="06_ Demo Ambient Music_Stem05" ID="{98927181-2C53-4908-8640-56C0CB658B83}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+								<MusicTrack Name="Melodia" ID="{99A70F86-2D15-4940-9621-474ECF3A2CBB}" ShortID="781252649">
+									<ReferenceList>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="TransitionRoot">
+											<Custom>
+												<MusicTransition Name="Root" ID="{40A0E3D1-9576-4B46-9687-549AFEDA4764}">
+													<PropertyList>
+														<Property Name="IsFolder" Type="bool" Value="True"/>
+													</PropertyList>
+													<TransitionInfo/>
+												</MusicTransition>
+											</Custom>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="07_ Demo Ambient Music_Stem06" ID="{74FD65F0-BBE8-4119-871B-EC2A17372506}">
+											<Language>SFX</Language>
+											<AudioFile>07. Demo Ambient Music_Stem06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="373318074"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<StateInfo>
+										<StateGroupList>
+											<StateGroupInfo>
+												<StateGroupRef Name="Alba" ID="{A4FF2624-6BAC-4A75-93EB-74E060FAE8C2}"/>
+											</StateGroupInfo>
+										</StateGroupList>
+										<CustomStateList>
+											<CustomState>
+												<StateRef Name="Nara" ID="{6E545551-2E00-4392-8AA8-46618D3C95B6}"/>
+												<CustomState Name="" ID="{92F4B887-4771-40EA-A683-23FF53F576FE}" ShortID="131386854">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="None" ID="{0BD6C95F-5FFE-47A4-94C6-11FF2CBB30C9}"/>
+												<CustomState Name="" ID="{00BC34D6-04B6-4596-BB20-00923246F37B}" ShortID="802423281">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
+												<CustomState Name="" ID="{DB71D176-EB37-4D71-A9F9-3CA3ACBCF4F6}" ShortID="709611003">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-9.5"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Elian" ID="{0AB4D8B5-DF63-48C4-992D-1D08083767F9}"/>
+												<CustomState Name="" ID="{BE484050-A66B-43C4-911A-526ECF44FBBD}" ShortID="706625752">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Altar" ID="{4EECED6F-DF51-49BE-970E-D19CC274BBB6}"/>
+												<CustomState Name="" ID="{FDAD1F15-D5B4-4A3E-BF25-B46B5B545D66}" ShortID="188050154">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Umbral" ID="{E2F1C2DB-1077-4A78-923B-3A97B71B876D}"/>
+												<CustomState Name="" ID="{2B786E00-65B2-44D2-A8F7-A578BF466F5C}" ShortID="1058737854">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Promesa" ID="{266D3979-9163-4AA8-8AAB-2C7835CBEB0C}"/>
+												<CustomState Name="" ID="{45271660-02DA-439F-90C8-36520D57FA87}" ShortID="216014088">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Aren" ID="{9BE0064E-CBB3-4D70-8D34-E7AAEA09AAFF}"/>
+												<CustomState Name="" ID="{13455DE0-FED5-4837-8642-75D694E67EAD}" ShortID="990439896">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+											<CustomState>
+												<StateRef Name="Reposo" ID="{38C1608E-54E7-4FA0-B352-CFC27994B7B8}"/>
+												<CustomState Name="" ID="{EC18D017-D791-4622-9708-3F7C0E619BC0}" ShortID="662643952">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64" Value="-96"/>
+													</PropertyList>
+												</CustomState>
+											</CustomState>
+										</CustomStateList>
+									</StateInfo>
+									<ObjectLists>
+										<ObjectList Name="Sequences">
+											<Reference>
+												<Local>
+													<MusicTrackSequence Name="" ID="{1543BCBA-FBA5-4D69-803D-B9022AB53EDA}">
+														<ObjectLists>
+															<ObjectList Name="Clips">
+																<Reference>
+																	<Local>
+																		<MusicClip Name="07_ Demo Ambient Music_Stem06" ID="{864532DA-4FB4-49B6-B2C2-1C8C85EFAA54}">
+																			<PropertyList>
+																				<Property Name="EndTrimOffset" Type="Real64" Value="76800"/>
+																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																			</PropertyList>
+																			<AudioSourceRef Name="07_ Demo Ambient Music_Stem06" ID="{74FD65F0-BBE8-4119-871B-EC2A17372506}"/>
+																		</MusicClip>
+																	</Local>
+																</Reference>
+															</ObjectList>
+														</ObjectLists>
+													</MusicTrackSequence>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</MusicTrack>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Cues">
+									<Reference>
+										<Local>
+											<MusicCue Name="Entry Cue" ID="{0773CC54-321B-4E92-84AA-83391ACC2B7F}"/>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<MusicCue Name="Exit Cue" ID="{FBF815B0-72A9-46C3-9A70-8F9ACD60C09E}">
+												<PropertyList>
+													<Property Name="CueType" Type="int16" Value="1"/>
+													<Property Name="TimeMs" Type="Real64" Value="77040.2308326463"/>
+												</PropertyList>
+											</MusicCue>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+						</MusicSegment>
+					</ChildrenList>
+				</MusicPlaylistContainer>
+			</ChildrenList>
+		</WorkUnit>
 	</InteractiveMusic>
 </WwiseDocument>

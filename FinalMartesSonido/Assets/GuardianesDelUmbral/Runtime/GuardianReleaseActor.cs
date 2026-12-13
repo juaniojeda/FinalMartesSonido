@@ -8,7 +8,7 @@ namespace GuardianesDelUmbral
     public sealed class GuardianReleaseActor : MonoBehaviour
     {
         const string ActionEvent = "Play_Random_Container_Accion";
-        const string StepEvent = "Play_Pisada_Golem";
+        const string StepEvent = "Play_Guardian_Pasos_Random";
         static readonly int WalkState = Animator.StringToHash("Walk");
 
         // In all three Walk_Loop clips the toes settle at frames 9 and 81 of 141–142.
@@ -201,8 +201,7 @@ namespace GuardianesDelUmbral
         void PlayFootstep()
         {
             if (!AkSoundEngine.IsInitialized()) return;
-            // The shipped SB_IA predates the dedicated footsteps. Check once per guardian
-            // and use the existing stone steps on this emitter until the new bank is loaded.
+            // Keep the stone-step fallback for older copies of SB_IA.
             if (!hasStepEvent.HasValue)
             {
                 uint count = 16;

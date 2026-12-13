@@ -22,10 +22,12 @@ namespace AK
         static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
         static const AkUniqueID PLAY_FUEGO_APAGANDOSE_ANTORCHA = 624168971U;
         static const AkUniqueID PLAY_GIRO_LUMBRE = 4103551025U;
+        static const AkUniqueID PLAY_GUARDIAN_PASOS_RANDOM = 3895181654U;
         static const AkUniqueID PLAY_HOVER_BUTTON = 2407781483U;
         static const AkUniqueID PLAY_JUGADOR_CAE_EN_LAVA = 3204918391U;
         static const AkUniqueID PLAY_LAVA = 4151061776U;
         static const AkUniqueID PLAY_LIBERARGUARDIANES = 1961482442U;
+        static const AkUniqueID PLAY_MUSIC_ALBA = 3608323834U;
         static const AkUniqueID PLAY_PARTICULA_EN_MOVIMIENTO = 1431696185U;
         static const AkUniqueID PLAY_PARTICULA_PICK_UP = 507614219U;
         static const AkUniqueID PLAY_PASOS = 4031831520U;
@@ -40,10 +42,29 @@ namespace AK
         static const AkUniqueID PLAY_SONIDO_PIEDRA_02 = 2367475475U;
         static const AkUniqueID PLAY_SONIDO_PIEDRA_03 = 2367475474U;
         static const AkUniqueID STOP_FUEGO_APAGANDOSE_ANTORCHA = 3274378137U;
+        static const AkUniqueID STOP_MUSIC_ALBA = 399507960U;
     } // namespace EVENTS
 
     namespace STATES
     {
+        namespace ALBA
+        {
+            static const AkUniqueID GROUP = 2832849729U;
+
+            namespace STATE
+            {
+                static const AkUniqueID ALTAR = 338315243U;
+                static const AkUniqueID AREN = 3686139465U;
+                static const AkUniqueID ELIAN = 1782872058U;
+                static const AkUniqueID NARA = 948652509U;
+                static const AkUniqueID NONE = 748895195U;
+                static const AkUniqueID PROMESA = 2641152620U;
+                static const AkUniqueID REPOSO = 2406023507U;
+                static const AkUniqueID UMBRAL = 2804807076U;
+                static const AkUniqueID VUELO = 2686292476U;
+            } // namespace STATE
+        } // namespace ALBA
+
         namespace RECINTO
         {
             static const AkUniqueID GROUP = 243029935U;
@@ -136,6 +157,7 @@ namespace AK
         static const AkUniqueID SB_IA = 759356955U;
         static const AkUniqueID SB_LOBBY = 2871799415U;
         static const AkUniqueID SB_MINIJUEGOS = 944215857U;
+        static const AkUniqueID SB_MUSIC = 779753582U;
         static const AkUniqueID SB_PLAYER = 2103316850U;
         static const AkUniqueID SB_SFX = 1006919462U;
         static const AkUniqueID SB_UI = 289583631U;

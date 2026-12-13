@@ -385,7 +385,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584044887012309031
+    m_lastTime: -8584044255022016546
     List:
     - name: SB_Ambience
       guid: 58746fce1854264f84896f94b8b9616a
@@ -443,6 +443,20 @@ MonoBehaviour:
         ObjectType: 7
         guid: 9ce2e4685ad5a84090ace352a7cd9159
       Path: SoundBanks\Default Work Unit\SB_Minijuegos
+    - name: SB_Music
+      guid: de310b809e1210468c4ca9e7be9203c2
+      id: 779753582
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: da138dcc65870242a1182584d63b6536
+      - ElementName: SB_Music
+        ObjectType: 7
+        guid: de310b809e1210468c4ca9e7be9203c2
+      Path: SoundBanks\Default Work Unit\SB_Music
     - name: SB_Player
       guid: d2e9c1b288f7284eb4e3f91cf26763d4
       id: 2103316850
@@ -471,6 +485,20 @@ MonoBehaviour:
         ObjectType: 7
         guid: 4770bf36ca267e4fa0179f34d37e2cd7
       Path: SoundBanks\Default Work Unit\SB_SFX
+    - name: SB_UI
+      guid: 56921bec6e21294a9e5deb44c951d5f4
+      id: 289583631
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: da138dcc65870242a1182584d63b6536
+      - ElementName: SB_UI
+        ObjectType: 7
+        guid: 56921bec6e21294a9e5deb44c951d5f4
+      Path: SoundBanks\Default Work Unit\SB_UI
   EventWwu:
   - PhysicalPath: Events\Default Work Unit.wwu
     PathAndIcons:
@@ -483,7 +511,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584044887012394669
+    m_lastTime: -8584044255021896193
     List:
     - name: Play_Ambiente_Pajaros_Switch
       guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
@@ -587,6 +615,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 0.76901406
       minDuration: 0.76901406
+    - name: Play_Click_Button
+      guid: 2697f2afdf65ff478606d139a50d7454
+      id: 1619866993
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Click_Button
+        ObjectType: 3
+        guid: 2697f2afdf65ff478606d139a50d7454
+      Path: Events\Default Work Unit\Play_Click_Button
+      maxAttenuation: 0
+      maxDuration: 1
+      minDuration: 1
     - name: Play_Error_Combinacion_Minigame
       guid: f6e0afaaedba5f4cbc0b5e4a64ae2588
       id: 1058438403
@@ -655,6 +700,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 4.02
       minDuration: 4.02
+    - name: Play_Guardian_Pasos_Random
+      guid: 5dacb06133f9ca46b4997ec71ecc688a
+      id: 3895181654
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Guardian_Pasos_Random
+        ObjectType: 3
+        guid: 5dacb06133f9ca46b4997ec71ecc688a
+      Path: Events\Default Work Unit\Play_Guardian_Pasos_Random
+      maxAttenuation: 0
+      maxDuration: 1.1596551
+      minDuration: 0.57982755
     - name: Play_Heartbeat
       guid: da3b5d757f95c341b304c8b75d354643
       id: 3765695918
@@ -672,6 +734,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
+    - name: Play_Hover_Button
+      guid: 18e9d52420f7184988e89f5fd71ad904
+      id: 2407781483
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Hover_Button
+        ObjectType: 3
+        guid: 18e9d52420f7184988e89f5fd71ad904
+      Path: Events\Default Work Unit\Play_Hover_Button
+      maxAttenuation: 0
+      maxDuration: 1
+      minDuration: 1
     - name: Play_Interior
       guid: 60c49df2c336d44f9cffbc5d50a442fb
       id: 3687494018
@@ -740,6 +819,40 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 2.1213202
       minDuration: 2.1213202
+    - name: Play_Music_Alba
+      guid: 5c953b0b81db3d428ce6bc639c1ad65f
+      id: 3608323834
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Music_Alba
+        ObjectType: 3
+        guid: 5c953b0b81db3d428ce6bc639c1ad65f
+      Path: Events\Default Work Unit\Play_Music_Alba
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Particula_En_Movimiento
+      guid: 483479311c76d8409a361b51b9d7034d
+      id: 1431696185
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Particula_En_Movimiento
+        ObjectType: 3
+        guid: 483479311c76d8409a361b51b9d7034d
+      Path: Events\Default Work Unit\Play_Particula_En_Movimiento
+      maxAttenuation: 12
+      maxDuration: -1
+      minDuration: -1
     - name: Play_Particula_pick_up
       guid: 08e763392b209b40ac74179e969b5139
       id: 507614219
@@ -1012,6 +1125,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
+    - name: Stop_Music_Alba
+      guid: a1f3c70e533e4f4e83112f50c5f71e89
+      id: 399507960
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Stop_Music_Alba
+        ObjectType: 3
+        guid: a1f3c70e533e4f4e83112f50c5f71e89
+      Path: Events\Default Work Unit\Stop_Music_Alba
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
   RtpcWwu:
   - PhysicalPath: Game Parameters\Default Work Unit.wwu
     PathAndIcons:
@@ -1024,7 +1154,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: 18fae09003e5dd438ca99075793704fb
     GuidInternal: 
-    m_lastTime: -8584045025788505738
+    m_lastTime: -8584044737953007334
     List:
     - name: Intensidad_Clima
       guid: d659164869f24b4cbb39d2c6cfb574d0
@@ -1040,6 +1170,20 @@ MonoBehaviour:
         ObjectType: 13
         guid: d659164869f24b4cbb39d2c6cfb574d0
       Path: Game Parameters\Default Work Unit\Intensidad_Clima
+    - name: Movimiento_Lumen
+      guid: 4bf52308e0ea214e8b8c9250fd3fa0eb
+      id: 272577324
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 18fae09003e5dd438ca99075793704fb
+      - ElementName: Movimiento_Lumen
+        ObjectType: 13
+        guid: 4bf52308e0ea214e8b8c9250fd3fa0eb
+      Path: Game Parameters\Default Work Unit\Movimiento_Lumen
     - name: Vida
       guid: d8c9040f6ee5dc4bb5d5c1194ab031b9
       id: 3219177127
@@ -1275,8 +1419,170 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: 64b10fbc432abb4785fc9c4b5f549123
     GuidInternal: 
-    m_lastTime: -8584096785203119889
+    m_lastTime: -8584044284474234303
     List:
+    - name: Alba
+      guid: 2426ffa4ac6b754a93eb74e060fae8c2
+      id: 2832849729
+      PathAndIcons:
+      - ElementName: States
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 64b10fbc432abb4785fc9c4b5f549123
+      - ElementName: Alba
+        ObjectType: 9
+        guid: 2426ffa4ac6b754a93eb74e060fae8c2
+      Path: States\Default Work Unit\Alba
+      values:
+      - name: Altar
+        guid: 6fedec4e51dfbe49970ed19cc274bbb6
+        id: 338315243
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: Altar
+          ObjectType: 8
+          guid: 6fedec4e51dfbe49970ed19cc274bbb6
+      - name: Aren
+        guid: 4e06e09bb3cb704d8d34e7aaea09aaff
+        id: 3686139465
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: Aren
+          ObjectType: 8
+          guid: 4e06e09bb3cb704d8d34e7aaea09aaff
+      - name: Elian
+        guid: b5d8b40a63dfc448992d1d08083767f9
+        id: 1782872058
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: Elian
+          ObjectType: 8
+          guid: b5d8b40a63dfc448992d1d08083767f9
+      - name: Nara
+        guid: 5155546e002e92438aa846618d3c95b6
+        id: 948652509
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: Nara
+          ObjectType: 8
+          guid: 5155546e002e92438aa846618d3c95b6
+      - name: None
+        guid: 5fc9d60bfe5fa44794c611ff2cbb30c9
+        id: 748895195
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: None
+          ObjectType: 8
+          guid: 5fc9d60bfe5fa44794c611ff2cbb30c9
+      - name: Promesa
+        guid: 79396d266391a84a8aab2c7835cbeb0c
+        id: 2641152620
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: Promesa
+          ObjectType: 8
+          guid: 79396d266391a84a8aab2c7835cbeb0c
+      - name: Reposo
+        guid: 8e60c138e754a04fb352cfc27994b7b8
+        id: 2406023507
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: Reposo
+          ObjectType: 8
+          guid: 8e60c138e754a04fb352cfc27994b7b8
+      - name: Umbral
+        guid: dbc2f1e27710784a923b3a97b71b876d
+        id: 2804807076
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: Umbral
+          ObjectType: 8
+          guid: dbc2f1e27710784a923b3a97b71b876d
+      - name: Vuelo
+        guid: 1e2d2a0c52123948afbe2f1b2973aa21
+        id: 2686292476
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Alba
+          ObjectType: 9
+          guid: 2426ffa4ac6b754a93eb74e060fae8c2
+        - ElementName: Vuelo
+          ObjectType: 8
+          guid: 1e2d2a0c52123948afbe2f1b2973aa21
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
     - name: Recinto
       guid: 2982b1ced4520f4e9f87b4e42bc8bed1
       id: 243029935

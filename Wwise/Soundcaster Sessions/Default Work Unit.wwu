@@ -57,6 +57,7 @@
 						</RTPCValue>
 					</RTPCValueList>
 					<CurrentStateList ShowAll="true">
+						<CurrentStateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
 						<CurrentStateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
 					</CurrentStateList>
 					<CurrentSwitchList ShowAll="true">

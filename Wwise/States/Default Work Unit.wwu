@@ -18,6 +18,38 @@
 						<State Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
 					</ChildrenList>
 				</StateGroup>
+				<StateGroup Name="Alba" ID="{A4FF2624-6BAC-4A75-93EB-74E060FAE8C2}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="1"/>
+						<Property Name="DefaultTransitionTime" Type="Real64" Value="0.6"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<State Name="None" ID="{0BD6C95F-5FFE-47A4-94C6-11FF2CBB30C9}"/>
+						<State Name="Reposo" ID="{38C1608E-54E7-4FA0-B352-CFC27994B7B8}"/>
+						<State Name="Altar" ID="{4EECED6F-DF51-49BE-970E-D19CC274BBB6}"/>
+						<State Name="Promesa" ID="{266D3979-9163-4AA8-8AAB-2C7835CBEB0C}"/>
+						<State Name="Umbral" ID="{E2F1C2DB-1077-4A78-923B-3A97B71B876D}"/>
+						<State Name="Aren" ID="{9BE0064E-CBB3-4D70-8D34-E7AAEA09AAFF}"/>
+						<State Name="Nara" ID="{6E545551-2E00-4392-8AA8-46618D3C95B6}"/>
+						<State Name="Elian" ID="{0AB4D8B5-DF63-48C4-992D-1D08083767F9}"/>
+						<State Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
+					</ChildrenList>
+					<TransitionList>
+						<Transition>
+							<StartState Name="Reposo" ID="{38C1608E-54E7-4FA0-B352-CFC27994B7B8}"/>
+							<EndState Name="Altar" ID="{4EECED6F-DF51-49BE-970E-D19CC274BBB6}"/>
+							<Time>0</Time>
+							<IsShared>false</IsShared>
+						</Transition>
+						<Transition>
+							<StartState Name="Nara" ID="{6E545551-2E00-4392-8AA8-46618D3C95B6}"/>
+							<EndState Name="Elian" ID="{0AB4D8B5-DF63-48C4-992D-1D08083767F9}"/>
+							<Time>1.2</Time>
+							<IsShared>false</IsShared>
+						</Transition>
+					</TransitionList>
+				</StateGroup>
 			</ChildrenList>
 		</WorkUnit>
 	</States>
