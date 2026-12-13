@@ -104,7 +104,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="779753582" Type="User" Language="SFX" Hash="{ED0C45BB-E49D-01A7-D696-A29D2A681761}">
+		<SoundBank Id="779753582" Type="User" Language="SFX" Hash="{E3A5FF35-7955-FDD4-0021-7E2DC8B71A73}">
 			<ShortName>SB_Music</ShortName>
 			<Path>SB_Music.bnk</Path>
 			<Media>
@@ -303,7 +303,7 @@
 				<GameParameter Id="272577324" Name="Movimiento_Lumen"/>
 			</GameParameters>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{1B6ABCB6-6609-1E33-19FA-54CB05C01555}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{98EA84B9-7BB7-DC24-6D22-15AC021E3C61}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -792,5 +792,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{568A45A1-538B-9736-57F0-BBEDBDCF2AEE}</FileHash>
+	<FileHash>{5E412E2F-CCD8-D7CA-32A9-C020CD950292}</FileHash>
 </SoundBanksInfo>

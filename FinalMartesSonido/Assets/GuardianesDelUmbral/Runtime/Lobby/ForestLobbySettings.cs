@@ -7,7 +7,7 @@ public static class ForestLobbySettings
 
     private const float DefaultMouseSensitivity = 1f;
     private const float DefaultVolume = 1f;
-    private const float MinimumDb = -96f;
+    private const float MinimumVolumeParameter = -96f;
     private const string MasterVolumeParameter = "Volumen_Master";
     private const string MusicVolumeParameter = "Volumen_Musica";
     private const string SfxVolumeParameter = "Volumen_SFX";
@@ -103,9 +103,10 @@ public static class ForestLobbySettings
     private static void ApplyBus(string parameter, float volume, int fadeMilliseconds = 40)
     {
         if (!AkSoundEngine.IsInitialized()) return;
-        float db = volume > 0f ? Mathf.Max(MinimumDb, 20f * Mathf.Log10(volume)) : MinimumDb;
-        // Wwise sums each child bus with Master, so each slider sends only its own gain.
-        AkSoundEngine.SetRTPCValue(parameter, db, AkSoundEngine.AK_INVALID_GAME_OBJECT, fadeMilliseconds);
+        // The authored Bus Volume curves interpolate in linear gain between the RTPC endpoints.
+        // Map the slider to its position on the curve and let Wwise apply the bus gain.
+        float parameterValue = Mathf.Lerp(MinimumVolumeParameter, 0f, volume);
+        AkSoundEngine.SetRTPCValue(parameter, parameterValue, AkSoundEngine.AK_INVALID_GAME_OBJECT, fadeMilliseconds);
     }
 
     public static void Save() => PlayerPrefs.Save();
