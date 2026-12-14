@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+#if UNITY_EDITOR
+using UnityEngine.SceneManagement;
+#endif
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -26,6 +29,13 @@ namespace GuardianesDelUmbral
         public ParticleSystem sparks;
         public ParticleSystem seeds;
         public Light sunrise;
+        [Header("Ritual del Último Amanecer")]
+        [SerializeField, Range(.35f, 2.4f), Tooltip("Segundos que Lumbre necesita para encender cada estrella.")]
+        float segundosPorEstrella = 1.2f;
+        [SerializeField, Range(230, 700), Tooltip("Velocidad de Lumbre al trazar las constelaciones.")]
+        float velocidadDeLumbre = 420;
+        [SerializeField, Range(1, 5), Tooltip("Segundos que hay que sostener la luz antes de liberarla.")]
+        float segundosParaLiberar = 2.4f;
         [Header("Marcas del Concilio · asignación opcional")]
         public UnityEvent onAren = new UnityEvent();
         public UnityEvent onNara = new UnityEvent();
@@ -40,6 +50,7 @@ namespace GuardianesDelUmbral
         int line = -1;
         float veil = 1, titleAlpha, progress, dawn;
         Transform traveler;
+        DawnRitual ritual;
 
         internal bool IsReady => arrival && sparks && seeds && sunrise && speakers?.Length == 3
             && System.Array.TrueForAll(speakers, s => s != null && s.guardian && s.gaze && s.lantern);
@@ -69,7 +80,12 @@ namespace GuardianesDelUmbral
             dialogueEmitter = null;
         }
 
-        void OnDisable() => CloseDialogue();
+        void OnDisable()
+        {
+            CloseDialogue();
+            ritual?.Dispose();
+            ritual = null;
+        }
 
         public void StopAlbaMusic()
         {
@@ -92,6 +108,22 @@ namespace GuardianesDelUmbral
         }
 
 #if UNITY_EDITOR
+        // Direct Play in the isolated council uses the same player, music and transition as the portal.
+        IEnumerator Start()
+        {
+            if (SceneManager.sceneCount != 1 || SceneManager.GetActiveScene() != gameObject.scene
+                || FindFirstObjectByType<GuardianLevel>()) yield break;
+
+            const string forest = "GuardianesDelUmbral";
+            yield return SceneManager.LoadSceneAsync(forest, LoadSceneMode.Additive);
+            var scene = SceneManager.GetSceneByName(forest);
+            if (!scene.isLoaded) yield break;
+            SceneManager.SetActiveScene(scene);
+            yield return null; // Allow the forest's Start methods to run before the rehearsal cues.
+            var level = FindFirstObjectByType<GuardianLevel>();
+            if (level) level.RehearseFinale();
+        }
+
         // When focus returns from the rehearsal menu, Game view can receive a key
         // through IMGUI alone. Accept it for one frame, ignoring keyboard repeats.
         KeyCode heldKey;
@@ -172,8 +204,11 @@ namespace GuardianesDelUmbral
             }
             veil = titleAlpha = 0;
             Vector3 aim = center;
+            bool restorePointer = player.PointerLocked;
+            ritual = new DawnRitual(level, sparks, segundosPorEstrella, velocidadDeLumbre, segundosParaLiberar);
             for (int i = 0; i < speakers.Length; i++)
             {
+                while (player.SoundMenuOpen || Time.deltaTime <= 0) yield return null;
                 line = i;
                 progress = 0;
                 var speaker = speakers[i];
@@ -185,6 +220,7 @@ namespace GuardianesDelUmbral
                 Vector3 to = Vector3.Lerp(center, speaker.gaze.position, .69f) + Vector3.down * 1.2f;
                 Vector3 nearSpeaker = Vector3.Lerp(wispHome, speaker.gaze.position, .48f)
                     + new Vector3(i == 0 ? .95f : -.95f, -1f, 0);
+                bool paused = false;
                 for (float t = 0; ; t += Time.deltaTime)
                 {
                     float pan = Mathf.SmoothStep(0, 1, t / 1.5f);
@@ -195,15 +231,36 @@ namespace GuardianesDelUmbral
                         + Vector3.up * (.14f * Mathf.Sin(t * 2.3f) + .65f * Mathf.Sin(pan * Mathf.PI));
                     speaker.lantern.intensity = lightLevels[i] * Mathf.Lerp(.35f, 1, pan);
                     progress = Mathf.Clamp01(t / ReadingTime);
-                    if (progress >= 1 && !player.SoundMenuOpen && Advance()) break;
+                    if (progress >= 1 && !paused && !player.SoundMenuOpen && Advance()) break;
+                    paused = player.SoundMenuOpen;
                     yield return null;
                 }
                 StopDialogue();
+                line = -1;
+                speaker.guardian.CrossFadeInFixedTime("Bless", .5f);
+                player.SetPointerLock(false);
+                yield return ritual.Trace(i, speaker, lightLevels[i]);
                 speaker.guardian.CrossFadeInFixedTime("Idle", .5f);
             }
 
-            line = -1;
             CloseDialogue();
+            Vector3 lastGaze = aim;
+            Vector3 lastStar = wisp.position;
+            for (float t = 0; t < 1.2f; t += Time.deltaTime)
+            {
+                float turn = Mathf.SmoothStep(0, 1, t / 1.2f);
+                aim = Vector3.Lerp(lastGaze, center, turn);
+                player.LookAt(aim);
+                wisp.position = Vector3.Lerp(lastStar, camera.transform.position + camera.transform.forward * 6, turn);
+                yield return null;
+            }
+            aim = center;
+            player.LookAt(aim);
+            yield return ritual.Release();
+            while (player.SoundMenuOpen || Time.deltaTime <= 0) yield return null;
+            ritual.Dispose();
+            ritual = null;
+            player.SetPointerLock(restorePointer);
             onWispReleased.Invoke();
             foreach (var speaker in speakers) speaker.guardian.CrossFadeInFixedTime("Bless", .65f);
             Vector3 fromLight = wisp.position;
@@ -362,7 +419,11 @@ namespace GuardianesDelUmbral
                 ui.Label(new Rect(0, height * .73f, width, 80), "Concilio del Alba", ui.CenterTitle);
                 ui.Divider(new Rect(width / 2 - 205, height * .73f + 76, 410, 41));
             }
-            if (line < 0) return;
+            if (line < 0)
+            {
+                ritual?.Draw(ui, width, height);
+                return;
+            }
             var speaker = speakers[line];
             float bodyHeight = Mathf.Max(65, ui.TextHeight(speaker.line, ui.CenterBody, 860));
             var panel = new Rect(width / 2 - 480, height - bodyHeight - 178, 960, bodyHeight + 150);
@@ -370,7 +431,7 @@ namespace GuardianesDelUmbral
             ui.Label(new Rect(panel.x + 40, panel.y + 27, 880, 36), speaker.title, ui.CenterEyebrow);
             ui.Label(new Rect(panel.x + 50, panel.y + 65, 860, bodyHeight), speaker.line, ui.CenterBody);
             ui.Bar(new Rect(panel.center.x - 175, panel.yMax - 72, 350, 2), progress, GuardianUiTheme.Gold);
-            string action = line == speakers.Length - 1 ? "Liberar a Lumbre" : "Continuar";
+            string action = "Trazar " + DawnRitual.Names[line];
             ui.Label(new Rect(panel.x, panel.yMax - 62, panel.width, 30),
                 progress >= 1 ? "E / ESPACIO / CLIC  ·  " + action : "Escuchando…", ui.CenterSmall);
         }

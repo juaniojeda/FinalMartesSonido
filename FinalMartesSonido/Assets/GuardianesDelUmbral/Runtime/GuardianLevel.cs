@@ -758,7 +758,7 @@ namespace GuardianesDelUmbral
         }
 
         [ContextMenu("Ensayar el Concilio en Play")]
-        void RehearseFinale()
+        internal void RehearseFinale()
         {
             if (!Application.isPlaying || !player || !player.CanControl
                 || Completed || crossing || IsReleasingGuardian || IsIntroducingGuardian) return;
