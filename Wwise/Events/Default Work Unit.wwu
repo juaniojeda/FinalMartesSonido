@@ -588,6 +588,72 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Random_Aren_Pasos" ID="{653CA322-CA37-4DC2-9289-548EA17C4ECE}">
+					<ChildrenList>
+						<Action Name="" ID="{31B91F34-1D6B-4EF8-9644-4087994C36D6}" ShortID="659966145">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Random Aren Pasos" ID="{F32C4A68-C081-47A5-B8EC-03068DF4A4E5}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Acciones_Aren" ID="{46F9F3E1-9749-473B-A55B-BAF577969162}">
+					<ChildrenList>
+						<Action Name="" ID="{9EFF6EAB-0BD7-499E-9E5B-0A86D5FD8508}" ShortID="377099898">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Acciones Aren" ID="{8B68C2FB-380F-484D-98FC-B4DB848A43AF}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Random_Pasos_Elian" ID="{3E048560-381D-41CD-B477-D71DC7A5C4AA}">
+					<ChildrenList>
+						<Action Name="" ID="{7202CA9F-01FA-4364-80DB-AD808ECE2881}" ShortID="583897537">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Random Pasos Elian" ID="{45AF08F6-D6A9-40E9-936B-779CA5A87536}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Acciones_Elian" ID="{5E931E99-5E10-41FB-9206-C34B2315795A}">
+					<ChildrenList>
+						<Action Name="" ID="{041A0A36-A08B-4AC2-9AB5-8040E1F7855B}" ShortID="592915999">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Acciones Elian" ID="{E82087F4-AA01-489E-9771-E1C675212681}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Random_Pasos_Nara" ID="{9A402820-C1C5-4FC0-81AE-78DF729D87A4}">
+					<ChildrenList>
+						<Action Name="" ID="{5EF15677-18D3-4959-A534-204D40342841}" ShortID="272767606">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Random Pasos Nara" ID="{FD0DAD5D-BD7E-4A27-9C91-A9B54B968B40}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Acciones_Nara" ID="{559AE8D3-E375-4DA4-B2B1-515173EB0AF4}">
+					<ChildrenList>
+						<Action Name="" ID="{B9ECAC81-FE2D-4756-A224-899EE6AE831B}" ShortID="693247260">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Acciones Nara" ID="{18F6F44B-2D13-4010-841A-FEEE88613904}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

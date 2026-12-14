@@ -35,25 +35,85 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{C6DB3EFA-0876-2044-43F6-FEB61F34887E}">
+		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{06875054-EB65-F447-2518-C46BE6BCCFA8}">
 			<ShortName>SB_IA</ShortName>
 			<Path>SB_IA.bnk</Path>
 			<Media>
+				<File Id="25597306" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Paso_02.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Paso_02_818F3B66.wem</CachePath>
+				</File>
+				<File Id="57360318" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Paso_04.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Paso_04_818F3B66.wem</CachePath>
+				</File>
 				<File Id="76272432" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem acción 1.wav</ShortName>
 					<CachePath>SFX/Golem acción 1_818F3B66.wem</CachePath>
+				</File>
+				<File Id="154824059" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Paso_04.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Paso_04_818F3B66.wem</CachePath>
 				</File>
 				<File Id="172088339" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem Accion 2.wav</ShortName>
 					<CachePath>SFX/Golem Accion 2_818F3B66.wem</CachePath>
 				</File>
+				<File Id="277148142" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Saludo.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Saludo_818F3B66.wem</CachePath>
+				</File>
+				<File Id="314085472" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Paso_03.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Paso_03_818F3B66.wem</CachePath>
+				</File>
+				<File Id="421895226" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Raices.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Raices_818F3B66.wem</CachePath>
+				</File>
+				<File Id="500077139" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Amparo.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Amparo_818F3B66.wem</CachePath>
+				</File>
+				<File Id="514540637" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Levantarse.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Levantarse_818F3B66.wem</CachePath>
+				</File>
 				<File Id="517645851" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Cambio de txt (1).wav</ShortName>
 					<CachePath>SFX/Cambio de txt (1)_8700D9BD.wem</CachePath>
 				</File>
+				<File Id="520777555" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Paso_01.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Paso_01_818F3B66.wem</CachePath>
+				</File>
+				<File Id="638659955" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Paso_01.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Paso_01_818F3B66.wem</CachePath>
+				</File>
+				<File Id="668011010" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Despertar.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Despertar_818F3B66.wem</CachePath>
+				</File>
+				<File Id="733356042" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Porton.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Porton_818F3B66.wem</CachePath>
+				</File>
 				<File Id="754909215" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem Accion 3.wav</ShortName>
 					<CachePath>SFX/Golem Accion 3_818F3B66.wem</CachePath>
+				</File>
+				<File Id="761541761" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Arboles.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Arboles_818F3B66.wem</CachePath>
+				</File>
+				<File Id="820272637" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Paso_04.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Paso_04_818F3B66.wem</CachePath>
+				</File>
+				<File Id="843418508" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Paso_03.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Paso_03_818F3B66.wem</CachePath>
 				</File>
 				<File Id="881283331" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem_01_Saludo.wav</ShortName>
@@ -63,6 +123,10 @@
 					<ShortName>Golem Accion 4.wav</ShortName>
 					<CachePath>SFX/Golem Accion 4_818F3B66.wem</CachePath>
 				</File>
+				<File Id="893378880" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Saludo.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Saludo_818F3B66.wem</CachePath>
+				</File>
 				<File Id="943748936" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem_02_Advertencia.wav</ShortName>
 					<CachePath>SFX/Golem_02_Advertencia_818F3B66.wem</CachePath>
@@ -71,12 +135,86 @@
 					<ShortName>Pisada_Golem_01.wav</ShortName>
 					<CachePath>SFX/Pisada_Golem_01_818F3B66.wem</CachePath>
 				</File>
+				<File Id="959086693" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Saludo.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Saludo_818F3B66.wem</CachePath>
+				</File>
 				<File Id="977743295" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem_03_Consuelo.wav</ShortName>
 					<CachePath>SFX/Golem_03_Consuelo_818F3B66.wem</CachePath>
 				</File>
+				<File Id="1004594792" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Paso_03.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Paso_03_818F3B66.wem</CachePath>
+				</File>
 			</Media>
 			<Events>
+				<Event Id="3022116764" Name="Play_Acciones_Aren" DurationType="OneShot" DurationMin="1.85" DurationMax="3.42">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="1015921033"/>
+							<MediaRefs>
+								<MediaRef Id="668011010"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="2222595647"/>
+							<MediaRefs>
+								<MediaRef Id="893378880"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="3084477195"/>
+							<MediaRefs>
+								<MediaRef Id="733356042"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
+				<Event Id="2280518733" Name="Play_Acciones_Elian" DurationType="OneShot" DurationMin="1.77" DurationMax="3.76">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="279332151"/>
+							<MediaRefs>
+								<MediaRef Id="500077139"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="2222595647"/>
+							<MediaRefs>
+								<MediaRef Id="959086693"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="2297889771"/>
+							<MediaRefs>
+								<MediaRef Id="761541761"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
+				<Event Id="1155412712" Name="Play_Acciones_Nara" DurationType="OneShot" DurationMin="1.81" DurationMax="3.76">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="251760484"/>
+							<MediaRefs>
+								<MediaRef Id="514540637"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="1668483834"/>
+							<MediaRefs>
+								<MediaRef Id="421895226"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="2222595647"/>
+							<MediaRefs>
+								<MediaRef Id="277148142"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
 				<Event Id="2495655006" Name="Play_Cambio_de_txt" DurationType="OneShot" DurationMin="0.76901406" DurationMax="0.76901406">
 					<MediaRefs>
 						<MediaRef Id="517645851"/>
@@ -87,12 +225,33 @@
 						<MediaRef Id="951881267"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="1963920521" Name="Play_Random_Aren_Pasos" DurationType="OneShot" DurationMin="1.0492545" DurationMax="1.1116464">
+					<MediaRefs>
+						<MediaRef Id="25597306"/>
+						<MediaRef Id="57360318"/>
+						<MediaRef Id="1004594792"/>
+					</MediaRefs>
+				</Event>
 				<Event Id="2723791025" Name="Play_Random_Container_Accion" DurationType="OneShot" DurationMin="1" DurationMax="1">
 					<MediaRefs>
 						<MediaRef Id="76272432"/>
 						<MediaRef Id="172088339"/>
 						<MediaRef Id="754909215"/>
 						<MediaRef Id="889493368"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="620221680" Name="Play_Random_Pasos_Elian" DurationType="OneShot" DurationMin="1.0492545" DurationMax="1.1116464">
+					<MediaRefs>
+						<MediaRef Id="314085472"/>
+						<MediaRef Id="520777555"/>
+						<MediaRef Id="820272637"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1024520499" Name="Play_Random_Pasos_Nara" DurationType="OneShot" DurationMin="1.0492545" DurationMax="1.1116464">
+					<MediaRefs>
+						<MediaRef Id="154824059"/>
+						<MediaRef Id="638659955"/>
+						<MediaRef Id="843418508"/>
 					</MediaRefs>
 				</Event>
 				<Event Id="1919365761" Name="Play_Sequence_Container_Charla" DurationType="OneShot" DurationMin="2.242875" DurationMax="2.4888124">
@@ -103,6 +262,19 @@
 					</MediaRefs>
 				</Event>
 			</Events>
+			<SwitchGroups>
+				<SwitchGroup Id="1954618050" Name="Acciones">
+					<Switches>
+						<Switch Id="251760484" Name="Levantarse"/>
+						<Switch Id="279332151" Name="Amparo"/>
+						<Switch Id="1015921033" Name="Despertar"/>
+						<Switch Id="1668483834" Name="Raices"/>
+						<Switch Id="2222595647" Name="Saludo"/>
+						<Switch Id="2297889771" Name="Arboles"/>
+						<Switch Id="3084477195" Name="Porton"/>
+					</Switches>
+				</SwitchGroup>
+			</SwitchGroups>
 		</SoundBank>
 		<SoundBank Id="779753582" Type="User" Language="SFX" Hash="{4C80FFB8-57C6-28E3-2D81-68F6E478BD79}">
 			<ShortName>SB_Music</ShortName>
@@ -209,7 +381,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{F5183B07-6210-43F6-FD75-7604565E7176}">
+		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{C23EC900-20A2-3FB3-87D5-DF263FB873E2}">
 			<ShortName>SB_SFX</ShortName>
 			<Path>SB_SFX.bnk</Path>
 			<Media>
@@ -461,6 +633,17 @@
 					<Switches>
 						<Switch Id="461049699" Name="Caida"/>
 						<Switch Id="2948438984" Name="Salto"/>
+					</Switches>
+				</SwitchGroup>
+				<SwitchGroup Id="1954618050" Name="Acciones">
+					<Switches>
+						<Switch Id="251760484" Name="Levantarse"/>
+						<Switch Id="279332151" Name="Amparo"/>
+						<Switch Id="1015921033" Name="Despertar"/>
+						<Switch Id="1668483834" Name="Raices"/>
+						<Switch Id="2222595647" Name="Saludo"/>
+						<Switch Id="2297889771" Name="Arboles"/>
+						<Switch Id="3084477195" Name="Porton"/>
 					</Switches>
 				</SwitchGroup>
 				<SwitchGroup Id="2887107753" Name="Particulas">
@@ -945,5 +1128,5 @@
 			</GameParameters>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{D483C13E-477C-04B2-6F4D-1398386492F9}</FileHash>
+	<FileHash>{FD120EC8-E41D-8712-FD98-C18CDDA46398}</FileHash>
 </SoundBanksInfo>

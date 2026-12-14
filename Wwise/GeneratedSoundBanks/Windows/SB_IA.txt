@@ -1,17 +1,53 @@
 Event	ID	Name			Wwise Object Path	Notes
+	620221680	Play_Random_Pasos_Elian			\Default Work Unit\Play_Random_Pasos_Elian	
+	1024520499	Play_Random_Pasos_Nara			\Default Work Unit\Play_Random_Pasos_Nara	
+	1155412712	Play_Acciones_Nara			\Default Work Unit\Play_Acciones_Nara	
 	1919365761	Play_Sequence_Container_Charla			\Default Work Unit\Play_Sequence_Container_Charla	
+	1963920521	Play_Random_Aren_Pasos			\Default Work Unit\Play_Random_Aren_Pasos	
+	2280518733	Play_Acciones_Elian			\Default Work Unit\Play_Acciones_Elian	
 	2495655006	Play_Cambio_de_txt			\Default Work Unit\Play_Cambio_de_txt	
 	2723791025	Play_Random_Container_Accion			\Default Work Unit\Play_Random_Container_Accion	
+	3022116764	Play_Acciones_Aren			\Default Work Unit\Play_Acciones_Aren	
 	3895181654	Play_Guardian_Pasos_Random			\Default Work Unit\Play_Guardian_Pasos_Random	
 
+Switch Group	ID	Name			Wwise Object Path	Notes
+	1954618050	Acciones			\Default Work Unit\Acciones	
+
+Switch	ID	Name	Switch Group			Notes
+	251760484	Levantarse	Acciones			
+	279332151	Amparo	Acciones			
+	1015921033	Despertar	Acciones			
+	1668483834	Raices	Acciones			
+	2222595647	Saludo	Acciones			
+	2297889771	Arboles	Acciones			
+	3084477195	Porton	Acciones			
+
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	76272432	Golem acción 1	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem acción 1_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Guardan Accion\Random Container Accion\Golem acción 1		192096
-	172088339	Golem Accion 2	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem Accion 2_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Guardan Accion\Random Container Accion\Golem Accion 2		192096
-	517645851	Cambio de txt	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Cambio de txt (1)_8700D9BD.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Skip\Cambio de txt		147748
-	754909215	Golem Accion 3	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem Accion 3_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Guardan Accion\Random Container Accion\Golem Accion 3		192096
-	881283331	Golem_01_Saludo	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem_01_Saludo_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Guardian Charla\Sequence Container Charla\Golem_01_Saludo		215412
-	889493368	Golem Accion 4	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem Accion 4_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Guardan Accion\Random Container Accion\Golem Accion 4		192096
-	943748936	Golem_02_Advertencia	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem_02_Advertencia_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Guardian Charla\Sequence Container Charla\Golem_02_Advertencia		215880
-	951881267	Pisada_Golem_02	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Pisada_Golem_01_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Guardian Paso\Guardian Pasos Random\Pisada_Golem_02		78816
-	977743295	Golem_03_Consuelo	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem_03_Consuelo_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Word\Guardianes\Guardian Charla\Sequence Container Charla\Golem_03_Consuelo		239022
+	25597306	GU_Aren_Paso_02	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Aren_Paso_02_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Aren\Random Aren Pasos\GU_Aren_Paso_02		103776
+	57360318	GU_Aren_Paso_04	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Aren_Paso_04_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Aren\Random Aren Pasos\GU_Aren_Paso_04		103776
+	76272432	Golem acción 1	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem acción 1_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Guardan Accion\Random Container Accion\Golem acción 1		192096
+	154824059	GU_Nara_Paso_04	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Nara_Paso_04_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Nara\Random Pasos Nara\GU_Nara_Paso_04		103776
+	172088339	Golem Accion 2	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem Accion 2_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Guardan Accion\Random Container Accion\Golem Accion 2		192096
+	277148142	GU_Nara_Saludo	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Nara_Saludo_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Nara\Acciones Nara\GU_Nara_Saludo		173856
+	314085472	GU_Elian_Paso_03	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Elian_Paso_03_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Elian\Random Pasos Elian\GU_Elian_Paso_03		103776
+	421895226	GU_Nara_Raices	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Nara_Raices_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Nara\Acciones Nara\GU_Nara_Raices		361056
+	500077139	GU_Elian_Amparo	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Elian_Amparo_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Elian\Acciones Elian\GU_Elian_Amparo		170016
+	514540637	GU_Nara_Levantarse	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Nara_Levantarse_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Nara\Acciones Nara\GU_Nara_Levantarse		327456
+	517645851	Cambio de txt	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Cambio de txt (1)_8700D9BD.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Skip\Cambio de txt		147748
+	520777555	GU_Elian_Paso_01	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Elian_Paso_01_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Elian\Random Pasos Elian\GU_Elian_Paso_01		103776
+	638659955	GU_Nara_Paso_01	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Nara_Paso_01_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Nara\Random Pasos Nara\GU_Nara_Paso_01		103776
+	668011010	GU_Aren_Despertar	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Aren_Despertar_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Aren\Acciones Aren\GU_Aren_Despertar		328416
+	733356042	GU_Aren_Porton	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Aren_Porton_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Aren\Acciones Aren\GU_Aren_Porton		327456
+	754909215	Golem Accion 3	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem Accion 3_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Guardan Accion\Random Container Accion\Golem Accion 3		192096
+	761541761	GU_Elian_Arboles	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Elian_Arboles_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Elian\Acciones Elian\GU_Elian_Arboles		361056
+	820272637	GU_Elian_Paso_04	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Elian_Paso_04_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Elian\Random Pasos Elian\GU_Elian_Paso_04		103776
+	843418508	GU_Nara_Paso_03	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Nara_Paso_03_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Nara\Random Pasos Nara\GU_Nara_Paso_03		103776
+	881283331	Golem_01_Saludo	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem_01_Saludo_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Guardian Charla\Sequence Container Charla\Golem_01_Saludo		215412
+	889493368	Golem Accion 4	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem Accion 4_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Guardan Accion\Random Container Accion\Golem Accion 4		192096
+	893378880	GU_Aren_Saludo	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Aren_Saludo_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Aren\Acciones Aren\GU_Aren_Saludo		177696
+	943748936	Golem_02_Advertencia	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem_02_Advertencia_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Guardian Charla\Sequence Container Charla\Golem_02_Advertencia		215880
+	951881267	Pisada_Golem_02	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Pisada_Golem_01_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Guardian Paso\Guardian Pasos Random\Pisada_Golem_02		78816
+	959086693	GU_Elian_Saludo	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Elian_Saludo_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Elian\Acciones Elian\GU_Elian_Saludo		173856
+	977743295	Golem_03_Consuelo	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Golem_03_Consuelo_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Guardian Charla\Sequence Container Charla\Golem_03_Consuelo		239022
+	1004594792	GU_Aren_Paso_03	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\GU_Aren_Paso_03_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Guardianes\Aren\Random Aren Pasos\GU_Aren_Paso_03		103776
 

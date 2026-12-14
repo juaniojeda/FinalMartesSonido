@@ -434,6 +434,684 @@
 						</RandomSequenceContainer>
 					</ChildrenList>
 				</ActorMixer>
+				<ActorMixer Name="Aren" ID="{73178166-0302-4E83-BE20-1827C172511F}" ShortID="314941758">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<RandomSequenceContainer Name="Random Aren Pasos" ID="{F32C4A68-C081-47A5-B8EC-03068DF4A4E5}" ShortID="505533647">
+							<PropertyList>
+								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{D7142EE2-A255-49C5-82A1-30C31E9307E9}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="50"/>
+													<Property Name="Min" Type="Real64" Value="-50"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="GU_Aren_Paso_02" ID="{B6F91D93-F11A-436E-A190-00D37B99A66A}" ShortID="999684072">
+									<PropertyList>
+										<Property Name="Pitch" Type="int32">
+											<ModifierList>
+												<ModifierInfo>
+													<Modifier Name="" ID="{518D3CB2-86C4-4BF2-8C87-3AC8CC335218}"/>
+												</ModifierInfo>
+											</ModifierList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Aren_Paso_02" ID="{E4F4EF73-03C4-4F9B-9F7E-2795699E517F}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Aren_Paso_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="25597306"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Aren_Paso_02" ID="{E4F4EF73-03C4-4F9B-9F7E-2795699E517F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Aren_Paso_03" ID="{4FEBD60B-41D7-491D-AFA8-837A1918D07B}" ShortID="104408942">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Aren_Paso_03" ID="{A42744EA-AE52-48DA-8E6A-DD633C61E6FE}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Aren_Paso_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1004594792"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Aren_Paso_03" ID="{A42744EA-AE52-48DA-8E6A-DD633C61E6FE}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Aren_Paso_04" ID="{F8006C74-DF9A-433F-A3C9-E78896082B51}" ShortID="967694845">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Aren_Paso_04" ID="{1F23C7EA-234D-42F1-87D1-7E17737AA20B}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Aren_Paso_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="57360318"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Aren_Paso_04" ID="{1F23C7EA-234D-42F1-87D1-7E17737AA20B}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</RandomSequenceContainer>
+						<SwitchContainer Name="Acciones Aren" ID="{8B68C2FB-380F-484D-98FC-B4DB848A43AF}" ShortID="523990699">
+							<PropertyList>
+								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+								<Reference Name="SwitchGroupOrStateGroup">
+									<ObjectRef Name="Acciones" ID="{C4E307B4-9E72-41EA-85DE-8139E5FE7EBD}" WorkUnitID="{EFF52099-56EE-4863-9585-4E8DB469D80B}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="GU_Aren_Porton" ID="{2D31164F-8488-490A-84A6-16B7027249EA}" ShortID="798069161">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Aren_Porton" ID="{B379D899-B25D-4412-BD19-C58B995693C5}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Aren_Porton.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="733356042"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Aren_Porton" ID="{B379D899-B25D-4412-BD19-C58B995693C5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Aren_Saludo" ID="{B493F115-D55A-44BE-9196-BB0F457614A9}" ShortID="446441975">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Aren_Saludo" ID="{0CE55406-7B7F-4859-9AB6-22EDB9F94D5D}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Aren_Saludo.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="893378880"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Aren_Saludo" ID="{0CE55406-7B7F-4859-9AB6-22EDB9F94D5D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Aren_Despertar" ID="{7D844162-3E80-4039-A465-119CF1ECA1CB}" ShortID="76593645">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Aren_Despertar" ID="{1B09422B-E690-400F-AA6E-3093D810F6B4}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Aren_Despertar.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="668011010"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Aren_Despertar" ID="{1B09422B-E690-400F-AA6E-3093D810F6B4}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<GroupingInfo>
+								<GroupingBehaviorList>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Aren_Saludo" ID="{B493F115-D55A-44BE-9196-BB0F457614A9}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Aren_Porton" ID="{2D31164F-8488-490A-84A6-16B7027249EA}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Aren_Despertar" ID="{7D844162-3E80-4039-A465-119CF1ECA1CB}"/>
+									</GroupingBehavior>
+								</GroupingBehaviorList>
+								<GroupingList>
+									<Grouping>
+										<SwitchRef Name="Despertar" ID="{95A2093B-D9C4-457D-A296-A7421F69E5AF}"/>
+										<ItemList>
+											<ItemRef Name="GU_Aren_Despertar" ID="{7D844162-3E80-4039-A465-119CF1ECA1CB}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Saludo" ID="{A0B3CE9C-55CB-41A2-B069-525FC112A095}"/>
+										<ItemList>
+											<ItemRef Name="GU_Aren_Saludo" ID="{B493F115-D55A-44BE-9196-BB0F457614A9}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Porton" ID="{6D0FBEC3-74C6-4543-A082-72020955A7FD}"/>
+										<ItemList>
+											<ItemRef Name="GU_Aren_Porton" ID="{2D31164F-8488-490A-84A6-16B7027249EA}"/>
+										</ItemList>
+									</Grouping>
+								</GroupingList>
+							</GroupingInfo>
+						</SwitchContainer>
+					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="Nara" ID="{A1BE4EB5-D1D4-43DE-AA02-158C33C5725A}" ShortID="162777100">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<RandomSequenceContainer Name="Random Pasos Nara" ID="{FD0DAD5D-BD7E-4A27-9C91-A9B54B968B40}" ShortID="27792115">
+							<PropertyList>
+								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{CECF5B5D-748E-4440-A0AB-EDEA29F932A6}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="50"/>
+													<Property Name="Min" Type="Real64" Value="-50"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="GU_Nara_Paso_01" ID="{3CFFD451-4D8D-4108-89D9-BB0E9B90615A}" ShortID="237853065">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Nara_Paso_01" ID="{BF95074C-E223-48F6-87F4-9B19106A2B68}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Nara_Paso_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="638659955"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Nara_Paso_01" ID="{BF95074C-E223-48F6-87F4-9B19106A2B68}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Nara_Paso_03" ID="{CCEAA432-35FD-4937-BA0A-2EB1643B6417}" ShortID="148380289">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Nara_Paso_03" ID="{6012DC9E-6697-47B1-B3D1-5DBEB216F1B5}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Nara_Paso_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="843418508"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Nara_Paso_03" ID="{6012DC9E-6697-47B1-B3D1-5DBEB216F1B5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Nara_Paso_04" ID="{74969FD5-8CB6-430A-8BE8-57908DA2CAC3}" ShortID="442167082">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Nara_Paso_04" ID="{9DAE7DE5-0632-4FE5-9328-308F250E254E}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Nara_Paso_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="154824059"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Nara_Paso_04" ID="{9DAE7DE5-0632-4FE5-9328-308F250E254E}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</RandomSequenceContainer>
+						<SwitchContainer Name="Acciones Nara" ID="{18F6F44B-2D13-4010-841A-FEEE88613904}" ShortID="438427521">
+							<PropertyList>
+								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+								<Reference Name="SwitchGroupOrStateGroup">
+									<ObjectRef Name="Acciones" ID="{C4E307B4-9E72-41EA-85DE-8139E5FE7EBD}" WorkUnitID="{EFF52099-56EE-4863-9585-4E8DB469D80B}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="GU_Nara_Levantarse" ID="{D07D14FA-D3F5-4953-80DB-C61033989FAC}" ShortID="306409815">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Nara_Levantarse" ID="{C7725BAE-2AC1-4762-87F3-5BB73A8347B0}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Nara_Levantarse.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="514540637"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Nara_Levantarse" ID="{C7725BAE-2AC1-4762-87F3-5BB73A8347B0}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Nara_Saludo" ID="{B42DA912-7A87-4364-8DFD-4BC02E0A470B}" ShortID="165534465">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Nara_Saludo" ID="{D22CADB1-BEDC-4890-951B-4D7DC4442684}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Nara_Saludo.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="277148142"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Nara_Saludo" ID="{D22CADB1-BEDC-4890-951B-4D7DC4442684}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Nara_Raices" ID="{2526E20C-E79B-42DD-9CB7-100844C1346D}" ShortID="926801466">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Nara_Raices" ID="{3AB33D94-E8A3-4E60-AAE3-20B0AA3C2A05}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Nara_Raices.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="421895226"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Nara_Raices" ID="{3AB33D94-E8A3-4E60-AAE3-20B0AA3C2A05}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<GroupingInfo>
+								<GroupingBehaviorList>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Nara_Raices" ID="{2526E20C-E79B-42DD-9CB7-100844C1346D}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Nara_Saludo" ID="{B42DA912-7A87-4364-8DFD-4BC02E0A470B}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Nara_Levantarse" ID="{D07D14FA-D3F5-4953-80DB-C61033989FAC}"/>
+									</GroupingBehavior>
+								</GroupingBehaviorList>
+								<GroupingList>
+									<Grouping>
+										<SwitchRef Name="Levantarse" ID="{3C0FDE19-2F96-4F0A-8507-41D3445E33FA}"/>
+										<ItemList>
+											<ItemRef Name="GU_Nara_Levantarse" ID="{D07D14FA-D3F5-4953-80DB-C61033989FAC}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Raices" ID="{98596E6B-ABCB-4C9E-9E5E-59FD253A7AE9}"/>
+										<ItemList>
+											<ItemRef Name="GU_Nara_Raices" ID="{2526E20C-E79B-42DD-9CB7-100844C1346D}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Saludo" ID="{A0B3CE9C-55CB-41A2-B069-525FC112A095}"/>
+										<ItemList>
+											<ItemRef Name="GU_Nara_Saludo" ID="{B42DA912-7A87-4364-8DFD-4BC02E0A470B}"/>
+										</ItemList>
+									</Grouping>
+								</GroupingList>
+							</GroupingInfo>
+						</SwitchContainer>
+					</ChildrenList>
+				</ActorMixer>
+				<ActorMixer Name="Elian" ID="{FB909D21-112D-4C46-AD74-69C78A5B6750}" ShortID="951443657">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<RandomSequenceContainer Name="Random Pasos Elian" ID="{45AF08F6-D6A9-40E9-936B-779CA5A87536}" ShortID="840708943">
+							<PropertyList>
+								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{5A13117E-81EB-4B1B-AE97-6B8D16A0A46C}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="50"/>
+													<Property Name="Min" Type="Real64" Value="-50"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="GU_Elian_Paso_01" ID="{EC871F55-29E0-4F58-997C-D56D786F01CC}" ShortID="378636875">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Elian_Paso_01" ID="{D7593EE2-332E-43BB-9ABC-69EA32F6FA79}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Elian_Paso_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="520777555"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Elian_Paso_01" ID="{D7593EE2-332E-43BB-9ABC-69EA32F6FA79}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Elian_Paso_03" ID="{3711C3EC-986F-4DB7-B970-4F5CCD6052FD}" ShortID="631815972">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Elian_Paso_03" ID="{7CA1317B-E4C1-4824-9824-DEEB1090DBB3}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Elian_Paso_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="314085472"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Elian_Paso_03" ID="{7CA1317B-E4C1-4824-9824-DEEB1090DBB3}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Elian_Paso_04" ID="{AE0557FB-0FDE-4828-B1E6-BB4266A67D3E}" ShortID="116552833">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Elian_Paso_04" ID="{85BB2D4A-CD0B-4FB2-A50A-C287AC409D48}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Elian_Paso_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="820272637"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Elian_Paso_04" ID="{85BB2D4A-CD0B-4FB2-A50A-C287AC409D48}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</RandomSequenceContainer>
+						<SwitchContainer Name="Acciones Elian" ID="{E82087F4-AA01-489E-9771-E1C675212681}" ShortID="178863325">
+							<PropertyList>
+								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+								<Reference Name="SwitchGroupOrStateGroup">
+									<ObjectRef Name="Acciones" ID="{C4E307B4-9E72-41EA-85DE-8139E5FE7EBD}" WorkUnitID="{EFF52099-56EE-4863-9585-4E8DB469D80B}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="GU_Elian_Amparo" ID="{A6EC3498-C3F1-4985-A4A6-8DC1C2CB5A38}" ShortID="598498413">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Elian_Amparo" ID="{D6F87C3B-CCC1-4178-8FF7-E6697500C0EF}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Elian_Amparo.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="500077139"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Elian_Amparo" ID="{D6F87C3B-CCC1-4178-8FF7-E6697500C0EF}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Elian_Arboles" ID="{303B4833-1B1F-4F3C-AC56-7B09593D1B35}" ShortID="485146210">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Elian_Arboles" ID="{E959BB91-2BE1-43EA-B145-8CA76C62CF7D}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Elian_Arboles.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="761541761"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Elian_Arboles" ID="{E959BB91-2BE1-43EA-B145-8CA76C62CF7D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="GU_Elian_Saludo" ID="{6F06C9C2-9709-44AD-9CE4-0E0FCA708F20}" ShortID="224613491">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="GU_Elian_Saludo" ID="{984855DA-6038-4C19-B949-917D0D1EA9CB}">
+											<Language>SFX</Language>
+											<AudioFile>GU_Elian_Saludo.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="959086693"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="GU_Elian_Saludo" ID="{984855DA-6038-4C19-B949-917D0D1EA9CB}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<GroupingInfo>
+								<GroupingBehaviorList>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Elian_Arboles" ID="{303B4833-1B1F-4F3C-AC56-7B09593D1B35}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Elian_Amparo" ID="{A6EC3498-C3F1-4985-A4A6-8DC1C2CB5A38}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="GU_Elian_Saludo" ID="{6F06C9C2-9709-44AD-9CE4-0E0FCA708F20}"/>
+									</GroupingBehavior>
+								</GroupingBehaviorList>
+								<GroupingList>
+									<Grouping>
+										<SwitchRef Name="Amparo" ID="{1A73A469-FA79-486A-8A88-2B69C07126AC}"/>
+										<ItemList>
+											<ItemRef Name="GU_Elian_Amparo" ID="{A6EC3498-C3F1-4985-A4A6-8DC1C2CB5A38}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Saludo" ID="{A0B3CE9C-55CB-41A2-B069-525FC112A095}"/>
+										<ItemList>
+											<ItemRef Name="GU_Elian_Saludo" ID="{6F06C9C2-9709-44AD-9CE4-0E0FCA708F20}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Arboles" ID="{B0DE62C9-9E9A-44BF-A9B9-3510F894CFDE}"/>
+										<ItemList>
+											<ItemRef Name="GU_Elian_Arboles" ID="{303B4833-1B1F-4F3C-AC56-7B09593D1B35}"/>
+										</ItemList>
+									</Grouping>
+								</GroupingList>
+							</GroupingInfo>
+						</SwitchContainer>
+					</ChildrenList>
+				</ActorMixer>
 			</ChildrenList>
 		</WorkUnit>
 	</AudioObjects>

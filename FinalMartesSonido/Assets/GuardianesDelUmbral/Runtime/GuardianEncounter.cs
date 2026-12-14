@@ -13,7 +13,6 @@ namespace GuardianesDelUmbral
     [DefaultExecutionOrder(100)]
     public sealed class GuardianEncounter : MonoBehaviour
     {
-        const string DialogueEvent = "Play_Sequence_Container_Charla";
         const string AdvanceEvent = "Play_Cambio_de_txt";
         const string OrbitEvent = "Play_Giro_Lumbre";
         const string PlatformRiseEvent = "Play_Blend_Container_Parkur";
@@ -21,8 +20,8 @@ namespace GuardianesDelUmbral
         const float PlatformRiseSoundProgress = .6f;
         // The first shelter roof breaks the surface before the bare stepping stones do.
         const float ShelterRiseSoundProgress = .48f;
-        // The last voiced syllable in the three SB_IA lines ends at 1.98 s.
-        const float VoiceMinimumSeconds = 2.05f;
+        // Keep the same reading time on the pages that follow the greeting.
+        const float PageMinimumSeconds = 2.05f;
 
         [Range(0, 2)] public int stage;
         public GuardianLevel level;
@@ -71,7 +70,6 @@ namespace GuardianesDelUmbral
         Vector3 lookBeforeIntro;
         Camera captureCamera;
         RenderTexture outgoingView;
-        GameObject dialogueEmitter;
         GameObject platformRiseEmitter;
         uint dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         uint orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
@@ -84,6 +82,7 @@ namespace GuardianesDelUmbral
             if (initialized) return;
             if (!level) level = FindFirstObjectByType<GuardianLevel>();
             if (!useCustomDialogue || dialogueLines == null || dialogueLines.Length == 0) dialogueLines = StoryLines(stage);
+            if (actor) actor.Sounds = GuardianSounds.ForStage(stage);
             if (course) { course.encounter = this; course.stage = stage; }
             if (trial is GuardianFlameTrial && level && level.weather)
                 level.weather.TrackRainSurfaces(revealRoots);
@@ -143,12 +142,13 @@ namespace GuardianesDelUmbral
                 DialogueIndex = line;
                 CanAdvanceDialogue = false;
                 DialogueProgress = 0;
-                // The second click in Cambio de txt falls at 140 ms. Let it clear before the next voice.
+                // The second click in Cambio de txt falls at 140 ms.
                 if (playedPageTurn) yield return new WaitForSeconds(.18f);
                 playedPageTurn = false;
-                PlayDialoguePage();
+                if (line == 0)
+                    dialoguePlayingId = GuardianSounds.ForStage(stage).PostAction(actor ? actor.gameObject : gameObject, "Saludo");
                 float minimum = Mathf.Max(minimumDialogueSeconds,
-                    dialoguePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID ? .3f : VoiceMinimumSeconds);
+                    dialoguePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID ? .3f : PageMinimumSeconds);
                 float elapsed = 0;
                 bool released = false;
                 while (true)
@@ -185,19 +185,6 @@ namespace GuardianesDelUmbral
             RestorePlayerControl();
         }
 
-        void PlayDialoguePage()
-        {
-            if (!AkSoundEngine.IsInitialized()) return;
-            StopDialoguePage();
-            if (!dialogueEmitter)
-            {
-                // Keep Wwise's playlist history local to this conversation, including after a reset.
-                dialogueEmitter = new GameObject("Voz del guardián");
-                dialogueEmitter.transform.SetParent(actor ? actor.transform : transform, false);
-            }
-            dialoguePlayingId = AkSoundEngine.PostEvent(DialogueEvent, dialogueEmitter);
-        }
-
         bool PlayAdvanceSound()
         {
             if (!AkSoundEngine.IsInitialized()) return false;
@@ -205,18 +192,11 @@ namespace GuardianesDelUmbral
             return AkSoundEngine.PostEvent(AdvanceEvent, emitter) != AkSoundEngine.AK_INVALID_PLAYING_ID;
         }
 
-        void StopDialoguePage()
+        void CloseDialogueSound()
         {
             if (dialoguePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID) return;
             if (AkSoundEngine.IsInitialized()) AkSoundEngine.StopPlayingID(dialoguePlayingId, 80);
             dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
-        }
-
-        void CloseDialogueSound()
-        {
-            StopDialoguePage();
-            if (dialogueEmitter) Destroy(dialogueEmitter);
-            dialogueEmitter = null;
         }
 
         void Summon()

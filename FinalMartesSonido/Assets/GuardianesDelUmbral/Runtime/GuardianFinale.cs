@@ -51,7 +51,6 @@ namespace GuardianesDelUmbral
         public UnityEvent onDawn = new UnityEvent();
 
         const float ReadingTime = 2.4f;
-        const string DialogueEvent = "Play_Sequence_Container_Charla";
         const string SoundBank = "SB_EscenaFinal";
         const string NightAmbienceEvent = "Play_Blend_Container_01";
         GameObject dialogueEmitter;
@@ -71,15 +70,14 @@ namespace GuardianesDelUmbral
             && gatoDeLumbre && despedida?.Length == 3
             && System.Array.TrueForAll(speakers, s => s != null && s.guardian && s.gaze && s.lantern);
 
-        void PlayDialogue(Speaker speaker)
+        void PlayDialogue(int index)
         {
             if (!isActiveAndEnabled || !AkSoundEngine.IsInitialized()) return;
-            // SB_IA advances Saludo, Advertencia and Consuelo per emitter. Move the same
-            // one between the three speakers so the sequence doesn't restart each time.
+            var speaker = speakers[index];
             if (!dialogueEmitter) dialogueEmitter = new GameObject("Voces del Concilio", typeof(AkGameObj));
             dialogueEmitter.transform.SetParent(speaker.gaze, false);
             AkSoundEngine.SetObjectPosition(dialogueEmitter, dialogueEmitter.transform);
-            dialoguePlayingId = AkSoundEngine.PostEvent(DialogueEvent, dialogueEmitter);
+            dialoguePlayingId = GuardianSounds.ForStage(index).PostAction(dialogueEmitter, "Saludo");
         }
 
         void StopDialogue()
@@ -439,7 +437,7 @@ namespace GuardianesDelUmbral
                 progress = 0;
                 var speaker = speakers[i];
                 speaker.guardian.CrossFadeInFixedTime("Speak", .45f);
-                PlayDialogue(speaker);
+                PlayDialogue(i);
                 (i == 0 ? onAren : i == 1 ? onNara : onElian).Invoke();
                 Vector3 from = aim, fromWisp = wisp.position;
                 float previousFov = camera.fieldOfView;

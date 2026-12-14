@@ -32,10 +32,16 @@
 				</SoundBank>
 				<SoundBank Name="SB_IA" ID="{743C4944-A0C0-4F12-8EBE-2D11917F2AAD}">
 					<ObjectInclusionList>
+						<ObjectRef Name="Play_Random_Pasos_Elian" ID="{3E048560-381D-41CD-B477-D71DC7A5C4AA}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Acciones_Elian" ID="{5E931E99-5E10-41FB-9206-C34B2315795A}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Cambio_de_txt" ID="{66026FDD-9A83-45FB-8443-AEF9A1EB1455}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Guardian_Pasos_Random" ID="{61B0AC5D-F933-46CA-B499-7EC71ECC688A}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Acciones_Aren" ID="{46F9F3E1-9749-473B-A55B-BAF577969162}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Sequence_Container_Charla" ID="{6246986F-451D-4966-A2BB-2E29866542CD}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Acciones_Nara" ID="{559AE8D3-E375-4DA4-B2B1-515173EB0AF4}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Random_Aren_Pasos" ID="{653CA322-CA37-4DC2-9289-548EA17C4ECE}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Random_Container_Accion" ID="{1E685A09-675D-4E77-A558-6666D37EB07F}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Random_Pasos_Nara" ID="{9A402820-C1C5-4FC0-81AE-78DF729D87A4}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

@@ -39,6 +39,17 @@
 						<Switch Name="Movimiento" ID="{C58D7436-6111-4739-B397-4DCB5963165D}"/>
 					</ChildrenList>
 				</SwitchGroup>
+				<SwitchGroup Name="Acciones" ID="{C4E307B4-9E72-41EA-85DE-8139E5FE7EBD}">
+					<ChildrenList>
+						<Switch Name="Levantarse" ID="{3C0FDE19-2F96-4F0A-8507-41D3445E33FA}"/>
+						<Switch Name="Porton" ID="{6D0FBEC3-74C6-4543-A082-72020955A7FD}"/>
+						<Switch Name="Despertar" ID="{95A2093B-D9C4-457D-A296-A7421F69E5AF}"/>
+						<Switch Name="Raices" ID="{98596E6B-ABCB-4C9E-9E5E-59FD253A7AE9}"/>
+						<Switch Name="Amparo" ID="{1A73A469-FA79-486A-8A88-2B69C07126AC}"/>
+						<Switch Name="Arboles" ID="{B0DE62C9-9E9A-44BF-A9B9-3510F894CFDE}"/>
+						<Switch Name="Saludo" ID="{A0B3CE9C-55CB-41A2-B069-525FC112A095}"/>
+					</ChildrenList>
+				</SwitchGroup>
 			</ChildrenList>
 		</WorkUnit>
 	</Switches>

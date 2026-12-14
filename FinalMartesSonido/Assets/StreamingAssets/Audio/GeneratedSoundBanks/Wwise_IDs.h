@@ -14,6 +14,9 @@ namespace AK
     namespace EVENTS
     {
         static const AkUniqueID PAUSE_RELLENAR_ESTRELLA = 755171970U;
+        static const AkUniqueID PLAY_ACCIONES_AREN = 3022116764U;
+        static const AkUniqueID PLAY_ACCIONES_ELIAN = 2280518733U;
+        static const AkUniqueID PLAY_ACCIONES_NARA = 1155412712U;
         static const AkUniqueID PLAY_AMBIENTE_PAJAROS_SWITCH = 820882995U;
         static const AkUniqueID PLAY_AMBIENTES_SWITCH = 1567879925U;
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
@@ -38,8 +41,11 @@ namespace AK
         static const AkUniqueID PLAY_PORTAL = 2424882924U;
         static const AkUniqueID PLAY_PUERTA_BIEN_VENIDO = 1417745660U;
         static const AkUniqueID PLAY_PUZZLE_COMPLETADO_CORRECTAMENTE = 3677043170U;
+        static const AkUniqueID PLAY_RANDOM_AREN_PASOS = 1963920521U;
         static const AkUniqueID PLAY_RANDOM_CONTAINER_ACCION = 2723791025U;
         static const AkUniqueID PLAY_RANDOM_CONTAINER_LUMBRE = 1198424521U;
+        static const AkUniqueID PLAY_RANDOM_PASOS_ELIAN = 620221680U;
+        static const AkUniqueID PLAY_RANDOM_PASOS_NARA = 1024520499U;
         static const AkUniqueID PLAY_RELLENAR_ESTRELLA = 3058081144U;
         static const AkUniqueID PLAY_SALTOS_SWITCH = 3492280279U;
         static const AkUniqueID PLAY_SEQUENCE_CONTAINER_ANTORCHA = 3679334994U;
@@ -91,6 +97,22 @@ namespace AK
 
     namespace SWITCHES
     {
+        namespace ACCIONES
+        {
+            static const AkUniqueID GROUP = 1954618050U;
+
+            namespace SWITCH
+            {
+                static const AkUniqueID AMPARO = 279332151U;
+                static const AkUniqueID ARBOLES = 2297889771U;
+                static const AkUniqueID DESPERTAR = 1015921033U;
+                static const AkUniqueID LEVANTARSE = 251760484U;
+                static const AkUniqueID PORTON = 3084477195U;
+                static const AkUniqueID RAICES = 1668483834U;
+                static const AkUniqueID SALUDO = 2222595647U;
+            } // namespace SWITCH
+        } // namespace ACCIONES
+
         namespace AMBIENTES
         {
             static const AkUniqueID GROUP = 1014953671U;
