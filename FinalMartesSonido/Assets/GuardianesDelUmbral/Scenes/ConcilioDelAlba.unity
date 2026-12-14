@@ -19351,15 +19351,13 @@ MonoBehaviour:
     head: {fileID: 1296720235}
     lantern: {fileID: 1574177417}
   - title: NARA
-    line: "\xBFReconoc\xE9s esa luz? Es Lumbre, la primera semilla del bosque.\nMientras
-      nos guiaba de vuelta, se olvid\xF3 de c\xF3mo echar ra\xEDces."
+    line: "En las noches de tormenta, esa chispa se hacía un ovillo\njunto al corazón de Aren. Algo late dentro de su luz."
     guardian: {fileID: 923529982}
     gaze: {fileID: 621922582}
     head: {fileID: 923529984}
     lantern: {fileID: 795132211}
   - title: ELIAN
-    line: "Toda semilla necesita un poco de viento. Abr\xED las manos.\nNosotros
-      te alzaremos y vos le mostrar\xE1s a Lumbre el camino a casa."
+    line: "Cuando despierte la última estrella, Lumbre recordará\nla forma que tenía antes del hechizo."
     guardian: {fileID: 1509839626}
     gaze: {fileID: 1548153376}
     head: {fileID: 1509839628}
@@ -19367,6 +19365,11 @@ MonoBehaviour:
   sparks: {fileID: 1558905157}
   seeds: {fileID: 818005635}
   sunrise: {fileID: 723475870}
+  gatoDeLumbre: {fileID: 919132149155446097, guid: 175f61ea8048eb143a75016d2762ceed, type: 3}
+  despedida:
+  - "¡Mis patas! ¿Me reconocés? Soy Lumbre.\nEl Umbral había encerrado mi alma en esa chispa."
+  - "Gracias por liberarme. ¿Sentís ese temblorcito?\nHacía cien inviernos que no ronroneaba."
+  - "Tu último lazo también se soltó. Ya somos libres.\nVení… conozco un atajo entre las estrellas."
   onAren:
     m_PersistentCalls:
       m_Calls:

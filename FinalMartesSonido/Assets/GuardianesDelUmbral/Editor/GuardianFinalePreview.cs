@@ -15,6 +15,7 @@ namespace GuardianesDelUmbral
         const string FrameMenu = "Guardianes/Encuadrar el Concilio";
         static GameObject rig;
         static Camera preview;
+        static CouncilNight night;
         static Transform arrival;
 
         static GuardianFinalePreview()
@@ -40,6 +41,8 @@ namespace GuardianesDelUmbral
 
         static void Clear()
         {
+            night?.Dispose();
+            night = null;
             if (rig) Object.DestroyImmediate(rig);
             rig = null;
             preview = null;
@@ -68,8 +71,9 @@ namespace GuardianesDelUmbral
             volume.priority = 10;
             volume.sharedProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(
                 GuardianSceneBuilder.Root + "/Settings/Atardecer del umbral.asset");
-            Sun("Sol", new Vector3(30, -38, 0), new Color(1, .97f, .9f), 17000, LightShadows.Soft);
-            Sun("Cielo", new Vector3(62, 155, 0), new Color(.42f, .64f, 1), 100, LightShadows.None);
+            night = new CouncilNight(rig.transform);
+            Moon("Luna", new Vector3(30, -38, 0), LightShadows.Soft);
+            Moon("Cielo", new Vector3(62, 155, 0), LightShadows.None);
             if (Camera.allCamerasCount == 0)
             {
                 var eye = EditorUtility.CreateGameObjectWithHideFlags("Entrada", HideFlags.HideAndDontSave);
@@ -84,7 +88,7 @@ namespace GuardianesDelUmbral
             EditorApplication.QueuePlayerLoopUpdate();
         }
 
-        static void Sun(string name, Vector3 rotation, Color color, float lux, LightShadows shadows)
+        static void Moon(string name, Vector3 rotation, LightShadows shadows)
         {
             var go = EditorUtility.CreateGameObjectWithHideFlags(name, HideFlags.HideAndDontSave);
             go.transform.SetParent(rig.transform, false);
@@ -92,10 +96,9 @@ namespace GuardianesDelUmbral
             var light = go.AddComponent<Light>();
             light.type = LightType.Directional;
             go.AddComponent<HDAdditionalLightData>();
-            light.color = color;
             light.shadows = shadows;
             light.lightUnit = LightUnit.Lux;
-            light.intensity = lux;
+            CouncilNight.Moonlight(light);
         }
 
         static void FollowEntrance(SceneView view)

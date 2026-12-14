@@ -37,6 +37,9 @@ namespace GuardianesDelUmbral
         [SerializeField, Range(1, 24), InspectorName("Vueltas del círculo")]
         [Tooltip("Vueltas completas con el mouse alrededor de Lumbre para liberarla.")]
         int vueltasDelCirculo = 24;
+        [Header("Despedida de Lumbre")]
+        [SerializeField] GameObject gatoDeLumbre;
+        [SerializeField, TextArea(2, 4)] string[] despedida;
         [Header("Marcas del Concilio · asignación opcional")]
         public UnityEvent onAren = new UnityEvent();
         public UnityEvent onNara = new UnityEvent();
@@ -53,8 +56,12 @@ namespace GuardianesDelUmbral
         float veil = 1, titleAlpha, progress, dawn;
         Transform traveler;
         DawnRitual ritual;
+        LumbreSpirit spirit;
+        CouncilNight night;
+        bool previewCat = false;
 
         internal bool IsReady => arrival && sparks && seeds && sunrise && speakers?.Length == 3
+            && gatoDeLumbre && despedida?.Length == 3
             && System.Array.TrueForAll(speakers, s => s != null && s.guardian && s.gaze && s.lantern);
 
         void PlayDialogue(Speaker speaker)
@@ -85,6 +92,10 @@ namespace GuardianesDelUmbral
         void OnDisable()
         {
             CloseDialogue();
+            night?.Dispose();
+            night = null;
+            spirit?.Dispose();
+            spirit = null;
             ritual?.Dispose();
             ritual = null;
         }
@@ -110,12 +121,27 @@ namespace GuardianesDelUmbral
         }
 
 #if UNITY_EDITOR
+        const string CatMenu = "Guardianes/Ensayar la despedida de Lumbre";
+
+        [UnityEditor.MenuItem(CatMenu, true)]
+        static bool CanRehearseCat() => !UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode
+            && SceneManager.sceneCount == 1 && SceneManager.GetActiveScene().name == "ConcilioDelAlba";
+
+        [UnityEditor.MenuItem(CatMenu)]
+        static void RehearseCat()
+        {
+            UnityEditor.SessionState.SetBool(CatMenu, true);
+            UnityEditor.EditorApplication.EnterPlaymode();
+        }
+
         // Direct Play in the isolated council uses the same player, music and transition as the portal.
         IEnumerator Start()
         {
             if (SceneManager.sceneCount != 1 || SceneManager.GetActiveScene() != gameObject.scene
                 || FindFirstObjectByType<GuardianLevel>()) yield break;
 
+            previewCat = UnityEditor.SessionState.GetBool(CatMenu, false);
+            UnityEditor.SessionState.EraseBool(CatMenu);
             const string forest = "GuardianesDelUmbral";
             yield return SceneManager.LoadSceneAsync(forest, LoadSceneMode.Additive);
             var scene = SceneManager.GetSceneByName(forest);
@@ -166,6 +192,8 @@ namespace GuardianesDelUmbral
 
         internal IEnumerator Perform(GuardianLevel level)
         {
+            night = new CouncilNight(transform);
+            night.DimForest(level.gameObject.scene);
             var player = level.player;
             var camera = player.viewCamera;
             traveler = camera.transform;
@@ -193,6 +221,155 @@ namespace GuardianesDelUmbral
 
             // Hold the entire triptych in frame even on narrower displays.
             float wide = Mathf.Max(52, Camera.HorizontalToVerticalFieldOfView(77, camera.aspect));
+            if (previewCat)
+            {
+                veil = 0;
+                player.LookAt(center);
+                camera.fieldOfView = wide - 8;
+                wisp.position = camera.transform.position + camera.transform.forward * 5.8f;
+                for (int i = 0; i < speakers.Length; i++) speakers[i].lantern.intensity = lightLevels[i];
+            }
+            else
+            {
+                yield return PlayRitual(level, lightLevels, start, wispHome, center, wide);
+            }
+
+            foreach (var speaker in speakers) speaker.guardian.CrossFadeInFixedTime("Bless", .65f);
+            PrepareAscent();
+            spirit = new LumbreSpirit(gatoDeLumbre, transform, wisp);
+            Vector3 fromLight = wisp.position;
+            Vector3 meeting = camera.transform.position + new Vector3(.018f, .10f, 3.07f);
+            Vector3 look = meeting - Vector3.up * .20f;
+            float portrait = Mathf.Max(39, Camera.HorizontalToVerticalFieldOfView(46, camera.aspect));
+            float initialFov = camera.fieldOfView;
+            const float size = .98f;
+
+            bool transformed = false;
+            for (float t = 0; t < 2.65f; t += Time.deltaTime)
+            {
+                float near = Mathf.SmoothStep(0, 1, t / 1.7f);
+                float appear = Mathf.SmoothStep(0, 1, (t - .82f) / 1.57f);
+                float flare = Mathf.Exp(-Mathf.Pow((t - 1.34f) / .275f, 2));
+                veil = .24f * flare;
+                player.LookAt(Vector3.Lerp(center, look, near));
+                camera.fieldOfView = Mathf.Lerp(initialFov, portrait, near);
+                Vector3 approach = Vector3.Lerp(fromLight, meeting, near)
+                    + Vector3.up * (.26f * Mathf.Sin(near * Mathf.PI));
+                if (!transformed && t >= 1.30f)
+                {
+                    transformed = true;
+                    sparks.transform.position = meeting;
+                    Glow(sparks, meeting, 1.35f, .48f);
+                    Halo(meeting);
+                }
+                if (level.wispLight) level.wispLight.intensity = normalIntensity * (1 + 2 * flare);
+                spirit.Pose(approach, size * (.58f + .42f * appear), appear);
+                yield return null;
+            }
+            veil = 0;
+            player.LookAt(look);
+            camera.fieldOfView = portrait;
+            float nextMote = 0;
+            float conversation = 0;
+            for (int i = 0; i < despedida.Length; i++)
+            {
+                while (player.SoundMenuOpen || Time.deltaTime <= 0) yield return null;
+                line = speakers.Length + i;
+                progress = 0;
+                bool paused = false;
+                for (float t = 0; ; t += Time.deltaTime)
+                {
+                    conversation += Time.deltaTime;
+                    if (conversation >= nextMote)
+                    {
+                        nextMote = conversation + .085f;
+                        float a = conversation * 4.8f;
+                        Vector3 edge = new Vector3(Mathf.Cos(a) * .66f, -.47f, .42f * Mathf.Sin(a));
+                        sparks.Emit(new ParticleSystem.EmitParams {
+                            position = meeting + edge, startSize = .024f + .01f * Mathf.Cos(a * 6),
+                            velocity = new Vector3(-edge.z * .4f, .32f + .21f * Mathf.Cos(a * 2.7f), edge.x * .32f),
+                            startLifetime = 1.55f
+                        }, 1);
+                    }
+                    spirit.Pose(meeting, size, 1, i, t);
+                    progress = Mathf.Clamp01(t / ReadingTime);
+                    if (progress >= 1 && !paused && !player.SoundMenuOpen && Advance()) break;
+                    paused = player.SoundMenuOpen;
+                    yield return null;
+                }
+                line = -1;
+            }
+
+            // The cat takes the first leap. The traveler rises into its wake a moment later.
+            Vector3 sky = start + new Vector3(0, 18, 21);
+            bool lifted = false, scattered = false;
+            float nextGlow = 1.6f;
+            for (float t = 0; t < 9.6f; t += Time.deltaTime)
+            {
+                float lift = Mathf.SmoothStep(0, 1, (t - 1.55f) / 5.65f);
+                float rise = Mathf.SmoothStep(0, 1, (t - 2.4f) / 4.8f);
+                float drift = Mathf.SmoothStep(0, 1, (t - 3.25f) / 6.35f);
+                float charge = Mathf.SmoothStep(0, 1, (t - 6.1f) / 1.1f);
+                dawn = Mathf.SmoothStep(0, 1, (t - 7.2f) / 2.4f);
+                float flare = Mathf.Exp(-Mathf.Pow((t - 2.4f) / .32f, 2));
+                veil = .18f * flare + .12f * charge;
+                camera.fieldOfView = Mathf.Lerp(portrait, wide, Mathf.SmoothStep(0, 1, t / 3.6f)) + flare * 4;
+                player.transform.position = start + new Vector3(0, 13.8f * rise, 10.8f * drift);
+                Vector3 path = Vector3.Lerp(meeting, sky, lift) + new Vector3(
+                    3.5f * Mathf.Sin(lift * 2 * Mathf.PI), 2.3f * Mathf.Sin(lift * Mathf.PI), 0);
+                Vector3 target = Vector3.Lerp(look, path, Mathf.SmoothStep(0, 1, t / 1.85f));
+                player.LookAt(Vector3.Lerp(target, start + new Vector3(0, 11f, 33), dawn));
+                if (!lifted && t >= 1.55f)
+                {
+                    lifted = true;
+                    sparks.transform.position = path;
+                    sparks.Play();
+                }
+                if (!scattered)
+                {
+                    float visible = 1 - Mathf.SmoothStep(0, 1, (t - 6.72f) / .48f);
+                    spirit.Pose(path, size + lift * 1.32f, visible, departure: t, flight: lift, flare: charge);
+                    sparks.transform.position = path - Vector3.up * .30f;
+                    if (t >= nextGlow && t < 7.2f)
+                    {
+                        nextGlow = t + .04f;
+                        Glow(sparks, sparks.transform.position, .18f + lift * .64f + charge * 2.8f, .24f);
+                    }
+                    if (t >= 7.2f)
+                    {
+                        scattered = true;
+                        spirit.Dispose();
+                        spirit = null;
+                        ScatterLight(sky);
+                        onDawn.Invoke();
+                        wisp.gameObject.SetActive(false);
+                        foreach (var speaker in speakers) speaker.guardian.CrossFadeInFixedTime("Idle", .8f);
+                    }
+                }
+                if (level.wispLight && !scattered)
+                {
+                    level.wispLight.range = normalRange + lift * 12;
+                    level.wispLight.intensity = normalIntensity * (1 + 3 * flare) + morningLight * lift * (.06f + .12f * charge);
+                }
+                float flash = Mathf.Exp(-Mathf.Pow((t - 7.2f) / .35f, 2));
+                sunrise.intensity = morningLight * lift * (1 + 2.5f * flash + dawn);
+                yield return null;
+            }
+            dawn = 1f;
+            if (level.wispLight)
+            {
+                level.wispLight.intensity = normalIntensity;
+                level.wispLight.range = normalRange;
+            }
+            traveler = null;
+            body.enabled = wasEnabled;
+        }
+
+        IEnumerator PlayRitual(GuardianLevel level, float[] lightLevels, Vector3 start, Vector3 wispHome, Vector3 center, float wide)
+        {
+            var player = level.player;
+            var camera = player.viewCamera;
+            var wisp = level.wisp;
             for (float t = 0; t < 3.6f; t += Time.deltaTime)
             {
                 float s = Mathf.SmoothStep(0, 1, t / 3.6f);
@@ -265,75 +442,22 @@ namespace GuardianesDelUmbral
             ritual.Dispose();
             ritual = null;
             player.SetPointerLock(restorePointer);
-            foreach (var speaker in speakers) speaker.guardian.CrossFadeInFixedTime("Bless", .65f);
-            Vector3 fromLight = wisp.position;
-            Vector3 nearHeart = start + new Vector3(0, 1.95f, 1.65f);
-            Vector3 sky = start + new Vector3(0, 18, 21);
-            bool lifted = false, scattered = false;
-            float nextGlow = 2.4f;
-            PrepareAscent();
-            for (float t = 0; t < 9.6f; t += Time.deltaTime)
+        }
+
+        void Halo(Vector3 center)
+        {
+            for (int i = 0; i < 52; i++)
             {
-                float gather = Mathf.SmoothStep(0, 1, t / 2.4f);
-                float lift = Mathf.SmoothStep(0, 1, (t - 2.4f) / 4.8f);
-                float drift = Mathf.SmoothStep(0, 1, (t - 3.6f) / 6);
-                float flare = Mathf.Exp(-Mathf.Pow((t - 2.4f) / .32f, 2));
-                float charge = Mathf.SmoothStep(0, 1, (t - 6.1f) / 1.1f);
-                dawn = Mathf.SmoothStep(0, 1, (t - 7.2f) / 2.4f);
-                veil = .6f * flare + .12f * charge;
-                camera.fieldOfView = wide - 8 + gather * 8 + flare * 5;
-                Vector3 eyePath = start + new Vector3(0, 13.8f * lift, 10.8f * drift);
-                player.transform.position = eyePath;
-                Vector3 target = Vector3.Lerp(aim, center - Vector3.up * 1.6f, gather);
-                target = Vector3.Lerp(target, sky, Mathf.SmoothStep(0, 1, (t - 2.4f) / 3.6f));
-                player.LookAt(Vector3.Lerp(target, start + new Vector3(0, 11f, 33), dawn));
-                if (!lifted && t >= 2.4f)
+                float a = i * (2 * Mathf.PI / 52);
+                Vector3 radial = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
+                sparks.Emit(new ParticleSystem.EmitParams
                 {
-                    lifted = true;
-                    sparks.transform.position = nearHeart;
-                    sparks.Play();
-                }
-                if (!lifted)
-                    wisp.position = Vector3.Lerp(fromLight, nearHeart, gather)
-                        + Vector3.right * (Mathf.Sin(gather * Mathf.PI) * 1.4f);
-                else if (!scattered)
-                {
-                    // Trace a rising spiral in front of the player, then dissolve into the canopy.
-                    wisp.position = Vector3.Lerp(nearHeart, sky, lift)
-                        + new Vector3(2.4f * Mathf.Sin(lift * 2 * Mathf.PI), 2.3f * Mathf.Sin(lift * Mathf.PI), 0);
-                    sparks.transform.position = wisp.position;
-                    // Leave the glow in world space so the spiral hangs behind Lumbre.
-                    if (t >= nextGlow && t < 7.2f)
-                    {
-                        nextGlow = t + .04f;
-                        Glow(sparks, wisp.position, .55f + lift * 1.8f + charge * 2.8f, .24f);
-                    }
-                    if (t >= 7.2f)
-                    {
-                        scattered = true;
-                        ScatterLight(sky);
-                        onDawn.Invoke();
-                        wisp.gameObject.SetActive(false);
-                        foreach (var speaker in speakers) speaker.guardian.CrossFadeInFixedTime("Idle", .8f);
-                    }
-                }
-                if (level.wispLight && !scattered)
-                {
-                    level.wispLight.range = normalRange + lift * 12;
-                    level.wispLight.intensity = normalIntensity * (1 + 3 * flare) + morningLight * lift * (.06f + .12f * charge);
-                }
-                float flash = Mathf.Exp(-Mathf.Pow((t - 7.2f) / .35f, 2));
-                sunrise.intensity = morningLight * lift * (1 + 2.5f * flash + dawn);
-                yield return null;
+                    position = center + radial * .54f - Vector3.up * .48f,
+                    velocity = radial * .18f + Vector3.up * (.25f + i % 8 * .12f),
+                    startLifetime = 1.15f + .18f * (i % 5),
+                    startSize = .025f + .009f * (i % 4)
+                }, 1);
             }
-            dawn = 1f;
-            if (level.wispLight)
-            {
-                level.wispLight.intensity = normalIntensity;
-                level.wispLight.range = normalRange;
-            }
-            traveler = null;
-            body.enabled = wasEnabled;
         }
 
         void PrepareAscent()
@@ -427,14 +551,17 @@ namespace GuardianesDelUmbral
                 ritual?.Draw(ui, width, height);
                 return;
             }
-            var speaker = speakers[line];
-            float bodyHeight = Mathf.Max(65, ui.TextHeight(speaker.line, ui.CenterBody, 860));
+            bool cat = line >= speakers.Length;
+            string name = cat ? "LUMBRE" : speakers[line].title;
+            string text = cat ? despedida[line - speakers.Length] : speakers[line].line;
+            float bodyHeight = Mathf.Max(65, ui.TextHeight(text, ui.CenterBody, 860));
             var panel = new Rect(width / 2 - 480, height - bodyHeight - 178, 960, bodyHeight + 150);
             ui.Panel(panel, .95f);
-            ui.Label(new Rect(panel.x + 40, panel.y + 27, 880, 36), speaker.title, ui.CenterEyebrow);
-            ui.Label(new Rect(panel.x + 50, panel.y + 65, 860, bodyHeight), speaker.line, ui.CenterBody);
+            ui.Label(new Rect(panel.x + 40, panel.y + 27, 880, 36), name, ui.CenterEyebrow);
+            ui.Label(new Rect(panel.x + 50, panel.y + 65, 860, bodyHeight), text, ui.CenterBody);
             ui.Bar(new Rect(panel.center.x - 175, panel.yMax - 72, 350, 2), progress, GuardianUiTheme.Gold);
-            string action = "Trazar " + DawnRitual.Names[line];
+            string action = cat ? (line == speakers.Length + despedida.Length - 1 ? "Volar juntos" : "Continuar")
+                : "Trazar " + DawnRitual.Names[line];
             ui.Label(new Rect(panel.x, panel.yMax - 62, panel.width, 30),
                 progress >= 1 ? "E / ESPACIO / CLIC  ·  " + action : "Escuchando…", ui.CenterSmall);
         }
