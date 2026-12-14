@@ -4,9 +4,6 @@ using UnityEngine.Events;
 #if UNITY_EDITOR
 using UnityEngine.SceneManagement;
 #endif
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 namespace GuardianesDelUmbral
 {
@@ -58,7 +55,6 @@ namespace GuardianesDelUmbral
         DawnRitual ritual;
         LumbreSpirit spirit;
         CouncilNight night;
-        bool previewCat = false;
 
         internal bool IsReady => arrival && sparks && seeds && sunrise && speakers?.Length == 3
             && gatoDeLumbre && despedida?.Length == 3
@@ -92,6 +88,7 @@ namespace GuardianesDelUmbral
         void OnDisable()
         {
             CloseDialogue();
+            LumbreVoice.Stop();
             night?.Dispose();
             night = null;
             spirit?.Dispose();
@@ -124,12 +121,21 @@ namespace GuardianesDelUmbral
         const string CatMenu = "Guardianes/Ensayar la despedida de Lumbre";
 
         [UnityEditor.MenuItem(CatMenu, true)]
-        static bool CanRehearseCat() => !UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode
-            && SceneManager.sceneCount == 1 && SceneManager.GetActiveScene().name == "ConcilioDelAlba";
+        static bool CanRehearseCat() => Application.isPlaying
+            ? FindFirstObjectByType<GuardianLevel>() && !FindFirstObjectByType<GuardianFinale>()
+            : !UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode && SceneManager.sceneCount == 1
+                && SceneManager.GetActiveScene().name == "ConcilioDelAlba";
 
         [UnityEditor.MenuItem(CatMenu)]
         static void RehearseCat()
         {
+            // Starting in the lobby keeps the player's take in this Play session.
+            if (Application.isPlaying)
+            {
+                var level = FindFirstObjectByType<GuardianLevel>();
+                if (level) level.BeginRehearsal(true);
+                return;
+            }
             UnityEditor.SessionState.SetBool(CatMenu, true);
             UnityEditor.EditorApplication.EnterPlaymode();
         }
@@ -140,7 +146,7 @@ namespace GuardianesDelUmbral
             if (SceneManager.sceneCount != 1 || SceneManager.GetActiveScene() != gameObject.scene
                 || FindFirstObjectByType<GuardianLevel>()) yield break;
 
-            previewCat = UnityEditor.SessionState.GetBool(CatMenu, false);
+            bool previewCat = UnityEditor.SessionState.GetBool(CatMenu, false);
             UnityEditor.SessionState.EraseBool(CatMenu);
             const string forest = "GuardianesDelUmbral";
             yield return SceneManager.LoadSceneAsync(forest, LoadSceneMode.Additive);
@@ -149,7 +155,7 @@ namespace GuardianesDelUmbral
             SceneManager.SetActiveScene(scene);
             yield return null; // Allow the forest's Start methods to run before the rehearsal cues.
             var level = FindFirstObjectByType<GuardianLevel>();
-            if (level) level.RehearseFinale();
+            if (level) level.BeginRehearsal(previewCat);
         }
 
         // When focus returns from the rehearsal menu, Game view can receive a key
@@ -163,7 +169,7 @@ namespace GuardianesDelUmbral
             if (e.rawType == EventType.KeyUp && e.keyCode == heldKey) heldKey = KeyCode.None;
             if (line < 0 || Time.timeScale <= 0) return;
             bool pressed = e.rawType == EventType.KeyDown && e.keyCode != heldKey
-                && (e.keyCode == KeyCode.E || e.keyCode == KeyCode.Space);
+                && e.keyCode == KeyCode.E;
             if (pressed) heldKey = e.keyCode;
             if (progress >= 1 && (pressed || (e.rawType == EventType.MouseDown && e.button == 0)))
                 advanceFrame = Time.frameCount;
@@ -181,16 +187,10 @@ namespace GuardianesDelUmbral
 #if UNITY_EDITOR
             if (Time.frameCount - advanceFrame <= 1) return true;
 #endif
-#if ENABLE_INPUT_SYSTEM
-            var keyboard = Keyboard.current;
-            return (keyboard != null && (keyboard.eKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
-                || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
-#else
-            return Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0);
-#endif
+            return GuardianEncounter.AdvancePressed();
         }
 
-        internal IEnumerator Perform(GuardianLevel level)
+        internal IEnumerator Perform(GuardianLevel level, bool previewCat)
         {
             night = new CouncilNight(transform);
             night.DimForest(level.gameObject.scene);
@@ -275,6 +275,7 @@ namespace GuardianesDelUmbral
             {
                 while (player.SoundMenuOpen || Time.deltaTime <= 0) yield return null;
                 line = speakers.Length + i;
+                float readingTime = Mathf.Max(ReadingTime, LumbreRecording.Speak(wisp.gameObject));
                 progress = 0;
                 bool paused = false;
                 for (float t = 0; ; t += Time.deltaTime)
@@ -292,11 +293,12 @@ namespace GuardianesDelUmbral
                         }, 1);
                     }
                     spirit.Pose(meeting, size, 1, i, t);
-                    progress = Mathf.Clamp01(t / ReadingTime);
+                    progress = Mathf.Clamp01(t / readingTime);
                     if (progress >= 1 && !paused && !player.SoundMenuOpen && Advance()) break;
                     paused = player.SoundMenuOpen;
                     yield return null;
                 }
+                LumbreVoice.Stop();
                 line = -1;
             }
 
@@ -563,7 +565,7 @@ namespace GuardianesDelUmbral
             string action = cat ? (line == speakers.Length + despedida.Length - 1 ? "Volar juntos" : "Continuar")
                 : "Trazar " + DawnRitual.Names[line];
             ui.Label(new Rect(panel.x, panel.yMax - 62, panel.width, 30),
-                progress >= 1 ? "E / ESPACIO / CLIC  ·  " + action : "Escuchando…", ui.CenterSmall);
+                progress >= 1 ? "E / CLIC  ·  " + action : "Escuchando…", ui.CenterSmall);
         }
     }
 }

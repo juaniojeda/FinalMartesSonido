@@ -21,6 +21,7 @@ namespace GuardianesDelUmbral
         [Range(0f, .25f)] public float jumpBufferTime = .12f;
         public bool CanControl { get; set; } = true;
         public bool PointerLocked { get; private set; }
+        internal int PointerLockFrame { get; private set; } = -1;
         public bool SoundMenuOpen { get; private set; }
         readonly GuardianSoundMenu soundMenu = new GuardianSoundMenu();
         float previousTimeScale;
@@ -67,6 +68,7 @@ namespace GuardianesDelUmbral
         public void SetPointerLock(bool locked)
         {
             if (SoundMenuOpen) { restoreLock = locked; locked = false; }
+            if (locked && !PointerLocked) PointerLockFrame = Time.frameCount;
             PointerLocked = locked;
             Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !locked;

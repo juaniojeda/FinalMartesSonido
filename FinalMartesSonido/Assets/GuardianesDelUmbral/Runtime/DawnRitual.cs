@@ -44,7 +44,7 @@ namespace GuardianesDelUmbral
         int turns;
         readonly Color[] colors = new Color[3];
         Color tint;
-        string title, count;
+        string title;
         static float Scale => Mathf.Max(.1f, Mathf.Min(Screen.width / 1600f, Screen.height / 900f));
 
         internal DawnRitual(GuardianLevel level, ParticleSystem sparks, float seconds, float speed, int turns)
@@ -101,7 +101,6 @@ namespace GuardianesDelUmbral
             tint = colors[index] = speaker.lantern.color;
             title = speaker.title + "   ·   " + Names[index].ToUpperInvariant();
             next = 0;
-            count = "0  /  " + points.Length;
             charge = flash = opacity = 0;
             var from = wisp.position;
             guide = new Vector2(0, 102);
@@ -131,7 +130,6 @@ namespace GuardianesDelUmbral
                     {
                         Burst(InWorld(points[next]));
                         next++;
-                        count = next + "  /  " + points.Length;
                         charge = 0;
                         flash = 1;
                     }
@@ -211,7 +209,6 @@ namespace GuardianesDelUmbral
                 sweep = Mathf.Max(0, sweep - 360);
                 turns++;
                 flash = 1;
-                count = turns + "  /  " + requiredTurns;
                 if (turns < requiredTurns) Burst(InWorld(offset.normalized * OrbitRadius));
             }
             charge = Mathf.Clamp01((turns + sweep / 360) / requiredTurns);
@@ -225,7 +222,6 @@ namespace GuardianesDelUmbral
             charge = sweep = flash = 0;
             pointerAngle = angle = direction = backtrack = 0;
             tracking = false;
-            count = "0  /  " + requiredTurns;
             title = "Elegí un sentido y girá sin hacer clic";
             tint = GuardianUiTheme.Gold;
             while (turns < requiredTurns)
@@ -431,7 +427,6 @@ namespace GuardianesDelUmbral
             {
                 ui.Label(new Rect(plate.x, plate.y + 33, 700, 33), "Girá el mouse alrededor de Lumbre para liberarla.", ui.CenterBody);
                 ui.Label(new Rect(plate.x, plate.y + 73, 700, 30), title, ui.CenterSmall);
-                ui.Label(new Rect(plate.xMax - 155, plate.y + 72, 104, 30), count, ui.CenterEyebrow);
             }
             else
             {
@@ -440,7 +435,6 @@ namespace GuardianesDelUmbral
                 ui.Label(new Rect(plate.x, plate.y + 33, 700, 32), hint, ui.CenterBody);
                 ui.Label(new Rect(plate.x + 50, plate.y + 72, 600, 30),
                     "W   A   S   D", ui.CenterSmall);
-                ui.Label(new Rect(plate.xMax - 155, plate.y + 72, 104, 30), count, ui.CenterEyebrow);
             }
             GUI.color = saved;
         }

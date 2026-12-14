@@ -189,7 +189,9 @@ namespace GuardianesDelUmbral
                 else
                 {
                     holdProgress = 0f;
-                    if (focused && InteractPressed()) Interact(focused);
+                    if (focused && (CanTalk
+                        ? player.PointerLockFrame != Time.frameCount && GuardianEncounter.AdvancePressed()
+                        : InteractPressed())) Interact(focused);
                 }
             }
             else { focused = null; holdProgress = 0f; }
@@ -692,7 +694,7 @@ namespace GuardianesDelUmbral
             if (wisp) foreach (var particles in wisp.GetComponentsInChildren<ParticleSystem>()) particles.Play();
         }
 
-        IEnumerator CrossPortal()
+        IEnumerator CrossPortal(bool previewCat = false)
         {
             if (crossing || Completed) yield break;
             if (!Application.CanStreamedLevelBeLoaded(FinaleScene) || !Application.CanStreamedLevelBeLoaded("Lobby"))
@@ -734,7 +736,7 @@ namespace GuardianesDelUmbral
             // The main scene and its portal stay loaded during the Concilio.
             if (finalPortal) finalPortal.StopPortalSound();
             portalVeil = 0;
-            yield return finale.Perform(this);
+            yield return finale.Perform(this, previewCat);
             // Keep both scenes covered until the lobby can reveal its own white curtain.
             Completed = true;
             player.enabled = false;
@@ -758,7 +760,9 @@ namespace GuardianesDelUmbral
         }
 
         [ContextMenu("Ensayar el Concilio en Play")]
-        internal void RehearseFinale()
+        void RehearseFinale() => BeginRehearsal(false);
+
+        internal void BeginRehearsal(bool previewCat)
         {
             if (!Application.isPlaying || !player || !player.CanControl
                 || Completed || crossing || IsReleasingGuardian || IsIntroducingGuardian) return;
@@ -771,7 +775,7 @@ namespace GuardianesDelUmbral
             onAltarLit.Invoke();
             onElianFreed.Invoke();
             CueElianRelease();
-            StartCoroutine(CrossPortal());
+            StartCoroutine(CrossPortal(previewCat));
         }
 #endif
 
@@ -868,13 +872,15 @@ namespace GuardianesDelUmbral
             return "Cruzar el umbral con Lumbre · E.";
         }
 
+        bool CanTalk => focused && focused.kind == InteractionKind.Guardian && focused.stage == Stage
+            && ActiveEncounter && !ActiveEncounter.IsReady;
+
         string Prompt()
         {
             if (!focused) return "";
             if (focused.kind == InteractionKind.Exit) return finalPortal ? finalPortal.ExitPrompt(this) : "Acercate al portal";
             if (focused.stage != Stage) return "Este guardián todavía no puede ser liberado";
-            if (focused.kind == InteractionKind.Guardian && ActiveEncounter && !ActiveEncounter.IsReady)
-                return "Hablar con el guardián";
+            if (CanTalk) return "E / CLIC  ·  Hablar con el guardián";
             if (focused.kind == InteractionKind.Trial) return ActiveTrial && ActiveEncounter.IsReady ? ActiveTrial.Prompt(focused) : "Hablar primero con el guardián";
             if (ActiveTrial && !ActiveTrial.IsComplete && focused.kind == InteractionKind.Guardian) return Stage == 1 ? "Recuperar los recuerdos" : "Llevar la llama al altar";
             if (focused.kind == InteractionKind.Memory) return "Recuperar brasa";
@@ -1036,7 +1042,7 @@ namespace GuardianesDelUmbral
 
         void DrawInteraction(float width, float height)
         {
-            bool showInteractionKey = focused.kind != InteractionKind.Trial || !ActiveTrial || ActiveTrial.ShowsInteractionKey(focused);
+            bool showInteractionKey = !CanTalk && (focused.kind != InteractionKind.Trial || !ActiveTrial || ActiveTrial.ShowsInteractionKey(focused));
             const float boxWidth = 620;
             float textOffset = showInteractionKey ? 96 : 34;
             float textWidth = boxWidth - textOffset - 34;
@@ -1095,7 +1101,7 @@ namespace GuardianesDelUmbral
             ui.Label(new Rect(panel.x + 40, panel.y + 101, innerWidth, bodyHeight), dialogue, ui.Body);
             float footer = panel.y + 122 + bodyHeight;
             ui.Bar(new Rect(panel.x + 40, footer - 9, innerWidth, 2), ActiveEncounter.DialogueProgress, GuardianUiTheme.Gold);
-            string advance = ActiveEncounter.CanAdvanceDialogue ? "E / ESPACIO  ·  continuar cuando estés listo" : "Escuchando al guardián…";
+            string advance = ActiveEncounter.CanAdvanceDialogue ? "E / CLIC  ·  continuar" : "Escuchando al guardián…";
             ui.Label(new Rect(panel.x + 40, footer + 5, innerWidth - 115, 30), advance, ui.Small);
             ui.Label(new Rect(panel.xMax - 140, footer + 5, 100, 30),
                 (ActiveEncounter.DialogueIndex + 1) + " / " + ActiveEncounter.dialogueLines.Length, ui.RightSmall);

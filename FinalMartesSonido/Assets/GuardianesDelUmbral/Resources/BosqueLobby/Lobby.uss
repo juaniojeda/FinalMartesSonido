@@ -406,3 +406,59 @@
 .lobby--compact .home .home-button { min-height: 49px; margin-bottom: 6px; font-size: 21px; }
 .lobby--compact .home .home-button.primary-button { min-height: 55px; font-size: 25px; }
 .lobby--compact .home-sprig-left, .lobby--compact .home-sprig-right { width: 16px; height: 28px; }
+
+/* Personal recording, between Jugar and the forest. */
+.voice { max-width: 500px; }
+.voice-intro, .voice-hint, .voice-note {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 20px;
+    color: #eee3c9;
+    -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-Regular");
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .8);
+}
+.voice-intro { margin-top: 10px; }
+.voice .section-rule { margin-bottom: 15px; }
+.voice-row { flex-direction: row; justify-content: space-between; align-items: center; }
+.voice .settings-heading { margin: 0; }
+.voice .quiet-button { margin-top: 4px; }
+#voice-refresh { font-size: 17px; min-height: 32px; }
+.voice-device { margin: 8px 0 0 0; min-height: 48px; }
+.voice-device .unity-base-popup-field__input {
+    margin: 0;
+    padding: 4px 10px;
+    background-color: rgba(11, 23, 22, .86);
+    border-width: 1px;
+    border-color: rgba(221, 189, 122, .58);
+    border-radius: 3px;
+}
+.voice-device .unity-base-popup-field__text {
+    color: #fff3d8;
+    font-size: 19px;
+    -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-Regular");
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.voice-device .unity-base-popup-field__arrow { -unity-background-image-tint-color: #f6cc84; }
+.voice-device:focus .unity-base-popup-field__input { border-color: #f6cc84; }
+.voice-wave { height: 76px; margin-top: 12px; background-color: rgba(8, 20, 20, .64); }
+.voice-hint { color: #f0cf91; min-height: 56px; font-size: 18px; -unity-text-align: middle-left; }
+.voice .voice-tool { width: 49%; min-height: 51px; font-size: 22px; }
+.voice .menu-button { -unity-text-align: middle-center; padding: 0; transform-origin: center center; }
+.voice .menu-button:hover { scale: 1.02 1.02; }
+.voice .menu-button:disabled { color: #bbb5a2; background-color: rgba(15, 20, 14, .52); opacity: .72; }
+.voice .primary-button { max-width: none; width: 100%; }
+.voice .recording { background-color: #743b2f; border-color: #f0ab85; }
+.voice-note { margin-top: 12px; color: #dfdac9; font-size: 16px; }
+.lobby--compact .voice { max-width: 425px; }
+.lobby--compact .voice .heading { font-size: 34px; }
+.lobby--compact .voice-intro { font-size: 17px; margin-top: 4px; }
+.lobby--compact .voice .section-rule { margin: 8px 0; }
+.lobby--compact .voice-device { min-height: 38px; margin-top: 4px; }
+.lobby--compact .voice-wave { height: 44px; margin-top: 6px; }
+.lobby--compact .voice .voice-hint { min-height: 45px; font-size: 16px; }
+.lobby--compact .voice .quiet-button { margin-top: 0; min-height: 30px; font-size: 16px; }
+.lobby--compact .voice .voice-tool { min-height: 38px; font-size: 18px; }
+.lobby--compact .voice-note { font-size: 15px; margin-top: 6px; }

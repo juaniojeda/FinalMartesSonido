@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Globalization;
+using GuardianesDelUmbral;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -10,7 +11,7 @@ public sealed class LobbyController : MonoBehaviour
 {
     internal static bool ArrivingFromFinale;
 
-    private enum Page { Home, Settings, Credits, Quit }
+    private enum Page { Home, Settings, Credits, Quit, Voice }
 
     private static readonly CultureInfo MenuCulture = CultureInfo.GetCultureInfo("es-AR");
     private const string UiSoundBank = "SB_UI";
@@ -31,6 +32,7 @@ public sealed class LobbyController : MonoBehaviour
     private VisualElement[] views;
     private VisualElement curtain;
     private Label status;
+    private LumbreVoiceMenu voice;
     private Slider sensitivity;
     private Toggle invertY;
     private Page currentPage;
@@ -51,13 +53,14 @@ public sealed class LobbyController : MonoBehaviour
             return;
         }
 
+        LumbreRecording.Forget();
         root = InitializeDocument();
         if (root == null)
             return;
 
         views = new[]
         {
-            root.Q("home-view"), root.Q("settings-view"), root.Q("credits-view"), root.Q("quit-view")
+            root.Q("home-view"), root.Q("settings-view"), root.Q("credits-view"), root.Q("quit-view"), root.Q("voice-view")
         };
         curtain = root.Q("screen-fade");
         status = root.Q<Label>("status-label");
@@ -70,6 +73,7 @@ public sealed class LobbyController : MonoBehaviour
             AkBankManager.LoadBank(UiSoundBank, false, false);
             hasUiSoundBank = true;
         }
+        voice = new LumbreVoiceMenu(views[(int)Page.Voice], BeginGame);
         DecorateHomeButtons();
         RegisterControls();
         SetStatus(string.Empty);
@@ -204,6 +208,8 @@ public sealed class LobbyController : MonoBehaviour
     {
         root.Query<Button>().ForEach(button =>
         {
+            // Keep the menu's hover and click sounds out of the microphone.
+            if (views[(int)Page.Voice].Contains(button)) return;
             button.clicked += () => PlayButtonSound(ClickSound);
             button.RegisterCallback<PointerEnterEvent>(_ => SetHover(button));
             button.RegisterCallback<PointerLeaveEvent>(_ =>
@@ -211,7 +217,8 @@ public sealed class LobbyController : MonoBehaviour
                 if (hovered == button) SetHover(null);
             });
         });
-        root.Q<Button>("play-button").clicked += Play;
+        root.Q<Button>("play-button").clicked += () => Navigate(Page.Voice);
+        root.Q<Button>("voice-back").clicked += Back;
         root.Q<Button>("settings-button").clicked += () => Navigate(Page.Settings);
         root.Q<Button>("credits-button").clicked += () => Navigate(Page.Credits);
         root.Q<Button>("quit-button").clicked += () => Navigate(Page.Quit);
@@ -293,6 +300,7 @@ public sealed class LobbyController : MonoBehaviour
 
     private void Update()
     {
+        if (currentPage == Page.Voice) voice.Tick();
         if (hovered != null) waves.Tick(hovered.ClassListContains("home-button"));
         if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             Back();
@@ -351,6 +359,7 @@ public sealed class LobbyController : MonoBehaviour
         busy = true;
         SetStatus(string.Empty);
         var previous = currentPage;
+        if (previous == Page.Voice) voice.Close();
         if (previous == Page.Settings)
             ForestLobbySettings.Save();
 
@@ -395,6 +404,7 @@ public sealed class LobbyController : MonoBehaviour
     {
         SetHover(null);
         currentPage = page;
+        if (page == Page.Voice) voice.Open();
         for (int i = 0; i < views.Length; i++)
             views[i].style.display = i == (int)page ? DisplayStyle.Flex : DisplayStyle.None;
     }
@@ -407,6 +417,7 @@ public sealed class LobbyController : MonoBehaviour
 
     private static string FirstControlFor(Page page) => page switch
     {
+        Page.Voice => "voice-device",
         Page.Settings => "volume-slider",
         Page.Credits => "credits-back-button",
         Page.Quit => "quit-back-button",
@@ -460,9 +471,9 @@ public sealed class LobbyController : MonoBehaviour
         element.style.opacity = end;
     }
 
-    private void Play()
+    private void BeginGame(float[] samples)
     {
-        if (busy)
+        if (busy || currentPage != Page.Voice)
             return;
 
         var buildIndex = SceneUtility.GetBuildIndexByScenePath(gameplayScenePath);
@@ -471,6 +482,8 @@ public sealed class LobbyController : MonoBehaviour
             SetStatus("La escena de juego no está habilitada en la lista de escenas del build.");
             return;
         }
+        LumbreRecording.Keep(samples);
+        voice.Close();
         StartCoroutine(LoadGameplay(buildIndex));
     }
 
@@ -479,7 +492,7 @@ public sealed class LobbyController : MonoBehaviour
         busy = true;
         ForestLobbySettings.Save();
         SetStatus("Entrando al bosque…");
-        yield return Fade(views[(int)Page.Home], 1f, 0f, .24f);
+        yield return Fade(views[(int)Page.Voice], 1f, 0f, .24f);
         yield return Fade(curtain, 0f, 1f, .85f);
         GuardianesDelUmbral.GuardianLevel.ArrivingFromLobby = true;
         var operation = SceneManager.LoadSceneAsync(buildIndex);
@@ -497,6 +510,8 @@ public sealed class LobbyController : MonoBehaviour
         }
 
         GuardianesDelUmbral.GuardianLevel.ArrivingFromLobby = false;
+        LumbreRecording.Forget();
+        Show(Page.Home);
         views[(int)Page.Home].style.opacity = 1f;
         SetStatus("No se pudo abrir la escena de juego.");
         yield return Fade(curtain, 1f, 0f, 0.35f);
@@ -524,10 +539,18 @@ public sealed class LobbyController : MonoBehaviour
 #endif
     }
 
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused) voice?.Interrupt();
+    }
+
+    private void OnDisable() => voice?.Interrupt();
+
     private void OnApplicationQuit() => ForestLobbySettings.Save();
 
     private void OnDestroy()
     {
+        voice?.Dispose();
         SetHover(null);
         if (hasUiSoundBank) AkBankManager.UnloadBank(UiSoundBank);
         waves.Dispose();

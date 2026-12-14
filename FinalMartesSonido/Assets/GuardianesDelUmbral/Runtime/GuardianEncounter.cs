@@ -159,8 +159,8 @@ namespace GuardianesDelUmbral
                     if (!AdvanceHeld()) released = true;
                     DialogueProgress = Mathf.Clamp01(elapsed / minimum);
                     CanAdvanceDialogue = released && DialogueProgress >= 1f;
-                    // A held E/Space cannot skip pages or carry through into the next page.
-                    if (CanAdvanceDialogue && AdvancePressed())
+                    // Holding E or the left mouse button cannot skip pages or carry through into the next page.
+                    if (CanAdvanceDialogue && (!lockedPlayer || lockedPlayer.PointerLockFrame != Time.frameCount) && AdvancePressed())
                     {
                         playedPageTurn = PlayAdvanceSound();
                         break;
@@ -624,18 +624,20 @@ namespace GuardianesDelUmbral
         static bool AdvanceHeld()
         {
 #if ENABLE_INPUT_SYSTEM
-            return Keyboard.current != null && (Keyboard.current.eKey.isPressed || Keyboard.current.spaceKey.isPressed);
+            return (Keyboard.current != null && Keyboard.current.eKey.isPressed)
+                || (Mouse.current != null && Mouse.current.leftButton.isPressed);
 #else
-            return Input.GetKey(KeyCode.E) || Input.GetKey(KeyCode.Space);
+            return Input.GetKey(KeyCode.E) || Input.GetMouseButton(0);
 #endif
         }
 
-        static bool AdvancePressed()
+        internal static bool AdvancePressed()
         {
 #if ENABLE_INPUT_SYSTEM
-            return Keyboard.current != null && (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame);
+            return (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
 #else
-            return Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space);
+            return Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0);
 #endif
         }
     }
