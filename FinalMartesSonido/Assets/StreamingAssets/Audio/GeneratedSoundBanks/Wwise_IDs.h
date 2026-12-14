@@ -13,6 +13,7 @@ namespace AK
 {
     namespace EVENTS
     {
+        static const AkUniqueID PAUSE_RELLENAR_ESTRELLA = 755171970U;
         static const AkUniqueID PLAY_AMBIENTE_PAJAROS_SWITCH = 820882995U;
         static const AkUniqueID PLAY_AMBIENTES_SWITCH = 1567879925U;
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
@@ -28,6 +29,7 @@ namespace AK
         static const AkUniqueID PLAY_JUGADOR_CAE_EN_LAVA = 3204918391U;
         static const AkUniqueID PLAY_LAVA = 4151061776U;
         static const AkUniqueID PLAY_LIBERARGUARDIANES = 1961482442U;
+        static const AkUniqueID PLAY_MAULLIDO_LUMBRE = 115555651U;
         static const AkUniqueID PLAY_MOVIMIENTO_PART_CULO = 3676037217U;
         static const AkUniqueID PLAY_MUSIC_ALBA = 3608323834U;
         static const AkUniqueID PLAY_PARTICULA_EN_MOVIMIENTO = 1431696185U;
@@ -47,6 +49,7 @@ namespace AK
         static const AkUniqueID PLAY_SONIDO_PIEDRA_01 = 2367475472U;
         static const AkUniqueID PLAY_SONIDO_PIEDRA_02 = 2367475475U;
         static const AkUniqueID PLAY_SONIDO_PIEDRA_03 = 2367475474U;
+        static const AkUniqueID RESUME_RELLENAR_ESTRELLA = 1245718047U;
         static const AkUniqueID STOP_FUEGO_APAGANDOSE_ANTORCHA = 3274378137U;
         static const AkUniqueID STOP_MUSIC_ALBA = 399507960U;
         static const AkUniqueID STOP_RANDOM_CONTAINER_LUMBRE = 3780251571U;
@@ -161,6 +164,7 @@ namespace AK
         static const AkUniqueID SS_AIR_STORM = 3715662592U;
         static const AkUniqueID SS_AIR_TIMEOFDAY = 3203397129U;
         static const AkUniqueID SS_AIR_TURBULENCE = 4160247818U;
+        static const AkUniqueID VELOCIDAD_RULETA = 698443808U;
         static const AkUniqueID VIDA = 3219177127U;
         static const AkUniqueID VIDA_ANTORCHA = 1736585500U;
         static const AkUniqueID VOLUMEN_MASTER = 1384037596U;

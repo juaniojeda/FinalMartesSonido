@@ -34,8 +34,13 @@ namespace GuardianesDelUmbral
         [SerializeField, Range(1, 24), InspectorName("Vueltas del círculo")]
         [Tooltip("Vueltas completas con el mouse alrededor de Lumbre para liberarla.")]
         int vueltasDelCirculo = 24;
+        [SerializeField, Range(1f, 6f), InspectorName("Vueltas por segundo para tono máximo")]
+        [Tooltip("Velocidad de giro que lleva Velocidad_Ruleta a 100. El tono lo define la curva de Wwise.")]
+        float vueltasPorSegundoParaTonoMaximo = 3f;
         [Header("Despedida de Lumbre")]
         [SerializeField] GameObject gatoDeLumbre;
+        [SerializeField, Range(1, 10), InspectorName("Maullidos por diálogo")]
+        int maullidosPorDialogo = 5;
         [SerializeField, TextArea(2, 4)] string[] despedida;
         [Header("Marcas del Concilio · asignación opcional")]
         public UnityEvent onAren = new UnityEvent();
@@ -59,6 +64,7 @@ namespace GuardianesDelUmbral
         Transform traveler;
         DawnRitual ritual;
         LumbreSpirit spirit;
+        LumbreVoice voice;
         CouncilNight night;
 
         internal bool IsReady => arrival && sparks && seeds && sunrise && speakers?.Length == 3
@@ -121,7 +127,8 @@ namespace GuardianesDelUmbral
         void OnDisable()
         {
             CloseDialogue();
-            LumbreVoice.Stop();
+            voice?.Stop();
+            voice = null;
             night?.Dispose();
             night = null;
             spirit?.Dispose();
@@ -310,7 +317,7 @@ namespace GuardianesDelUmbral
             {
                 while (player.SoundMenuOpen || Time.deltaTime <= 0) yield return null;
                 line = speakers.Length + i;
-                float readingTime = Mathf.Max(ReadingTime, LumbreRecording.Speak(wisp.gameObject));
+                voice = LumbreRecording.Speak(wisp.gameObject, maullidosPorDialogo);
                 progress = 0;
                 bool paused = false;
                 for (float t = 0; ; t += Time.deltaTime)
@@ -327,13 +334,15 @@ namespace GuardianesDelUmbral
                             startLifetime = 1.55f
                         }, 1);
                     }
-                    spirit.Pose(meeting, size, 1, i, t);
-                    progress = Mathf.Clamp01(t / readingTime);
+                    float spoken = voice?.Tick(Time.deltaTime) ?? 1f;
+                    spirit.Pose(meeting, size, 1, i, t, mouth: voice?.Mouth ?? -1f);
+                    progress = Mathf.Min(Mathf.Clamp01(t / ReadingTime), spoken);
                     if (progress >= 1 && !paused && !player.SoundMenuOpen && Advance()) break;
                     paused = player.SoundMenuOpen;
                     yield return null;
                 }
-                LumbreVoice.Stop();
+                voice?.Stop();
+                voice = null;
                 line = -1;
             }
 
@@ -421,7 +430,8 @@ namespace GuardianesDelUmbral
             veil = titleAlpha = 0;
             Vector3 aim = center;
             bool restorePointer = player.PointerLocked;
-            ritual = new DawnRitual(level, sparks, segundosPorEstrella, velocidadDeLumbre, vueltasDelCirculo);
+            ritual = new DawnRitual(level, sparks, segundosPorEstrella, velocidadDeLumbre, vueltasDelCirculo,
+                vueltasPorSegundoParaTonoMaximo);
             for (int i = 0; i < speakers.Length; i++)
             {
                 while (player.SoundMenuOpen || Time.deltaTime <= 0) yield return null;

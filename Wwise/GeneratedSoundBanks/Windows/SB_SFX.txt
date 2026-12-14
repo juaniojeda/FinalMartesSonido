@@ -1,4 +1,5 @@
 Event	ID	Name			Wwise Object Path	Notes
+	115555651	Play_Maullido_Lumbre			\Default Work Unit\Play_Maullido_Lumbre	
 	507614219	Play_Particula_pick_up			\Default Work Unit\Play_Particula_pick_up	
 	666003760	Play_Sequence_Container_Caldero			\Default Work Unit\Play_Sequence_Container_Caldero	
 	1417745660	Play_Puerta_Bien_Venido			\Default Work Unit\Play_Puerta_Bien_Venido	
@@ -19,6 +20,9 @@ Switch	ID	Name	Switch Group			Notes
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
 	272577324	Movimiento_Lumen			\Default Work Unit\Movimiento_Lumen	
+
+Source plug-ins	ID	Name	Type		Wwise Object Path	Notes
+	473574628	Audio Input	Wwise Audio Input		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Maullido Lumbre\Audio Input	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	120041195	Lava	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lava_A52B13F5.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\SonidoSFX\Lava\Lava		1536144

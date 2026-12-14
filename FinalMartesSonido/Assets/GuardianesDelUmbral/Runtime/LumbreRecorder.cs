@@ -9,7 +9,8 @@ namespace GuardianesDelUmbral
     {
         internal const int Rate = 48000;
         const int Block = Rate / 40; // 25 ms
-        const int Limit = 3 * Rate;
+        internal const float MaxSeconds = 1.5f;
+        const int Limit = (int)(MaxSeconds * Rate);
         const uint Mapper = uint.MaxValue;
         const uint Done = 1;
         const string WinMM = "winmm.dll";
@@ -131,7 +132,7 @@ namespace GuardianesDelUmbral
         }
 
         // A single unmanaged allocation holds every WAVEHDR followed by its PCM storage.
-        // Queue the entire three seconds up front, so a slow frame never drops a block.
+        // Queue the entire take up front, so a slow frame never drops a block.
         sealed class Wave : IDisposable
         {
             static readonly int HeaderSize = Marshal.SizeOf<Header>();

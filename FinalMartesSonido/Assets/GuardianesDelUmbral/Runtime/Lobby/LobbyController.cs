@@ -40,6 +40,7 @@ public sealed class LobbyController : MonoBehaviour
     private bool hasUiSoundBank;
     private readonly GuardianesDelUmbral.GuardianButtonWaves waves = new();
     private Button hovered;
+    private uint lastHoverSound, lastClickSound;
     private VectorImage homeFill, homeSprig;
 
     private void Start()
@@ -73,9 +74,9 @@ public sealed class LobbyController : MonoBehaviour
             AkBankManager.LoadBank(UiSoundBank, false, false);
             hasUiSoundBank = true;
         }
-        voice = new LumbreVoiceMenu(views[(int)Page.Voice], BeginGame);
-        DecorateHomeButtons();
+        DecorateMenuButtons();
         RegisterControls();
+        voice = new LumbreVoiceMenu(views[(int)Page.Voice], BeginGame);
         SetStatus(string.Empty);
         SetShot(homeShot);
         SetAudioMode(inCredits: false);
@@ -118,7 +119,7 @@ public sealed class LobbyController : MonoBehaviour
         return document.rootVisualElement;
     }
 
-    private void DecorateHomeButtons()
+    private void DecorateMenuButtons()
     {
         var art = Resources.LoadAll<Sprite>("GuardianUI/GuardianUiAtlas");
         var frame = System.Array.Find(art, sprite => sprite.name == "ButtonOutline");
@@ -126,8 +127,9 @@ public sealed class LobbyController : MonoBehaviour
 
         homeFill = CreateHomeFill();
         homeSprig = CreateHomeSprig();
-        views[(int)Page.Home].Query<Button>().ForEach(button =>
+        root.Query<Button>(className: "menu-button").ForEach(button =>
         {
+            if (!views[(int)Page.Home].Contains(button) && !views[(int)Page.Voice].Contains(button)) return;
             button.AddToClassList("home-button");
             button.style.backgroundImage = Background.FromVectorImage(homeFill);
             AddOrnament(button, new Image { sprite = frame }, "home-frame");
@@ -170,7 +172,7 @@ public sealed class LobbyController : MonoBehaviour
 
     private static VectorImage CreateHomeSprig()
     {
-        // A single small silhouette shared by all eight sprigs, including the compact layout.
+        // A single small silhouette shared by all framed buttons, including the compact layout.
         var sprig = ScriptableObject.CreateInstance<VectorImage>();
         using var painter = new Painter2D();
         painter.strokeColor = new Color(.86f, .65f, .32f);
@@ -208,10 +210,20 @@ public sealed class LobbyController : MonoBehaviour
     {
         root.Query<Button>().ForEach(button =>
         {
-            // Keep the menu's hover and click sounds out of the microphone.
-            if (views[(int)Page.Voice].Contains(button)) return;
-            button.clicked += () => PlayButtonSound(ClickSound);
-            button.RegisterCallback<PointerEnterEvent>(_ => SetHover(button));
+            // Use the press for audio tools so we can silence UI tails before capture or playback.
+            if (button.name == "voice-record" || button.name == "voice-listen")
+            {
+                button.RegisterCallback<PointerDownEvent>(e =>
+                {
+                    if (e.button == 0 && button.enabledInHierarchy) PlayButtonSound(ClickSound);
+                }, TrickleDown.TrickleDown);
+                button.clicked += SilenceButtonSounds;
+            }
+            else button.clicked += () => PlayButtonSound(ClickSound);
+            button.RegisterCallback<PointerEnterEvent>(_ =>
+            {
+                if (button.enabledInHierarchy) SetHover(button);
+            });
             button.RegisterCallback<PointerLeaveEvent>(_ =>
             {
                 if (hovered == button) SetHover(null);
@@ -301,6 +313,8 @@ public sealed class LobbyController : MonoBehaviour
     private void Update()
     {
         if (currentPage == Page.Voice) voice.Tick();
+        if (hovered != null && (!hovered.enabledInHierarchy || hovered.ClassListContains("recording")))
+            SetHover(null);
         if (hovered != null) waves.Tick(hovered.ClassListContains("home-button"));
         if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             Back();
@@ -331,8 +345,19 @@ public sealed class LobbyController : MonoBehaviour
 
     private void PlayButtonSound(string eventName)
     {
-        if (!busy && isActiveAndEnabled && hasUiSoundBank && AkSoundEngine.IsInitialized())
-            AkSoundEngine.PostEvent(eventName, lobbyCamera.gameObject);
+        if (busy || !isActiveAndEnabled || !hasUiSoundBank || voice?.AudioActive == true ||
+            !AkSoundEngine.IsInitialized()) return;
+        uint id = AkSoundEngine.PostEvent(eventName, lobbyCamera.gameObject);
+        if (eventName == HoverSound) lastHoverSound = id;
+        else lastClickSound = id;
+    }
+
+    private void SilenceButtonSounds()
+    {
+        if (!AkSoundEngine.IsInitialized()) return;
+        if (lastHoverSound != AkSoundEngine.AK_INVALID_PLAYING_ID) AkSoundEngine.StopPlayingID(lastHoverSound, 8);
+        if (lastClickSound != AkSoundEngine.AK_INVALID_PLAYING_ID) AkSoundEngine.StopPlayingID(lastClickSound, 8);
+        lastHoverSound = lastClickSound = AkSoundEngine.AK_INVALID_PLAYING_ID;
     }
 
     private void Back() => Navigate(Page.Home);

@@ -549,6 +549,45 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Maullido_Lumbre" ID="{CCCB1122-D736-4010-A670-5E085E715B6D}">
+					<ChildrenList>
+						<Action Name="" ID="{59C96B80-74BC-4EF9-8E9C-E7B8C4AAC908}" ShortID="127783009">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Maullido Lumbre" ID="{28C045B9-8957-4E03-92A5-7B3005F378E3}" WorkUnitID="{795F82EE-38EA-4AC8-8D6C-77F6275BD812}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Pause_Rellenar_Estrella" ID="{7886C8C6-DA65-4F7B-BF7D-F2E9C138D804}">
+					<ChildrenList>
+						<Action Name="" ID="{5DF0BDFA-5CD4-41C4-A4BB-926F822FAD39}" ShortID="704089880">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="7"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Rellenar Estrella" ID="{9178784B-573D-4AC5-A19A-901CED496DAE}" WorkUnitID="{795F82EE-38EA-4AC8-8D6C-77F6275BD812}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Resume_Rellenar_Estrella" ID="{DA3FBB8E-5C19-48FC-A585-6F197838FA6F}">
+					<ChildrenList>
+						<Action Name="" ID="{82BC1255-5529-43C0-B682-858882BF867B}" ShortID="145630255">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="9"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Rellenar Estrella" ID="{9178784B-573D-4AC5-A19A-901CED496DAE}" WorkUnitID="{795F82EE-38EA-4AC8-8D6C-77F6275BD812}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

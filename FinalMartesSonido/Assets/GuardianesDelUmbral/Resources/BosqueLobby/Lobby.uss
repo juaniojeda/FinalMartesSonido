@@ -326,7 +326,7 @@
 /* The home controls keep their native label, hit area and keyboard navigation. */
 .home .menu-actions { max-width: 348px; }
 
-.home .home-button {
+.home .home-button, .voice .home-button {
     max-width: 348px;
     min-height: 62px;
     margin-bottom: 10px;
@@ -346,7 +346,7 @@
     transition-timing-function: ease, ease-out;
 }
 
-.home .home-button.primary-button {
+.home .home-button.primary-button, .voice .home-button.primary-button {
     min-height: 70px;
     -unity-background-image-tint-color: #2c4a34;
     -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-SemiBold");
@@ -384,7 +384,8 @@
 .home-button.primary-button .home-sprig-left,
 .home-button.primary-button .home-sprig-right { opacity: 0.94; }
 
-.home .home-button:focus, .home .home-button:hover {
+.home .home-button:focus, .home .home-button:hover,
+.voice .home-button:focus, .voice .home-button:hover {
     -unity-background-image-tint-color: #476542;
     color: #fffae8;
     scale: 1.035 1.035;
@@ -397,7 +398,7 @@
 .home-button:focus .home-sprig-left, .home-button:hover .home-sprig-left { rotate: 68deg; }
 .home-button:focus .home-sprig-right, .home-button:hover .home-sprig-right { rotate: -68deg; }
 
-.home .home-button:active {
+.home .home-button:active, .voice .home-button:active {
     scale: 0.98 0.98;
     color: #ffdc93;
     transition-duration: 65ms;
@@ -409,7 +410,7 @@
 
 /* Personal recording, between Jugar and the forest. */
 .voice { max-width: 500px; }
-.voice-intro, .voice-hint, .voice-note {
+.voice-intro, .voice-hint {
     margin: 0;
     padding: 0;
     white-space: normal;
@@ -445,13 +446,18 @@
 .voice-device:focus .unity-base-popup-field__input { border-color: #f6cc84; }
 .voice-wave { height: 76px; margin-top: 12px; background-color: rgba(8, 20, 20, .64); }
 .voice-hint { color: #f0cf91; min-height: 56px; font-size: 18px; -unity-text-align: middle-left; }
-.voice .voice-tool { width: 49%; min-height: 51px; font-size: 22px; }
-.voice .menu-button { -unity-text-align: middle-center; padding: 0; transform-origin: center center; }
-.voice .menu-button:hover { scale: 1.02 1.02; }
-.voice .menu-button:disabled { color: #bbb5a2; background-color: rgba(15, 20, 14, .52); opacity: .72; }
-.voice .primary-button { max-width: none; width: 100%; }
-.voice .recording { background-color: #743b2f; border-color: #f0ab85; }
-.voice-note { margin-top: 12px; color: #dfdac9; font-size: 16px; }
+.voice .voice-tool { width: 49%; min-height: 51px; font-size: 20px; }
+.voice .voice-tool .home-sprig-left { left: 8%; }
+.voice .voice-tool .home-sprig-right { right: 8%; }
+.voice .voice-tool .home-sprig-left, .voice .voice-tool .home-sprig-right { width: 13px; height: 24px; }
+.voice .home-button.primary-button { max-width: none; width: 100%; min-height: 64px; font-size: 26px; }
+.voice .home-button:disabled {
+    color: #d3cbb6;
+    -unity-background-image-tint-color: #15201b;
+    scale: 1 1;
+    opacity: .62;
+}
+.voice .home-button.recording { -unity-background-image-tint-color: #943934; color: #fff3dc; }
 .lobby--compact .voice { max-width: 425px; }
 .lobby--compact .voice .heading { font-size: 34px; }
 .lobby--compact .voice-intro { font-size: 17px; margin-top: 4px; }
@@ -460,5 +466,5 @@
 .lobby--compact .voice-wave { height: 44px; margin-top: 6px; }
 .lobby--compact .voice .voice-hint { min-height: 45px; font-size: 16px; }
 .lobby--compact .voice .quiet-button { margin-top: 0; min-height: 30px; font-size: 16px; }
-.lobby--compact .voice .voice-tool { min-height: 38px; font-size: 18px; }
-.lobby--compact .voice-note { font-size: 15px; margin-top: 6px; }
+.lobby--compact .voice .voice-tool { min-height: 40px; font-size: 17px; }
+.lobby--compact .voice .home-button.primary-button { min-height: 48px; font-size: 22px; }

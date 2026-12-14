@@ -43,22 +43,21 @@ namespace GuardianesDelUmbral
 #endif
         }
 
-        internal static float Speak(GameObject emitter)
+        internal static LumbreVoice Speak(GameObject emitter, int repetitions)
         {
             if (clip && pcm == null)
             {
                 var data = new float[clip.samples];
                 if (clip.GetData(data, 0)) pcm = data;
             }
-            if (pcm == null) return 0;
-            if (LumbreVoice.Play(emitter, pcm, LumbreRecorder.Rate))
-                return pcm.Length / (float)LumbreRecorder.Rate * 1.13f;
-            if (!warned)
+            if (pcm == null) return null;
+            var voice = LumbreVoice.Play(emitter, pcm, LumbreRecorder.Rate, repetitions);
+            if (voice == null && !warned)
             {
                 warned = true;
-                Debug.LogWarning("Lumbre sigue sin voz. Revisá Play_Maullido, su fuente Wwise Audio Input y el banco SB_IA.");
+                Debug.LogWarning($"Lumbre sigue sin voz. Revisá {LumbreVoice.EventName}, su fuente Wwise Audio Input y el banco SB_SFX.");
             }
-            return 0;
+            return voice;
         }
     }
 
@@ -75,6 +74,7 @@ namespace GuardianesDelUmbral
         float started;
         int lastBar;
         bool available, open;
+        internal bool AudioActive => recorder.Recording || recorder.Playing;
 
         internal LumbreVoiceMenu(VisualElement view, Action<float[]> play)
         {
@@ -166,10 +166,11 @@ namespace GuardianesDelUmbral
                 recorder.Tick();
                 if (recorder.Recording)
                 {
-                    int bar = Mathf.Min(peaks.Length - 1, (int)(recorder.Seconds * peaks.Length / 3));
+                    int bar = Mathf.Min(peaks.Length - 1, (int)(recorder.Seconds * peaks.Length / LumbreRecorder.MaxSeconds));
                     for (; lastBar <= bar; lastBar++) peaks[lastBar] = recorder.Level;
                     peaks[bar] = Mathf.Max(peaks[bar], recorder.Level);
-                    if (recorder.Seconds >= 3 || Time.realtimeSinceStartup - started > 3.25f) Finish();
+                    if (recorder.Seconds >= LumbreRecorder.MaxSeconds ||
+                        Time.realtimeSinceStartup - started >= LumbreRecorder.MaxSeconds) Finish();
                 }
                 else if (!recorder.Playing) UpdateControls("Podés usar esta toma o grabar otra.");
                 wave.MarkDirtyRepaint();
@@ -258,7 +259,7 @@ namespace GuardianesDelUmbral
             var p = ctx.painter2D;
             var rect = wave.contentRect;
             float mid = rect.center.y;
-            float progress = recorder.Recording ? recorder.Seconds / 3
+            float progress = recorder.Recording ? recorder.Seconds / LumbreRecorder.MaxSeconds
                 : recorder.Playing && take != null ? (Time.realtimeSinceStartup - started) * LumbreRecorder.Rate / take.Length : 0;
             p.lineWidth = 2;
             p.lineCap = LineCap.Round;

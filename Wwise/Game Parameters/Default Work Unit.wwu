@@ -44,6 +44,7 @@
 				</GameParameter>
 				<GameParameter Name="Vida_Antorcha" ID="{4E423696-708A-4D67-9A70-7238FA635095}"/>
 				<GameParameter Name="Movimiento_Lumen" ID="{0823F54B-EAE0-4E21-8B8C-9250FD3FA0EB}"/>
+				<GameParameter Name="Velocidad_Ruleta" ID="{70EC8BCA-3689-499C-8625-256542F2797D}"/>
 			</ChildrenList>
 		</WorkUnit>
 	</GameParameters>

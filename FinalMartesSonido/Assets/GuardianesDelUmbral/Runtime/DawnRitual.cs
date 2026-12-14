@@ -30,9 +30,17 @@ namespace GuardianesDelUmbral
         readonly int requiredTurns;
         readonly Texture2D halo;
         const string FillStarEvent = "Play_Rellenar_Estrella";
+        const string PauseStarEvent = "Pause_Rellenar_Estrella";
+        const string ResumeStarEvent = "Resume_Rellenar_Estrella";
+        uint starPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        bool starPaused;
         const string PlayOrbitEvent = "Play_Random_Container_Lumbre";
         const string StopOrbitEvent = "Stop_Random_Container_Lumbre";
+        const string OrbitSpeedParameter = "Velocidad_Ruleta";
         const float OrbitSilenceDelay = .16f;
+        const float SpeedSmoothingSeconds = .08f;
+        readonly float degreesPerSecondAtMaxPitch;
+        float orbitSpeed, sentOrbitSpeed;
         uint orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         float lastOrbitMotion;
         const float Reach = 54;
@@ -53,7 +61,7 @@ namespace GuardianesDelUmbral
         string title;
         static float Scale => Mathf.Max(.1f, Mathf.Min(Screen.width / 1600f, Screen.height / 900f));
 
-        internal DawnRitual(GuardianLevel level, ParticleSystem sparks, float seconds, float speed, int turns)
+        internal DawnRitual(GuardianLevel level, ParticleSystem sparks, float seconds, float speed, int turns, float turnsPerSecondAtMaxPitch)
         {
             player = level.player;
             camera = player.viewCamera;
@@ -62,11 +70,13 @@ namespace GuardianesDelUmbral
             secondsPerStar = seconds;
             this.speed = speed;
             requiredTurns = Mathf.Max(1, turns);
+            degreesPerSecondAtMaxPitch = 360f * Mathf.Max(1f, turnsPerSecondAtMaxPitch);
             halo = MakeHalo();
         }
 
         internal void Dispose()
         {
+            StopStarAudio();
             StopOrbitAudio();
             if (halo) Object.Destroy(halo);
         }
@@ -101,6 +111,40 @@ namespace GuardianesDelUmbral
             wisp.position = InWorld(guide);
         }
 
+        void StopStarAudio()
+        {
+            if (starPlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(starPlayingId, 35);
+            starPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+            starPaused = false;
+        }
+
+        void OnStarFinished(object cookie, AkCallbackType type, AkCallbackInfo info)
+        {
+            if (info is AkEventCallbackInfo ended && ended.playingID == starPlayingId)
+                starPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        }
+
+        void UpdateStarAudio(bool filling)
+        {
+            if (charge == 0f)
+            {
+                if (!filling) return;
+                // Let the chime ring until the next star. Pause/Resume target the whole emitter.
+                StopStarAudio();
+                if (wisp && AkSoundEngine.IsInitialized())
+                    starPlayingId = AkSoundEngine.PostEvent(FillStarEvent, wisp.gameObject,
+                        (uint)AkCallbackType.AK_EndOfEvent, OnStarFinished, null);
+                return;
+            }
+
+            bool pause = !filling;
+            if (pause == starPaused || starPlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID) return;
+            if (wisp && AkSoundEngine.IsInitialized())
+                AkSoundEngine.PostEvent(pause ? PauseStarEvent : ResumeStarEvent, wisp.gameObject);
+            starPaused = pause;
+        }
+
         internal IEnumerator Trace(int index, GuardianFinale.Speaker speaker, float brightness)
         {
             stage = index;
@@ -123,6 +167,7 @@ namespace GuardianesDelUmbral
                 float dt = Time.deltaTime;
                 if (dt <= 0 || player.SoundMenuOpen || !Application.isFocused)
                 {
+                    UpdateStarAudio(false);
                     yield return null;
                     continue;
                 }
@@ -130,13 +175,14 @@ namespace GuardianesDelUmbral
                 Move(dt);
                 flash = Mathf.MoveTowards(flash, 0, dt * 1.8f);
                 // Leaving a star pauses its light. A missed movement never erases the drawing.
-                if ((guide - points[next]).sqrMagnitude <= Reach * Reach)
+                bool filling = (guide - points[next]).sqrMagnitude <= Reach * Reach;
+                UpdateStarAudio(filling);
+                if (filling)
                 {
                     charge = Mathf.Min(1, charge + dt / secondsPerStar);
                     if (charge >= 1)
                     {
                         Burst(InWorld(points[next]));
-                        if (AkSoundEngine.IsInitialized()) AkSoundEngine.PostEvent(FillStarEvent, wisp.gameObject);
                         next++;
                         charge = 0;
                         flash = 1;
@@ -174,29 +220,30 @@ namespace GuardianesDelUmbral
             return new Vector2(pixel.x - Screen.width * .5f, Screen.height * .5f - pixel.y) / Scale;
         }
 
-        bool Spin(Vector2 offset)
+        float Spin(Vector2 offset)
         {
             // Re-anchor after crossing the center, leaving the window or pausing.
             if (offset.sqrMagnitude < MinRadius * MinRadius)
             {
                 tracking = false;
-                return false;
+                return 0;
             }
             float current = Mathf.Atan2(offset.x, -offset.y) * Mathf.Rad2Deg;
-            float delta = Mathf.DeltaAngle(pointerAngle, current);
+            float frameDelta = Mathf.DeltaAngle(pointerAngle, current);
+            float delta = frameDelta;
             pointerAngle = current;
             if (!tracking || Mathf.Abs(delta) > 110)
             {
                 tracking = true;
                 if (direction == 0) angle = current;
-                return false;
+                return 0;
             }
 
             // Ignore initial hand jitter, then keep the chosen direction for the whole ritual.
             if (direction == 0)
             {
                 delta = Mathf.DeltaAngle(angle, current);
-                if (Mathf.Abs(delta) < DirectionThreshold) return false;
+                if (Mathf.Abs(delta) < DirectionThreshold) return 0;
                 direction = Mathf.Sign(delta);
                 title = direction > 0 ? "Seguí en sentido horario" : "Seguí en sentido antihorario";
             }
@@ -207,7 +254,7 @@ namespace GuardianesDelUmbral
             {
                 backtrack = Mathf.Repeat(-advance, 360f);
                 if (backtrack >= TurnThreshold) backtrack = 0;
-                return false;
+                return 0;
             }
             backtrack = 0;
             angle = Mathf.Repeat(angle + direction * advance, 360f);
@@ -220,22 +267,36 @@ namespace GuardianesDelUmbral
                 if (turns < requiredTurns) Burst(InWorld(offset.normalized * OrbitRadius));
             }
             charge = Mathf.Clamp01((turns + sweep / 360) / requiredTurns);
-            return advance > 0;
+            // Acquiring a direction can credit several frames at once. Only measure this frame's motion.
+            return Mathf.Min(advance, Mathf.Abs(frameDelta));
         }
 
-        void UpdateOrbitAudio(bool advancing)
+        void UpdateOrbitAudio(float degreesAdvanced)
         {
-            if (advancing)
-            {
-                lastOrbitMotion = Time.unscaledTime;
-                if (orbitPlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
-                    orbitPlayingId = AkSoundEngine.PostEvent(PlayOrbitEvent, wisp.gameObject,
-                        (uint)AkCallbackType.AK_EndOfEvent, OnOrbitFinished, null);
-            }
+            bool advancing = degreesAdvanced > 0;
+            if (advancing) lastOrbitMotion = Time.unscaledTime;
             else if (!tracking || Time.unscaledTime - lastOrbitMotion >= OrbitSilenceDelay)
             {
                 StopOrbitAudio();
+                return;
             }
+            if (!wisp || !AkSoundEngine.IsInitialized()) return;
+
+            // Smooth angular velocity in real time before mapping it to the 0–100 pitch curve.
+            float dt = Mathf.Max(.001f, Time.unscaledDeltaTime);
+            float speed = degreesAdvanced / dt;
+            orbitSpeed = orbitSpeed == 0 ? speed
+                : Mathf.Lerp(orbitSpeed, speed, 1f - Mathf.Exp(-dt / SpeedSmoothingSeconds));
+            float value = Mathf.Round(100f * Mathf.Clamp01(orbitSpeed / degreesPerSecondAtMaxPitch));
+            if (value != sentOrbitSpeed)
+            {
+                AkSoundEngine.SetRTPCValue(OrbitSpeedParameter, value, wisp.gameObject);
+                sentOrbitSpeed = value;
+            }
+
+            if (advancing && orbitPlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID)
+                orbitPlayingId = AkSoundEngine.PostEvent(PlayOrbitEvent, wisp.gameObject,
+                    (uint)AkCallbackType.AK_EndOfEvent, OnOrbitFinished, null);
         }
 
         void OnOrbitFinished(object cookie, AkCallbackType type, AkCallbackInfo info)
@@ -246,8 +307,15 @@ namespace GuardianesDelUmbral
 
         void StopOrbitAudio()
         {
-            if (orbitPlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID) return;
-            if (wisp && AkSoundEngine.IsInitialized()) AkSoundEngine.PostEvent(StopOrbitEvent, wisp.gameObject);
+            orbitSpeed = 0;
+            bool playing = orbitPlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID;
+            if (!playing && sentOrbitSpeed == 0) return;
+            if (wisp && AkSoundEngine.IsInitialized())
+            {
+                if (playing) AkSoundEngine.PostEvent(StopOrbitEvent, wisp.gameObject);
+                AkSoundEngine.SetRTPCValue(OrbitSpeedParameter, 0f, wisp.gameObject);
+            }
+            sentOrbitSpeed = 0;
             orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         }
 
@@ -273,9 +341,9 @@ namespace GuardianesDelUmbral
                 clock += Time.deltaTime;
                 flash = Mathf.MoveTowards(flash, 0, Time.deltaTime * 2.5f);
                 wisp.position = InWorld(Vector2.zero) + camera.transform.up * (.04f * Mathf.Sin(clock * 3));
-                bool advancing = Spin(ReadOrbit());
+                float degreesAdvanced = Spin(ReadOrbit());
                 if (turns >= requiredTurns) break;
-                UpdateOrbitAudio(advancing);
+                UpdateOrbitAudio(degreesAdvanced);
                 yield return null;
             }
             StopOrbitAudio();

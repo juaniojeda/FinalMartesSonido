@@ -23,7 +23,7 @@
             <ui:VisualElement name="voice-view" class="menu-view subview voice" style="display: none;" picking-mode="Ignore">
                 <ui:Button name="voice-back" text="‹  Volver" class="back-button" />
                 <ui:Label text="Tu maullido" class="heading" picking-mode="Ignore" />
-                <ui:Label text="Grabá un maullido de hasta 3 segundos." class="voice-intro" picking-mode="Ignore" />
+                <ui:Label text="Grabá un maullido de hasta 1,5 segundos." class="voice-intro" picking-mode="Ignore" />
                 <ui:VisualElement class="section-rule" picking-mode="Ignore" />
                 <ui:VisualElement class="voice-row">
                     <ui:Label text="Micrófono" class="settings-heading" picking-mode="Ignore" />
@@ -38,7 +38,6 @@
                 </ui:VisualElement>
                 <ui:Button name="voice-use" text="Usar mi voz y jugar" class="menu-button primary-button" />
                 <ui:Button name="voice-skip" text="Jugar sin grabar" class="quiet-button" />
-                <ui:Label text="El audio se guarda solo durante esta partida." class="voice-note" picking-mode="Ignore" />
             </ui:VisualElement>
 
             <ui:VisualElement name="settings-view" class="menu-view subview" style="display: none;" picking-mode="Ignore">

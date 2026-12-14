@@ -119,7 +119,7 @@ namespace GuardianesDelUmbral
         static float Ease(float a, float b, float t) => Mathf.SmoothStep(0, 1, (t - a) / (b - a));
 
         internal void Pose(Vector3 center, float height, float reveal, int reply = -1, float elapsed = 0,
-            float departure = -1, float flight = 0, float flare = 0)
+            float departure = -1, float flight = 0, float flare = 0, float mouth = -1)
         {
             Vector3 path = center;
             clock += Time.deltaTime;
@@ -131,7 +131,7 @@ namespace GuardianesDelUmbral
             float lookUp = reply == 2 ? Ease(1.21f, 2.35f, elapsed) : 0;
             if (departure >= 0) lookUp = 1 - Ease(.05f, .74f, departure);
             float blink = Mathf.Max(Pulse(clock % 4.6f, 3.34f, .115f), Mathf.SmoothStep(0, 1, (bow - .55f) / .44f));
-            float talk = reply < 0 ? 0 : Pulse(elapsed, .16f, .11f) + .84f * Pulse(elapsed, .48f, .13f)
+            float talk = mouth >= 0 ? mouth : reply < 0 ? 0 : Pulse(elapsed, .16f, .11f) + .84f * Pulse(elapsed, .48f, .13f)
                 + .67f * Pulse(elapsed, 1.01f + reply * .09f, .12f) + .48f * Pulse(elapsed, 1.81f, .135f);
 
             // Settle onto the haunches, shift weight, compress before the leap, then

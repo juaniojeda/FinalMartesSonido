@@ -54,6 +54,7 @@
 				</SoundBank>
 				<SoundBank Name="SB_SFX" ID="{36BF7047-26CA-4F7E-A017-9F34D37E2CD7}">
 					<ObjectInclusionList>
+						<ObjectRef Name="Play_Maullido_Lumbre" ID="{CCCB1122-D736-4010-A670-5E085E715B6D}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Particula_pick_up" ID="{3963E708-202B-409B-AC74-179E969B5139}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Particula_En_Movimiento" ID="{31793448-761C-40D8-9A36-1B51B9D7034D}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Movimiento_Part_culo" ID="{95074171-2E65-458B-8649-05527395CD52}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
@@ -86,10 +87,12 @@
 				</SoundBank>
 				<SoundBank Name="SB_EscenaFinal" ID="{668C892C-DD09-45D6-A77D-0D629DF7AE56}">
 					<ObjectInclusionList>
+						<ObjectRef Name="Play_Blend_Container_01" ID="{8993F67A-2E11-40E3-A4FF-1F2661B1D5D7}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Stop_Random_Container_Lumbre" ID="{D31E9441-14DD-43EC-8E45-02044E1F4D92}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Random_Container_Lumbre" ID="{CDB83F41-9B8A-4702-8542-478E661C3D0D}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Rellenar_Estrella" ID="{36DD2762-DF5F-47DE-BE7D-DD1A76E4B714}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="Play_Blend_Container_01" ID="{8993F67A-2E11-40E3-A4FF-1F2661B1D5D7}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Resume_Rellenar_Estrella" ID="{DA3FBB8E-5C19-48FC-A585-6F197838FA6F}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Pause_Rellenar_Estrella" ID="{7886C8C6-DA65-4F7B-BF7D-F2E9C138D804}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

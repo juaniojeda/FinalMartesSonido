@@ -209,7 +209,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{62349F63-2DB1-A76B-721B-1F9965D0D25E}">
+		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{F5183B07-6210-43F6-FD75-7604565E7176}">
 			<ShortName>SB_SFX</ShortName>
 			<Path>SB_SFX.bnk</Path>
 			<Media>
@@ -274,6 +274,11 @@
 					<CachePath>SFX/Puerta Bien Venido_60C22A8A.wem</CachePath>
 				</File>
 			</Media>
+			<Plugins>
+				<Custom>
+					<Plugin Id="473574628" Name="Audio Input" LibName="Wwise Audio Input" LibId="13107202"/>
+				</Custom>
+			</Plugins>
 			<Events>
 				<Event Id="2489240771" Name="Play_Blend_Container_Parkur" DurationType="OneShot" DurationMin="2" DurationMax="2">
 					<MediaRefs>
@@ -297,6 +302,16 @@
 					<MediaRefs>
 						<MediaRef Id="365369637"/>
 					</MediaRefs>
+				</Event>
+				<Event Id="115555651" Name="Play_Maullido_Lumbre" DurationType="Unknown">
+					<PluginRefs>
+						<Custom>
+							<PluginRef Id="473574628"/>
+						</Custom>
+					</PluginRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="4215793221" Name="Reverb_Ambiente"/>
+					</AuxBusRefs>
 				</Event>
 				<Event Id="3676037217" Name="Play_Movimiento_Part_culo" MaxAttenuation="12" DurationType="Infinite">
 					<SwitchContainers>
@@ -353,7 +368,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{1B6ABCB6-6609-1E33-19FA-54CB05C01555}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{AB721EA5-C4F7-E793-4176-140842703BC7}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -388,6 +403,7 @@
 			</AuxBusses>
 			<GameParameters>
 				<GameParameter Id="272577324" Name="Movimiento_Lumen"/>
+				<GameParameter Id="698443808" Name="Velocidad_Ruleta"/>
 				<GameParameter Id="822163944" Name="SS_Air_RPM"/>
 				<GameParameter Id="1029930033" Name="SS_Air_Fury"/>
 				<GameParameter Id="1351367891" Name="SS_Air_Fear"/>
@@ -857,48 +873,49 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{60944371-A4CB-B1DF-DC2E-4FB94F78B58C}">
+		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{49AAE840-34A0-D4E5-0652-7B11B6767B7A}">
 			<ShortName>SB_EscenaFinal</ShortName>
 			<Path>SB_EscenaFinal.bnk</Path>
 			<Media>
 				<File Id="18014911" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lumbre_03_Do5.wav</ShortName>
-					<CachePath>SFX/Lumbre_03_Do5_7D22FEC4.wem</CachePath>
+					<CachePath>SFX/Lumbre_03_Do5_B6072D82.wem</CachePath>
 				</File>
 				<File Id="225332677" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Buho.wav</ShortName>
-					<CachePath>SFX/Buho_E9707F3B.wem</CachePath>
+					<CachePath>SFX/Buho_43A3D1CB.wem</CachePath>
 				</File>
 				<File Id="404847498" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Grillos.wav</ShortName>
-					<CachePath>SFX/Grillos_E54516EB.wem</CachePath>
+					<CachePath>SFX/Grillos_A187EA48.wem</CachePath>
 				</File>
 				<File Id="675196610" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Rellenar Estrella.wav</ShortName>
-					<CachePath>SFX/Rellenar Estrella_B437E201.wem</CachePath>
+					<CachePath>SFX/Rellenar Estrella_2CF48EFF.wem</CachePath>
 				</File>
 				<File Id="828906180" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lumbre_02_Sib4.wav</ShortName>
-					<CachePath>SFX/Lumbre_02_Sib4_7CEF1F40.wem</CachePath>
+					<CachePath>SFX/Lumbre_02_Sib4_A27C734F.wem</CachePath>
 				</File>
 				<File Id="919416903" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Ambiente_noche.wav</ShortName>
-					<CachePath>SFX/Ambiente_noche_FA91CB24.wem</CachePath>
+					<CachePath>SFX/Ambiente_noche_CBEFC5AF.wem</CachePath>
 				</File>
 				<File Id="1028363960" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lumbre_05_Fa5.wav</ShortName>
-					<CachePath>SFX/Lumbre_05_Fa5_A3E441A3.wem</CachePath>
+					<CachePath>SFX/Lumbre_05_Fa5_4448798F.wem</CachePath>
 				</File>
 				<File Id="1028577530" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lumbre_01_Sol4.wav</ShortName>
-					<CachePath>SFX/Lumbre_01_Sol4_0B39AF2A.wem</CachePath>
+					<CachePath>SFX/Lumbre_01_Sol4_EE30D105.wem</CachePath>
 				</File>
 				<File Id="1046509014" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lumbre_04_Re5.wav</ShortName>
-					<CachePath>SFX/Lumbre_04_Re5_85D277C3.wem</CachePath>
+					<CachePath>SFX/Lumbre_04_Re5_1E324797.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
+				<Event Id="755171970" Name="Pause_Rellenar_Estrella" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 				<Event Id="3056375683" Name="Play_Blend_Container_01" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="225332677"/>
@@ -906,7 +923,7 @@
 						<MediaRef Id="919416903"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="1198424521" Name="Play_Random_Container_Lumbre" DurationType="OneShot" DurationMin="2.0053563" DurationMax="2.0053563">
+				<Event Id="1198424521" Name="Play_Random_Container_Lumbre" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="18014911"/>
 						<MediaRef Id="828906180"/>
@@ -920,9 +937,13 @@
 						<MediaRef Id="675196610"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="1245718047" Name="Resume_Rellenar_Estrella" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 				<Event Id="3780251571" Name="Stop_Random_Container_Lumbre" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 			</Events>
+			<GameParameters>
+				<GameParameter Id="698443808" Name="Velocidad_Ruleta"/>
+			</GameParameters>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{7CD26B40-65C1-6DDF-1BC6-FFECB9B93C9D}</FileHash>
+	<FileHash>{D483C13E-477C-04B2-6F4D-1398386492F9}</FileHash>
 </SoundBanksInfo>
