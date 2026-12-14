@@ -38,6 +38,7 @@ public sealed class LobbyController : MonoBehaviour
     private bool hasUiSoundBank;
     private readonly GuardianesDelUmbral.GuardianButtonWaves waves = new();
     private Button hovered;
+    private VectorImage homeFill, homeSprig;
 
     private void Start()
     {
@@ -69,6 +70,7 @@ public sealed class LobbyController : MonoBehaviour
             AkBankManager.LoadBank(UiSoundBank, false, false);
             hasUiSoundBank = true;
         }
+        DecorateHomeButtons();
         RegisterControls();
         SetStatus(string.Empty);
         SetShot(homeShot);
@@ -110,6 +112,92 @@ public sealed class LobbyController : MonoBehaviour
         document.visualTreeAsset = layout;
         panelObject.SetActive(true);
         return document.rootVisualElement;
+    }
+
+    private void DecorateHomeButtons()
+    {
+        var art = Resources.LoadAll<Sprite>("GuardianUI/GuardianUiAtlas");
+        var frame = System.Array.Find(art, sprite => sprite.name == "ButtonOutline");
+        if (!frame) return;
+
+        homeFill = CreateHomeFill();
+        homeSprig = CreateHomeSprig();
+        views[(int)Page.Home].Query<Button>().ForEach(button =>
+        {
+            button.AddToClassList("home-button");
+            button.style.backgroundImage = Background.FromVectorImage(homeFill);
+            AddOrnament(button, new Image { sprite = frame }, "home-frame");
+            AddOrnament(button, new Image { vectorImage = homeSprig }, "home-sprig-left");
+            AddOrnament(button, new Image { vectorImage = homeSprig }, "home-sprig-right");
+        });
+    }
+
+    private static void AddOrnament(Button button, Image ornament, string styleClass)
+    {
+        ornament.scaleMode = ScaleMode.StretchToFill;
+        ornament.pickingMode = PickingMode.Ignore;
+        ornament.AddToClassList(styleClass);
+        button.Add(ornament);
+    }
+
+    private static VectorImage CreateHomeFill()
+    {
+        // Match the two points and shoulders of ButtonOutline and the framed wave mask.
+        var fill = ScriptableObject.CreateInstance<VectorImage>();
+        using var painter = new Painter2D();
+        painter.fillGradient = FillGradient.MakeLinearGradient(Color.white, new Color(.61f, .69f, .72f),
+            Vector2.zero, new Vector2(0, 150), AddressMode.Clamp);
+        painter.BeginPath();
+        painter.MoveTo(new Vector2(0, 75));
+        painter.LineTo(new Vector2(39, 36));
+        painter.LineTo(new Vector2(39, 0));
+        painter.LineTo(new Vector2(729, 0));
+        painter.LineTo(new Vector2(729, 36));
+        painter.LineTo(new Vector2(768, 75));
+        painter.LineTo(new Vector2(729, 114));
+        painter.LineTo(new Vector2(729, 150));
+        painter.LineTo(new Vector2(39, 150));
+        painter.LineTo(new Vector2(39, 114));
+        painter.ClosePath();
+        painter.Fill();
+        painter.SaveToVectorImage(fill);
+        return fill;
+    }
+
+    private static VectorImage CreateHomeSprig()
+    {
+        // A single small silhouette shared by all eight sprigs, including the compact layout.
+        var sprig = ScriptableObject.CreateInstance<VectorImage>();
+        using var painter = new Painter2D();
+        painter.strokeColor = new Color(.86f, .65f, .32f);
+        painter.lineWidth = 1.1f;
+        painter.BeginPath();
+        painter.MoveTo(new Vector2(6, 35));
+        painter.QuadraticCurveTo(new Vector2(12, 23), new Vector2(10, 8));
+        painter.Stroke();
+
+        void Leaf(float x, float y, float tipX, float tipY)
+        {
+            var stem = new Vector2(x, y);
+            var tip = new Vector2(tipX, tipY);
+            Vector2 middle = (stem + tip) * .5f;
+            Vector2 normal = Vector2.Perpendicular(tip - stem).normalized;
+            painter.fillColor = new Color(.97f, .81f, .49f);
+            painter.BeginPath();
+            painter.MoveTo(stem);
+            painter.QuadraticCurveTo(middle + normal * 5.5f, tip);
+            painter.QuadraticCurveTo(middle - normal * 3.3f, stem);
+            painter.ClosePath();
+            painter.Fill();
+        }
+
+        Leaf(9, 28, 0, 18);
+        Leaf(9, 26, 20, 18);
+        Leaf(10, 19, 2, 8);
+        Leaf(10, 17, 19, 8);
+        Leaf(10, 10, 11, 0);
+        painter.SaveToVectorImage(sprig);
+        return sprig;
     }
 
     private void RegisterControls()
@@ -205,7 +293,7 @@ public sealed class LobbyController : MonoBehaviour
 
     private void Update()
     {
-        if (hovered != null) waves.Tick(false);
+        if (hovered != null) waves.Tick(hovered.ClassListContains("home-button"));
         if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             Back();
     }
@@ -213,13 +301,24 @@ public sealed class LobbyController : MonoBehaviour
     private void SetHover(Button button)
     {
         if (hovered == button) return;
-        if (hovered != null) hovered.style.backgroundImage = StyleKeyword.Null;
+        if (hovered != null)
+        {
+            if (hovered.ClassListContains("home-button"))
+            {
+                hovered.style.backgroundImage = Background.FromVectorImage(homeFill);
+                hovered.style.unityBackgroundImageTintColor = StyleKeyword.Null;
+            }
+            else hovered.style.backgroundImage = StyleKeyword.Null;
+        }
         waves.Stop();
         hovered = button;
         if (hovered == null) return;
         if (hovered.enabledInHierarchy) PlayButtonSound(HoverSound);
-        waves.Tick(false);
-        if (waves.Texture) hovered.style.backgroundImage = Background.FromRenderTexture(waves.Texture);
+        bool framed = hovered.ClassListContains("home-button");
+        waves.Tick(framed);
+        if (!waves.Texture) return;
+        if (framed) hovered.style.unityBackgroundImageTintColor = Color.white;
+        hovered.style.backgroundImage = Background.FromRenderTexture(waves.Texture);
     }
 
     private void PlayButtonSound(string eventName)
@@ -432,6 +531,8 @@ public sealed class LobbyController : MonoBehaviour
         SetHover(null);
         if (hasUiSoundBank) AkBankManager.UnloadBank(UiSoundBank);
         waves.Dispose();
+        if (homeFill) Destroy(homeFill);
+        if (homeSprig) Destroy(homeSprig);
         if (runtimePanel != null)
             Destroy(runtimePanel);
     }

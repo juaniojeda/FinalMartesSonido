@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace GuardianesDelUmbral
@@ -36,6 +37,8 @@ namespace GuardianesDelUmbral
         ParticleSystem.Particle[] rainParticles;
         ParticleSystem.Particle[] mistParticles;
         readonly RaycastHit[] roofHits = new RaycastHit[16];
+        readonly List<MeshRenderer> rainSurfaces = new List<MeshRenderer>();
+        readonly List<Bounds> rainCover = new List<Bounds>();
         float stormIntensity;
         bool initialized;
         float outsideFor;
@@ -102,7 +105,6 @@ namespace GuardianesDelUmbral
             activeRainZone = selected && CurrentBiome == GuardianBiome.RainSanctuary ? selected : null;
             IsSheltered = CurrentBiome == GuardianBiome.Crypt || HasRoof(body);
             // A lantern canopy shelters the player without turning off the storm around it.
-            // World collision removes the droplets where they meet the actual roof.
             bool shouldRain = activeRainZone;
 
             RainIntensity = CurrentBiome == GuardianBiome.Crypt ? 0f
@@ -198,6 +200,52 @@ namespace GuardianesDelUmbral
             return zone.ClampHorizontal(desired, footprint);
         }
 
+        // Each rising structure has a broad top slab or a slightly wider roof.
+        // Renderer bounds follow the lift even while gameplay colliders are disabled.
+        internal void TrackRainSurfaces(Transform[] roots)
+        {
+            rainSurfaces.Clear();
+            foreach (var root in roots)
+            {
+                if (!root) continue;
+                MeshRenderer top = null;
+                float largestArea = 0f;
+                foreach (var box in root.GetComponentsInChildren<BoxCollider>(true))
+                {
+                    if (box.isTrigger || !box.TryGetComponent<MeshRenderer>(out var surface)) continue;
+                    Vector3 size = Vector3.Scale(box.size, box.transform.lossyScale);
+                    float area = Mathf.Abs(size.x * size.z);
+                    if (area <= largestArea) continue;
+                    largestArea = area;
+                    top = surface;
+                }
+                if (top) rainSurfaces.Add(top);
+            }
+        }
+
+        void UpdateRainCover(float minimumY)
+        {
+            rainCover.Clear();
+            foreach (var surface in rainSurfaces)
+            {
+                if (!surface || !surface.enabled || !surface.gameObject.activeInHierarchy) continue;
+                Bounds cover = surface.bounds;
+                Vector3 min = cover.min, max = cover.max;
+                if (max.y < minimumY) continue;
+                min.y = minimumY;
+                max.y += .47f; // Half the stretched streak at 18 m/s, before its tip enters the roof.
+                cover.SetMinMax(min, max);
+                rainCover.Add(cover);
+            }
+        }
+
+        bool UnderCover(Vector3 point)
+        {
+            foreach (var cover in rainCover)
+                if (cover.Contains(point)) return true;
+            return false;
+        }
+
         void ConfigureRainCollision()
         {
             if (!rain) return;
@@ -205,11 +253,10 @@ namespace GuardianesDelUmbral
             collision.enabled = true;
             collision.type = ParticleSystemCollisionType.World;
             collision.mode = ParticleSystemCollisionMode.Collision3D;
-            collision.quality = ParticleSystemCollisionQuality.Low;
-            collision.enableDynamicColliders = false;
+            collision.quality = ParticleSystemCollisionQuality.High;
+            collision.enableDynamicColliders = true;
             collision.collidesWith = shelterLayers;
             collision.lifetimeLoss = 1f;
-            collision.voxelSize = .25f;
             collision.sendCollisionMessages = false;
         }
 
@@ -251,19 +298,22 @@ namespace GuardianesDelUmbral
             if (buffer == null || buffer.Length != capacity) buffer = new ParticleSystem.Particle[capacity];
         }
 
-        static void ClipParticles(ParticleSystem system, ref ParticleSystem.Particle[] buffer, GuardianBiomeZone zone,
+        void ClipParticles(ParticleSystem system, ref ParticleSystem.Particle[] buffer, GuardianBiomeZone zone,
             float minimumY, GuardianBiomeZone excludedZone = null)
         {
             if (!system || system.particleCount == 0) return;
             EnsureBuffer(system, ref buffer);
             int count = system.GetParticles(buffer);
+            bool droplets = system == rain;
+            if (droplets) UpdateRainCover(minimumY);
             bool changed = false;
             for (int i = 0; i < count; i++)
             {
                 Vector3 position = buffer[i].position;
                 if (position.y < minimumY || !zone.ContainsHorizontal(position)
-                    || (excludedZone && excludedZone.ContainsHorizontal(position)))
-                { buffer[i].remainingLifetime = 0f; changed = true; }
+                    || (excludedZone && excludedZone.ContainsHorizontal(position))
+                    || (droplets && UnderCover(position)))
+                { buffer[i].remainingLifetime = -1f; changed = true; }
             }
             if (changed) system.SetParticles(buffer, count);
         }

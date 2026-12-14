@@ -322,3 +322,87 @@
 .lobby--compact .quiet-button { margin-top: 12px; }
 .lobby--compact .back-button { margin-bottom: 8px; }
 .lobby--compact .ornament { margin-bottom: 14px; }
+
+/* The home controls keep their native label, hit area and keyboard navigation. */
+.home .menu-actions { max-width: 348px; }
+
+.home .home-button {
+    max-width: 348px;
+    min-height: 62px;
+    margin-bottom: 10px;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    -unity-background-image-tint-color: rgba(15, 30, 24, 0.94);
+    -unity-text-align: middle-center;
+    color: #eee4cb;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(2, 9, 5, 0.95);
+    transform-origin: center;
+    transition-property: color, scale;
+    transition-duration: 150ms, 190ms;
+    transition-timing-function: ease, ease-out;
+}
+
+.home .home-button.primary-button {
+    min-height: 70px;
+    -unity-background-image-tint-color: #2c4a34;
+    -unity-font-definition: resource("GuardianUI/Fonts/PlayfairDisplay-SemiBold");
+    font-size: 29px;
+    color: #ffebbc;
+}
+
+.home-button .home-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.67;
+    transition-property: opacity;
+    transition-duration: 150ms;
+}
+
+.home-sprig-left, .home-sprig-right {
+    position: absolute;
+    width: 20px;
+    height: 35px;
+    top: 50%;
+    translate: 0 -50%;
+    opacity: 0.55;
+    transition-property: opacity, rotate;
+    transition-duration: 180ms, 260ms;
+    transition-timing-function: ease, ease-out;
+}
+
+.home-sprig-left { left: 11%; rotate: 48deg; }
+.home-sprig-right { right: 11%; rotate: -48deg; scale: -1 1; }
+
+.home-button.primary-button .home-frame,
+.home-button.primary-button .home-sprig-left,
+.home-button.primary-button .home-sprig-right { opacity: 0.94; }
+
+.home .home-button:focus, .home .home-button:hover {
+    -unity-background-image-tint-color: #476542;
+    color: #fffae8;
+    scale: 1.035 1.035;
+}
+
+.home-button:focus .home-frame, .home-button:hover .home-frame,
+.home-button:focus .home-sprig-left, .home-button:hover .home-sprig-left,
+.home-button:focus .home-sprig-right, .home-button:hover .home-sprig-right { opacity: 1; }
+
+.home-button:focus .home-sprig-left, .home-button:hover .home-sprig-left { rotate: 68deg; }
+.home-button:focus .home-sprig-right, .home-button:hover .home-sprig-right { rotate: -68deg; }
+
+.home .home-button:active {
+    scale: 0.98 0.98;
+    color: #ffdc93;
+    transition-duration: 65ms;
+}
+
+.lobby--compact .home .home-button { min-height: 49px; margin-bottom: 6px; font-size: 21px; }
+.lobby--compact .home .home-button.primary-button { min-height: 55px; font-size: 25px; }
+.lobby--compact .home-sprig-left, .lobby--compact .home-sprig-right { width: 16px; height: 28px; }

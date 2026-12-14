@@ -103,7 +103,7 @@ namespace GuardianesDelUmbral
             active = true; Charge = 1; CheckpointIndex = 0; checkpointTime = 0;
             level.SetTrialProgress(stage, 0);
             if (parkour) parkour.ResetRoute();
-            level.ShowNotice("La lluvia apaga la llama. Llegá al próximo brasero y encendelo con E.", 5f);
+            level.ShowNotice("La lluvia debilita la llama. Al abrigo de la piedra, vuelve a arder con fuerza.", 5f);
             RefreshVisuals();
         }
         public override void ResetTrial()

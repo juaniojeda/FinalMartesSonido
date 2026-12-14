@@ -29,8 +29,12 @@ namespace GuardianesDelUmbral
         internal static bool ArrivingFromLobby;
         const string FinaleScene = "ConcilioDelAlba";
         [Header("Marcas del desenlace · asignación opcional")]
+        // Preserve the serialized field names and scene bindings as the score starts earlier.
+        [Tooltip("Entrada musical al encender el primer brasero.")]
         public UnityEvent onAltarLit = new UnityEvent();
+        [Tooltip("Segunda entrada al encender el segundo brasero.")]
         public UnityEvent onElianFreed = new UnityEvent();
+        [Tooltip("La música crece al liberar a Elian, antes de cruzar el portal.")]
         public UnityEvent onPortalCrossed = new UnityEvent();
         public UnityEvent onJourneyReset = new UnityEvent();
         [Header("Recorrido")]
@@ -369,7 +373,7 @@ namespace GuardianesDelUmbral
             holdProgress = 0;
             focused = null;
             int releasedStage = guardian.stage;
-            if (releasedStage == 2) onElianFreed.Invoke();
+            if (releasedStage == 2) CueElianRelease();
             var actor = releasedStage < actors.Length ? actors[releasedStage] : null;
             bool gateMoment = false;
             Action openPassage = () =>
@@ -378,9 +382,9 @@ namespace GuardianesDelUmbral
                 gateMoment = true;
                 if ((!actor || !actor.passage) && releasedStage < gates.Length && gates[releasedStage]) StartCoroutine(OpenGate(releasedStage));
             };
-            Notify(releasedStage == 0 ? "Aren despierta y reúne su fuerza para abrir la cripta."
-                : releasedStage == 1 ? "Nara rompe el sello que cierra el santuario."
-                : "Elian · «Seguí a Lumbre. Los tres te esperamos del otro lado.»", 12f);
+            Notify(releasedStage == 0 ? "Aren · «Bajo la tierra, Nara vuelve a cantar.»"
+                : releasedStage == 1 ? "Nara · «Las raíces se apartan. Elian, ¿oís nuestro canto?»"
+                : "Elian · «Ahora lo recuerdo… El alba tenía el color de esta llama.»", 12f);
             if (releasedStage < encounters.Length && encounters[releasedStage])
                 yield return encounters[releasedStage].RetireTrialRoutine();
             if (actor) yield return actor.ReleaseRoutine(openPassage);
@@ -615,9 +619,13 @@ namespace GuardianesDelUmbral
             {
                 int before = WardCount;
                 WardCount = Mathf.Clamp(count, 0, 3);
-                if (before < 3 && WardCount == 3) onAltarLit.Invoke();
+                // Only a newly lit brazier advances the score. Relighting the torch doesn't.
+                if (before < 1 && WardCount >= 1) onAltarLit.Invoke();
+                if (before < 2 && WardCount >= 2) onElianFreed.Invoke();
             }
         }
+
+        void CueElianRelease() => onPortalCrossed.Invoke();
 
         public void ResetPlatformTrial()
         { ResetTrial(0); }
@@ -721,7 +729,6 @@ namespace GuardianesDelUmbral
                 yield break;
             }
             while (player.SoundMenuOpen) yield return null;
-            onPortalCrossed.Invoke();
             portalVeil = 0;
             yield return finale.Perform(this);
             // Keep both scenes covered until the lobby can reveal its own white curtain.
@@ -759,6 +766,7 @@ namespace GuardianesDelUmbral
             if (player.SoundMenuOpen) player.CloseSoundMenu();
             onAltarLit.Invoke();
             onElianFreed.Invoke();
+            CueElianRelease();
             StartCoroutine(CrossPortal());
         }
 #endif

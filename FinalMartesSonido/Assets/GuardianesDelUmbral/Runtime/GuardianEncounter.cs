@@ -19,6 +19,8 @@ namespace GuardianesDelUmbral
         const string PlatformRiseEvent = "Play_Blend_Container_Parkur";
         // The platforms spend the first part of the reveal moving below ground.
         const float PlatformRiseSoundProgress = .6f;
+        // The first shelter roof breaks the surface before the bare stepping stones do.
+        const float ShelterRiseSoundProgress = .48f;
         // The last voiced syllable in the three SB_IA lines ends at 1.98 s.
         const float VoiceMinimumSeconds = 2.05f;
 
@@ -33,6 +35,8 @@ namespace GuardianesDelUmbral
         public GameObject[] rewardObjects = Array.Empty<GameObject>();
         public Transform[] approachPoints = Array.Empty<Transform>();
         public Vector3 buriedOffset = Vector3.down * 6f;
+        [Tooltip("Usar las líneas del Inspector en lugar del relato de este guardián.")]
+        [SerializeField] bool useCustomDialogue;
         [TextArea(2, 4)] public string[] dialogueLines = Array.Empty<string>();
         [Tooltip("0 keeps every page visible until the player chooses to continue.")]
         [Min(0f)] public float dialogueAutoSeconds;
@@ -79,8 +83,10 @@ namespace GuardianesDelUmbral
         {
             if (initialized) return;
             if (!level) level = FindFirstObjectByType<GuardianLevel>();
-            if (dialogueLines == null || dialogueLines.Length == 0) dialogueLines = StoryLines(stage);
+            if (!useCustomDialogue || dialogueLines == null || dialogueLines.Length == 0) dialogueLines = StoryLines(stage);
             if (course) { course.encounter = this; course.stage = stage; }
+            if (trial is GuardianFlameTrial && level && level.weather)
+                level.weather.TrackRainSurfaces(revealRoots);
             homePositions = new Vector3[revealRoots.Length];
             for (int i = 0; i < revealRoots.Length; i++) if (revealRoots[i]) homePositions[i] = revealRoots[i].position;
             // Authored rings and arrows may use world coordinates. Make them follow their
@@ -433,21 +439,21 @@ namespace GuardianesDelUmbral
         {
             if (stage == 0) return new[]
             {
-                "Acercate, caminante. Soy Aren. Antes de estas ruinas, el bosque guardaba una brasa por cada vida que nacía bajo sus ramas.",
-                "La noche en que cayó el Umbral, nos quedamos para protegerlo. Encerraron nuestra fuerza en piedra y dispersaron las brasas. Desde entonces, ningún amanecer vuelve a ser el mismo.",
-                "Pero una luz se negó a apagarse. La llamamos Lumbre. Conservé su último destello junto a mi corazón, esperando a alguien capaz de llevarlo más allá de estas raíces.",
+                "Soy Aren. Por cada árbol que nacía en el bosque, una brasa se encendía entre mis raíces.",
+                "La noche en que cayó el Umbral, mi corteza se volvió piedra. De aquel millar de fuegos, todavía oigo tres latir bajo la ceniza.",
+                "Esta pequeña se llama Lumbre. Durmió en el hueco de mi pecho durante cien inviernos. Hoy, al oír tus pasos, abrió los ojos."
             };
             if (stage == 1) return new[]
             {
-                "Aren no olvidó nuestra promesa. Soy Nara, guardiana de los nombres que descansan aquí.",
-                "Estas piedras guardan tres recuerdos: el origen, la pérdida y el regreso. Cuando cayó el Umbral, sus voces quedaron separadas.",
-                "Devolveles su orden y podré apartar las raíces del santuario. Elian todavía resiste al otro lado."
+                "Soy Nara. Guardo los nombres que el bosque ha perdido. Hacía siglos que estas piedras no susurraban el de Aren.",
+                "En la cripta duermen tres cantos. El origen suena a lluvia sobre la primera hoja. La pérdida, al vuelo de la última ave.",
+                "Y el regreso… Ese canto siempre tuvo dos voces. Una despierta en las runas. La otra, en vos."
             };
             return new[]
             {
-                "Aren y Nara siguen en pie… Entonces todavía hay esperanza. Soy Elian, el último guardián del Umbral.",
-                "Sostuve esta puerta para que los demás escaparan. La tormenta apagó el altar, pero conservé una última llama.",
-                "Saltá entre las piedras y encendé los braseros antes de que la lluvia apague tu antorcha. Los techos protegen la llama."
+                "Soy Elian. Llevo tantas noches velando el Umbral que ya no recuerdo de qué color era el alba.",
+                "La tormenta se llevó todos mis fuegos salvo uno. Bajo los arcos de piedra, esta llama aún recobra el aliento.",
+                "Dos braseros y un altar aguardan su luz. Dice la vieja canción que, cuando ardan los tres, el sol recordará el camino a casa."
             };
         }
 
@@ -455,6 +461,7 @@ namespace GuardianesDelUmbral
         {
             bool raisingPlatforms = revealRoots.Length > 0 && (course || trial is GuardianFlameTrial);
             bool playRiseSound = raisingPlatforms;
+            float soundProgress = trial is GuardianFlameTrial ? ShelterRiseSoundProgress : PlatformRiseSoundProgress;
             foreach (var root in revealRoots) if (root) root.gameObject.SetActive(true);
             for (float elapsed = 0; elapsed < revealSeconds; elapsed += Time.deltaTime)
             {
@@ -466,7 +473,7 @@ namespace GuardianesDelUmbral
                     float amount = Mathf.SmoothStep(0, 1, (progress - stagger) / (1f - stagger));
                     revealRoots[i].position = homePositions[i] + buriedOffset * (1f - amount);
                 }
-                if (playRiseSound && progress >= PlatformRiseSoundProgress)
+                if (playRiseSound && progress >= soundProgress)
                 {
                     playRiseSound = false;
                     PlayPlatformRise();

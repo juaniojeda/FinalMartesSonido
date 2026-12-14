@@ -19,6 +19,10 @@ namespace GuardianesDelUmbral
         Quaternion[] ringRotations;
         bool initialized, lastResolved;
         ParticleSystem flash, embers;
+        static readonly Color Pearl = new Color(1f, .72f, .94f);
+        static readonly Color Rose = new Color(1f, .24f, .65f);
+        static readonly Color Violet = new Color(.6f, .38f, 1f);
+        MaterialPropertyBlock tint;
 
         void Awake() => Initialize();
         void OnEnable() { Initialize(); Refresh(true); }
@@ -34,19 +38,51 @@ namespace GuardianesDelUmbral
             initialized = true;
         }
 
+        // Only tint collectible embers. Guardian markers also use this component.
+        internal void ApplyEmberColors()
+        {
+            if (!node || node.kind != InteractionKind.Memory) return;
+            if (node.glow) node.glow.color = Rose;
+            if (core && core.TryGetComponent<Renderer>(out var center)) Tint(center, Pearl, 1f, 1.65f);
+            for (int i = 0; i < orbitRings.Length; i++)
+            {
+                if (!orbitRings[i] || !orbitRings[i].TryGetComponent<LineRenderer>(out var ring)) continue;
+                ring.widthMultiplier = i == 0 ? .009f : .0075f;
+                Tint(ring, i == 0 ? Rose : Violet, .62f, .95f);
+            }
+            for (int i = 0; i < sparks.Length; i++)
+                if (sparks[i] && sparks[i].TryGetComponent<ParticleSystemRenderer>(out var particles))
+                    Tint(particles, i == 0 ? Violet : Rose, i == 0 ? .44f : .8f, i == 0 ? .68f : 1.35f);
+        }
+
+        void Tint(Renderer target, Color color, float alpha, float emission)
+        {
+            tint ??= new MaterialPropertyBlock();
+            target.GetPropertyBlock(tint);
+            tint.SetColor("_UnlitColor", new Color(color.r, color.g, color.b, alpha));
+            tint.SetColor("_EmissiveColor", color * emission);
+            target.SetPropertyBlock(tint);
+        }
+
         void Update()
         {
             Refresh(false);
             if (!node || node.Resolved) return;
+            bool ember = node.kind == InteractionKind.Memory;
             float phase = Time.time * 1.7f + node.order * 1.37f + node.stage;
             if (core)
             {
-                core.localScale = coreScale * (1f + Mathf.Sin(phase) * pulseAmount);
+                float pulse = Mathf.Sin(phase) * pulseAmount;
+                core.localScale = coreScale * (ember ? 1.1f + pulse * 1.5f : 1f + pulse);
                 core.localPosition = corePosition + Vector3.up * (Mathf.Sin(phase * .8f) * .025f);
                 core.localRotation = coreRotation * Quaternion.Euler(0, Time.time * spinSpeed, 0);
             }
             for (int i = 0; i < orbitRings.Length; i++) if (orbitRings[i])
-                orbitRings[i].localRotation = ringRotations[i] * Quaternion.Euler(0, 0, Time.time * spinSpeed * (i == 0 ? 1f : -.7f));
+            {
+                float tilt = ember ? Mathf.Sin(phase * .65f) * (i == 0 ? 16f : -16f) : 0f;
+                float spin = Time.time * spinSpeed * (i == 0 ? 1f : -.7f);
+                orbitRings[i].localRotation = ringRotations[i] * Quaternion.Euler(tilt, 0, spin);
+            }
         }
 
         public void Refresh(bool force = false)
@@ -57,6 +93,7 @@ namespace GuardianesDelUmbral
             lastResolved = resolved;
             if (resolved) { StopParticles(); IsEmitting = false; return; }
             ClearBurst();
+            ApplyEmberColors();
             foreach (var system in sparks) if (system)
             { system.Clear(true); system.Play(true); }
             IsEmitting = true;
@@ -121,9 +158,7 @@ namespace GuardianesDelUmbral
                 velocity.enabled = true;
                 velocity.speedModifier = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0, 1, 1, .2f));
             }
-            var colors = new MaterialPropertyBlock();
-            colors.SetColor("_EmissiveColor", moving ? new Color(4f, 2.1f, .3f) : new Color(6f, 4.2f, 1.5f));
-            renderer.SetPropertyBlock(colors);
+            Tint(renderer, moving ? Rose : Pearl, moving ? .8f : .52f, moving ? 4f : 6f);
             return burst;
         }
 

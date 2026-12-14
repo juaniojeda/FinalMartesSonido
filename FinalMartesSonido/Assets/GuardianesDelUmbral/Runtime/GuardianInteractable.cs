@@ -94,6 +94,9 @@ namespace GuardianesDelUmbral
             {
                 visual.localPosition = restPosition;
                 visual.localRotation = restRotation;
+                // A restart can clear renderer overrides even when the ember was never collected.
+                if (kind == InteractionKind.Memory && TryGetComponent<GuardianOrbVisual>(out var orb))
+                    orb.ApplyEmberColors();
             }
         }
     }
