@@ -357,7 +357,6 @@ namespace GuardianesDelUmbral
                     else if (!TrialSatisfied) Notify(Stage == 1 ? "La memoria sigue incompleta." : Stage == 2 ? "La llama todavía no llegó al altar." : "Todavía falta una luz.");
                     else if (Stage == 1 && SequenceCount < 3) Notify("Faltan ecos.");
                     else if (Stage == 2 && WardCount < 3) Notify("Falta encender el altar.");
-                    else Notify("Mantené E para liberar al guardián.");
                     break;
             }
         }
@@ -890,7 +889,7 @@ namespace GuardianesDelUmbral
             if (ActiveCourse && !ActiveCourse.IsComplete) return "Faltan luces por recuperar";
             if (Stage == 1 && SequenceCount < 3) return "Ecos · " + SequenceCount + " / 3";
             if (Stage == 2 && WardCount < 3) return "Braseros · " + WardCount + " / 3";
-            return "Mantener E · liberar al guardián";
+            return "Mantener para liberar";
         }
 
         void OnGUI()
@@ -997,13 +996,14 @@ namespace GuardianesDelUmbral
                 ui.Label(new Rect(80, top + 33, textWidth, bodyHeight), objective, ui.Body);
                 ui.Divider(new Rect(78, top + bodyHeight + 39, 320, 28), .7f);
             }
-            string progress = CanReleaseGuardian(focused) ? "Sostené E durante " + guardianHoldSeconds.ToString("0.#") + " segundos"
-                : ActiveTrial ? ActiveTrial.ProgressLabel : Stage == 0 ? "Brasas  " + MemoryCount + " / 3"
+            ui.Label(new Rect(35, height - 61, 620, 25), "WASD  mover     ESPACIO  saltar     SHIFT  correr", ui.Small);
+            ui.Label(new Rect(35, height - 35, 620, 25), "MOUSE  mirar     E  interactuar     ESC  pausa y sonido", ui.Small);
+            if (CanReleaseGuardian(focused)) return;
+
+            string progress = ActiveTrial ? ActiveTrial.ProgressLabel : Stage == 0 ? "Brasas  " + MemoryCount + " / 3"
                 : Stage == 1 ? "Sellos  " + SequenceCount + " / 3"
                 : Stage == 2 ? "Braseros  " + WardCount + " / 3"
                 : "Un último paso hacia el amanecer";
-            ui.Label(new Rect(35, height - 61, 620, 25), "WASD  mover     ESPACIO  saltar     SHIFT  correr", ui.Small);
-            ui.Label(new Rect(35, height - 35, 620, 25), "MOUSE  mirar     E  interactuar     ESC  pausa y sonido", ui.Small);
             ui.Divider(new Rect(width - 321, height - 106, 285, 28), .6f);
             ui.Label(new Rect(width - 456, height - 75, 420, 51), progress, ui.RightSmall);
         }

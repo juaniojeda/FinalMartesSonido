@@ -440,7 +440,7 @@
 						</Property>
 						<Property Name="Volume" Type="Real64">
 							<ValueList>
-								<Value>10</Value>
+								<Value>20</Value>
 							</ValueList>
 						</Property>
 					</PropertyList>

@@ -10,16 +10,16 @@ namespace GuardianesDelUmbral
     // reference scale as GuardianLevel.Draw so the real guide stays on the illuminated thread.
     internal sealed class DawnRitual
     {
-        internal static readonly string[] Names = { "la semilla", "el eco", "el lucero" };
+        internal static readonly string[] Names = { "Casiopea", "el Carro de la Osa Mayor", "la silueta de Lumbre" };
+        const int Dipper = 1, Cat = 2;
         static readonly Vector2[][] Paths =
         {
-            new[] { new Vector2(-245, 142), new Vector2(-168, -58), new Vector2(38, -150),
-                new Vector2(245, -173), new Vector2(135, 46), new Vector2(-56, 134) },
-            new[] { new Vector2(-264, 80), new Vector2(-186, -114), new Vector2(0, -196),
-                new Vector2(215, -95), new Vector2(214, 103), new Vector2(27, 184),
-                new Vector2(-105, 80), new Vector2(0, -40) },
-            new[] { new Vector2(0, -218), new Vector2(136, 182), new Vector2(-232, -64),
-                new Vector2(232, -64), new Vector2(-136, 182) }
+            new[] { new Vector2(-320, -128), new Vector2(-166, 112), new Vector2(-12, -66),
+                new Vector2(140, 148), new Vector2(306, -156) },
+            new[] { new Vector2(-355, -50), new Vector2(-235, -143), new Vector2(-98, -128),
+                new Vector2(34, -49), new Vector2(354, -14), new Vector2(274, 157), new Vector2(62, 129) },
+            new[] { new Vector2(-68, -102), new Vector2(-196, -204), new Vector2(-220, 70),
+                new Vector2(0, 189), new Vector2(220, 70), new Vector2(196, -204), new Vector2(68, -102) }
         };
 
         readonly GuardianPlayer player;
@@ -431,6 +431,38 @@ namespace GuardianesDelUmbral
             Glow(p, r * .38f, Color.white);
         }
 
+        // These finer threads appear only when the outline is complete. They aren't targets.
+        void DrawCatFace(Vector2 center, Color silk)
+        {
+            var gold = GuardianUiTheme.Gold;
+            Vector2 nose = center + new Vector2(0, 64);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector2 At(float x, float y) => center + new Vector2(side * x, y);
+                Stroke(At(115, -99), At(171, -145), 2, silk);
+                Stroke(At(171, -145), At(177, -64), 2, silk);
+
+                var eye = At(88, 15);
+                Stroke(At(52, 20), At(87, -2), 2, silk);
+                Stroke(At(87, -2), At(128, -5), 2, silk);
+                Stroke(At(128, -5), At(98, 28), 2, silk);
+                Stroke(At(98, 28), At(52, 20), 2, silk);
+                Star(eye, 21, gold);
+
+                Stroke(At(148, 52), At(285, 30), 2, silk);
+                Stroke(At(142, 77), At(274, 113), 2, silk);
+                Star(At(285, 30), 8, silk);
+                Star(At(274, 113), 8, silk);
+
+                Stroke(At(15, 53), nose, 2, gold);
+                Stroke(At(0, 86), At(23, 99), 2, silk);
+                Stroke(At(23, 99), At(43, 89), 2, silk);
+            }
+            Stroke(nose, nose + Vector2.up * 22, 2, silk);
+            Stroke(nose + new Vector2(-15, -11), nose + new Vector2(15, -11), 2, gold);
+            Star(nose, 13, gold);
+        }
+
         void DrawStars(Vector2 center, float pulse)
         {
             var points = Paths[stage];
@@ -443,11 +475,14 @@ namespace GuardianesDelUmbral
                 var b = center + points[i];
                 Stroke(a, b, i < next ? 3 : 1.5f, i < next ? silk : dim);
             }
-            if (complete && stage != 1)
+            // Cassiopeia stays open. Close only the bowl of the Dipper and the cat's forehead.
+            if (stage == Dipper || stage == Cat)
             {
-                Stroke(center + points[0], center + points[points.Length - 1], 3, silk);
-                if (stage == 0) Stroke(center + points[0], center + points[3], 2, silk);
+                int join = stage == Dipper ? 3 : 0;
+                Stroke(center + points[points.Length - 1], center + points[join],
+                    complete ? 3 : 1.5f, complete ? silk : dim);
             }
+            if (complete && stage == Cat) DrawCatFace(center, silk);
             if (!complete)
             {
                 Vector2 goal = center + points[next];
@@ -530,7 +565,13 @@ namespace GuardianesDelUmbral
             if (release) DrawRelease(center, pulse);
             else DrawStars(center, pulse);
 
-            var plate = new Rect(center.x - 350, height - 151, 700, 143);
+            if (release || next < Paths[stage].Length)
+                DrawControls(ui, new Rect(center.x - 350, height - 151, 700, 143), release);
+            GUI.color = saved;
+        }
+
+        void DrawControls(GuardianUiTheme ui, Rect plate, bool release)
+        {
             ui.Panel(plate);
             if (release)
             {
@@ -539,13 +580,10 @@ namespace GuardianesDelUmbral
             }
             else
             {
-                bool complete = next == Paths[stage].Length;
-                string hint = complete ? "La constelación despierta" : "Llevá a Lumbre a la estrella que late y quedate en el círculo.";
-                ui.Label(new Rect(plate.x, plate.y + 33, 700, 32), hint, ui.CenterBody);
+                ui.Label(new Rect(plate.x, plate.y + 33, 700, 32), "Quedate sobre la estrella que late.", ui.CenterBody);
                 ui.Label(new Rect(plate.x + 50, plate.y + 72, 600, 30),
                     "W   A   S   D", ui.CenterSmall);
             }
-            GUI.color = saved;
         }
     }
 }

@@ -122,9 +122,9 @@ namespace GuardianesDelUmbral
                 int selected = choices.IndexOf(saved);
                 devices.choices = choices;
                 devices.SetValueWithoutNotify(choices[Math.Max(selected, 0)]);
-                UpdateControls(!available ? "No hay micrófono. Conectá uno o jugá sin grabar."
-                    : selected < 0 ? "El micrófono anterior no está. Revisá la selección."
-                    : take != null ? "Podés escuchar tu toma o grabarla de nuevo." : "Pulsá Grabar cuando estés listo.");
+                UpdateControls(!available ? "No se detectó ningún micrófono."
+                    : selected < 0 ? "El micrófono anterior se desconectó."
+                    : null);
             }
             catch (Exception)
             {
@@ -145,7 +145,7 @@ namespace GuardianesDelUmbral
                     (index > 0 && !devices.value.StartsWith(current[index], StringComparison.Ordinal)))
                 {
                     RefreshDevices();
-                    UpdateControls("La lista cambió. Confirmá el micrófono y volvé a grabar.");
+                    UpdateControls("Cambió la lista de micrófonos.");
                     return;
                 }
                 recorder.Record(index);
@@ -153,7 +153,7 @@ namespace GuardianesDelUmbral
                 started = Time.realtimeSinceStartup;
                 lastBar = 0;
                 Array.Clear(peaks, 0, peaks.Length);
-                UpdateControls("Grabando… Pulsá Detener cuando termines.");
+                UpdateControls();
             }
             catch (Exception ex) { Failed(ex); }
         }
@@ -172,7 +172,7 @@ namespace GuardianesDelUmbral
                     if (recorder.Seconds >= LumbreRecorder.MaxSeconds ||
                         Time.realtimeSinceStartup - started >= LumbreRecorder.MaxSeconds) Finish();
                 }
-                else if (!recorder.Playing) UpdateControls("Podés usar esta toma o grabar otra.");
+                else if (!recorder.Playing) UpdateControls();
                 wave.MarkDirtyRepaint();
             }
             catch (Exception ex) { Failed(ex); }
@@ -184,7 +184,7 @@ namespace GuardianesDelUmbral
             Array.Clear(peaks, 0, peaks.Length);
             if (take == null)
             {
-                UpdateControls("No se escuchó el maullido. Acercate al micrófono y probá otra vez.");
+                UpdateControls("No se escuchó el maullido.");
                 return;
             }
             for (int i = 0; i < take.Length; i++)
@@ -192,7 +192,7 @@ namespace GuardianesDelUmbral
                 int bar = i * peaks.Length / take.Length;
                 peaks[bar] = Mathf.Max(peaks[bar], Mathf.Abs(take[i]));
             }
-            UpdateControls("Escuchá tu maullido antes de entrar al bosque.");
+            UpdateControls();
         }
 
         // Leave a little air around the voice. Fade both cuts to avoid a click at playback.
@@ -227,7 +227,7 @@ namespace GuardianesDelUmbral
                     recorder.Preview(take);
                     started = Time.realtimeSinceStartup;
                 }
-                UpdateControls(recorder.Playing ? "Escuchando tu maullido…" : "Podés usar esta toma o grabar otra.");
+                UpdateControls();
             }
             catch (Exception ex) { Failed(ex); }
         }
@@ -238,7 +238,7 @@ namespace GuardianesDelUmbral
             UpdateControls(ex is InvalidOperationException ? ex.Message : "No se pudo abrir el dispositivo de audio.");
         }
 
-        void UpdateControls(string message)
+        void UpdateControls(string message = null)
         {
             bool active = recorder.Recording;
             devices.SetEnabled(available && !active && !recorder.Playing);
@@ -250,7 +250,8 @@ namespace GuardianesDelUmbral
             listen.text = recorder.Playing ? "Detener" : "Escuchar";
             use.SetEnabled(!active && take != null);
             skip.SetEnabled(!active);
-            hint.text = message;
+            hint.text = message ?? string.Empty;
+            hint.style.display = string.IsNullOrEmpty(message) ? DisplayStyle.None : DisplayStyle.Flex;
             wave.MarkDirtyRepaint();
         }
 
@@ -281,7 +282,7 @@ namespace GuardianesDelUmbral
             if (!recorder.Recording && !recorder.Playing) return;
             recorder.Stop();
             if (take == null) Array.Clear(peaks, 0, peaks.Length);
-            UpdateControls("Audio detenido. Podés volver a intentarlo.");
+            UpdateControls("Audio interrumpido.");
         }
 
         internal void Close()
