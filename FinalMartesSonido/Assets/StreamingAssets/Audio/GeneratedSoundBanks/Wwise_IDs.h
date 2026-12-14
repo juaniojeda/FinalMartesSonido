@@ -27,10 +27,13 @@ namespace AK
         static const AkUniqueID PLAY_JUGADOR_CAE_EN_LAVA = 3204918391U;
         static const AkUniqueID PLAY_LAVA = 4151061776U;
         static const AkUniqueID PLAY_LIBERARGUARDIANES = 1961482442U;
+        static const AkUniqueID PLAY_MOVIMIENTO_PART_CULO = 3676037217U;
         static const AkUniqueID PLAY_MUSIC_ALBA = 3608323834U;
         static const AkUniqueID PLAY_PARTICULA_EN_MOVIMIENTO = 1431696185U;
         static const AkUniqueID PLAY_PARTICULA_PICK_UP = 507614219U;
         static const AkUniqueID PLAY_PASOS = 4031831520U;
+        static const AkUniqueID PLAY_PORTAL = 2424882924U;
+        static const AkUniqueID PLAY_PUERTA_BIEN_VENIDO = 1417745660U;
         static const AkUniqueID PLAY_PUZZLE_COMPLETADO_CORRECTAMENTE = 3677043170U;
         static const AkUniqueID PLAY_RANDOM_CONTAINER_ACCION = 2723791025U;
         static const AkUniqueID PLAY_SALTOS_SWITCH = 3492280279U;
@@ -103,6 +106,17 @@ namespace AK
                 static const AkUniqueID INTERIOR = 1132214669U;
             } // namespace SWITCH
         } // namespace LOBBY
+
+        namespace PARTICULAS
+        {
+            static const AkUniqueID GROUP = 2887107753U;
+
+            namespace SWITCH
+            {
+                static const AkUniqueID IDLE = 1874288895U;
+                static const AkUniqueID MOVIMIENTO = 499872886U;
+            } // namespace SWITCH
+        } // namespace PARTICULAS
 
         namespace SALTOS
         {

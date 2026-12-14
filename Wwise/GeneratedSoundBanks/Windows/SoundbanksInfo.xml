@@ -209,13 +209,17 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{96B21FD7-630A-AFBF-22AE-47C7B776B696}">
+		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{4177BA02-95A6-138F-6AEF-DCE0357D90DE}">
 			<ShortName>SB_SFX</ShortName>
 			<Path>SB_SFX.bnk</Path>
 			<Media>
 				<File Id="120041195" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lava.wav</ShortName>
 					<CachePath>SFX/Lava_A52B13F5.wem</CachePath>
+				</File>
+				<File Id="172033542" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Portal.wav</ShortName>
+					<CachePath>SFX/Portal_CB0C4951.wem</CachePath>
 				</File>
 				<File Id="333926267" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Particula En Movimiento.wav</ShortName>
@@ -245,6 +249,10 @@
 					<ShortName>Piedra subiendo 4.wav</ShortName>
 					<CachePath>SFX/Piedra subiendo 4_818F3B66.wem</CachePath>
 				</File>
+				<File Id="729857689" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Particula quieta og.wav</ShortName>
+					<CachePath>SFX/Particula quieta og_F9FF7C8C.wem</CachePath>
+				</File>
 				<File Id="782676770" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Piedra subiendo 1.wav</ShortName>
 					<CachePath>SFX/Piedra subiendo 1_818F3B66.wem</CachePath>
@@ -253,9 +261,17 @@
 					<ShortName>Quema de fuego.wav</ShortName>
 					<CachePath>SFX/Quema de fuego_287ED729.wem</CachePath>
 				</File>
+				<File Id="859892695" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Particula movimiento og.wav</ShortName>
+					<CachePath>SFX/Particula movimiento og_6378CC99.wem</CachePath>
+				</File>
 				<File Id="904874141" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Piedra subiendo 2.wav</ShortName>
 					<CachePath>SFX/Piedra subiendo 2_818F3B66.wem</CachePath>
+				</File>
+				<File Id="946148777" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Puerta Bien Venido.wav</ShortName>
+					<CachePath>SFX/Puerta Bien Venido_8DB42286.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
@@ -282,6 +298,22 @@
 						<MediaRef Id="365369637"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="3676037217" Name="Play_Movimiento_Part_culo" MaxAttenuation="12" DurationType="Infinite">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="2887107753" Id="499872886"/>
+							<MediaRefs>
+								<MediaRef Id="859892695"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="2887107753" Id="1874288895" Default="true"/>
+							<MediaRefs>
+								<MediaRef Id="729857689"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
 				<Event Id="1431696185" Name="Play_Particula_En_Movimiento" MaxAttenuation="12" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="333926267"/>
@@ -290,6 +322,16 @@
 				<Event Id="507614219" Name="Play_Particula_pick_up" DurationType="OneShot" DurationMin="1" DurationMax="1">
 					<MediaRefs>
 						<MediaRef Id="636447094"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2424882924" Name="Play_Portal" MaxAttenuation="12" DurationType="Infinite">
+					<MediaRefs>
+						<MediaRef Id="172033542"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1417745660" Name="Play_Puerta_Bien_Venido" DurationType="OneShot" DurationMin="2.3021336" DurationMax="2.3021336">
+					<MediaRefs>
+						<MediaRef Id="946148777"/>
 					</MediaRefs>
 				</Event>
 				<Event Id="666003760" Name="Play_Sequence_Container_Caldero" MaxAttenuation="12" DurationType="Infinite">
@@ -302,6 +344,14 @@
 			<GameParameters>
 				<GameParameter Id="272577324" Name="Movimiento_Lumen"/>
 			</GameParameters>
+			<SwitchGroups>
+				<SwitchGroup Id="2887107753" Name="Particulas">
+					<Switches>
+						<Switch Id="499872886" Name="Movimiento"/>
+						<Switch Id="1874288895" Name="IDLE"/>
+					</Switches>
+				</SwitchGroup>
+			</SwitchGroups>
 		</SoundBank>
 		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{1B6ABCB6-6609-1E33-19FA-54CB05C01555}">
 			<ShortName>Init</ShortName>
@@ -395,6 +445,12 @@
 					<Switches>
 						<Switch Id="461049699" Name="Caida"/>
 						<Switch Id="2948438984" Name="Salto"/>
+					</Switches>
+				</SwitchGroup>
+				<SwitchGroup Id="2887107753" Name="Particulas">
+					<Switches>
+						<Switch Id="499872886" Name="Movimiento"/>
+						<Switch Id="1874288895" Name="IDLE"/>
 					</Switches>
 				</SwitchGroup>
 				<SwitchGroup Id="3001233698" Name="Superficie">
@@ -802,5 +858,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{51DD44A8-79CA-1A54-4A0C-68DAC74CB68E}</FileHash>
+	<FileHash>{EB5A441F-1718-3A81-ACC0-4B5FA37E6447}</FileHash>
 </SoundBanksInfo>

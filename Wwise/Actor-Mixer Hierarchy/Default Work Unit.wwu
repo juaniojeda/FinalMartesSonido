@@ -21,7 +21,7 @@
 						</Reference>
 					</ReferenceList>
 				</ActorMixer>
-				<ActorMixer Name="Word" ID="{1B6E40C0-3CE2-4B40-8F89-BE5D591F12BF}" ShortID="173556309">
+				<ActorMixer Name="World" ID="{1B6E40C0-3CE2-4B40-8F89-BE5D591F12BF}" ShortID="173556309">
 					<PropertyList>
 						<Property Name="Color" Type="int16" Value="13"/>
 					</PropertyList>

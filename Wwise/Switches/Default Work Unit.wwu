@@ -33,6 +33,12 @@
 						<Switch Name="Ambiente3" ID="{C5FA05B8-806B-4ABB-836E-3E9E69F80B08}"/>
 					</ChildrenList>
 				</SwitchGroup>
+				<SwitchGroup Name="Particulas" ID="{6E6F2A53-E407-4017-AE06-74DECA0C856F}">
+					<ChildrenList>
+						<Switch Name="IDLE" ID="{DB06FB5D-4026-4D22-A01F-2980C2DF5795}"/>
+						<Switch Name="Movimiento" ID="{C58D7436-6111-4739-B397-4DCB5963165D}"/>
+					</ChildrenList>
+				</SwitchGroup>
 			</ChildrenList>
 		</WorkUnit>
 	</Switches>

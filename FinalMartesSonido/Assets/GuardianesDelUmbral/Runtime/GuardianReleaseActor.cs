@@ -8,6 +8,7 @@ namespace GuardianesDelUmbral
     public sealed class GuardianReleaseActor : MonoBehaviour
     {
         const string ActionEvent = "Play_Random_Container_Accion";
+        const string DoorOpenEvent = "Play_Puerta_Bien_Venido";
         const string StepEvent = "Play_Guardian_Pasos_Random";
         static readonly int WalkState = Animator.StringToHash("Walk");
 
@@ -141,7 +142,7 @@ namespace GuardianesDelUmbral
             Play("PushStart"); yield return Wait(pushStartSeconds, run); if (run != version) yield break;
             Play("Push");
             yield return Wait(Mathf.Max(.1f, castSeconds * passageMoment), run); if (run != version) yield break;
-            PlayActionSound();
+            PlayActionSound(passage ? DoorOpenEvent : ActionEvent);
             if (passage) yield return passage.OpenRoutine();
             else yield return Wait(castSeconds, run);
             if (run != version) yield break;
@@ -177,10 +178,10 @@ namespace GuardianesDelUmbral
             if (run == version) transform.rotation = target.rotation;
         }
 
-        void PlayActionSound()
+        void PlayActionSound(string eventName = ActionEvent)
         {
             if (AkSoundEngine.IsInitialized())
-                actionPlayingId = AkSoundEngine.PostEvent(ActionEvent, gameObject);
+                actionPlayingId = AkSoundEngine.PostEvent(eventName, gameObject);
         }
 
         void LateUpdate()

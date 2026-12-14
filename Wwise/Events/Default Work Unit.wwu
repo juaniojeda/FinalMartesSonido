@@ -458,6 +458,50 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Portal" ID="{9E929179-5A84-4E57-9AF8-5E8398A51DFA}">
+					<ChildrenList>
+						<Action Name="" ID="{ECC0D477-5E9A-43B0-8E2F-58A8EBD2A667}" ShortID="80269493">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Portal" ID="{497F5CAD-93EF-424A-962C-7614204F2802}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Particula_movimiento_og" ID="{2886A995-7061-4233-A5AF-721D015098C6}">
+					<ChildrenList>
+						<Action Name="" ID="{570BDFCB-3640-4A62-A1DD-BEE5D21A18D8}" ShortID="985339189">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Particula movimiento og" ID="{AC100C22-7761-46B4-AC64-EACA6DE94BC0}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Movimiento_Part_culo" ID="{95074171-2E65-458B-8649-05527395CD52}">
+					<ChildrenList>
+						<Action Name="" ID="{320AB6E0-5F97-4A68-A0D9-A9DE3E97E07A}" ShortID="959364846">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Movimiento Partículo" ID="{E1E83AE3-25AF-4CD4-B8F8-1774FBD756AB}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Puerta_Bien_Venido" ID="{1957E1F7-8898-4738-A8FC-3E118B066504}">
+					<ChildrenList>
+						<Action Name="" ID="{CB884A04-8B13-4D4A-BE80-8286D42BFEBB}" ShortID="290134796">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Puerta Bien Venido" ID="{3DE268AD-A183-43C0-B928-C34F4EEF667B}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

@@ -14,12 +14,42 @@ namespace GuardianesDelUmbral
         [Header("E abre el Concilio. El portal conserva su límite físico.")]
         public GuardianInteractable exit;
         public BoxCollider boundary;
+        const string PortalEvent = "Play_Portal";
+        uint portalPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        bool passageActive;
         MaterialPropertyBlock properties;
         static readonly int Activation = Shader.PropertyToID("_Activation");
         static readonly int Emission = Shader.PropertyToID("_EmissiveColor");
 
         void OnEnable() { properties = new MaterialPropertyBlock(); Refresh(); }
         void Update() => Refresh();
+
+        // Elian starts moving the roots in a coroutine, after Update. Catch that same frame.
+        void LateUpdate()
+        {
+            bool active = passage && (passage.IsOpening || passage.IsOpen);
+            if (active == passageActive) return;
+            passageActive = active;
+            if (!active) { StopPortalSound(); return; }
+
+            if (!AkSoundEngine.IsInitialized()) return;
+            if (!TryGetComponent<AkGameObj>(out _)) gameObject.AddComponent<AkGameObj>();
+            portalPlayingId = AkSoundEngine.PostEvent(PortalEvent, gameObject);
+        }
+
+        internal void StopPortalSound()
+        {
+            // Play_Portal loops. Keep the opening latched until the passage resets.
+            if (portalPlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(portalPlayingId, 250);
+            portalPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        }
+
+        void OnDisable()
+        {
+            StopPortalSound();
+            passageActive = false;
+        }
 
         public bool CanFinish(GuardianLevel level)
         {
