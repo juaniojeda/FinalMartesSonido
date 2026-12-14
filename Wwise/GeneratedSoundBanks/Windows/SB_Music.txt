@@ -17,10 +17,10 @@ State	ID	Name	State Group			Notes
 	3686139465	Aren	Alba			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	55285525	Cuerdas	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\06. Demo Ambient Music_Stem05_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Cuerdas		14745696
-	373318074	Melodia	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\07. Demo Ambient Music_Stem06_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Melodia		14745696
-	429881673	Arpa	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\04. Demo Ambient Music_Stem03_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Arpa		14745696
-	623558903	Piano	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\03. Demo Ambient Music_Stem02_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Piano		14745696
-	644454061	Percusion	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\05. Demo Ambient Music_Stem04_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Percusion		14745696
-	921580401	Pad_Piano	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\02. Demo Ambient Music_Stem01_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Pad_Piano		14745696
+	55285525	Cuerdas	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\06. Demo Ambient Music_Stem05_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Cuerdas		14745696
+	373318074	Melodia	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\07. Demo Ambient Music_Stem06_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Melodia		14745696
+	429881673	Arpa	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\04. Demo Ambient Music_Stem03_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Arpa		14745696
+	623558903	Piano	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\03. Demo Ambient Music_Stem02_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Piano		14745696
+	644454061	Percusion	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\05. Demo Ambient Music_Stem04_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Percusion		14745696
+	921580401	Pad_Piano	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\02. Demo Ambient Music_Stem01_FBC78EF0.wem		\Interactive Music Hierarchy\Default Work Unit\Music_Alba\Alba_Loop\Pad_Piano		14745696
 

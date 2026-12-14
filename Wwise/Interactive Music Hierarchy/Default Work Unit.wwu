@@ -660,7 +660,7 @@
 					<ChildrenList>
 						<MusicSegment Name="Alba_Loop" ID="{8FD14B3E-ABBF-4DF2-B410-4042C745185A}" ShortID="670428033">
 							<PropertyList>
-								<Property Name="EndPosition" Type="Real64" Value="77166.8590272053"/>
+								<Property Name="EndPosition" Type="Real64" Value="77400"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -1482,7 +1482,7 @@
 											<MusicCue Name="Exit Cue" ID="{FBF815B0-72A9-46C3-9A70-8F9ACD60C09E}">
 												<PropertyList>
 													<Property Name="CueType" Type="int16" Value="1"/>
-													<Property Name="TimeMs" Type="Real64" Value="77040.2308326463"/>
+													<Property Name="TimeMs" Type="Real64" Value="76800"/>
 												</PropertyList>
 											</MusicCue>
 										</Local>

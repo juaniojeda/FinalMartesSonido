@@ -24,7 +24,7 @@ MonoBehaviour:
     ParentPath: Virtual Acoustics\Default Work Unit
     guid: a10842abd86e5e408b09e31a26865bbf
     GuidInternal: 
-    m_lastTime: -8584096785202690249
+    m_lastTime: -8584052809285485228
     List: []
   - PhysicalPath: Virtual Acoustics\Factory Acoustic Textures.wwu
     PathAndIcons:
@@ -37,7 +37,7 @@ MonoBehaviour:
     ParentPath: Virtual Acoustics\Factory Acoustic Textures
     guid: 6b663d46a83ca54f8b4a5fef12b883f6
     GuidInternal: 
-    m_lastTime: -8584096785202541255
+    m_lastTime: -8584052809285485228
     List:
     - name: Acoustic_Banner
       guid: f2532d2fccda8e408b8898b1b52a26d6
@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: b0403f5f469c2044b4ce7cbaa46b9f08
     GuidInternal: 
-    m_lastTime: -8584045025784595032
+    m_lastTime: -8584044025321844943
     List:
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
@@ -385,7 +385,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584044255022016546
+    m_lastTime: -8584043854404960863
     List:
     - name: SB_Ambience
       guid: 58746fce1854264f84896f94b8b9616a
@@ -511,7 +511,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584044255021896193
+    m_lastTime: -8584043854405085236
     List:
     - name: Play_Ambiente_Pajaros_Switch
       guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
@@ -819,6 +819,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 2.1213202
       minDuration: 2.1213202
+    - name: Play_Movimiento_Part_culo
+      guid: 71410795652e8b45864905527395cd52
+      id: 3676037217
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Movimiento_Part_culo
+        ObjectType: 3
+        guid: 71410795652e8b45864905527395cd52
+      Path: Events\Default Work Unit\Play_Movimiento_Part_culo
+      maxAttenuation: 12
+      maxDuration: -1
+      minDuration: -1
     - name: Play_Music_Alba
       guid: 5c953b0b81db3d428ce6bc639c1ad65f
       id: 3608323834
@@ -851,6 +868,23 @@ MonoBehaviour:
         guid: 483479311c76d8409a361b51b9d7034d
       Path: Events\Default Work Unit\Play_Particula_En_Movimiento
       maxAttenuation: 12
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Particula_movimiento_og
+      guid: 95a9862861703342a5af721d015098c6
+      id: 3679717878
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Particula_movimiento_og
+        ObjectType: 3
+        guid: 95a9862861703342a5af721d015098c6
+      Path: Events\Default Work Unit\Play_Particula_movimiento_og
+      maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
     - name: Play_Particula_pick_up
@@ -887,6 +921,40 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 0.6956103
       minDuration: 0.29095075
+    - name: Play_Portal
+      guid: 7991929e845a574e9af85e8398a51dfa
+      id: 2424882924
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Portal
+        ObjectType: 3
+        guid: 7991929e845a574e9af85e8398a51dfa
+      Path: Events\Default Work Unit\Play_Portal
+      maxAttenuation: 12
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Puerta_Bien_Venido
+      guid: f7e1571998883847a8fc3e118b066504
+      id: 1417745660
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Puerta_Bien_Venido
+        ObjectType: 3
+        guid: f7e1571998883847a8fc3e118b066504
+      Path: Events\Default Work Unit\Play_Puerta_Bien_Venido
+      maxAttenuation: 0
+      maxDuration: 2.3021336
+      minDuration: 2.3021336
     - name: Play_Puzzle_completado_correctamente
       guid: e0634ec7673c67498853ba08226a7a65
       id: 3677043170
@@ -1154,7 +1222,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: 18fae09003e5dd438ca99075793704fb
     GuidInternal: 
-    m_lastTime: -8584044737953007334
+    m_lastTime: -8584044025328524830
     List:
     - name: Intensidad_Clima
       guid: d659164869f24b4cbb39d2c6cfb574d0
@@ -1265,7 +1333,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Factory Soundseed Air Game Syncs
     guid: 5577163b42fb8b4598bf96f557afb3b9
     GuidInternal: 
-    m_lastTime: -8584096785204708544
+    m_lastTime: -8584052809285505257
     List:
     - name: SS_Air_Fear
       guid: 59062ef746431c4ea1b1dab46a05101e
@@ -1419,7 +1487,7 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: 64b10fbc432abb4785fc9c4b5f549123
     GuidInternal: 
-    m_lastTime: -8584044284474234303
+    m_lastTime: -8584044025313525654
     List:
     - name: Alba
       guid: 2426ffa4ac6b754a93eb74e060fae8c2
@@ -1661,7 +1729,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584044911978766260
+    m_lastTime: -8584043873250612708
     List:
     - name: Ambientes
       guid: 02a3813d94cec444bb27deb1bda4fe5f
@@ -1776,6 +1844,56 @@ MonoBehaviour:
         - ElementName: Interior
           ObjectType: 10
           guid: 2bf3006bd6de7f4c97172b3b2cbc0843
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
+    - name: Particulas
+      guid: 532a6f6e07e41740ae0674deca0c856f
+      id: 2887107753
+      PathAndIcons:
+      - ElementName: Switches
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 9920f5efee56634895854e8db469d80b
+      - ElementName: Particulas
+        ObjectType: 11
+        guid: 532a6f6e07e41740ae0674deca0c856f
+      Path: Switches\Default Work Unit\Particulas
+      values:
+      - name: IDLE
+        guid: 5dfb06db2640224da01f2980c2df5795
+        id: 1874288895
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Particulas
+          ObjectType: 11
+          guid: 532a6f6e07e41740ae0674deca0c856f
+        - ElementName: IDLE
+          ObjectType: 10
+          guid: 5dfb06db2640224da01f2980c2df5795
+      - name: Movimiento
+        guid: 36748dc511613947b3974dcb5963165d
+        id: 499872886
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Particulas
+          ObjectType: 11
+          guid: 532a6f6e07e41740ae0674deca0c856f
+        - ElementName: Movimiento
+          ObjectType: 10
+          guid: 36748dc511613947b3974dcb5963165d
       ValueGuids: []
       ValueIcons: []
       valuesInternal: []
@@ -1907,7 +2025,7 @@ MonoBehaviour:
     ParentPath: Triggers\Default Work Unit
     guid: 147120f5bc2f634589af1bba6f9758dd
     GuidInternal: 
-    m_lastTime: -8584096785203245287
+    m_lastTime: -8584052809285485228
     List: []
   ExpandedFileSystemItemIds: 0200000003000000
   ExpandedWaapiItemIds: 0200000003000000

@@ -3666,8 +3666,6 @@ Transform:
   - {fileID: 1685636030}
   - {fileID: 221940905}
   - {fileID: 2078750388}
-  - {fileID: 1973202222}
-  - {fileID: 1153010558}
   - {fileID: 1404880684}
   - {fileID: 145934295}
   - {fileID: 797168382}
@@ -6597,6 +6595,7 @@ MonoBehaviour:
   - {fileID: 1730726552}
   approachPoints: []
   buriedOffset: {x: 0, y: -6, z: 0}
+  useCustomDialogue: 0
   dialogueLines:
   - "Acercate, caminante. Soy Aren. Antes de estas ruinas, el bosque guardaba una
     brasa por cada vida que nac\xEDa bajo sus ramas."
@@ -225433,80 +225432,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1064668162}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1153010557
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 36373521}
-    m_Modifications:
-    - target: {fileID: 1030971983, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_Name
-      value: sm_ChapelWall_01_02
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -14.18647
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.2035551
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 64.12906
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: abc00000000015262191345589422472, type: 3}
---- !u!4 &1153010558 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1030971984, guid: abc00000000015262191345589422472, type: 3}
-  m_PrefabInstance: {fileID: 1153010557}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1153063522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -285591,6 +285516,7 @@ MonoBehaviour:
   - {fileID: 1964562457}
   - {fileID: 1530503189}
   buriedOffset: {x: 0, y: -6, z: 0}
+  useCustomDialogue: 0
   dialogueLines:
   - "Aren no olvid\xF3 nuestra promesa. Soy Nara, guardiana de los nombres que descansan
     aqu\xED."
@@ -299399,6 +299325,7 @@ MonoBehaviour:
   - {fileID: 1840287547}
   - {fileID: 1302408911}
   buriedOffset: {x: 0, y: -9, z: 0}
+  useCustomDialogue: 0
   dialogueLines:
   - "Aren y Nara siguen en pie\u2026 Entonces todav\xEDa hay esperanza. Soy Elian,
     el \xFAltimo guardi\xE1n del Umbral."
@@ -378948,80 +378875,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030977896, guid: abc00000000005125441895759371105, type: 3}
   m_PrefabInstance: {fileID: 1972319223}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1973202221
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 36373521}
-    m_Modifications:
-    - target: {fileID: 1031004054, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_Name
-      value: sm_ChapelWall_01_01
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -14.281609
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.2018766
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 58.62687
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: abc00000000005719739030875645779, type: 3}
---- !u!4 &1973202222 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1031004055, guid: abc00000000005719739030875645779, type: 3}
-  m_PrefabInstance: {fileID: 1973202221}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1973391468
 PrefabInstance:

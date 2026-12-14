@@ -34,12 +34,14 @@ namespace GuardianesDelUmbral
         float segundosPorEstrella = 1.2f;
         [SerializeField, Range(230, 700), Tooltip("Velocidad de Lumbre al trazar las constelaciones.")]
         float velocidadDeLumbre = 420;
-        [SerializeField, Range(1, 5), Tooltip("Segundos que hay que sostener la luz antes de liberarla.")]
-        float segundosParaLiberar = 2.4f;
+        [SerializeField, Range(1, 24), InspectorName("Vueltas del círculo")]
+        [Tooltip("Vueltas completas con el mouse alrededor de Lumbre para liberarla.")]
+        int vueltasDelCirculo = 24;
         [Header("Marcas del Concilio · asignación opcional")]
         public UnityEvent onAren = new UnityEvent();
         public UnityEvent onNara = new UnityEvent();
         public UnityEvent onElian = new UnityEvent();
+        [Tooltip("La última capa musical entra al completar la constelación de Elian, antes del círculo.")]
         public UnityEvent onWispReleased = new UnityEvent();
         public UnityEvent onDawn = new UnityEvent();
 
@@ -205,7 +207,7 @@ namespace GuardianesDelUmbral
             veil = titleAlpha = 0;
             Vector3 aim = center;
             bool restorePointer = player.PointerLocked;
-            ritual = new DawnRitual(level, sparks, segundosPorEstrella, velocidadDeLumbre, segundosParaLiberar);
+            ritual = new DawnRitual(level, sparks, segundosPorEstrella, velocidadDeLumbre, vueltasDelCirculo);
             for (int i = 0; i < speakers.Length; i++)
             {
                 while (player.SoundMenuOpen || Time.deltaTime <= 0) yield return null;
@@ -238,11 +240,12 @@ namespace GuardianesDelUmbral
                 StopDialogue();
                 line = -1;
                 speaker.guardian.CrossFadeInFixedTime("Bless", .5f);
-                player.SetPointerLock(false);
+                player.SetPointerLock(true);
                 yield return ritual.Trace(i, speaker, lightLevels[i]);
                 speaker.guardian.CrossFadeInFixedTime("Idle", .5f);
             }
 
+            onWispReleased.Invoke();
             CloseDialogue();
             Vector3 lastGaze = aim;
             Vector3 lastStar = wisp.position;
@@ -256,12 +259,12 @@ namespace GuardianesDelUmbral
             }
             aim = center;
             player.LookAt(aim);
+            player.SetPointerLock(false);
             yield return ritual.Release();
             while (player.SoundMenuOpen || Time.deltaTime <= 0) yield return null;
             ritual.Dispose();
             ritual = null;
             player.SetPointerLock(restorePointer);
-            onWispReleased.Invoke();
             foreach (var speaker in speakers) speaker.guardian.CrossFadeInFixedTime("Bless", .65f);
             Vector3 fromLight = wisp.position;
             Vector3 nearHeart = start + new Vector3(0, 1.95f, 1.65f);

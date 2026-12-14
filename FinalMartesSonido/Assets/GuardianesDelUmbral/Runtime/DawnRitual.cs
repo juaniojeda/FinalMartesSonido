@@ -26,20 +26,28 @@ namespace GuardianesDelUmbral
         readonly Transform wisp;
         readonly Camera camera;
         readonly ParticleSystem sparks;
-        readonly float secondsPerStar, speed, holdDuration;
+        readonly float secondsPerStar, speed;
+        readonly int requiredTurns;
         readonly Texture2D halo;
         const float Reach = 54;
         const float Depth = 5.8f;
         const int LastLight = 3;
         int stage = -1, next;
         float clock, charge, opacity, flash;
-        Vector2 guide, target, lastMouse;
+        Vector2 guide;
+        const float OrbitRadius = 182;
+        const float MinRadius = 62;
+        const float DirectionThreshold = 20;
+        const float TurnThreshold = 359.99f; // Allow for rounding in both directions.
+        float pointerAngle, angle, sweep, direction, backtrack;
+        bool tracking;
+        int turns;
         readonly Color[] colors = new Color[3];
         Color tint;
         string title, count;
         static float Scale => Mathf.Max(.1f, Mathf.Min(Screen.width / 1600f, Screen.height / 900f));
 
-        internal DawnRitual(GuardianLevel level, ParticleSystem sparks, float seconds, float speed, float hold)
+        internal DawnRitual(GuardianLevel level, ParticleSystem sparks, float seconds, float speed, int turns)
         {
             player = level.player;
             camera = player.viewCamera;
@@ -47,7 +55,7 @@ namespace GuardianesDelUmbral
             this.sparks = sparks;
             secondsPerStar = seconds;
             this.speed = speed;
-            holdDuration = hold;
+            requiredTurns = Mathf.Max(1, turns);
             halo = MakeHalo();
         }
 
@@ -59,52 +67,30 @@ namespace GuardianesDelUmbral
         Vector3 InWorld(Vector2 offset) => camera.ScreenToWorldPoint(new Vector3(
             Screen.width * .5f + offset.x * Scale, Screen.height * .5f - offset.y * Scale, Depth));
 
-        static Vector2 Pointer(Vector2 pixel) => new Vector2(pixel.x - Screen.width * .5f,
-            Screen.height * .5f - pixel.y) / Scale;
-
-        static void ReadInput(out Vector2 direction, out Vector2 pointer, out bool held)
+        static Vector2 ReadMovement()
         {
-            direction = pointer = Vector2.zero;
+            var input = Vector2.zero;
 #if ENABLE_INPUT_SYSTEM
-            var k = Keyboard.current;
-            var mouse = Mouse.current;
-            if (mouse != null) pointer = Pointer(mouse.position.ReadValue());
-            if (k != null)
-            {
-                if (k.aKey.isPressed || k.leftArrowKey.isPressed) direction.x--;
-                if (k.dKey.isPressed || k.rightArrowKey.isPressed) direction.x++;
-                if (k.wKey.isPressed || k.upArrowKey.isPressed) direction.y--;
-                if (k.sKey.isPressed || k.downArrowKey.isPressed) direction.y++;
-            }
-            held = (k != null && (k.eKey.isPressed || k.spaceKey.isPressed))
-                || (mouse != null && mouse.leftButton.isPressed);
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return input;
+            if (keyboard.wKey.isPressed) input.y--;
+            if (keyboard.sKey.isPressed) input.y++;
+            if (keyboard.aKey.isPressed) input.x--;
+            if (keyboard.dKey.isPressed) input.x++;
 #else
-            direction = new Vector2(Input.GetAxisRaw("Horizontal"), -Input.GetAxisRaw("Vertical"));
-            pointer = Pointer(Input.mousePosition);
-            held = Input.GetKey(KeyCode.E) || Input.GetKey(KeyCode.Space) || Input.GetMouseButton(0);
+            if (Input.GetKey(KeyCode.W)) input.y--;
+            if (Input.GetKey(KeyCode.S)) input.y++;
+            if (Input.GetKey(KeyCode.A)) input.x--;
+            if (Input.GetKey(KeyCode.D)) input.x++;
 #endif
-        }
-
-        static bool PointerPressed()
-        {
-#if ENABLE_INPUT_SYSTEM
-            return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-#else
-            return Input.GetMouseButtonDown(0);
-#endif
+            return input.normalized;
         }
 
         void Move(float dt)
         {
-            ReadInput(out var direction, out var pointer, out _);
-            if (direction.sqrMagnitude > 0)
-                target = guide + direction.normalized * (speed * dt);
-            else if ((pointer - lastMouse).sqrMagnitude > .01f || PointerPressed())
-                target = pointer;
-            lastMouse = pointer;
-            target.x = Mathf.Clamp(target.x, -610, 610);
-            target.y = Mathf.Clamp(target.y, -273, 273);
-            guide = Vector2.MoveTowards(guide, target, speed * dt);
+            guide += ReadMovement() * (speed * dt);
+            guide.x = Mathf.Clamp(guide.x, -610, 610);
+            guide.y = Mathf.Clamp(guide.y, -273, 273);
             wisp.position = InWorld(guide);
         }
 
@@ -118,8 +104,7 @@ namespace GuardianesDelUmbral
             count = "0  /  " + points.Length;
             charge = flash = opacity = 0;
             var from = wisp.position;
-            guide = target = new Vector2(0, 102);
-            ReadInput(out _, out lastMouse, out _);
+            guide = new Vector2(0, 102);
             for (float t = 0; t < .8f; t += Time.deltaTime)
             {
                 opacity = Mathf.SmoothStep(0, 1, t / .8f);
@@ -132,7 +117,6 @@ namespace GuardianesDelUmbral
                 float dt = Time.deltaTime;
                 if (dt <= 0 || player.SoundMenuOpen || !Application.isFocused)
                 {
-                    ReadInput(out _, out lastMouse, out _);
                     yield return null;
                     continue;
                 }
@@ -171,27 +155,92 @@ namespace GuardianesDelUmbral
             stage = -1;
         }
 
+        static Vector2 ReadOrbit()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (Mouse.current == null) return Vector2.zero;
+            Vector2 pixel = Mouse.current.position.ReadValue();
+#else
+            Vector2 pixel = Input.mousePosition;
+#endif
+            if (pixel.x < 0 || pixel.y < 0 || pixel.x >= Screen.width || pixel.y >= Screen.height)
+                return Vector2.zero;
+            return new Vector2(pixel.x - Screen.width * .5f, Screen.height * .5f - pixel.y) / Scale;
+        }
+
+        void Spin(Vector2 offset)
+        {
+            // Re-anchor after crossing the center, leaving the window or pausing.
+            if (offset.sqrMagnitude < MinRadius * MinRadius)
+            {
+                tracking = false;
+                return;
+            }
+            float current = Mathf.Atan2(offset.x, -offset.y) * Mathf.Rad2Deg;
+            float delta = Mathf.DeltaAngle(pointerAngle, current);
+            pointerAngle = current;
+            if (!tracking || Mathf.Abs(delta) > 110)
+            {
+                tracking = true;
+                if (direction == 0) angle = current;
+                return;
+            }
+
+            // Ignore initial hand jitter, then keep the chosen direction for the whole ritual.
+            if (direction == 0)
+            {
+                delta = Mathf.DeltaAngle(angle, current);
+                if (Mathf.Abs(delta) < DirectionThreshold) return;
+                direction = Mathf.Sign(delta);
+                title = direction > 0 ? "Seguí en sentido horario" : "Seguí en sentido antihorario";
+            }
+
+            // Freeze the marker on reversal. Retracing the same arc earns no extra progress.
+            float advance = delta * direction - backtrack;
+            if (advance < 0)
+            {
+                backtrack = Mathf.Repeat(-advance, 360f);
+                if (backtrack >= TurnThreshold) backtrack = 0;
+                return;
+            }
+            backtrack = 0;
+            angle = Mathf.Repeat(angle + direction * advance, 360f);
+            sweep += advance;
+            if (sweep >= TurnThreshold)
+            {
+                sweep = Mathf.Max(0, sweep - 360);
+                turns++;
+                flash = 1;
+                count = turns + "  /  " + requiredTurns;
+                if (turns < requiredTurns) Burst(InWorld(offset.normalized * OrbitRadius));
+            }
+            charge = Mathf.Clamp01((turns + sweep / 360) / requiredTurns);
+        }
+
         internal IEnumerator Release()
         {
             stage = LastLight;
             opacity = 1;
-            charge = 0;
+            turns = 0;
+            charge = sweep = flash = 0;
+            pointerAngle = angle = direction = backtrack = 0;
+            tracking = false;
+            count = "0  /  " + requiredTurns;
+            title = "Elegí un sentido y girá sin hacer clic";
             tint = GuardianUiTheme.Gold;
-            bool armed = false;
-            while (charge < 1)
+            while (turns < requiredTurns)
             {
-                ReadInput(out _, out _, out bool held);
                 if (player.SoundMenuOpen || Time.deltaTime <= 0 || !Application.isFocused)
                 {
-                    armed = false;
+                    tracking = false;
                     yield return null;
                     continue;
                 }
-                if (!held) armed = true;
                 clock += Time.deltaTime;
-                charge = Mathf.MoveTowards(charge, armed && held ? 1 : 0, Time.deltaTime / holdDuration);
+                flash = Mathf.MoveTowards(flash, 0, Time.deltaTime * 2.5f);
+                Spin(ReadOrbit());
                 wisp.position = InWorld(Vector2.zero) + camera.transform.up * (.04f * Mathf.Sin(clock * 3));
-                if (charge < 1) yield return null;
+                if (turns < requiredTurns) yield return null;
             }
             Burst(wisp.position);
             stage = -1;
@@ -254,13 +303,13 @@ namespace GuardianesDelUmbral
 
         static Vector2 Radial(float angle) => new Vector2(Mathf.Sin(angle), -Mathf.Cos(angle));
 
-        static void Ring(Vector2 center, float radius, float amount, float width, Color color)
+        static void Ring(Vector2 center, float radius, float amount, float width, Color color, float sign = 1)
         {
             int steps = Mathf.CeilToInt(amount * 56);
             Vector2 last = center + Vector2.down * radius;
             for (int i = 1; i <= steps; i++)
             {
-                Vector2 point = center + Radial(Mathf.Min(i / 56f, amount) * 2 * Mathf.PI) * radius;
+                Vector2 point = center + Radial(sign * Mathf.Min(i / 56f, amount) * 2 * Mathf.PI) * radius;
                 Stroke(last, point, width, color);
                 last = point;
             }
@@ -321,21 +370,41 @@ namespace GuardianesDelUmbral
         void DrawRelease(Vector2 center, float pulse)
         {
             var gold = GuardianUiTheme.Gold;
-            Ring(center, 106, 1, 2, new Color(gold.r, gold.g, gold.b, .4f));
-            Ring(center, 106, charge, 5, GuardianUiTheme.Ivory);
-            for (int i = 0; i < 3; i++)
+            var silk = GuardianUiTheme.Ivory;
+            var orbit = new Color(gold.r, gold.g, gold.b, .5f);
+            float sign = direction < 0 ? -1 : 1;
+            Ring(center, OrbitRadius, 1, 2, orbit);
+            Ring(center, OrbitRadius - 12, 1, 2, orbit);
+            Ring(center, OrbitRadius - 12, charge, 6 + flash * 3, silk, sign);
+
+            // One jewel for each full turn. The guardian lights follow the earned angle.
+            for (int i = 0; i < requiredTurns; i++)
             {
-                Color c = colors[i];
+                var mark = center + Radial(sign * (i + 1) * (Mathf.PI * 2 / requiredTurns)) * (OrbitRadius - 12);
+                Star(mark, i < turns ? 19 : 10, i < turns ? silk : gold);
+            }
+
+            float radians = angle * Mathf.Deg2Rad;
+            for (int i = 0; i < colors.Length; i++)
+            {
+                Color color = colors[i];
                 for (int j = 0; j < 12; j++)
                 {
-                    float a = i * (Mathf.PI * 2 / 3) + clock * .7f + charge * 4 - j * .07f;
-                    Vector2 p = center + Radial(a) * (Mathf.Lerp(180, 6, charge) + j * 3);
-                    if (j == 0) Star(p, 27, c);
-                    else Glow(p, 15 - j, c);
+                    float a = radians + i * (Mathf.PI * 2 / colors.Length) - sign * j * .075f;
+                    Vector2 p = center + Radial(a) * (Mathf.Lerp(133, 24, charge) + j * 1.5f);
+                    if (j == 0) Star(p, 25 + flash * 8, color);
+                    else Glow(p, 15 - j, color);
                 }
             }
-            Glow(center, 55 + 135 * charge + pulse * 10, gold);
-            Star(center, 32 + charge * 62, Color.white);
+
+            if (tracking)
+            {
+                Vector2 bearing = Radial(radians);
+                Stroke(center + bearing * (OrbitRadius - 22), center + bearing * (OrbitRadius + 20), 3, silk);
+                Star(center + bearing * OrbitRadius, 23, Color.white);
+            }
+            Glow(center, 55 + 120 * charge + pulse * 10 + flash * 38, gold);
+            Star(center, 32 + charge * 44, Color.white);
         }
 
         internal void Draw(GuardianUiTheme ui, float width, float height)
@@ -360,9 +429,9 @@ namespace GuardianesDelUmbral
             ui.Panel(plate);
             if (release)
             {
-                ui.Label(new Rect(plate.x, plate.y + 33, 700, 33), "Abrí las manos. Que el viento la lleve a casa.", ui.CenterBody);
-                ui.Label(new Rect(plate.x, plate.y + 73, 700, 30),
-                    "Mantené E, Espacio o clic para liberar a Lumbre", ui.CenterSmall);
+                ui.Label(new Rect(plate.x, plate.y + 33, 700, 33), "Girá el mouse alrededor de Lumbre para liberarla.", ui.CenterBody);
+                ui.Label(new Rect(plate.x, plate.y + 73, 700, 30), title, ui.CenterSmall);
+                ui.Label(new Rect(plate.xMax - 155, plate.y + 72, 104, 30), count, ui.CenterEyebrow);
             }
             else
             {
@@ -370,7 +439,7 @@ namespace GuardianesDelUmbral
                 string hint = complete ? "La constelación despierta" : "Llevá a Lumbre a la estrella que late y quedate en el círculo.";
                 ui.Label(new Rect(plate.x, plate.y + 33, 700, 32), hint, ui.CenterBody);
                 ui.Label(new Rect(plate.x + 50, plate.y + 72, 600, 30),
-                    "Mouse   ·   WASD   ·   Flechas", ui.CenterSmall);
+                    "W   A   S   D", ui.CenterSmall);
                 ui.Label(new Rect(plate.xMax - 155, plate.y + 72, 104, 30), count, ui.CenterEyebrow);
             }
             GUI.color = saved;
