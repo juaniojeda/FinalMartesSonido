@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{795F82EE-38EA-4AC8-8D6C-77F6275BD812}" SchemaVersion="119" RootDocumentID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}" ParentDocumentID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}">
+	<AudioObjects>
+		<WorkUnit Name="EscenaFinal" ID="{795F82EE-38EA-4AC8-8D6C-77F6275BD812}" OwnerID="{1B6E40C0-3CE2-4B40-8F89-BE5D591F12BF}" PersistMode="Nested"/>
+	</AudioObjects>
+</WwiseDocument>

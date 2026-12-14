@@ -36,6 +36,8 @@ namespace AK
         static const AkUniqueID PLAY_PUERTA_BIEN_VENIDO = 1417745660U;
         static const AkUniqueID PLAY_PUZZLE_COMPLETADO_CORRECTAMENTE = 3677043170U;
         static const AkUniqueID PLAY_RANDOM_CONTAINER_ACCION = 2723791025U;
+        static const AkUniqueID PLAY_RANDOM_CONTAINER_LUMBRE = 1198424521U;
+        static const AkUniqueID PLAY_RELLENAR_ESTRELLA = 3058081144U;
         static const AkUniqueID PLAY_SALTOS_SWITCH = 3492280279U;
         static const AkUniqueID PLAY_SEQUENCE_CONTAINER_ANTORCHA = 3679334994U;
         static const AkUniqueID PLAY_SEQUENCE_CONTAINER_CALDERO = 666003760U;
@@ -168,6 +170,7 @@ namespace AK
     {
         static const AkUniqueID INIT = 1355168291U;
         static const AkUniqueID SB_AMBIENCE = 2564903409U;
+        static const AkUniqueID SB_ESCENA_FINAL = 3732120415U;
         static const AkUniqueID SB_IA = 759356955U;
         static const AkUniqueID SB_LOBBY = 2871799415U;
         static const AkUniqueID SB_MINIJUEGOS = 944215857U;
