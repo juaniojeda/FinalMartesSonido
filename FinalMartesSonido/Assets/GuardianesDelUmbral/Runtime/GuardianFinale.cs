@@ -47,8 +47,13 @@ namespace GuardianesDelUmbral
 
         const float ReadingTime = 2.4f;
         const string DialogueEvent = "Play_Sequence_Container_Charla";
+        const string SoundBank = "SB_EscenaFinal";
+        const string NightAmbienceEvent = "Play_Blend_Container_01";
         GameObject dialogueEmitter;
         uint dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        uint nightAmbiencePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        GuardianAmbience worldAmbience;
+        bool ownsSoundBank;
         int line = -1;
         float veil = 1, titleAlpha, progress, dawn;
         Transform traveler;
@@ -85,6 +90,34 @@ namespace GuardianesDelUmbral
             dialogueEmitter = null;
         }
 
+        void StartSceneAudio(GuardianLevel level)
+        {
+            if (ownsSoundBank || !AkSoundEngine.IsInitialized()) return;
+            AkBankManager.LoadBank(SoundBank, false, false);
+            ownsSoundBank = true;
+            nightAmbiencePlayingId = AkSoundEngine.PostEvent(NightAmbienceEvent, gameObject);
+
+            // The forest scene stays loaded while the council is running.
+            if (nightAmbiencePlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && level.weather &&
+                level.weather.TryGetComponent<GuardianAmbience>(out var ambience) && ambience.isActiveAndEnabled)
+            {
+                worldAmbience = ambience;
+                worldAmbience.enabled = false;
+            }
+        }
+
+        void StopSceneAudio()
+        {
+            if (nightAmbiencePlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(nightAmbiencePlayingId);
+            nightAmbiencePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+
+            if (ownsSoundBank) AkBankManager.UnloadBank(SoundBank);
+            ownsSoundBank = false;
+            if (worldAmbience) worldAmbience.enabled = true;
+            worldAmbience = null;
+        }
+
         void OnDisable()
         {
             CloseDialogue();
@@ -95,6 +128,7 @@ namespace GuardianesDelUmbral
             spirit = null;
             ritual?.Dispose();
             ritual = null;
+            StopSceneAudio();
         }
 
         public void StopAlbaMusic()
@@ -192,6 +226,7 @@ namespace GuardianesDelUmbral
 
         internal IEnumerator Perform(GuardianLevel level, bool previewCat)
         {
+            StartSceneAudio(level);
             night = new CouncilNight(transform);
             night.DimForest(level.gameObject.scene);
             var player = level.player;

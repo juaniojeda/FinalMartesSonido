@@ -857,52 +857,72 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="3732120415" Type="User" Language="SFX" Hash="{EA92DAC2-173E-BAB3-ABD5-161C378F3CE2}">
-			<ShortName>SB_Escena_Final</ShortName>
-			<Path>SB_Escena_Final.bnk</Path>
+		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{60944371-A4CB-B1DF-DC2E-4FB94F78B58C}">
+			<ShortName>SB_EscenaFinal</ShortName>
+			<Path>SB_EscenaFinal.bnk</Path>
 			<Media>
-				<File Id="149487618" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>Lumbre_01_Sol4.wav</ShortName>
-					<CachePath>SFX/Lumbre_01_Sol4_E671C87D.wem</CachePath>
-				</File>
-				<File Id="211611008" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>Lumbre_04_Re5.wav</ShortName>
-					<CachePath>SFX/Lumbre_04_Re5_86E860F9.wem</CachePath>
-				</File>
-				<File Id="421337586" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>Lumbre_02_Sib4.wav</ShortName>
-					<CachePath>SFX/Lumbre_02_Sib4_A00AF744.wem</CachePath>
-				</File>
-				<File Id="733335120" Language="SFX" Streaming="false" Location="Memory">
-					<ShortName>Lumbre_05_Fa5.wav</ShortName>
-					<CachePath>SFX/Lumbre_05_Fa5_1C2FAD4B.wem</CachePath>
-				</File>
-				<File Id="743823759" Language="SFX" Streaming="false" Location="Memory">
+				<File Id="18014911" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lumbre_03_Do5.wav</ShortName>
-					<CachePath>SFX/Lumbre_03_Do5_D65E5273.wem</CachePath>
+					<CachePath>SFX/Lumbre_03_Do5_7D22FEC4.wem</CachePath>
 				</File>
-				<File Id="1055937579" Language="SFX" Streaming="false" Location="Memory">
+				<File Id="225332677" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Buho.wav</ShortName>
+					<CachePath>SFX/Buho_E9707F3B.wem</CachePath>
+				</File>
+				<File Id="404847498" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Grillos.wav</ShortName>
+					<CachePath>SFX/Grillos_E54516EB.wem</CachePath>
+				</File>
+				<File Id="675196610" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Rellenar Estrella.wav</ShortName>
-					<CachePath>SFX/Rellenar Estrella_3EEFEC79.wem</CachePath>
+					<CachePath>SFX/Rellenar Estrella_B437E201.wem</CachePath>
+				</File>
+				<File Id="828906180" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_02_Sib4.wav</ShortName>
+					<CachePath>SFX/Lumbre_02_Sib4_7CEF1F40.wem</CachePath>
+				</File>
+				<File Id="919416903" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Ambiente_noche.wav</ShortName>
+					<CachePath>SFX/Ambiente_noche_FA91CB24.wem</CachePath>
+				</File>
+				<File Id="1028363960" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_05_Fa5.wav</ShortName>
+					<CachePath>SFX/Lumbre_05_Fa5_A3E441A3.wem</CachePath>
+				</File>
+				<File Id="1028577530" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_01_Sol4.wav</ShortName>
+					<CachePath>SFX/Lumbre_01_Sol4_0B39AF2A.wem</CachePath>
+				</File>
+				<File Id="1046509014" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_04_Re5.wav</ShortName>
+					<CachePath>SFX/Lumbre_04_Re5_85D277C3.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
-				<Event Id="1198424521" Name="Play_Random_Container_Lumbre" DurationType="OneShot" DurationMin="2.3995676" DurationMax="2.4268107">
+				<Event Id="3056375683" Name="Play_Blend_Container_01" DurationType="Infinite">
 					<MediaRefs>
-						<MediaRef Id="149487618"/>
-						<MediaRef Id="211611008"/>
-						<MediaRef Id="421337586"/>
-						<MediaRef Id="733335120"/>
-						<MediaRef Id="743823759"/>
+						<MediaRef Id="225332677"/>
+						<MediaRef Id="404847498"/>
+						<MediaRef Id="919416903"/>
 					</MediaRefs>
 				</Event>
-				<Event Id="3058081144" Name="Play_Rellenar_Estrella" DurationType="OneShot" DurationMin="1.8861806" DurationMax="1.8861806">
+				<Event Id="1198424521" Name="Play_Random_Container_Lumbre" DurationType="OneShot" DurationMin="2.0053563" DurationMax="2.0053563">
 					<MediaRefs>
-						<MediaRef Id="1055937579"/>
+						<MediaRef Id="18014911"/>
+						<MediaRef Id="828906180"/>
+						<MediaRef Id="1028363960"/>
+						<MediaRef Id="1028577530"/>
+						<MediaRef Id="1046509014"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="3058081144" Name="Play_Rellenar_Estrella" DurationType="OneShot" DurationMin="1.8534341" DurationMax="1.8534341">
+					<MediaRefs>
+						<MediaRef Id="675196610"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3780251571" Name="Stop_Random_Container_Lumbre" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 			</Events>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{17D2EDED-8EB0-2789-9D59-D3A1540EC821}</FileHash>
+	<FileHash>{7CD26B40-65C1-6DDF-1BC6-FFECB9B93C9D}</FileHash>
 </SoundBanksInfo>

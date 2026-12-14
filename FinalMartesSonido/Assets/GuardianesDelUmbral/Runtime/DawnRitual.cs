@@ -29,6 +29,12 @@ namespace GuardianesDelUmbral
         readonly float secondsPerStar, speed;
         readonly int requiredTurns;
         readonly Texture2D halo;
+        const string FillStarEvent = "Play_Rellenar_Estrella";
+        const string PlayOrbitEvent = "Play_Random_Container_Lumbre";
+        const string StopOrbitEvent = "Stop_Random_Container_Lumbre";
+        const float OrbitSilenceDelay = .16f;
+        uint orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        float lastOrbitMotion;
         const float Reach = 54;
         const float Depth = 5.8f;
         const int LastLight = 3;
@@ -61,6 +67,7 @@ namespace GuardianesDelUmbral
 
         internal void Dispose()
         {
+            StopOrbitAudio();
             if (halo) Object.Destroy(halo);
         }
 
@@ -129,6 +136,7 @@ namespace GuardianesDelUmbral
                     if (charge >= 1)
                     {
                         Burst(InWorld(points[next]));
+                        if (AkSoundEngine.IsInitialized()) AkSoundEngine.PostEvent(FillStarEvent, wisp.gameObject);
                         next++;
                         charge = 0;
                         flash = 1;
@@ -166,13 +174,13 @@ namespace GuardianesDelUmbral
             return new Vector2(pixel.x - Screen.width * .5f, Screen.height * .5f - pixel.y) / Scale;
         }
 
-        void Spin(Vector2 offset)
+        bool Spin(Vector2 offset)
         {
             // Re-anchor after crossing the center, leaving the window or pausing.
             if (offset.sqrMagnitude < MinRadius * MinRadius)
             {
                 tracking = false;
-                return;
+                return false;
             }
             float current = Mathf.Atan2(offset.x, -offset.y) * Mathf.Rad2Deg;
             float delta = Mathf.DeltaAngle(pointerAngle, current);
@@ -181,14 +189,14 @@ namespace GuardianesDelUmbral
             {
                 tracking = true;
                 if (direction == 0) angle = current;
-                return;
+                return false;
             }
 
             // Ignore initial hand jitter, then keep the chosen direction for the whole ritual.
             if (direction == 0)
             {
                 delta = Mathf.DeltaAngle(angle, current);
-                if (Mathf.Abs(delta) < DirectionThreshold) return;
+                if (Mathf.Abs(delta) < DirectionThreshold) return false;
                 direction = Mathf.Sign(delta);
                 title = direction > 0 ? "Seguí en sentido horario" : "Seguí en sentido antihorario";
             }
@@ -199,7 +207,7 @@ namespace GuardianesDelUmbral
             {
                 backtrack = Mathf.Repeat(-advance, 360f);
                 if (backtrack >= TurnThreshold) backtrack = 0;
-                return;
+                return false;
             }
             backtrack = 0;
             angle = Mathf.Repeat(angle + direction * advance, 360f);
@@ -212,6 +220,35 @@ namespace GuardianesDelUmbral
                 if (turns < requiredTurns) Burst(InWorld(offset.normalized * OrbitRadius));
             }
             charge = Mathf.Clamp01((turns + sweep / 360) / requiredTurns);
+            return advance > 0;
+        }
+
+        void UpdateOrbitAudio(bool advancing)
+        {
+            if (advancing)
+            {
+                lastOrbitMotion = Time.unscaledTime;
+                if (orbitPlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                    orbitPlayingId = AkSoundEngine.PostEvent(PlayOrbitEvent, wisp.gameObject,
+                        (uint)AkCallbackType.AK_EndOfEvent, OnOrbitFinished, null);
+            }
+            else if (!tracking || Time.unscaledTime - lastOrbitMotion >= OrbitSilenceDelay)
+            {
+                StopOrbitAudio();
+            }
+        }
+
+        void OnOrbitFinished(object cookie, AkCallbackType type, AkCallbackInfo info)
+        {
+            if (info is AkEventCallbackInfo ended && ended.playingID == orbitPlayingId)
+                orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        }
+
+        void StopOrbitAudio()
+        {
+            if (orbitPlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID) return;
+            if (wisp && AkSoundEngine.IsInitialized()) AkSoundEngine.PostEvent(StopOrbitEvent, wisp.gameObject);
+            orbitPlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         }
 
         internal IEnumerator Release()
@@ -229,15 +266,19 @@ namespace GuardianesDelUmbral
                 if (player.SoundMenuOpen || Time.deltaTime <= 0 || !Application.isFocused)
                 {
                     tracking = false;
+                    StopOrbitAudio();
                     yield return null;
                     continue;
                 }
                 clock += Time.deltaTime;
                 flash = Mathf.MoveTowards(flash, 0, Time.deltaTime * 2.5f);
-                Spin(ReadOrbit());
                 wisp.position = InWorld(Vector2.zero) + camera.transform.up * (.04f * Mathf.Sin(clock * 3));
-                if (turns < requiredTurns) yield return null;
+                bool advancing = Spin(ReadOrbit());
+                if (turns >= requiredTurns) break;
+                UpdateOrbitAudio(advancing);
+                yield return null;
             }
+            StopOrbitAudio();
             Burst(wisp.position);
             stage = -1;
         }

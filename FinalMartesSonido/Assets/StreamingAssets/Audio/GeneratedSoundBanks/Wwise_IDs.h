@@ -16,6 +16,7 @@ namespace AK
         static const AkUniqueID PLAY_AMBIENTE_PAJAROS_SWITCH = 820882995U;
         static const AkUniqueID PLAY_AMBIENTES_SWITCH = 1567879925U;
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
+        static const AkUniqueID PLAY_BLEND_CONTAINER_01 = 3056375683U;
         static const AkUniqueID PLAY_BLEND_CONTAINER_PARKUR = 2489240771U;
         static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;
         static const AkUniqueID PLAY_CLICK_BUTTON = 1619866993U;
@@ -48,6 +49,7 @@ namespace AK
         static const AkUniqueID PLAY_SONIDO_PIEDRA_03 = 2367475474U;
         static const AkUniqueID STOP_FUEGO_APAGANDOSE_ANTORCHA = 3274378137U;
         static const AkUniqueID STOP_MUSIC_ALBA = 399507960U;
+        static const AkUniqueID STOP_RANDOM_CONTAINER_LUMBRE = 3780251571U;
     } // namespace EVENTS
 
     namespace STATES
@@ -170,7 +172,7 @@ namespace AK
     {
         static const AkUniqueID INIT = 1355168291U;
         static const AkUniqueID SB_AMBIENCE = 2564903409U;
-        static const AkUniqueID SB_ESCENA_FINAL = 3732120415U;
+        static const AkUniqueID SB_ESCENAFINAL = 4074156522U;
         static const AkUniqueID SB_IA = 759356955U;
         static const AkUniqueID SB_LOBBY = 2871799415U;
         static const AkUniqueID SB_MINIJUEGOS = 944215857U;

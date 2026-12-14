@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: b0403f5f469c2044b4ce7cbaa46b9f08
     GuidInternal: 
-    m_lastTime: -8584044025321844943
+    m_lastTime: -8584043888940821592
     List:
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
@@ -385,7 +385,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584043854404960863
+    m_lastTime: -8584043359828814364
     List:
     - name: SB_Ambience
       guid: 58746fce1854264f84896f94b8b9616a
@@ -401,6 +401,20 @@ MonoBehaviour:
         ObjectType: 7
         guid: 58746fce1854264f84896f94b8b9616a
       Path: SoundBanks\Default Work Unit\SB_Ambience
+    - name: SB_EscenaFinal
+      guid: 2c898c6609ddd645a77d0d629df7ae56
+      id: 4074156522
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: da138dcc65870242a1182584d63b6536
+      - ElementName: SB_EscenaFinal
+        ObjectType: 7
+        guid: 2c898c6609ddd645a77d0d629df7ae56
+      Path: SoundBanks\Default Work Unit\SB_EscenaFinal
     - name: SB_IA
       guid: 44493c74c0a0124f8ebe2d11917f2aad
       id: 759356955
@@ -511,7 +525,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584043854405085236
+    m_lastTime: -8584043361908331324
     List:
     - name: Play_Ambiente_Pajaros_Switch
       guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
@@ -578,6 +592,23 @@ MonoBehaviour:
         ObjectType: 3
         guid: 274192a54253b2448db966c398f0f6a8
       Path: Events\Default Work Unit\Play_Blend_Container
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Blend_Container_01
+      guid: 7af69389112ee340a4ff1f2661b1d5d7
+      id: 3056375683
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Blend_Container_01
+        ObjectType: 3
+        guid: 7af69389112ee340a4ff1f2661b1d5d7
+      Path: Events\Default Work Unit\Play_Blend_Container_01
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
@@ -989,6 +1020,40 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 1
       minDuration: 1
+    - name: Play_Random_Container_Lumbre
+      guid: 413fb8cd8a9b02478542478e661c3d0d
+      id: 1198424521
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Random_Container_Lumbre
+        ObjectType: 3
+        guid: 413fb8cd8a9b02478542478e661c3d0d
+      Path: Events\Default Work Unit\Play_Random_Container_Lumbre
+      maxAttenuation: 0
+      maxDuration: 2.0053563
+      minDuration: 2.0053563
+    - name: Play_Rellenar_Estrella
+      guid: 6227dd365fdfde47be7ddd1a76e4b714
+      id: 3058081144
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Rellenar_Estrella
+        ObjectType: 3
+        guid: 6227dd365fdfde47be7ddd1a76e4b714
+      Path: Events\Default Work Unit\Play_Rellenar_Estrella
+      maxAttenuation: 0
+      maxDuration: 1.8534341
+      minDuration: 1.8534341
     - name: Play_Saltos_Switch
       guid: 85de895074966649af233a1151a9b919
       id: 3492280279
@@ -1210,6 +1275,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 0
       minDuration: 0
+    - name: Stop_Random_Container_Lumbre
+      guid: 41941ed3dd14ec438e4502044e1f4d92
+      id: 3780251571
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Stop_Random_Container_Lumbre
+        ObjectType: 3
+        guid: 41941ed3dd14ec438e4502044e1f4d92
+      Path: Events\Default Work Unit\Stop_Random_Container_Lumbre
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
   RtpcWwu:
   - PhysicalPath: Game Parameters\Default Work Unit.wwu
     PathAndIcons:
@@ -1222,7 +1304,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: 18fae09003e5dd438ca99075793704fb
     GuidInternal: 
-    m_lastTime: -8584044025328524830
+    m_lastTime: -8584043888952129596
     List:
     - name: Intensidad_Clima
       guid: d659164869f24b4cbb39d2c6cfb574d0
@@ -1487,7 +1569,7 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: 64b10fbc432abb4785fc9c4b5f549123
     GuidInternal: 
-    m_lastTime: -8584044025313525654
+    m_lastTime: -8584043888926360083
     List:
     - name: Alba
       guid: 2426ffa4ac6b754a93eb74e060fae8c2
@@ -1729,7 +1811,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584043873250612708
+    m_lastTime: -8584043400414313887
     List:
     - name: Ambientes
       guid: 02a3813d94cec444bb27deb1bda4fe5f

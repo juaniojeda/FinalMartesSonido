@@ -84,6 +84,16 @@
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>
 				</SoundBank>
+				<SoundBank Name="SB_EscenaFinal" ID="{668C892C-DD09-45D6-A77D-0D629DF7AE56}">
+					<ObjectInclusionList>
+						<ObjectRef Name="Stop_Random_Container_Lumbre" ID="{D31E9441-14DD-43EC-8E45-02044E1F4D92}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Random_Container_Lumbre" ID="{CDB83F41-9B8A-4702-8542-478E661C3D0D}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Rellenar_Estrella" ID="{36DD2762-DF5F-47DE-BE7D-DD1A76E4B714}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Blend_Container_01" ID="{8993F67A-2E11-40E3-A4FF-1F2661B1D5D7}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+					</ObjectInclusionList>
+					<ObjectExclusionList/>
+					<GameSyncExclusionList/>
+				</SoundBank>
 			</ChildrenList>
 		</WorkUnit>
 	</SoundBanks>
