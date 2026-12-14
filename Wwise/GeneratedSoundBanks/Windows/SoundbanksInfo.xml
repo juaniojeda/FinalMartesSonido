@@ -857,6 +857,52 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
+		<SoundBank Id="3732120415" Type="User" Language="SFX" Hash="{EA92DAC2-173E-BAB3-ABD5-161C378F3CE2}">
+			<ShortName>SB_Escena_Final</ShortName>
+			<Path>SB_Escena_Final.bnk</Path>
+			<Media>
+				<File Id="149487618" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_01_Sol4.wav</ShortName>
+					<CachePath>SFX/Lumbre_01_Sol4_E671C87D.wem</CachePath>
+				</File>
+				<File Id="211611008" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_04_Re5.wav</ShortName>
+					<CachePath>SFX/Lumbre_04_Re5_86E860F9.wem</CachePath>
+				</File>
+				<File Id="421337586" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_02_Sib4.wav</ShortName>
+					<CachePath>SFX/Lumbre_02_Sib4_A00AF744.wem</CachePath>
+				</File>
+				<File Id="733335120" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_05_Fa5.wav</ShortName>
+					<CachePath>SFX/Lumbre_05_Fa5_1C2FAD4B.wem</CachePath>
+				</File>
+				<File Id="743823759" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Lumbre_03_Do5.wav</ShortName>
+					<CachePath>SFX/Lumbre_03_Do5_D65E5273.wem</CachePath>
+				</File>
+				<File Id="1055937579" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Rellenar Estrella.wav</ShortName>
+					<CachePath>SFX/Rellenar Estrella_3EEFEC79.wem</CachePath>
+				</File>
+			</Media>
+			<Events>
+				<Event Id="1198424521" Name="Play_Random_Container_Lumbre" DurationType="OneShot" DurationMin="2.3995676" DurationMax="2.4268107">
+					<MediaRefs>
+						<MediaRef Id="149487618"/>
+						<MediaRef Id="211611008"/>
+						<MediaRef Id="421337586"/>
+						<MediaRef Id="733335120"/>
+						<MediaRef Id="743823759"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3058081144" Name="Play_Rellenar_Estrella" DurationType="OneShot" DurationMin="1.8861806" DurationMax="1.8861806">
+					<MediaRefs>
+						<MediaRef Id="1055937579"/>
+					</MediaRefs>
+				</Event>
+			</Events>
+		</SoundBank>
 	</SoundBanks>
-	<FileHash>{76C4BC43-541A-53AC-FBD4-4D9929308391}</FileHash>
+	<FileHash>{17D2EDED-8EB0-2789-9D59-D3A1540EC821}</FileHash>
 </SoundBanksInfo>

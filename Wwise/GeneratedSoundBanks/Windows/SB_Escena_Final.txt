@@ -1,0 +1,12 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1198424521	Play_Random_Container_Lumbre			\Default Work Unit\Play_Random_Container_Lumbre	
+	3058081144	Play_Rellenar_Estrella			\Default Work Unit\Play_Rellenar_Estrella	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	149487618	Lumbre_01_Sol4	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_01_Sol4_E671C87D.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Final\Random Container Lumbre\Lumbre_01_Sol4		82044
+	211611008	Lumbre_04_Re5	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_04_Re5_86E860F9.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Final\Random Container Lumbre\Lumbre_04_Re5		77396
+	421337586	Lumbre_02_Sib4	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_02_Sib4_A00AF744.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Final\Random Container Lumbre\Lumbre_02_Sib4		77160
+	733335120	Lumbre_05_Fa5	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_05_Fa5_1C2FAD4B.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Final\Random Container Lumbre\Lumbre_05_Fa5		76812
+	743823759	Lumbre_03_Do5	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_03_Do5_D65E5273.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Final\Random Container Lumbre\Lumbre_03_Do5		77276
+	1055937579	Rellenar Estrella	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Rellenar Estrella_3EEFEC79.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Rellenar Estrella\Rellenar Estrella		362244
+
