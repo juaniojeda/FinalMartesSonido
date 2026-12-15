@@ -405,7 +405,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584043124960075287
+    m_lastTime: -8584042665762738006
     List:
     - name: SB_Ambience
       guid: 58746fce1854264f84896f94b8b9616a
@@ -545,7 +545,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584042934808698096
+    m_lastTime: -8584042665762828245
     List:
     - name: Pause_Rellenar_Estrella
       guid: c6c8867865da7b4fbf7df2e9c138d804
@@ -663,6 +663,23 @@ MonoBehaviour:
         ObjectType: 3
         guid: c29225268ffbf2498de32ce14ada59d4
       Path: Events\Default Work Unit\Play_Antorcha
+      maxAttenuation: 12
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Antorcha_Ambiental
+      guid: 2ecae8057a92e945b24aebbac6c08e5f
+      id: 789452654
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Antorcha_Ambiental
+        ObjectType: 3
+        guid: 2ecae8057a92e945b24aebbac6c08e5f
+      Path: Events\Default Work Unit\Play_Antorcha_Ambiental
       maxAttenuation: 12
       maxDuration: -1
       minDuration: -1
@@ -2098,7 +2115,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584043000976654823
+    m_lastTime: -8584042905626210766
     List:
     - name: Acciones
       guid: b407e3c4729eea4185de8139e5fe7ebd

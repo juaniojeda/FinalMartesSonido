@@ -34,12 +34,12 @@
 					<ObjectInclusionList>
 						<ObjectRef Name="Play_Random_Pasos_Elian" ID="{3E048560-381D-41CD-B477-D71DC7A5C4AA}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Acciones_Elian" ID="{5E931E99-5E10-41FB-9206-C34B2315795A}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Golem_Consuelo" ID="{863ABC12-0CD0-4399-B5A8-CB8C27962B46}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Cambio_de_txt" ID="{66026FDD-9A83-45FB-8443-AEF9A1EB1455}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Guardian_Pasos_Random" ID="{61B0AC5D-F933-46CA-B499-7EC71ECC688A}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Acciones_Aren" ID="{46F9F3E1-9749-473B-A55B-BAF577969162}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Sequence_Container_Charla" ID="{6246986F-451D-4966-A2BB-2E29866542CD}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Golem_Advertencia" ID="{5F8933C2-6F6C-4AE4-9143-DC9F8578828A}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="Play_Golem_Consuelo" ID="{863ABC12-0CD0-4399-B5A8-CB8C27962B46}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Acciones_Nara" ID="{559AE8D3-E375-4DA4-B2B1-515173EB0AF4}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Random_Aren_Pasos" ID="{653CA322-CA37-4DC2-9289-548EA17C4ECE}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Random_Container_Accion" ID="{1E685A09-675D-4E77-A558-6666D37EB07F}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
@@ -66,6 +66,7 @@
 						<ObjectRef Name="Play_Particula_pick_up" ID="{3963E708-202B-409B-AC74-179E969B5139}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Particula_En_Movimiento" ID="{31793448-761C-40D8-9A36-1B51B9D7034D}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Movimiento_Part_culo" ID="{95074171-2E65-458B-8649-05527395CD52}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Antorcha_Ambiental" ID="{05E8CA2E-927A-45E9-B24A-EBBAC6C08E5F}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_LiberarGuardianes" ID="{F4677E24-11C3-4685-BB99-D62A05B17424}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Puerta_Bien_Venido" ID="{1957E1F7-8898-4738-A8FC-3E118B066504}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Blend_Container_Parkur" ID="{487FD5B1-6070-480F-911F-0E67E577304C}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>

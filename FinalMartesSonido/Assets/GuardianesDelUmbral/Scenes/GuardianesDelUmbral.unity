@@ -9806,6 +9806,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 83767276}
+  - component: {fileID: 4849504600300392221}
   m_Layer: 0
   m_Name: "07 \xB7 FUEGO Y LUZ EN MOVIMIENTO"
   m_TagString: Untagged
@@ -9813,6 +9814,52 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &4849504600300392221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 83767275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6aebffe2e2b4d08a9db6c04da2ba250, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GuardianesDelUmbral.GuardianTorchAmbience
+  listener: {fileID: 2135143382}
+  flames:
+  - {fileID: 35931209}
+  - {fileID: 77087621}
+  - {fileID: 247417610}
+  - {fileID: 263922694}
+  - {fileID: 329816052}
+  - {fileID: 463287081}
+  - {fileID: 593063414}
+  - {fileID: 608064848}
+  - {fileID: 784600633}
+  - {fileID: 796141049}
+  - {fileID: 896096023}
+  - {fileID: 982751242}
+  - {fileID: 1003245658}
+  - {fileID: 1044666982}
+  - {fileID: 1062375177}
+  - {fileID: 1106897481}
+  - {fileID: 1172640400}
+  - {fileID: 1228462550}
+  - {fileID: 1317041620}
+  - {fileID: 1356470547}
+  - {fileID: 1395152546}
+  - {fileID: 1398299628}
+  - {fileID: 1447056937}
+  - {fileID: 1511697889}
+  - {fileID: 1753674960}
+  - {fileID: 1830735072}
+  - {fileID: 1892826378}
+  - {fileID: 1914808054}
+  - {fileID: 1986262744}
+  - {fileID: 1991218207}
+  - {fileID: 2087097186}
+  - {fileID: 2096367479}
 --- !u!4 &83767276
 Transform:
   m_ObjectHideFlags: 0

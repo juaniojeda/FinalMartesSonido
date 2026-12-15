@@ -676,6 +676,17 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Antorcha_Ambiental" ID="{05E8CA2E-927A-45E9-B24A-EBBAC6C08E5F}">
+					<ChildrenList>
+						<Action Name="" ID="{16E16C8B-F9F3-4212-959C-A21B8C20E577}" ShortID="268482689">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Antorcha_sn" ID="{438F17C7-9D4C-4715-AD23-D212F840F6B9}" WorkUnitID="{528AF4D4-F820-4B51-913C-0F61E49C97E4}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

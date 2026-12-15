@@ -20,6 +20,7 @@ namespace AK
         static const AkUniqueID PLAY_AMBIENTE_PAJAROS_SWITCH = 820882995U;
         static const AkUniqueID PLAY_AMBIENTES_SWITCH = 1567879925U;
         static const AkUniqueID PLAY_ANTORCHA = 37813828U;
+        static const AkUniqueID PLAY_ANTORCHA_AMBIENTAL = 789452654U;
         static const AkUniqueID PLAY_BLEND_CONTAINER_01 = 3056375683U;
         static const AkUniqueID PLAY_BLEND_CONTAINER_PARKUR = 2489240771U;
         static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;

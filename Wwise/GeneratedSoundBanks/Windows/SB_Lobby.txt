@@ -10,9 +10,9 @@ Switch	ID	Name	Switch Group			Notes
 	2213992659	Exterior	Lobby			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	202582417	Antorcha_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Torch_01_01_LoopMono_7B8EDD75.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Antorcha_sn		1124894
+	202582417	Antorcha_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Torch_01_01_LoopMono_0533D311.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Antorcha_sn		1124894
 	339612288	Ambiente Cueva Lobby	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Ambiente Cueva Lobby_318A1F39.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Ambiente\Switch Container Ambientes\Creditos\Ambiente Cueva Lobby		2880144
-	802736838	Creditos_Velas_Cripta_Loop	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Creditos_Velas_Cripta_Loop_A397DBAA.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Ambiente\Switch Container Ambientes\Creditos\Creditos_Velas_Cripta_Loop		1135918
-	842990625	Ambiente_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Ambient_01_01_SwampForestNightLoop_862323D7.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Ambiente\Switch Container Ambientes\Ambiente + Pajaros\Ambiente_sn		2315264
-	887693131	Pajaros_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Bird_01_01_ED8EA1FE.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Ambiente\Switch Container Ambientes\Ambiente + Pajaros\Pajaros_sn		1444828
+	802736838	Creditos_Velas_Cripta_Loop	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Creditos_Velas_Cripta_Loop_800672C9.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Ambiente\Switch Container Ambientes\Creditos\Creditos_Velas_Cripta_Loop		1135918
+	842990625	Ambiente_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Ambient_01_01_SwampForestNightLoop_C65D42D6.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Ambiente\Switch Container Ambientes\Ambiente + Pajaros\Ambiente_sn		2315264
+	887693131	Pajaros_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Bird_01_01_79A2A0C1.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Lobby\Ambiente\Switch Container Ambientes\Ambiente + Pajaros\Pajaros_sn		1444828
 

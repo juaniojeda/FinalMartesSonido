@@ -9,17 +9,17 @@
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
-		<SoundBank Id="289583631" Type="User" Language="SFX" Hash="{71CD456E-F30B-C8F7-4B6F-E6CDC92C2F2B}">
+		<SoundBank Id="289583631" Type="User" Language="SFX" Hash="{76274AD1-7C88-59AF-39B4-1D4AD7BC034C}">
 			<ShortName>SB_UI</ShortName>
 			<Path>SB_UI.bnk</Path>
 			<Media>
 				<File Id="618287549" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Hover Button.wav</ShortName>
-					<CachePath>SFX/Hover Button_2EB7ADD1.wem</CachePath>
+					<CachePath>SFX/Hover Button_C79FEA7E.wem</CachePath>
 				</File>
 				<File Id="915353602" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Click Button.wav</ShortName>
-					<CachePath>SFX/Click Button_A75E6777.wem</CachePath>
+					<CachePath>SFX/Click Button_A20ECB32.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
@@ -35,109 +35,109 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{837916E6-9510-4BFE-638F-6697C97FBA9A}">
+		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{E77B9683-65EF-5B0E-79B2-B750891B5984}">
 			<ShortName>SB_IA</ShortName>
 			<Path>SB_IA.bnk</Path>
 			<Media>
 				<File Id="25597306" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Paso_02.wav</ShortName>
-					<CachePath>SFX/GU_Aren_Paso_02_A244B1EA.wem</CachePath>
+					<CachePath>SFX/GU_Aren_Paso_02_77858485.wem</CachePath>
 				</File>
 				<File Id="57360318" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Paso_04.wav</ShortName>
-					<CachePath>SFX/GU_Aren_Paso_04_11AD4DEA.wem</CachePath>
+					<CachePath>SFX/GU_Aren_Paso_04_5D0BEC37.wem</CachePath>
 				</File>
 				<File Id="76272432" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem acción 1.wav</ShortName>
-					<CachePath>SFX/Golem acción 1_2B8B40D6.wem</CachePath>
+					<CachePath>SFX/Golem acción 1_CA7AF39F.wem</CachePath>
 				</File>
 				<File Id="102048213" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Dialogo_02.wav</ShortName>
-					<CachePath>SFX/GU_Elian_Dialogo_02_03C8B46F.wem</CachePath>
+					<CachePath>SFX/GU_Elian_Dialogo_02_6490FE77.wem</CachePath>
 				</File>
 				<File Id="154824059" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Paso_04.wav</ShortName>
-					<CachePath>SFX/GU_Nara_Paso_04_0866E579.wem</CachePath>
+					<CachePath>SFX/GU_Nara_Paso_04_80A7454A.wem</CachePath>
 				</File>
 				<File Id="160315751" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Dialogo_03.wav</ShortName>
-					<CachePath>SFX/GU_Aren_Dialogo_03_7BB9B453.wem</CachePath>
+					<CachePath>SFX/GU_Aren_Dialogo_03_5EA48CB4.wem</CachePath>
 				</File>
 				<File Id="172088339" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem Accion 2.wav</ShortName>
-					<CachePath>SFX/Golem Accion 2_6C2FF290.wem</CachePath>
+					<CachePath>SFX/Golem Accion 2_BFCB93DC.wem</CachePath>
 				</File>
 				<File Id="277148142" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Saludo.wav</ShortName>
-					<CachePath>SFX/GU_Nara_Saludo_3DEC0E43.wem</CachePath>
+					<CachePath>SFX/GU_Nara_Saludo_CEA98212.wem</CachePath>
 				</File>
 				<File Id="314085472" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Paso_03.wav</ShortName>
-					<CachePath>SFX/GU_Elian_Paso_03_EF913F5C.wem</CachePath>
+					<CachePath>SFX/GU_Elian_Paso_03_2C1EC413.wem</CachePath>
 				</File>
 				<File Id="421895226" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Raices.wav</ShortName>
-					<CachePath>SFX/GU_Nara_Raices_232823EA.wem</CachePath>
+					<CachePath>SFX/GU_Nara_Raices_46EFFF4F.wem</CachePath>
 				</File>
 				<File Id="500077139" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Amparo.wav</ShortName>
-					<CachePath>SFX/GU_Elian_Amparo_BFE4E6E3.wem</CachePath>
+					<CachePath>SFX/GU_Elian_Amparo_6CA25C64.wem</CachePath>
 				</File>
 				<File Id="514540637" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Levantarse.wav</ShortName>
-					<CachePath>SFX/GU_Nara_Levantarse_696E7D04.wem</CachePath>
+					<CachePath>SFX/GU_Nara_Levantarse_CE081DD3.wem</CachePath>
 				</File>
 				<File Id="517645851" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Cambio de txt (1).wav</ShortName>
-					<CachePath>SFX/Cambio de txt (1)_9D2C5DCB.wem</CachePath>
+					<CachePath>SFX/Cambio de txt (1)_3729E191.wem</CachePath>
 				</File>
 				<File Id="520777555" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Paso_01.wav</ShortName>
-					<CachePath>SFX/GU_Elian_Paso_01_856F17CB.wem</CachePath>
+					<CachePath>SFX/GU_Elian_Paso_01_801E65A2.wem</CachePath>
 				</File>
 				<File Id="601421128" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Dialogo_02.wav</ShortName>
-					<CachePath>SFX/GU_Aren_Dialogo_02_46BEF056.wem</CachePath>
+					<CachePath>SFX/GU_Aren_Dialogo_02_C4B42597.wem</CachePath>
 				</File>
 				<File Id="638659955" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Paso_01.wav</ShortName>
-					<CachePath>SFX/GU_Nara_Paso_01_00A817D7.wem</CachePath>
+					<CachePath>SFX/GU_Nara_Paso_01_C6C4EAC8.wem</CachePath>
 				</File>
 				<File Id="644110049" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Dialogo_02.wav</ShortName>
-					<CachePath>SFX/GU_Nara_Dialogo_02_AA9EDC17.wem</CachePath>
+					<CachePath>SFX/GU_Nara_Dialogo_02_B2B19456.wem</CachePath>
 				</File>
 				<File Id="668011010" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Despertar.wav</ShortName>
-					<CachePath>SFX/GU_Aren_Despertar_9D85BC85.wem</CachePath>
+					<CachePath>SFX/GU_Aren_Despertar_5F703E07.wem</CachePath>
 				</File>
 				<File Id="723911097" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Dialogo_03.wav</ShortName>
-					<CachePath>SFX/GU_Nara_Dialogo_03_0BC0CAA5.wem</CachePath>
+					<CachePath>SFX/GU_Nara_Dialogo_03_1E9F9684.wem</CachePath>
 				</File>
 				<File Id="733356042" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Porton.wav</ShortName>
-					<CachePath>SFX/GU_Aren_Porton_95D41DE3.wem</CachePath>
+					<CachePath>SFX/GU_Aren_Porton_F0E8D800.wem</CachePath>
 				</File>
 				<File Id="754909215" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem Accion 3.wav</ShortName>
-					<CachePath>SFX/Golem Accion 3_91E5C986.wem</CachePath>
+					<CachePath>SFX/Golem Accion 3_6BDEDD60.wem</CachePath>
 				</File>
 				<File Id="761541761" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Arboles.wav</ShortName>
-					<CachePath>SFX/GU_Elian_Arboles_CB412246.wem</CachePath>
+					<CachePath>SFX/GU_Elian_Arboles_D444A9C5.wem</CachePath>
 				</File>
 				<File Id="820272637" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Paso_04.wav</ShortName>
-					<CachePath>SFX/GU_Elian_Paso_04_638F7414.wem</CachePath>
+					<CachePath>SFX/GU_Elian_Paso_04_B1F06038.wem</CachePath>
 				</File>
 				<File Id="843418508" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Paso_03.wav</ShortName>
-					<CachePath>SFX/GU_Nara_Paso_03_B53F5547.wem</CachePath>
+					<CachePath>SFX/GU_Nara_Paso_03_2C1EC413.wem</CachePath>
 				</File>
 				<File Id="881283331" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem_01_Saludo.wav</ShortName>
-					<CachePath>SFX/Golem_01_Saludo_B9D3DA95.wem</CachePath>
+					<CachePath>SFX/Golem_01_Saludo_7DE45219.wem</CachePath>
 				</File>
 				<File Id="889493368" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem Accion 4.wav</ShortName>
@@ -145,15 +145,15 @@
 				</File>
 				<File Id="893378880" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Saludo.wav</ShortName>
-					<CachePath>SFX/GU_Aren_Saludo_334AEA88.wem</CachePath>
+					<CachePath>SFX/GU_Aren_Saludo_8BFDC845.wem</CachePath>
 				</File>
 				<File Id="912679901" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Dialogo_03.wav</ShortName>
-					<CachePath>SFX/GU_Elian_Dialogo_03_4DB43159.wem</CachePath>
+					<CachePath>SFX/GU_Elian_Dialogo_03_6463A452.wem</CachePath>
 				</File>
 				<File Id="943748936" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem_02_Advertencia.wav</ShortName>
-					<CachePath>SFX/Golem_02_Advertencia_D1173769.wem</CachePath>
+					<CachePath>SFX/Golem_02_Advertencia_2994E4B5.wem</CachePath>
 				</File>
 				<File Id="951881267" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Pisada_Golem_01.wav</ShortName>
@@ -161,15 +161,15 @@
 				</File>
 				<File Id="959086693" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Saludo.wav</ShortName>
-					<CachePath>SFX/GU_Elian_Saludo_23F218FA.wem</CachePath>
+					<CachePath>SFX/GU_Elian_Saludo_717D5FF4.wem</CachePath>
 				</File>
 				<File Id="977743295" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Golem_03_Consuelo.wav</ShortName>
-					<CachePath>SFX/Golem_03_Consuelo_FD5CD22D.wem</CachePath>
+					<CachePath>SFX/Golem_03_Consuelo_4DA7B39E.wem</CachePath>
 				</File>
 				<File Id="1004594792" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Paso_03.wav</ShortName>
-					<CachePath>SFX/GU_Aren_Paso_03_E9CCCC2D.wem</CachePath>
+					<CachePath>SFX/GU_Aren_Paso_03_801E65A2.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
@@ -242,6 +242,9 @@
 					</SwitchContainers>
 				</Event>
 				<Event Id="1155412712" Name="Play_Acciones_Nara" DurationType="OneShot" DurationMin="1.4473103" DurationMax="3.5878873">
+					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
+					</AuxBusRefs>
 					<SwitchContainers>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="692513435"/>
@@ -323,6 +326,9 @@
 						<MediaRef Id="638659955"/>
 						<MediaRef Id="843418508"/>
 					</MediaRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
+					</AuxBusRefs>
 				</Event>
 				<Event Id="1919365761" Name="Play_Sequence_Container_Charla" DurationType="OneShot" DurationMin="1.8506352" DurationMax="2.0185087">
 					<MediaRefs>
@@ -471,7 +477,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{C23EC900-20A2-3FB3-87D5-DF263FB873E2}">
+		<SoundBank Id="1006919462" Type="User" Language="SFX" Hash="{19420042-91C0-07D5-CB1F-05C730045221}">
 			<ShortName>SB_SFX</ShortName>
 			<Path>SB_SFX.bnk</Path>
 			<Media>
@@ -482,6 +488,10 @@
 				<File Id="172033542" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Portal.wav</ShortName>
 					<CachePath>SFX/Portal_8BF3437A.wem</CachePath>
+				</File>
+				<File Id="202582417" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>S_Torch_01_01_LoopMono.wav</ShortName>
+					<CachePath>SFX/S_Torch_01_01_LoopMono_0533D311.wem</CachePath>
 				</File>
 				<File Id="333926267" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Particula En Movimiento.wav</ShortName>
@@ -542,6 +552,14 @@
 				</Custom>
 			</Plugins>
 			<Events>
+				<Event Id="789452654" Name="Play_Antorcha_Ambiental" MaxAttenuation="12" DurationType="Infinite">
+					<MediaRefs>
+						<MediaRef Id="202582417"/>
+					</MediaRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="4215793221" Name="Reverb_Ambiente"/>
+					</AuxBusRefs>
+				</Event>
 				<Event Id="2489240771" Name="Play_Blend_Container_Parkur" DurationType="OneShot" DurationMin="2" DurationMax="2">
 					<MediaRefs>
 						<MediaRef Id="429482473"/>
@@ -895,7 +913,7 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{FD4E3F99-50F4-CEB4-668A-5F5A3025A463}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{4C1DE760-8D0F-B79A-0A22-DC5DCBEC9B3C}">
 			<ShortName>SB_Player</ShortName>
 			<Path>SB_Player.bnk</Path>
 			<Media>
@@ -905,7 +923,7 @@
 				</File>
 				<File Id="103682352" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Fuego apagandose antorcha.wav</ShortName>
-					<CachePath>SFX/Fuego apagandose antorcha_4759B1B6.wem</CachePath>
+					<CachePath>SFX/Fuego apagandose antorcha_774863E8.wem</CachePath>
 				</File>
 				<File Id="164426590" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Salto.wav</ShortName>
@@ -913,7 +931,7 @@
 				</File>
 				<File Id="217950205" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Inicio quema fuego.wav</ShortName>
-					<CachePath>SFX/Inicio quema fuego_974BFB2D.wem</CachePath>
+					<CachePath>SFX/Inicio quema fuego_6057F5D3.wem</CachePath>
 				</File>
 				<File Id="291536871" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Pasco Piedra 3.wav</ShortName>
@@ -921,7 +939,7 @@
 				</File>
 				<File Id="326013690" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Pasto 2.wav</ShortName>
-					<CachePath>SFX/Paso Pasto 2_0A26518C.wem</CachePath>
+					<CachePath>SFX/Paso Pasto 2_C689A162.wem</CachePath>
 				</File>
 				<File Id="420456674" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Salto.wav</ShortName>
@@ -929,7 +947,7 @@
 				</File>
 				<File Id="512495562" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Piedra 2.wav</ShortName>
-					<CachePath>SFX/Paso Piedra 2_90FF5596.wem</CachePath>
+					<CachePath>SFX/Paso Piedra 2_D401E16A.wem</CachePath>
 				</File>
 				<File Id="681707172" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Varioaciones caminar mojado 1.wav</ShortName>
@@ -937,7 +955,7 @@
 				</File>
 				<File Id="738134793" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Pasto 3.wav</ShortName>
-					<CachePath>SFX/Paso Pasto 3_A82B3E73.wem</CachePath>
+					<CachePath>SFX/Paso Pasto 3_EE678C2C.wem</CachePath>
 				</File>
 				<File Id="778025043" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Varioaciones caminar mojado 1.wav</ShortName>
@@ -945,11 +963,11 @@
 				</File>
 				<File Id="820348052" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Piedra 1.wav</ShortName>
-					<CachePath>SFX/Paso Piedra 1_24D339AA.wem</CachePath>
+					<CachePath>SFX/Paso Piedra 1_4A25DB0B.wem</CachePath>
 				</File>
 				<File Id="881442918" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Torch_01_01_LoopMono.wav</ShortName>
-					<CachePath>SFX/S_Torch_01_01_LoopMono_93159023.wem</CachePath>
+					<CachePath>SFX/S_Torch_01_01_LoopMono_C73CA2E9.wem</CachePath>
 				</File>
 				<File Id="887896259" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Varioaciones caminar mojado 2.wav</ShortName>
@@ -957,11 +975,11 @@
 				</File>
 				<File Id="1031692958" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Jugador cae en lava.wav</ShortName>
-					<CachePath>SFX/Jugador cae en lava_5FE77D6A.wem</CachePath>
+					<CachePath>SFX/Jugador cae en lava_B0236B7C.wem</CachePath>
 				</File>
 				<File Id="1064948307" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Paso Pasto 1.wav</ShortName>
-					<CachePath>SFX/Paso Pasto 1_DD847683.wem</CachePath>
+					<CachePath>SFX/Paso Pasto 1_EA4CD695.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
@@ -1053,33 +1071,33 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{ED2B7223-F542-A615-D8B3-945DDBBB5DE6}">
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{F50CE065-B730-3F9F-2150-0D16D2D6BB80}">
 			<ShortName>SB_Ambience</ShortName>
 			<Path>SB_Ambience.bnk</Path>
 			<Media>
 				<File Id="60261671" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
-					<CachePath>SFX/S_Bird_01_01_984682F2.wem</CachePath>
+					<CachePath>SFX/S_Bird_01_01_BB3A29E1.wem</CachePath>
 				</File>
 				<File Id="236914591" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>LLuvia Area 3.wav</ShortName>
-					<CachePath>SFX/LLuvia Area 3_E2BAE0F3.wem</CachePath>
+					<CachePath>SFX/LLuvia Area 3_B028617A.wem</CachePath>
 				</File>
 				<File Id="252187033" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Ambiente Cueva Lobby.wav</ShortName>
-					<CachePath>SFX/Ambiente Cueva Lobby_78D55712.wem</CachePath>
+					<CachePath>SFX/Ambiente Cueva Lobby_F8F672DF.wem</CachePath>
 				</File>
 				<File Id="287934259" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
-					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_09160CEA.wem</CachePath>
+					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_878287CE.wem</CachePath>
 				</File>
 				<File Id="539496234" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
-					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_47953AF0.wem</CachePath>
+					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_62C672DA.wem</CachePath>
 				</File>
 				<File Id="982381525" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
-					<CachePath>SFX/S_Bird_01_01_9C78EDFF.wem</CachePath>
+					<CachePath>SFX/S_Bird_01_01_08F8CBE1.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
@@ -1122,13 +1140,13 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{A17EBDA0-DBD7-9BDA-2E10-C718D61EF5AC}">
+		<SoundBank Id="2871799415" Type="User" Language="SFX" Hash="{6C2E7798-F21A-795D-1831-082ED947D833}">
 			<ShortName>SB_Lobby</ShortName>
 			<Path>SB_Lobby.bnk</Path>
 			<Media>
 				<File Id="202582417" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Torch_01_01_LoopMono.wav</ShortName>
-					<CachePath>SFX/S_Torch_01_01_LoopMono_7B8EDD75.wem</CachePath>
+					<CachePath>SFX/S_Torch_01_01_LoopMono_0533D311.wem</CachePath>
 				</File>
 				<File Id="339612288" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Ambiente Cueva Lobby.wav</ShortName>
@@ -1136,15 +1154,15 @@
 				</File>
 				<File Id="802736838" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Creditos_Velas_Cripta_Loop.wav</ShortName>
-					<CachePath>SFX/Creditos_Velas_Cripta_Loop_A397DBAA.wem</CachePath>
+					<CachePath>SFX/Creditos_Velas_Cripta_Loop_800672C9.wem</CachePath>
 				</File>
 				<File Id="842990625" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
-					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_862323D7.wem</CachePath>
+					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_C65D42D6.wem</CachePath>
 				</File>
 				<File Id="887693131" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
-					<CachePath>SFX/S_Bird_01_01_ED8EA1FE.wem</CachePath>
+					<CachePath>SFX/S_Bird_01_01_79A2A0C1.wem</CachePath>
 				</File>
 			</Media>
 			<Events>
@@ -1181,7 +1199,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{EDDAD454-76B3-AD12-C5AF-C90D7FEB426E}">
+		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{D10ABC18-307B-86F6-1AAA-F632B8064B09}">
 			<ShortName>SB_EscenaFinal</ShortName>
 			<Path>SB_EscenaFinal.bnk</Path>
 			<Media>
@@ -1207,7 +1225,7 @@
 				</File>
 				<File Id="919416903" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Ambiente_noche.wav</ShortName>
-					<CachePath>SFX/Ambiente_noche_798A672C.wem</CachePath>
+					<CachePath>SFX/Ambiente_noche_CB45E320.wem</CachePath>
 				</File>
 				<File Id="1028363960" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Lumbre_05_Fa5.wav</ShortName>
@@ -1253,5 +1271,5 @@
 			</GameParameters>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{EECDFDDE-2A41-5074-622A-1F947EEA9D6F}</FileHash>
+	<FileHash>{3395CC9A-AFF1-3FAB-DC4B-680C3CB1B37E}</FileHash>
 </SoundBanksInfo>

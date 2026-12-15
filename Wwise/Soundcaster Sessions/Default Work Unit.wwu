@@ -59,7 +59,7 @@
 					<CurrentStateList ShowAll="true">
 						<CurrentStateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
 						<CurrentStateRef Name="Cerrado" ID="{901FD36D-6ED5-4CAA-BB5A-06A1D3D3DE2C}"/>
-						<CurrentStateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+						<CurrentStateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
 					</CurrentStateList>
 					<CurrentSwitchList ShowAll="true">
 						<CurrentSwitchRef Name="Amparo" ID="{1A73A469-FA79-486A-8A88-2B69C07126AC}"/>
