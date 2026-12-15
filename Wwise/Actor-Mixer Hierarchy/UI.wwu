@@ -24,6 +24,10 @@
 							</ReferenceList>
 							<ChildrenList>
 								<AudioFileSource Name="Click Button" ID="{B99BCFEA-C04C-4246-B193-1DBD664C2F17}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.703534777651083"/>
+									</PropertyList>
 									<Language>SFX</Language>
 									<AudioFile>Click Button.wav</AudioFile>
 									<MediaIDList>
@@ -46,6 +50,10 @@
 							</ReferenceList>
 							<ChildrenList>
 								<AudioFileSource Name="Hover Button" ID="{F5ECA08E-AAFD-412F-ADD3-817DEDF6A321}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.610034207525656"/>
+									</PropertyList>
 									<Language>SFX</Language>
 									<AudioFile>Hover Button.wav</AudioFile>
 									<MediaIDList>

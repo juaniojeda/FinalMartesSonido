@@ -295,9 +295,9 @@
 											<PropertyList>
 												<Property Name="CrossfadeDuration" Type="Real64" Value="3818.021"/>
 												<Property Name="LoopBegin" Type="Real64" Value="3.74281199993958"/>
-												<Property Name="LoopEnd" Type="Real64" Value="27.4636857695533"/>
+												<Property Name="LoopEnd" Type="Real64" Value="14.9802110962001"/>
 												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-												<Property Name="TrimEnd" Type="Real64" Value="30.3467356124163"/>
+												<Property Name="TrimEnd" Type="Real64" Value="18.1772643038467"/>
 											</PropertyList>
 											<Language>SFX</Language>
 											<AudioFile>Ambiente_noche.wav</AudioFile>

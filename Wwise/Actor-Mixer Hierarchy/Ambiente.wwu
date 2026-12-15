@@ -82,13 +82,14 @@
 															<PropertyList>
 																<Property Name="CrossfadeDuration" Type="Real64" Value="882.038"/>
 																<Property Name="LoopBegin" Type="Real64" Value="0.704219732237126"/>
-																<Property Name="LoopEnd" Type="Real64" Value="14.7542621949193"/>
+																<Property Name="LoopEnd" Type="Real64" Value="7.0293757332924"/>
 																<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+																<Property Name="TrimEnd" Type="Real64" Value="8.1540468206062"/>
 															</PropertyList>
 															<Language>SFX</Language>
 															<AudioFile>S_Bird_01_01.wav</AudioFile>
 															<MediaIDList>
-																<MediaID ID="982381525"/>
+																<MediaID ID="60261671"/>
 															</MediaIDList>
 														</AudioFileSource>
 													</ChildrenList>
@@ -111,16 +112,16 @@
 													<ChildrenList>
 														<AudioFileSource Name="S_Ambient_01_01_SwampForestNightLoop" ID="{B8CD35BE-9C82-4A1E-B2AF-A52CF6DC5E72}">
 															<PropertyList>
-																<Property Name="CrossfadeDuration" Type="Real64" Value="5671.512"/>
+																<Property Name="CrossfadeDuration" Type="Real64" Value="1134.302"/>
 																<Property Name="LoopBegin" Type="Real64" Value="5.15391736515711"/>
-																<Property Name="LoopEnd" Type="Real64" Value="37.1285801247266"/>
+																<Property Name="LoopEnd" Type="Real64" Value="10.3885870698346"/>
 																<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-																<Property Name="TrimEnd" Type="Real64" Value="40.9032801668134"/>
+																<Property Name="TrimEnd" Type="Real64" Value="13.433166974734"/>
 															</PropertyList>
 															<Language>SFX</Language>
 															<AudioFile>S_Ambient_01_01_SwampForestNightLoop.wav</AudioFile>
 															<MediaIDList>
-																<MediaID ID="287934259"/>
+																<MediaID ID="539496234"/>
 															</MediaIDList>
 														</AudioFileSource>
 													</ChildrenList>
@@ -192,13 +193,14 @@
 													<PropertyList>
 														<Property Name="CrossfadeDuration" Type="Real64" Value="631.579"/>
 														<Property Name="LoopBegin" Type="Real64" Value="0.862299465240642"/>
-														<Property Name="LoopEnd" Type="Real64" Value="14.3181818181818"/>
+														<Property Name="LoopEnd" Type="Real64" Value="8.08578745198462"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="9.01408450704226"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Ambiente Cueva Lobby.wav</AudioFile>
 													<MediaIDList>
-														<MediaID ID="339612288"/>
+														<MediaID ID="252187033"/>
 													</MediaIDList>
 												</AudioFileSource>
 											</ChildrenList>
@@ -240,8 +242,9 @@
 															<PropertyList>
 																<Property Name="CrossfadeDuration" Type="Real64" Value="882.038"/>
 																<Property Name="LoopBegin" Type="Real64" Value="0.704219732237126"/>
-																<Property Name="LoopEnd" Type="Real64" Value="14.7542621949193"/>
+																<Property Name="LoopEnd" Type="Real64" Value="7.0293757332924"/>
 																<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+																<Property Name="TrimEnd" Type="Real64" Value="8.11828345735793"/>
 															</PropertyList>
 															<Language>SFX</Language>
 															<AudioFile>S_Bird_01_01.wav</AudioFile>
@@ -261,8 +264,8 @@
 																<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
 																<CustomState Name="" ID="{36E98288-AE1B-4717-A642-15B536762860}" ShortID="747670023">
 																	<PropertyList>
-																		<Property Name="Lowpass" Type="int16" Value="25"/>
-																		<Property Name="Volume" Type="Real64" Value="-15"/>
+																		<Property Name="Lowpass" Type="int16" Value="20"/>
+																		<Property Name="Volume" Type="Real64" Value="-10"/>
 																	</PropertyList>
 																</CustomState>
 															</CustomState>
@@ -295,11 +298,11 @@
 													<ChildrenList>
 														<AudioFileSource Name="S_Ambient_01_01_SwampForestNightLoop" ID="{0180F799-6A52-4873-AAC4-5DDA100C9D85}">
 															<PropertyList>
-																<Property Name="CrossfadeDuration" Type="Real64" Value="5671.512"/>
+																<Property Name="CrossfadeDuration" Type="Real64" Value="1134.302"/>
 																<Property Name="LoopBegin" Type="Real64" Value="5.15391736515711"/>
-																<Property Name="LoopEnd" Type="Real64" Value="37.1285801247266"/>
+																<Property Name="LoopEnd" Type="Real64" Value="10.6481986528918"/>
 																<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-																<Property Name="TrimEnd" Type="Real64" Value="40.9032801668134"/>
+																<Property Name="TrimEnd" Type="Real64" Value="14.8123160695643"/>
 															</PropertyList>
 															<Language>SFX</Language>
 															<AudioFile>S_Ambient_01_01_SwampForestNightLoop.wav</AudioFile>
@@ -349,7 +352,7 @@
 														<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
 														<CustomState Name="" ID="{EAB78F2B-2222-4A99-AB52-26B99885398F}" ShortID="24195215">
 															<PropertyList>
-																<Property Name="Lowpass" Type="int16" Value="25"/>
+																<Property Name="Lowpass" Type="int16" Value="20"/>
 																<Property Name="Volume" Type="Real64" Value="-10"/>
 															</PropertyList>
 														</CustomState>
@@ -386,7 +389,7 @@
 												<Property Name="OverrideOutput" Type="bool" Value="True"/>
 												<Property Name="Volume" Type="Real64">
 													<ValueList>
-														<Value>-10</Value>
+														<Value>-5</Value>
 													</ValueList>
 												</Property>
 											</PropertyList>
@@ -403,9 +406,9 @@
 													<PropertyList>
 														<Property Name="CrossfadeDuration" Type="Real64" Value="907.895"/>
 														<Property Name="LoopBegin" Type="Real64" Value="0.666243654822335"/>
-														<Property Name="LoopEnd" Type="Real64" Value="11.1167512690355"/>
+														<Property Name="LoopEnd" Type="Real64" Value="7.06745549438761"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-														<Property Name="TrimEnd" Type="Real64" Value="12.5253807106599"/>
+														<Property Name="TrimEnd" Type="Real64" Value="8.24721169657542"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>LLuvia Area 3.wav</AudioFile>

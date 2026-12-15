@@ -48,6 +48,8 @@
 						<Switch Name="Amparo" ID="{1A73A469-FA79-486A-8A88-2B69C07126AC}"/>
 						<Switch Name="Arboles" ID="{B0DE62C9-9E9A-44BF-A9B9-3510F894CFDE}"/>
 						<Switch Name="Saludo" ID="{A0B3CE9C-55CB-41A2-B069-525FC112A095}"/>
+						<Switch Name="Dialogo_2" ID="{7FCD0613-1F88-4791-A106-B87A518CF284}"/>
+						<Switch Name="Dialogo_3" ID="{C1F926BD-A6D1-4DA1-B2ED-06BF0DB3A189}"/>
 					</ChildrenList>
 				</SwitchGroup>
 			</ChildrenList>

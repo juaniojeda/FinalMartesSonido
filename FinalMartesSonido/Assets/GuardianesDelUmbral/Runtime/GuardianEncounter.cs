@@ -14,8 +14,6 @@ namespace GuardianesDelUmbral
     public sealed class GuardianEncounter : MonoBehaviour
     {
         const string AdvanceEvent = "Play_Cambio_de_txt";
-        const string WarningEvent = "Play_Golem_Advertencia";
-        const string ComfortEvent = "Play_Golem_Consuelo";
         const string OrbitEvent = "Play_Giro_Lumbre";
         const string PlatformRiseEvent = "Play_Blend_Container_Parkur";
         // The platforms spend the first part of the reveal moving below ground.
@@ -189,15 +187,15 @@ namespace GuardianesDelUmbral
 
         uint PlayDialoguePage(int line)
         {
-            if (!AkSoundEngine.IsInitialized()) return AkSoundEngine.AK_INVALID_PLAYING_ID;
-            var emitter = actor ? actor.gameObject : gameObject;
-            return line switch
+            string action = line switch
             {
-                0 => GuardianSounds.ForStage(stage).PostAction(emitter, "Saludo"),
-                1 => AkSoundEngine.PostEvent(WarningEvent, emitter),
-                2 => AkSoundEngine.PostEvent(ComfortEvent, emitter),
-                _ => AkSoundEngine.AK_INVALID_PLAYING_ID
+                0 => "Saludo",
+                1 => "Dialogo_2",
+                2 => "Dialogo_3",
+                _ => null
             };
+            var emitter = actor ? actor.gameObject : gameObject;
+            return GuardianSounds.ForStage(stage).PostAction(emitter, action);
         }
 
         bool PlayAdvanceSound()

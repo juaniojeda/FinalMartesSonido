@@ -92,7 +92,7 @@
 													<PropertyList>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 														<Property Name="TrimBegin" Type="Real64" Value="0.0225352112676056"/>
-														<Property Name="TrimEnd" Type="Real64" Value="0.628169014084507"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.507379234758143"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Paso Pasto 1.wav</AudioFile>
@@ -117,9 +117,8 @@
 											<ChildrenList>
 												<AudioFileSource Name="Paso Pasto 2" ID="{19EEA17B-94E4-4041-B731-10F8F91481BE}">
 													<PropertyList>
-														<Property Name="LoopBegin" Type="Real64" Value="0"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-														<Property Name="TrimEnd" Type="Real64" Value="0.619718309859155"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.507058611833604"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Paso Pasto 2.wav</AudioFile>
@@ -144,9 +143,8 @@
 											<ChildrenList>
 												<AudioFileSource Name="Paso Pasto 3" ID="{7FBFAA95-653C-4FC0-B00C-00A44C8253E9}">
 													<PropertyList>
-														<Property Name="LoopBegin" Type="Real64" Value="0"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-														<Property Name="TrimEnd" Type="Real64" Value="0.591549295774648"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.510248482766518"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Paso Pasto 3.wav</AudioFile>
@@ -218,7 +216,7 @@
 													<PropertyList>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 														<Property Name="TrimBegin" Type="Real64" Value="0.0901408450704225"/>
-														<Property Name="TrimEnd" Type="Real64" Value="0.670422535211268"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.606543324990594"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Paso Piedra 1.wav</AudioFile>
@@ -245,7 +243,7 @@
 													<PropertyList>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 														<Property Name="TrimBegin" Type="Real64" Value="0.264788732394366"/>
-														<Property Name="TrimEnd" Type="Real64" Value="0.783098591549296"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.708766419656149"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Paso Piedra 2.wav</AudioFile>
@@ -426,127 +424,6 @@
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
-						<Sound Name="Heartbeat" ID="{6F0311C7-5957-4144-B9CF-6E81C7DE82A3}" ShortID="389054318">
-							<PropertyList>
-								<Property Name="BelowThresholdBehavior" Type="int16" Value="2"/>
-								<Property Name="Color" Type="int16" Value="9"/>
-								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-								<Property Name="OverrideColor" Type="bool" Value="True"/>
-								<Property Name="OverrideVirtualVoice" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Heartbeat" ID="{73D99EDC-5A09-4813-AFA6-840AD7E4D33A}">
-									<PropertyList>
-										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-									</PropertyList>
-									<Language>SFX</Language>
-									<AudioFile>Heartbeat.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="835081256"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ObjectLists>
-								<ObjectList Name="RTPC">
-									<Reference>
-										<Local>
-											<RTPC Name="" ID="{E71AB9F8-8DFD-418C-B3F5-1D64BFD26B42}" ShortID="416146955">
-												<PropertyList>
-													<Property Name="PropertyName" Type="string" Value="Pitch"/>
-												</PropertyList>
-												<ReferenceList>
-													<Reference Name="ControlInput">
-														<ObjectRef Name="Vida" ID="{0F04C9D8-E56E-4BDC-B5D5-C1194AB031B9}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
-													</Reference>
-													<Reference Name="Curve">
-														<Custom>
-															<Curve Name="" ID="{539DFD73-5716-4791-ABD3-B1008ED7BF8C}">
-																<PropertyList>
-																	<Property Name="Flags" Type="int32" Value="65537"/>
-																</PropertyList>
-																<PointList>
-																	<Point>
-																		<XPos>0</XPos>
-																		<YPos>800</YPos>
-																		<Flags>5</Flags>
-																	</Point>
-																	<Point>
-																		<XPos>50</XPos>
-																		<YPos>0</YPos>
-																		<Flags>0</Flags>
-																	</Point>
-																	<Point>
-																		<XPos>100</XPos>
-																		<YPos>0</YPos>
-																		<Flags>37</Flags>
-																	</Point>
-																</PointList>
-															</Curve>
-														</Custom>
-													</Reference>
-												</ReferenceList>
-											</RTPC>
-										</Local>
-									</Reference>
-									<Reference>
-										<Local>
-											<RTPC Name="" ID="{071906B2-54F1-44D7-A9F8-D4619A332991}" ShortID="391212123">
-												<PropertyList>
-													<Property Name="PropertyName" Type="string" Value="Volume"/>
-												</PropertyList>
-												<ReferenceList>
-													<Reference Name="ControlInput">
-														<ObjectRef Name="Vida" ID="{0F04C9D8-E56E-4BDC-B5D5-C1194AB031B9}" WorkUnitID="{90E0FA18-E503-43DD-8CA9-9075793704FB}"/>
-													</Reference>
-													<Reference Name="Curve">
-														<Custom>
-															<Curve Name="" ID="{06048B2B-7CB8-4629-A7BA-5F8D86305978}">
-																<PropertyList>
-																	<Property Name="Flags" Type="int32" Value="3"/>
-																</PropertyList>
-																<PointList>
-																	<Point>
-																		<XPos>0</XPos>
-																		<YPos>0</YPos>
-																		<Flags>5</Flags>
-																	</Point>
-																	<Point>
-																		<XPos>49.999</XPos>
-																		<YPos>0</YPos>
-																		<Flags>0</Flags>
-																	</Point>
-																	<Point>
-																		<XPos>50</XPos>
-																		<YPos>-96.00053</YPos>
-																		<Flags>0</Flags>
-																	</Point>
-																	<Point>
-																		<XPos>100</XPos>
-																		<YPos>-96.00053</YPos>
-																		<Flags>37</Flags>
-																	</Point>
-																</PointList>
-															</Curve>
-														</Custom>
-													</Reference>
-												</ReferenceList>
-											</RTPC>
-										</Local>
-									</Reference>
-								</ObjectList>
-							</ObjectLists>
-							<ActiveSourceList>
-								<ActiveSource Name="Heartbeat" ID="{73D99EDC-5A09-4813-AFA6-840AD7E4D33A}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
 						<Sound Name="Jugador cae en lava" ID="{CDC36AE4-112C-4B83-BF46-9DEC86101FE7}" ShortID="971305789">
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -558,6 +435,10 @@
 							</ReferenceList>
 							<ChildrenList>
 								<AudioFileSource Name="Jugador cae en lava" ID="{0D8F148C-1805-48E9-BAEE-942EA0A3E7A5}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimEnd" Type="Real64" Value="1.1927023945268"/>
+									</PropertyList>
 									<Language>SFX</Language>
 									<AudioFile>Jugador cae en lava.wav</AudioFile>
 									<MediaIDList>
@@ -672,7 +553,7 @@
 												<AudioFileSource Name="Salto" ID="{0D2AC233-C692-4B29-B029-7758DC68FF5A}">
 													<PropertyList>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-														<Property Name="TrimEnd" Type="Real64" Value="0.633802816901408"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.410806301221966"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Salto.wav</AudioFile>
@@ -787,10 +668,15 @@
 											</ReferenceList>
 											<ChildrenList>
 												<AudioFileSource Name="Inicio quema fuego" ID="{83E4B082-1FFB-4446-9DFF-22CCA41D5470}">
+													<PropertyList>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.780487804878049"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="2.30662020905923"/>
+													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>Inicio quema fuego.wav</AudioFile>
 													<MediaIDList>
-														<MediaID ID="409354203"/>
+														<MediaID ID="217950205"/>
 													</MediaIDList>
 												</AudioFileSource>
 											</ChildrenList>
@@ -828,14 +714,14 @@
 													<PropertyList>
 														<Property Name="CrossfadeDuration" Type="Real64" Value="2779.788"/>
 														<Property Name="LoopBegin" Type="Real64" Value="2.24988130857597"/>
-														<Property Name="LoopEnd" Type="Real64" Value="23.4703527417357"/>
+														<Property Name="LoopEnd" Type="Real64" Value="10.069978997198"/>
 														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-														<Property Name="TrimEnd" Type="Real64" Value="26.3338380435596"/>
+														<Property Name="TrimEnd" Type="Real64" Value="12.1716859466192"/>
 													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>S_Torch_01_01_LoopMono.wav</AudioFile>
 													<MediaIDList>
-														<MediaID ID="202582417"/>
+														<MediaID ID="881442918"/>
 													</MediaIDList>
 												</AudioFileSource>
 											</ChildrenList>
@@ -910,6 +796,10 @@
 									</ReferenceList>
 									<ChildrenList>
 										<AudioFileSource Name="Fuego apagandose antorcha" ID="{BF4F4238-739D-49B8-AD00-AB22B92A30A3}">
+											<PropertyList>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="1.37979094076655"/>
+											</PropertyList>
 											<Language>SFX</Language>
 											<AudioFile>Fuego apagandose antorcha.wav</AudioFile>
 											<MediaIDList>

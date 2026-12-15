@@ -10,7 +10,6 @@
 						<ObjectRef Name="-------------------" ID="{8BC62C37-1883-4E00-AF97-84313CC134C0}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
 						<ObjectRef Name="-------------------" ID="{8BC62C37-1883-4E00-AF97-84313CC134C0}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
 						<ObjectRef Name="-------------------" ID="{8BC62C37-1883-4E00-AF97-84313CC134C0}" WorkUnitID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}"/>
-						<ObjectRef Name="Heartbeat" ID="{6F0311C7-5957-4144-B9CF-6E81C7DE82A3}" WorkUnitID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}"/>
 					</ObjectList>
 				</MixingSession>
 			</ChildrenList>

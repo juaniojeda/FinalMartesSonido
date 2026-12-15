@@ -545,7 +545,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584043124993189880
+    m_lastTime: -8584042934808698096
     List:
     - name: Pause_Rellenar_Estrella
       guid: c6c8867865da7b4fbf7df2e9c138d804
@@ -579,8 +579,8 @@ MonoBehaviour:
         guid: e1f3f94649973b47a55bbaf577969162
       Path: Events\Default Work Unit\Play_Acciones_Aren
       maxAttenuation: 0
-      maxDuration: 3.42
-      minDuration: 1.85
+      maxDuration: 3.3499649
+      minDuration: 1.679383
     - name: Play_Acciones_Elian
       guid: 991e935e105efb419206c34b2315795a
       id: 2280518733
@@ -596,8 +596,8 @@ MonoBehaviour:
         guid: 991e935e105efb419206c34b2315795a
       Path: Events\Default Work Unit\Play_Acciones_Elian
       maxAttenuation: 0
-      maxDuration: 3.76
-      minDuration: 1.77
+      maxDuration: 3.6673238
+      minDuration: 1.6578169
     - name: Play_Acciones_Nara
       guid: d3e89a5575e3a44db2b1515173eb0af4
       id: 1155412712
@@ -613,8 +613,8 @@ MonoBehaviour:
         guid: d3e89a5575e3a44db2b1515173eb0af4
       Path: Events\Default Work Unit\Play_Acciones_Nara
       maxAttenuation: 0
-      maxDuration: 3.76
-      minDuration: 1.81
+      maxDuration: 3.5878873
+      minDuration: 1.4473103
     - name: Play_Ambiente_Pajaros_Switch
       guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
       id: 820882995
@@ -732,8 +732,8 @@ MonoBehaviour:
         guid: dd6f0266839afb458443aef9a1eb1455
       Path: Events\Default Work Unit\Play_Cambio_de_txt
       maxAttenuation: 0
-      maxDuration: 0.76901406
-      minDuration: 0.76901406
+      maxDuration: 0.3100939
+      minDuration: 0.3100939
     - name: Play_Click_Button
       guid: 2697f2afdf65ff478606d139a50d7454
       id: 1619866993
@@ -749,8 +749,8 @@ MonoBehaviour:
         guid: 2697f2afdf65ff478606d139a50d7454
       Path: Events\Default Work Unit\Play_Click_Button
       maxAttenuation: 0
-      maxDuration: 1
-      minDuration: 1
+      maxDuration: 0.7035348
+      minDuration: 0.7035348
     - name: Play_Error_Combinacion_Minigame
       guid: f6e0afaaedba5f4cbc0b5e4a64ae2588
       id: 1058438403
@@ -766,8 +766,8 @@ MonoBehaviour:
         guid: f6e0afaaedba5f4cbc0b5e4a64ae2588
       Path: Events\Default Work Unit\Play_Error_Combinacion_Minigame
       maxAttenuation: 0
-      maxDuration: 1
-      minDuration: 1
+      maxDuration: 0.90375584
+      minDuration: 0.90375584
     - name: Play_Exterior
       guid: da608ec941d71745b7abc2950889eaa3
       id: 2890489828
@@ -800,8 +800,8 @@ MonoBehaviour:
         guid: 0570655fdc92e24bab8fc6efcb08a8bb
       Path: Events\Default Work Unit\Play_Fuego_apagandose_antorcha
       maxAttenuation: 0
-      maxDuration: 2
-      minDuration: 2
+      maxDuration: 1.3797909
+      minDuration: 1.3797909
     - name: Play_Giro_Lumbre
       guid: 07daec049994184cbc78acf37f9842e4
       id: 4103551025
@@ -834,8 +834,8 @@ MonoBehaviour:
         guid: c233895f6c6fe44a9143dc9f8578828a
       Path: Events\Default Work Unit\Play_Golem_Advertencia
       maxAttenuation: 0
-      maxDuration: 2.24775
-      minDuration: 2.24775
+      maxDuration: 1.8915924
+      minDuration: 1.8915924
     - name: Play_Golem_Consuelo
       guid: 12bc3a86d00c9943b5a8cb8c27962b46
       id: 2136875615
@@ -851,8 +851,8 @@ MonoBehaviour:
         guid: 12bc3a86d00c9943b5a8cb8c27962b46
       Path: Events\Default Work Unit\Play_Golem_Consuelo
       maxAttenuation: 0
-      maxDuration: 2.4888124
-      minDuration: 2.4888124
+      maxDuration: 2.0185087
+      minDuration: 2.0185087
     - name: Play_Guardian_Pasos_Random
       guid: 5dacb06133f9ca46b4997ec71ecc688a
       id: 3895181654
@@ -902,8 +902,8 @@ MonoBehaviour:
         guid: 18e9d52420f7184988e89f5fd71ad904
       Path: Events\Default Work Unit\Play_Hover_Button
       maxAttenuation: 0
-      maxDuration: 1
-      minDuration: 1
+      maxDuration: 0.6100342
+      minDuration: 0.6100342
     - name: Play_Interior
       guid: 60c49df2c336d44f9cffbc5d50a442fb
       id: 3687494018
@@ -936,8 +936,8 @@ MonoBehaviour:
         guid: ff8d3ab89149dd47b40755c9f255963d
       Path: Events\Default Work Unit\Play_Jugador_cae_en_lava
       maxAttenuation: 0
-      maxDuration: 2
-      minDuration: 2
+      maxDuration: 1.1927024
+      minDuration: 1.1927024
     - name: Play_Lava
       guid: fb01de4104b7bb498136f60f831e6169
       id: 4151061776
@@ -1089,7 +1089,7 @@ MonoBehaviour:
         guid: 1ecaed218339d647b35d73280ea4b6ed
       Path: Events\Default Work Unit\Play_Pasos
       maxAttenuation: 0
-      maxDuration: 0.6956103
+      maxDuration: 0.57273453
       minDuration: 0.29095075
     - name: Play_Portal
       guid: 7991929e845a574e9af85e8398a51dfa
@@ -1157,8 +1157,8 @@ MonoBehaviour:
         guid: 22a33c6537cac24d9289548ea17c4ece
       Path: Events\Default Work Unit\Play_Random_Aren_Pasos
       maxAttenuation: 0
-      maxDuration: 1.1116464
-      minDuration: 1.0492545
+      maxDuration: 0.83243006
+      minDuration: 0.78078324
     - name: Play_Random_Container_Accion
       guid: 095a681e5d67774ea5586666d37eb07f
       id: 2723791025
@@ -1174,8 +1174,8 @@ MonoBehaviour:
         guid: 095a681e5d67774ea5586666d37eb07f
       Path: Events\Default Work Unit\Play_Random_Container_Accion
       maxAttenuation: 0
-      maxDuration: 1
-      minDuration: 1
+      maxDuration: 0.92957747
+      minDuration: 0.70539904
     - name: Play_Random_Container_Lumbre
       guid: 413fb8cd8a9b02478542478e661c3d0d
       id: 1198424521
@@ -1208,8 +1208,8 @@ MonoBehaviour:
         guid: 6085043e1d38cd41b477d71dc7a5c4aa
       Path: Events\Default Work Unit\Play_Random_Pasos_Elian
       maxAttenuation: 0
-      maxDuration: 1.1116464
-      minDuration: 1.0492545
+      maxDuration: 0.827211
+      minDuration: 0.6859563
     - name: Play_Random_Pasos_Nara
       guid: 2028409ac5c1c04f81ae78df729d87a4
       id: 1024520499
@@ -1225,8 +1225,8 @@ MonoBehaviour:
         guid: 2028409ac5c1c04f81ae78df729d87a4
       Path: Events\Default Work Unit\Play_Random_Pasos_Nara
       maxAttenuation: 0
-      maxDuration: 1.1116464
-      minDuration: 1.0492545
+      maxDuration: 0.7332691
+      minDuration: 0.68349326
     - name: Play_Rellenar_Estrella
       guid: 6227dd365fdfde47be7ddd1a76e4b714
       id: 3058081144
@@ -1259,7 +1259,7 @@ MonoBehaviour:
         guid: 85de895074966649af233a1151a9b919
       Path: Events\Default Work Unit\Play_Saltos_Switch
       maxAttenuation: 0
-      maxDuration: 0.63380283
+      maxDuration: 0.4108063
       minDuration: 0.3512743
     - name: Play_Sequence_Container_Antorcha
       guid: 5e81213549d65c46b65bfe90bd015af0
@@ -1310,8 +1310,8 @@ MonoBehaviour:
         guid: 6f9846621d456649a2bb2e29866542cd
       Path: Events\Default Work Unit\Play_Sequence_Container_Charla
       maxAttenuation: 0
-      maxDuration: 2.4888124
-      minDuration: 2.242875
+      maxDuration: 2.0185087
+      minDuration: 1.8506352
     - name: Play_Sonido_Piedra
       guid: 5c71bb793d483449a07f2fb9f8afe489
       id: 3709850674
@@ -2098,7 +2098,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584043237220547981
+    m_lastTime: -8584043000976654823
     List:
     - name: Acciones
       guid: b407e3c4729eea4185de8139e5fe7ebd
@@ -2163,6 +2163,38 @@ MonoBehaviour:
         - ElementName: Despertar
           ObjectType: 10
           guid: 3b09a295c4d97d45a296a7421f69e5af
+      - name: Dialogo_2
+        guid: 1306cd7f881f9147a106b87a518cf284
+        id: 692513435
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Dialogo_2
+          ObjectType: 10
+          guid: 1306cd7f881f9147a106b87a518cf284
+      - name: Dialogo_3
+        guid: bd26f9c1d1a6a14db2ed06bf0db3a189
+        id: 692513434
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Dialogo_3
+          ObjectType: 10
+          guid: bd26f9c1d1a6a14db2ed06bf0db3a189
       - name: Levantarse
         guid: 19de0f3c962f0a4f850741d3445e33fa
         id: 251760484

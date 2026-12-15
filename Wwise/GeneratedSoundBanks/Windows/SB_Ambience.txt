@@ -22,8 +22,10 @@ State	ID	Name	State Group			Notes
 	3039110953	Cerrado	Lluvia			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	236914591	LLuvia Area	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\LLuvia Area 3_F749677E.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 3\LLuvia Area		2405016
-	287934259	Ambiente_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Ambient_01_01_SwampForestNightLoop_84C38943.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente + Pajaros\Ambiente_sn		7215480
-	339612288	Ambiente Cueva Lobby	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Ambiente Cueva Lobby_318A1F39.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente Cueva Lobby		2880144
-	982381525	Pajaros_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Bird_01_01_7A7541DC.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 1\Ambiente + Pajaros\Pajaros_sn		2687632
+	60261671	Pajaros_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Bird_01_01_984682F2.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 1\Ambiente + Pajaros\Pajaros_sn		1438516
+	236914591	LLuvia Area	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\LLuvia Area 3_E2BAE0F3.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 3\LLuvia Area		1583608
+	252187033	Ambiente Cueva Lobby	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Ambiente Cueva Lobby_78D55712.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente Cueva Lobby		1730848
+	287934259	Ambiente_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Ambient_01_01_SwampForestNightLoop_09160CEA.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente + Pajaros\Ambiente_sn		2613032
+	539496234	Ambiente_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Ambient_01_01_SwampForestNightLoop_47953AF0.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 1\Ambiente + Pajaros\Ambiente_sn		2369752
+	982381525	Pajaros_sn	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\S_Bird_01_01_9C78EDFF.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\Ambiente\Ambiente_todo\Ambientes Switch\Ambiente 2\Ambiente + Pajaros\Pajaros_sn		1432208
 

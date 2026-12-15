@@ -120,6 +120,8 @@ namespace AK
                 static const AkUniqueID AMPARO = 279332151U;
                 static const AkUniqueID ARBOLES = 2297889771U;
                 static const AkUniqueID DESPERTAR = 1015921033U;
+                static const AkUniqueID DIALOGO_2 = 692513435U;
+                static const AkUniqueID DIALOGO_3 = 692513434U;
                 static const AkUniqueID LEVANTARSE = 251760484U;
                 static const AkUniqueID PORTON = 3084477195U;
                 static const AkUniqueID RAICES = 1668483834U;
