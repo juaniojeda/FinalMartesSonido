@@ -4,6 +4,10 @@
 		<WorkUnit Name="Minijuegos" ID="{0604A7BD-6CC0-4AB5-A831-73DA9B0B7F50}" OwnerID="{1B6E40C0-3CE2-4B40-8F89-BE5D591F12BF}" PersistMode="Nested">
 			<ChildrenList>
 				<ActorMixer Name="Area 2" ID="{F8D52FB9-8CB7-4F36-9F88-5B2F17A4C511}" ShortID="883636404">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -14,6 +18,10 @@
 					</ReferenceList>
 					<ChildrenList>
 						<ActorMixer Name="Piedra 1" ID="{7BD4D174-ACBA-4DF5-AF9E-AC8229FF7EF1}" ShortID="431041974">
+							<PropertyList>
+								<Property Name="Color" Type="int16" Value="13"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -69,6 +77,10 @@
 							</ChildrenList>
 						</ActorMixer>
 						<ActorMixer Name="Piedra 2" ID="{49247EC5-A8AC-4B36-AAE2-8D8150F9FF23}" ShortID="564944567">
+							<PropertyList>
+								<Property Name="Color" Type="int16" Value="13"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -125,6 +137,10 @@
 							</ChildrenList>
 						</ActorMixer>
 						<ActorMixer Name="Piedra 3" ID="{507D6393-E9C1-46D9-9DE6-0BF7B32183E2}" ShortID="454131680">
+							<PropertyList>
+								<Property Name="Color" Type="int16" Value="13"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -176,6 +192,10 @@
 							</ChildrenList>
 						</ActorMixer>
 						<ActorMixer Name="Piedra 4" ID="{9E7CB684-4B90-48B7-8A1A-5C54E6E6C9F6}" ShortID="429857763">
+							<PropertyList>
+								<Property Name="Color" Type="int16" Value="13"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -232,6 +252,10 @@
 							</ChildrenList>
 						</ActorMixer>
 						<ActorMixer Name="Error" ID="{955106E2-AECE-415D-A349-55E15B28EECD}" ShortID="937642485">
+							<PropertyList>
+								<Property Name="Color" Type="int16" Value="8"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -282,6 +306,10 @@
 							</ChildrenList>
 						</ActorMixer>
 						<ActorMixer Name="Completado" ID="{7A3E6D33-413F-4389-A635-6139425D0528}" ShortID="361787701">
+							<PropertyList>
+								<Property Name="Color" Type="int16" Value="8"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>

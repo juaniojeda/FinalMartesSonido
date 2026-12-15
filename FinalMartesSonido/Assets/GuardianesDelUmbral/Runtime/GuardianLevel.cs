@@ -270,6 +270,7 @@ namespace GuardianesDelUmbral
             holdProgress = 0f;
             StopFocusAudio();
             StopGuideAudio();
+            if (finale) finale.StopDepartureSound();
             if (player) player.ClearReleaseFeedback();
         }
 

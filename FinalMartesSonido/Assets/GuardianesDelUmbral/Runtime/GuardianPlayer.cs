@@ -72,6 +72,7 @@ namespace GuardianesDelUmbral
             if (locked && !PointerLocked) PointerLockFrame = Time.frameCount;
             PointerLocked = locked;
             Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+            if (!locked && !SoundMenuOpen) GuardianUiTheme.SetCursor(false);
             Cursor.visible = !locked;
         }
 

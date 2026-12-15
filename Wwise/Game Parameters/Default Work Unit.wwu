@@ -3,29 +3,35 @@
 	<GameParameters>
 		<WorkUnit Name="Default Work Unit" ID="{90E0FA18-E503-43DD-8CA9-9075793704FB}" PersistMode="Standalone">
 			<PropertyList>
-				<Property Name="Color" Type="int16" Value="10"/>
+				<Property Name="Color" Type="int16" Value="4"/>
 				<Property Name="OverrideColor" Type="bool" Value="True"/>
 			</PropertyList>
 			<ChildrenList>
 				<GameParameter Name="Volumen_Master" ID="{4E28DCCB-57C1-444B-AF75-436FBF2C1B21}">
 					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
 						<Property Name="InitialValue" Type="Real64" Value="0"/>
 						<Property Name="Max" Type="Real64" Value="0"/>
 						<Property Name="Min" Type="Real64" Value="-96"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 				</GameParameter>
 				<GameParameter Name="Volumen_SFX" ID="{69707429-358F-4F46-B32F-11EA172BD315}">
 					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
 						<Property Name="InitialValue" Type="Real64" Value="0"/>
 						<Property Name="Max" Type="Real64" Value="0"/>
 						<Property Name="Min" Type="Real64" Value="-96"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 				</GameParameter>
 				<GameParameter Name="Volumen_Musica" ID="{C512791D-1BE0-4137-A81E-3E457E285A1D}">
 					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
 						<Property Name="InitialValue" Type="Real64" Value="0"/>
 						<Property Name="Max" Type="Real64" Value="0"/>
 						<Property Name="Min" Type="Real64" Value="-96"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 				</GameParameter>
 				<GameParameter Name="Intensidad_Clima" ID="{481659D6-F269-4C4B-BB39-D2C6CFB574D0}">
@@ -37,14 +43,29 @@
 				</GameParameter>
 				<GameParameter Name="Vida" ID="{0F04C9D8-E56E-4BDC-B5D5-C1194AB031B9}">
 					<PropertyList>
-						<Property Name="Color" Type="int16" Value="9"/>
+						<Property Name="Color" Type="int16" Value="3"/>
 						<Property Name="InitialValue" Type="Real64" Value="100"/>
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 				</GameParameter>
-				<GameParameter Name="Vida_Antorcha" ID="{4E423696-708A-4D67-9A70-7238FA635095}"/>
-				<GameParameter Name="Movimiento_Lumen" ID="{0823F54B-EAE0-4E21-8B8C-9250FD3FA0EB}"/>
-				<GameParameter Name="Velocidad_Ruleta" ID="{70EC8BCA-3689-499C-8625-256542F2797D}"/>
+				<GameParameter Name="Vida_Antorcha" ID="{4E423696-708A-4D67-9A70-7238FA635095}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+				</GameParameter>
+				<GameParameter Name="Movimiento_Lumen" ID="{0823F54B-EAE0-4E21-8B8C-9250FD3FA0EB}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+				</GameParameter>
+				<GameParameter Name="Velocidad_Ruleta" ID="{70EC8BCA-3689-499C-8625-256542F2797D}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+				</GameParameter>
 			</ChildrenList>
 		</WorkUnit>
 	</GameParameters>

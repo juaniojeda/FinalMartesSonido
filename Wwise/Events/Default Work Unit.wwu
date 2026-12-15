@@ -687,6 +687,17 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Correr_y_explosion" ID="{5B53A5CA-FDC8-4040-AE67-DBD9A4995337}">
+					<ChildrenList>
+						<Action Name="" ID="{DA0D5054-EFD3-4ED4-8E89-B457788B60DA}" ShortID="211052999">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Correr y explosion" ID="{BD515FCA-434D-410B-98D9-EDC3D1D4C507}" WorkUnitID="{795F82EE-38EA-4AC8-8D6C-77F6275BD812}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

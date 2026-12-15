@@ -18,7 +18,7 @@ namespace GuardianesDelUmbral
         int selected;
         int dragging = -1;
         Vector2 pointer;
-        bool resumeHovered;
+        bool resumeHovered, cursorHovered;
         float resumeScale = 1f, startScale = 1f, transitionStart;
 
         public void Hide()
@@ -26,8 +26,16 @@ namespace GuardianesDelUmbral
             dragging = -1;
             pointer = Vector2.zero;
             resumeHovered = false;
+            UpdateCursor(false);
             resumeScale = startScale = 1f;
             waves.Stop();
+        }
+
+        void UpdateCursor(bool interactive)
+        {
+            if (cursorHovered == interactive) return;
+            cursorHovered = interactive;
+            GuardianUiTheme.SetCursor(interactive);
         }
 
         public void Dispose()
@@ -107,16 +115,20 @@ namespace GuardianesDelUmbral
 #endif
             pointer = new Vector2(cursor.x - Screen.width * .5f, Screen.height * .5f - cursor.y) / Scale;
             UpdateResumeHover(emitter);
-            if (down)
+            if (down && resumeHovered) return true;
+            if (down) dragging = -1;
+            bool overRow = false;
+            for (int row = 0; row < Labels.Length; row++)
             {
-                dragging = -1;
-                if (resumeHovered) return true;
-                for (int row = 0; row < Labels.Length; row++)
+                var bar = Bar(row);
+                if (!new Rect(-285, bar.y, 570, bar.height).Contains(pointer)) continue;
+                overRow = true;
+                if (down)
                 {
-                    var bar = Bar(row);
+                    selected = row;
                     if (bar.Contains(pointer)) dragging = row;
-                    if (new Rect(-285, bar.y, 570, bar.height).Contains(pointer)) selected = row;
                 }
+                break;
             }
             if (dragging >= 0 && (held || down))
             {
@@ -125,6 +137,7 @@ namespace GuardianesDelUmbral
                 SetVolume(Mathf.InverseLerp(bar.xMin, bar.xMax, pointer.x));
             }
             if (!held) dragging = -1;
+            UpdateCursor(resumeHovered || overRow || dragging >= 0);
             if (dragging < 0)
             {
                 if (prev || next) selected = (selected + (next ? 1 : -1) + Labels.Length) % Labels.Length;

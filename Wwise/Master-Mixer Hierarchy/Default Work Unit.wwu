@@ -3,7 +3,7 @@
 	<Busses>
 		<WorkUnit Name="Default Work Unit" ID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}" PersistMode="Standalone">
 			<PropertyList>
-				<Property Name="Color" Type="int16" Value="10"/>
+				<Property Name="Color" Type="int16" Value="4"/>
 				<Property Name="OverrideColor" Type="bool" Value="True"/>
 			</PropertyList>
 			<ChildrenList>
@@ -99,7 +99,6 @@
 																<ObjectRef Name="Reverb_Interior" ID="{257CB444-7DE6-4EB3-B404-FAFEA1CDD74A}" WorkUnitID="{D7F95069-1B3E-4FF7-AEAC-CB8AAA08663B}"/>
 															</Reference>
 														</ReferenceList>
-														<StateInfo/>
 													</EffectSlot>
 												</Local>
 											</Reference>

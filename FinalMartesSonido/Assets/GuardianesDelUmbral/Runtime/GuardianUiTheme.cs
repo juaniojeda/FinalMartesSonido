@@ -25,6 +25,16 @@ namespace GuardianesDelUmbral
         internal static readonly Color Sage = new Color(.65f, .83f, .69f);
         internal static readonly Color Ember = new Color(1f, .52f, .29f);
 
+        // Use the same tip as the lobby theme and the default player cursor.
+        static Texture2D normalCursor, hoverCursor;
+
+        internal static void SetCursor(bool interactive)
+        {
+            if (!normalCursor) normalCursor = Resources.Load<Texture2D>("GuardianUI/PunteroNormal");
+            if (interactive && !hoverCursor) hoverCursor = Resources.Load<Texture2D>("GuardianUI/PunteroHover");
+            Cursor.SetCursor(interactive && hoverCursor ? hoverCursor : normalCursor, new Vector2(6, 4), CursorMode.Auto);
+        }
+
         readonly Texture2D atlas;
         readonly GUIStyle shadow;
         readonly GUIContent measureContent = new GUIContent();

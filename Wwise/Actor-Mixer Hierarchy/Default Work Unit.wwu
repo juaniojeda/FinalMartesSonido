@@ -3,7 +3,7 @@
 	<AudioObjects>
 		<WorkUnit Name="Default Work Unit" ID="{B3356184-CE8E-4F7F-BD82-25025AAC4A35}" PersistMode="Standalone">
 			<PropertyList>
-				<Property Name="Color" Type="int16" Value="10"/>
+				<Property Name="Color" Type="int16" Value="4"/>
 				<Property Name="OverrideColor" Type="bool" Value="True"/>
 			</PropertyList>
 			<ChildrenList>

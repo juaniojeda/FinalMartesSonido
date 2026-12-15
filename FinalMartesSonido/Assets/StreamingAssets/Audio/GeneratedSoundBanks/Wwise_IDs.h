@@ -25,6 +25,7 @@ namespace AK
         static const AkUniqueID PLAY_BLEND_CONTAINER_PARKUR = 2489240771U;
         static const AkUniqueID PLAY_CAMBIO_DE_TXT = 2495655006U;
         static const AkUniqueID PLAY_CLICK_BUTTON = 1619866993U;
+        static const AkUniqueID PLAY_CORRER_Y_EXPLOSION = 2879950141U;
         static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
         static const AkUniqueID PLAY_FUEGO_APAGANDOSE_ANTORCHA = 624168971U;
         static const AkUniqueID PLAY_GIRO_LUMBRE = 4103551025U;
@@ -157,6 +158,17 @@ namespace AK
                 static const AkUniqueID INTERIOR = 1132214669U;
             } // namespace SWITCH
         } // namespace LOBBY
+
+        namespace LUMBRE_ACCIONES
+        {
+            static const AkUniqueID GROUP = 3280905778U;
+
+            namespace SWITCH
+            {
+                static const AkUniqueID CORRER = 2134450878U;
+                static const AkUniqueID EXPLOTAR = 1453083070U;
+            } // namespace SWITCH
+        } // namespace LUMBRE_ACCIONES
 
         namespace PARTICULAS
         {

@@ -56,6 +56,7 @@ namespace GuardianesDelUmbral
         GameObject dialogueEmitter;
         uint dialoguePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         uint nightAmbiencePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        uint departurePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
         GuardianAmbience worldAmbience;
         bool ownsSoundBank;
         int line = -1;
@@ -110,8 +111,34 @@ namespace GuardianesDelUmbral
             }
         }
 
+        void SetDepartureAction(string action)
+        {
+            if (!isActiveAndEnabled || !ownsSoundBank || !AkSoundEngine.IsInitialized()) return;
+            // The trail follows Lumbre and stays active after the cat and its heart disappear.
+            var emitter = sparks.gameObject;
+            if (!emitter.TryGetComponent<AkGameObj>(out _)) emitter.AddComponent<AkGameObj>();
+            AkSoundEngine.SetObjectPosition(emitter, sparks.transform);
+            if (AkSoundEngine.SetSwitch("Lumbre_Acciones", action, emitter) != AKRESULT.AK_Success)
+            {
+                StopDepartureSound();
+                return;
+            }
+
+            // The continuous container changes from the run loop to the burst on the same playing ID.
+            if (departurePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID)
+                departurePlayingId = AkSoundEngine.PostEvent("Play_Correr_y_explosion", emitter);
+        }
+
+        internal void StopDepartureSound()
+        {
+            if (departurePlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
+                AkSoundEngine.StopPlayingID(departurePlayingId, 35);
+            departurePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
+        }
+
         void StopSceneAudio()
         {
+            StopDepartureSound();
             if (nightAmbiencePlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID && AkSoundEngine.IsInitialized())
                 AkSoundEngine.StopPlayingID(nightAmbiencePlayingId);
             nightAmbiencePlayingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
@@ -346,10 +373,20 @@ namespace GuardianesDelUmbral
 
             // The cat takes the first leap. The traveler rises into its wake a moment later.
             Vector3 sky = start + new Vector3(0, 18, 21);
-            bool lifted = false, scattered = false;
+            bool lifted = false, scattered = false, departurePaused = false;
             float nextGlow = 1.6f;
             for (float t = 0; t < 9.6f; t += Time.deltaTime)
             {
+                bool paused = player.SoundMenuOpen || Time.deltaTime <= 0f;
+                if (paused != departurePaused && departurePlayingId != AkSoundEngine.AK_INVALID_PLAYING_ID
+                    && AkSoundEngine.IsInitialized())
+                {
+                    departurePaused = paused;
+                    AkSoundEngine.ExecuteActionOnPlayingID(paused ? AkActionOnEventType.AkActionOnEventType_Pause
+                        : AkActionOnEventType.AkActionOnEventType_Resume, departurePlayingId, 20);
+                }
+                if (paused) { yield return null; continue; }
+
                 float lift = Mathf.SmoothStep(0, 1, (t - 1.55f) / 5.65f);
                 float rise = Mathf.SmoothStep(0, 1, (t - 2.4f) / 4.8f);
                 float drift = Mathf.SmoothStep(0, 1, (t - 3.25f) / 6.35f);
@@ -368,6 +405,7 @@ namespace GuardianesDelUmbral
                     lifted = true;
                     sparks.transform.position = path;
                     sparks.Play();
+                    SetDepartureAction("Correr");
                 }
                 if (!scattered)
                 {
@@ -385,6 +423,7 @@ namespace GuardianesDelUmbral
                         spirit.Dispose();
                         spirit = null;
                         ScatterLight(sky);
+                        SetDepartureAction("Explotar");
                         onDawn.Invoke();
                         wisp.gameObject.SetActive(false);
                         foreach (var speaker in speakers) speaker.guardian.CrossFadeInFixedTime("Idle", .8f);
@@ -399,6 +438,7 @@ namespace GuardianesDelUmbral
                 sunrise.intensity = morningLight * lift * (1 + 2.5f * flash + dawn);
                 yield return null;
             }
+            StopDepartureSound();
             dawn = 1f;
             if (level.wispLight)
             {

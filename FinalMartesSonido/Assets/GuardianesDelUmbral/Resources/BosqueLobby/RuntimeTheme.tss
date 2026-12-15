@@ -1,1 +1,14 @@
 @import url("unity-theme://default");
+
+/* The microphone popup lives on the panel, outside the lobby document. */
+* {
+    cursor: url("../GuardianUI/PunteroNormal.png") 6 4;
+}
+
+Button:enabled, Button:enabled *,
+Slider:enabled, Slider:enabled *,
+Toggle:enabled, Toggle:enabled *,
+DropdownField:enabled, DropdownField:enabled *,
+.unity-base-dropdown__item:enabled, .unity-base-dropdown__item:enabled * {
+    cursor: url("../GuardianUI/PunteroHover.png") 6 4;
+}

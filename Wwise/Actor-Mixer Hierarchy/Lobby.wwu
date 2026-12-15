@@ -10,7 +10,7 @@
 				<Sound Name="Antorcha_sn" ID="{4BAB4436-46A2-4756-B3EF-0C104E070252}" ShortID="163951401">
 					<PropertyList>
 						<Property Name="3DSpatialization" Type="int16" Value="1"/>
-						<Property Name="Color" Type="int16" Value="10"/>
+						<Property Name="Color" Type="int16" Value="2"/>
 						<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 						<Property Name="OverrideOutput" Type="bool" Value="True"/>
@@ -64,6 +64,8 @@
 					<ChildrenList>
 						<SwitchContainer Name="Switch Container Ambientes" ID="{1CE01F9A-786D-42C6-A3F4-D7D7622A21B6}" ShortID="598688634">
 							<PropertyList>
+								<Property Name="Color" Type="int16" Value="15"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 								<Property Name="OverrideOutput" Type="bool" Value="True"/>
 								<Property Name="SwitchBehavior" Type="int16" Value="1"/>
 							</PropertyList>
@@ -83,6 +85,10 @@
 							</ReferenceList>
 							<ChildrenList>
 								<BlendContainer Name="Ambiente + Pajaros" ID="{84E22D16-B3FF-4145-9F7D-DE051202E9AA}" ShortID="479649732">
+									<PropertyList>
+										<Property Name="Color" Type="int16" Value="15"/>
+										<Property Name="OverrideColor" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -160,7 +166,7 @@
 								</BlendContainer>
 								<BlendContainer Name="Creditos" ID="{88E5B203-9B65-4270-BD28-9FB831B768A1}" ShortID="752310622">
 									<PropertyList>
-										<Property Name="Color" Type="int16" Value="10"/>
+										<Property Name="Color" Type="int16" Value="15"/>
 										<Property Name="OverrideColor" Type="bool" Value="True"/>
 										<Property Name="OverrideOutput" Type="bool" Value="True"/>
 									</PropertyList>

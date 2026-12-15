@@ -2,10 +2,14 @@
 <WwiseDocument Type="WorkUnit" ID="{EFF52099-56EE-4863-9585-4E8DB469D80B}" SchemaVersion="119">
 	<Switches>
 		<WorkUnit Name="Default Work Unit" ID="{EFF52099-56EE-4863-9585-4E8DB469D80B}" PersistMode="Standalone">
+			<PropertyList>
+				<Property Name="Color" Type="int16" Value="4"/>
+				<Property Name="OverrideColor" Type="bool" Value="True"/>
+			</PropertyList>
 			<ChildrenList>
 				<SwitchGroup Name="Superficie" ID="{119EEBE0-4E67-4362-9266-FEE5509FDF70}">
 					<PropertyList>
-						<Property Name="Color" Type="int16" Value="1"/>
+						<Property Name="Color" Type="int16" Value="13"/>
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 					<ChildrenList>
@@ -15,18 +19,30 @@
 					</ChildrenList>
 				</SwitchGroup>
 				<SwitchGroup Name="Lobby" ID="{0D7B96A7-BB4C-4DAA-AF43-55D4B4BF0F76}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="5"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ChildrenList>
 						<Switch Name="Exterior" ID="{CED1375E-B5C2-45C1-8F23-14B53F8D5DCE}"/>
 						<Switch Name="Interior" ID="{6B00F32B-DED6-4C7F-9717-2B3B2CBC0843}"/>
 					</ChildrenList>
 				</SwitchGroup>
 				<SwitchGroup Name="Saltos" ID="{4E01E6C4-4946-4DF2-A837-3AA63CE8594B}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="12"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ChildrenList>
 						<Switch Name="Salto" ID="{B7517D52-EE05-4BDF-837A-8EC56298F3AF}"/>
 						<Switch Name="Caida" ID="{E63D610F-2CBC-4A7A-A3DE-B9A2C945189F}"/>
 					</ChildrenList>
 				</SwitchGroup>
 				<SwitchGroup Name="Ambientes" ID="{3D81A302-CE94-44C4-BB27-DEB1BDA4FE5F}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ChildrenList>
 						<Switch Name="Ambiente1" ID="{8D712945-39B3-4C92-9C65-310C5421E3BE}"/>
 						<Switch Name="Ambiente2" ID="{7D4A66F2-749F-48CA-A4E4-02986197FFDB}"/>
@@ -34,12 +50,20 @@
 					</ChildrenList>
 				</SwitchGroup>
 				<SwitchGroup Name="Particulas" ID="{6E6F2A53-E407-4017-AE06-74DECA0C856F}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="9"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ChildrenList>
 						<Switch Name="IDLE" ID="{DB06FB5D-4026-4D22-A01F-2980C2DF5795}"/>
 						<Switch Name="Movimiento" ID="{C58D7436-6111-4739-B397-4DCB5963165D}"/>
 					</ChildrenList>
 				</SwitchGroup>
 				<SwitchGroup Name="Acciones" ID="{C4E307B4-9E72-41EA-85DE-8139E5FE7EBD}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="1"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ChildrenList>
 						<Switch Name="Gesto" ID="{49D38D90-0CA0-4B4D-8016-F1285F77DB34}"/>
 						<Switch Name="Sentarse" ID="{D6DB686B-D346-4E61-A1C7-ACDC141E8714}"/>
@@ -55,6 +79,16 @@
 						<Switch Name="Saludo" ID="{A0B3CE9C-55CB-41A2-B069-525FC112A095}"/>
 						<Switch Name="Dialogo_2" ID="{7FCD0613-1F88-4791-A106-B87A518CF284}"/>
 						<Switch Name="Dialogo_3" ID="{C1F926BD-A6D1-4DA1-B2ED-06BF0DB3A189}"/>
+					</ChildrenList>
+				</SwitchGroup>
+				<SwitchGroup Name="Lumbre_Acciones" ID="{6D5CD7BB-AEAF-4798-A93A-D8DE7C6607FE}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="7"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Switch Name="Correr" ID="{EB4F2F9E-858E-4673-977B-CC2A7AD257A0}"/>
+						<Switch Name="Explotar" ID="{2838DAFF-130A-4E5C-A12E-692AF099DB84}"/>
 					</ChildrenList>
 				</SwitchGroup>
 			</ChildrenList>

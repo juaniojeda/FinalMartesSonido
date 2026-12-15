@@ -3,13 +3,13 @@
 	<States>
 		<WorkUnit Name="Default Work Unit" ID="{BC0FB164-2A43-47BB-85FC-9C4B5F549123}" PersistMode="Standalone">
 			<PropertyList>
-				<Property Name="Color" Type="int16" Value="10"/>
+				<Property Name="Color" Type="int16" Value="4"/>
 				<Property Name="OverrideColor" Type="bool" Value="True"/>
 			</PropertyList>
 			<ChildrenList>
 				<StateGroup Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}">
 					<PropertyList>
-						<Property Name="Color" Type="int16" Value="4"/>
+						<Property Name="Color" Type="int16" Value="24"/>
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 					<ChildrenList>
@@ -20,7 +20,7 @@
 				</StateGroup>
 				<StateGroup Name="Alba" ID="{A4FF2624-6BAC-4A75-93EB-74E060FAE8C2}">
 					<PropertyList>
-						<Property Name="Color" Type="int16" Value="1"/>
+						<Property Name="Color" Type="int16" Value="24"/>
 						<Property Name="DefaultTransitionTime" Type="Real64" Value="0.6"/>
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
@@ -52,7 +52,9 @@
 				</StateGroup>
 				<StateGroup Name="Lluvia" ID="{FD9F69C6-0F44-4B6D-BCC4-FCD0332194F5}">
 					<PropertyList>
+						<Property Name="Color" Type="int16" Value="24"/>
 						<Property Name="DefaultTransitionTime" Type="Real64" Value="0.3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 					<ChildrenList>
 						<State Name="None" ID="{ADC43EB1-2BD0-4144-B3CB-9979D96DEC5F}"/>

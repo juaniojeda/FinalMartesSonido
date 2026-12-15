@@ -9,7 +9,7 @@
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
-		<SoundBank Id="289583631" Type="User" Language="SFX" Hash="{76274AD1-7C88-59AF-39B4-1D4AD7BC034C}">
+		<SoundBank Id="289583631" Type="User" Language="SFX" Hash="{0CEA0049-78A3-69DD-1660-919C1FA88A25}">
 			<ShortName>SB_UI</ShortName>
 			<Path>SB_UI.bnk</Path>
 			<Media>
@@ -879,10 +879,15 @@
 						<Switch Id="692513434" Name="Dialogo_3"/>
 						<Switch Id="692513435" Name="Dialogo_2"/>
 						<Switch Id="1015921033" Name="Despertar"/>
+						<Switch Id="1331939432" Name="Sentarse_Dialogo"/>
 						<Switch Id="1668483834" Name="Raices"/>
+						<Switch Id="1850991815" Name="Gesto"/>
+						<Switch Id="1947700146" Name="Sentarse"/>
 						<Switch Id="2222595647" Name="Saludo"/>
 						<Switch Id="2297889771" Name="Arboles"/>
 						<Switch Id="3084477195" Name="Porton"/>
+						<Switch Id="3639068356" Name="Ataque_Puerta"/>
+						<Switch Id="4121160560" Name="Gesto_Final_Puerta"/>
 					</Switches>
 				</SwitchGroup>
 				<SwitchGroup Id="2887107753" Name="Particulas">
@@ -896,6 +901,12 @@
 						<Switch Id="164935079" Name="Pasos_Lluvia"/>
 						<Switch Id="1229166555" Name="Pasos_Tierra"/>
 						<Switch Id="3617604177" Name="Pasos_Piedra"/>
+					</Switches>
+				</SwitchGroup>
+				<SwitchGroup Id="3280905778" Name="Lumbre_Acciones">
+					<Switches>
+						<Switch Id="1453083070" Name="Explotar"/>
+						<Switch Id="2134450878" Name="Correr"/>
 					</Switches>
 				</SwitchGroup>
 			</SwitchGroups>
@@ -1028,7 +1039,7 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{4C1DE760-8D0F-B79A-0A22-DC5DCBEC9B3C}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{B71ABAFB-BF45-4553-7906-D325784833CE}">
 			<ShortName>SB_Player</ShortName>
 			<Path>SB_Player.bnk</Path>
 			<Media>
@@ -1159,7 +1170,7 @@
 						</SwitchContainer>
 					</SwitchContainers>
 				</Event>
-				<Event Id="3679334994" Name="Play_Sequence_Container_Antorcha" DurationType="Infinite">
+				<Event Id="3679334994" Name="Play_Sequence_Container_Antorcha" MaxAttenuation="12" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="217950205"/>
 						<MediaRef Id="881442918"/>
@@ -1186,13 +1197,21 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{F50CE065-B730-3F9F-2150-0D16D2D6BB80}">
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{CEBFA846-77A4-3C2A-C5B3-947FFA5172D5}">
 			<ShortName>SB_Ambience</ShortName>
 			<Path>SB_Ambience.bnk</Path>
 			<Media>
+				<File Id="59411161" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Trueno.wav</ShortName>
+					<CachePath>SFX/Trueno_D4A52F61.wem</CachePath>
+				</File>
 				<File Id="60261671" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
 					<CachePath>SFX/S_Bird_01_01_BB3A29E1.wem</CachePath>
+				</File>
+				<File Id="200644140" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Rama gruesa.wav</ShortName>
+					<CachePath>SFX/Rama gruesa_0E369F9F.wem</CachePath>
 				</File>
 				<File Id="236914591" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>LLuvia Area 3.wav</ShortName>
@@ -1206,9 +1225,25 @@
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
 					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_878287CE.wem</CachePath>
 				</File>
+				<File Id="345700824" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Truenocito.wav</ShortName>
+					<CachePath>SFX/Truenocito_977C2E5F.wem</CachePath>
+				</File>
+				<File Id="381693137" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Rama fina.wav</ShortName>
+					<CachePath>SFX/Rama fina_080D9903.wem</CachePath>
+				</File>
 				<File Id="539496234" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
 					<CachePath>SFX/S_Ambient_01_01_SwampForestNightLoop_62C672DA.wem</CachePath>
+				</File>
+				<File Id="764578820" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Truenoso.wav</ShortName>
+					<CachePath>SFX/Truenoso_507C2B9A.wem</CachePath>
+				</File>
+				<File Id="802705892" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Rama mediana.wav</ShortName>
+					<CachePath>SFX/Rama mediana_1D93F593.wem</CachePath>
 				</File>
 				<File Id="982381525" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
@@ -1218,6 +1253,7 @@
 			<Events>
 				<Event Id="1567879925" Name="Play_Ambientes_Switch" DurationType="Infinite">
 					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
 						<AuxBusRef Id="4215793221" Name="Reverb_Ambiente"/>
 					</AuxBusRefs>
 					<SwitchContainers>
@@ -1225,13 +1261,19 @@
 							<SwitchValue GroupType="Switch" GroupId="1014953671" Id="1014953605" Default="true"/>
 							<MediaRefs>
 								<MediaRef Id="60261671"/>
+								<MediaRef Id="200644140"/>
+								<MediaRef Id="381693137"/>
 								<MediaRef Id="539496234"/>
+								<MediaRef Id="802705892"/>
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1014953671" Id="1014953607"/>
 							<MediaRefs>
+								<MediaRef Id="59411161"/>
 								<MediaRef Id="236914591"/>
+								<MediaRef Id="345700824"/>
+								<MediaRef Id="764578820"/>
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
@@ -1314,7 +1356,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{D10ABC18-307B-86F6-1AAA-F632B8064B09}">
+		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{2C6968AB-647B-32E7-2E90-E023DB2B90EC}">
 			<ShortName>SB_EscenaFinal</ShortName>
 			<Path>SB_EscenaFinal.bnk</Path>
 			<Media>
@@ -1326,9 +1368,17 @@
 					<ShortName>Buho.wav</ShortName>
 					<CachePath>SFX/Buho_43A3D1CB.wem</CachePath>
 				</File>
+				<File Id="266690595" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Gato_Explosion.wav</ShortName>
+					<CachePath>SFX/Gato_Explosion_5C64B07D.wem</CachePath>
+				</File>
 				<File Id="404847498" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Grillos.wav</ShortName>
 					<CachePath>SFX/Grillos_A187EA48.wem</CachePath>
+				</File>
+				<File Id="603974203" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>Gato_Carrera_Loop.wav</ShortName>
+					<CachePath>SFX/Gato_Carrera_Loop_542C09FD.wem</CachePath>
 				</File>
 				<File Id="675196610" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Rellenar Estrella.wav</ShortName>
@@ -1364,6 +1414,22 @@
 						<MediaRef Id="919416903"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="2879950141" Name="Play_Correr_y_explosion" DurationType="Infinite">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="3280905778" Id="2134450878"/>
+							<MediaRefs>
+								<MediaRef Id="603974203"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="3280905778" Id="1453083070"/>
+							<MediaRefs>
+								<MediaRef Id="266690595"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
 				<Event Id="1198424521" Name="Play_Random_Container_Lumbre" DurationType="Infinite">
 					<MediaRefs>
 						<MediaRef Id="18014911"/>
@@ -1384,7 +1450,15 @@
 			<GameParameters>
 				<GameParameter Id="698443808" Name="Velocidad_Ruleta"/>
 			</GameParameters>
+			<SwitchGroups>
+				<SwitchGroup Id="3280905778" Name="Lumbre_Acciones">
+					<Switches>
+						<Switch Id="1453083070" Name="Explotar"/>
+						<Switch Id="2134450878" Name="Correr"/>
+					</Switches>
+				</SwitchGroup>
+			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{3395CC9A-AFF1-3FAB-DC4B-680C3CB1B37E}</FileHash>
+	<FileHash>{DF9A55DD-1B0A-34D7-1AD8-8BC87A85CFD8}</FileHash>
 </SoundBanksInfo>

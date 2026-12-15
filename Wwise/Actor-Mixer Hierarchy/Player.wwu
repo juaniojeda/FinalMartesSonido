@@ -3,13 +3,13 @@
 	<AudioObjects>
 		<WorkUnit Name="Player" ID="{776EAF4C-76BC-46D6-A114-81CF3E91FD5A}" OwnerID="{1B6E40C0-3CE2-4B40-8F89-BE5D591F12BF}" PersistMode="Nested">
 			<PropertyList>
-				<Property Name="Color" Type="int16" Value="2"/>
+				<Property Name="Color" Type="int16" Value="4"/>
 				<Property Name="OverrideColor" Type="bool" Value="True"/>
 			</PropertyList>
 			<ChildrenList>
 				<ActorMixer Name="Pasos_Generales" ID="{6EEC8CA1-C77F-4D38-AF0C-481684DFD8B4}" ShortID="21196333">
 					<PropertyList>
-						<Property Name="Color" Type="int16" Value="1"/>
+						<Property Name="Color" Type="int16" Value="3"/>
 						<Property Name="OverrideColor" Type="bool" Value="True"/>
 					</PropertyList>
 					<ReferenceList>
@@ -23,6 +23,8 @@
 					<ChildrenList>
 						<SwitchContainer Name="Pasos" ID="{FAAFF704-37D6-4BC7-AF37-A8177295BCFB}" ShortID="312593762">
 							<PropertyList>
+								<Property Name="Color" Type="int16" Value="10"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 								<Property Name="OverrideOutput" Type="bool" Value="True"/>
 								<Property Name="OverrideUserAuxSends" Type="bool" Value="True"/>
 							</PropertyList>
@@ -79,6 +81,9 @@
 									</ReferenceList>
 									<ChildrenList>
 										<Sound Name="Paso Pasto 1" ID="{69DAF4F5-226D-444B-9C81-117DF3B0E86D}" ShortID="432607842">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -106,6 +111,9 @@
 											</ActiveSourceList>
 										</Sound>
 										<Sound Name="Paso Pasto 2" ID="{D30AF659-10B2-4510-B602-8DC901385ABB}" ShortID="899326765">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -132,6 +140,9 @@
 											</ActiveSourceList>
 										</Sound>
 										<Sound Name="Paso Pasto 3" ID="{C8E0AF1F-D80E-4586-9DBD-888E9B67FAB8}" ShortID="944032037">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -176,6 +187,9 @@
 									</ReferenceList>
 									<ChildrenList>
 										<Sound Name="Pasco Piedra 3" ID="{B0235737-C59C-4FF1-AC0E-2EFF181EA8F7}" ShortID="632446391">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -203,6 +217,9 @@
 											</ActiveSourceList>
 										</Sound>
 										<Sound Name="Paso Piedra 1" ID="{C106C332-8C23-4BA9-9CC6-9A121794E192}" ShortID="747225665">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -230,6 +247,9 @@
 											</ActiveSourceList>
 										</Sound>
 										<Sound Name="Paso Piedra 2" ID="{EE207E58-13FC-46EF-9121-AB4773BD30C2}" ShortID="18130758">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -269,6 +289,9 @@
 									</ReferenceList>
 									<ChildrenList>
 										<Sound Name="Varioaciones caminar mojado 1" ID="{052959BC-B373-4138-8241-C4EE78166C2F}" ShortID="1006469126">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -296,6 +319,9 @@
 											</ActiveSourceList>
 										</Sound>
 										<Sound Name="Varioaciones caminar mojado 2" ID="{B0BDB88E-6EAC-4555-B32D-60CE23838DFE}" ShortID="865438390">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -322,6 +348,9 @@
 											</ActiveSourceList>
 										</Sound>
 										<Sound Name="Varioaciones caminar mojado 3" ID="{90300875-A346-44C4-B171-8D3FFC10BC4C}" ShortID="560360902">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -349,6 +378,9 @@
 											</ActiveSourceList>
 										</Sound>
 										<Sound Name="Varioaciones caminar mojado 4" ID="{31AF5BF5-DBBD-423D-9AD2-F335DFAFDE43}" ShortID="902812368">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -414,7 +446,11 @@
 						</SwitchContainer>
 					</ChildrenList>
 				</ActorMixer>
-				<ActorMixer Name="Corazon" ID="{58B2A5CA-4200-444A-A07C-58CE1945B04D}" ShortID="224414547">
+				<ActorMixer Name="Lava" ID="{58B2A5CA-4200-444A-A07C-58CE1945B04D}" ShortID="224414547">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -425,6 +461,10 @@
 					</ReferenceList>
 					<ChildrenList>
 						<Sound Name="Jugador cae en lava" ID="{CDC36AE4-112C-4B83-BF46-9DEC86101FE7}" ShortID="971305789">
+							<PropertyList>
+								<Property Name="Color" Type="int16" Value="10"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -453,6 +493,10 @@
 					</ChildrenList>
 				</ActorMixer>
 				<ActorMixer Name="Saltos_Caidas" ID="{47F33D1C-E9E0-485E-A29A-E6FF13BB0B00}" ShortID="349814984">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -464,6 +508,8 @@
 					<ChildrenList>
 						<SwitchContainer Name="Saltos Switch" ID="{317C6BFC-C292-4B26-BAB1-4FFDDD722463}" ShortID="6808219">
 							<PropertyList>
+								<Property Name="Color" Type="int16" Value="10"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 								<Property Name="OverrideOutput" Type="bool" Value="True"/>
 								<Property Name="OverrideUserAuxSends" Type="bool" Value="True"/>
 							</PropertyList>
@@ -618,6 +664,10 @@
 					</ChildrenList>
 				</ActorMixer>
 				<ActorMixer Name="Item" ID="{9F4B6E0F-2914-4D30-AC7E-0828B2B9B677}" ShortID="687261952">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="3"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -628,6 +678,12 @@
 					</ReferenceList>
 					<ChildrenList>
 						<ActorMixer Name="Antorcha" ID="{F2069B10-0A3A-4A4A-8FB2-BBC7D6A7D72E}" ShortID="445523231">
+							<PropertyList>
+								<Property Name="3DPosition" Type="int16" Value="2"/>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+								<Property Name="Color" Type="int16" Value="10"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -641,6 +697,7 @@
 									<PropertyList>
 										<Property Name="3DSpatialization" Type="int16" Value="1"/>
 										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
 										<Property Name="PlayMechanismSpecialTransitions" Type="bool" Value="True"/>
 										<Property Name="PlayMechanismStepOrContinuous" Type="int16" Value="0"/>
 										<Property Name="RandomOrSequence" Type="int16" Value="0"/>
@@ -658,6 +715,9 @@
 									</ReferenceList>
 									<ChildrenList>
 										<Sound Name="Inicio quema fuego" ID="{32E59D05-859D-452B-AF95-ADADDD7BBF59}" ShortID="703341573">
+											<PropertyList>
+												<Property Name="OverrideColor" Type="bool" Value="True"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -687,7 +747,6 @@
 										<Sound Name="Antorcha_sn" ID="{C57A2BDC-63F5-4E65-88E2-BAF56003559E}" ShortID="180348952">
 											<PropertyList>
 												<Property Name="3DSpatialization" Type="int16" Value="1"/>
-												<Property Name="Color" Type="int16" Value="10"/>
 												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 												<Property Name="OverrideColor" Type="bool" Value="True"/>
 												<Property Name="OverrideOutput" Type="bool" Value="True"/>
@@ -786,6 +845,11 @@
 									</ObjectLists>
 								</RandomSequenceContainer>
 								<Sound Name="Fuego apagandose antorcha" ID="{9EBD03BD-9EEB-4A2B-AD8C-ACF501910E63}" ShortID="620556471">
+									<PropertyList>
+										<Property Name="3DPosition" Type="int16" Value="2"/>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -807,11 +871,47 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<PositioningInfo>
+										<Position Name="" ID="{9E89CABA-F667-4DFF-8810-3CDEE50CA63F}">
+											<ChildrenList>
+												<Path2D Name="Fuego" ID="{56709A66-6BDE-49C4-96A5-CAAF5BF54B27}">
+													<PointList>
+														<Point>
+															<XPos>8.12183</XPos>
+															<YPos>5.9322</YPos>
+															<Flags>12</Flags>
+															<Time>0</Time>
+														</Point>
+													</PointList>
+												</Path2D>
+											</ChildrenList>
+										</Position>
+									</PositioningInfo>
 									<ActiveSourceList>
 										<ActiveSource Name="Fuego apagandose antorcha" ID="{BF4F4238-739D-49B8-AD00-AB22B92A30A3}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 							</ChildrenList>
+							<PositioningInfo>
+								<Position Name="" ID="{C95847D9-5074-4679-86DC-41D2B166263C}">
+									<PropertyList>
+										<Property Name="PlayMechanismStepOrContinuous" Type="int16" Value="0"/>
+										<Property Name="PlayMechanismTransitionUse" Type="bool" Value="False"/>
+									</PropertyList>
+									<ChildrenList>
+										<Path2D Name="Anotrcha Player" ID="{064ECD9E-D757-40E1-BEB4-15904B045012}">
+											<PointList>
+												<Point>
+													<XPos>14.21319</XPos>
+													<YPos>8.19209</YPos>
+													<Flags>12</Flags>
+													<Time>0</Time>
+												</Point>
+											</PointList>
+										</Path2D>
+									</ChildrenList>
+								</Position>
+							</PositioningInfo>
 						</ActorMixer>
 					</ChildrenList>
 				</ActorMixer>

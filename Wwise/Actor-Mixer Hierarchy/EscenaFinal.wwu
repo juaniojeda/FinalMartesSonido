@@ -4,6 +4,10 @@
 		<WorkUnit Name="EscenaFinal" ID="{795F82EE-38EA-4AC8-8D6C-77F6275BD812}" OwnerID="{1B6E40C0-3CE2-4B40-8F89-BE5D591F12BF}" PersistMode="Nested">
 			<ChildrenList>
 				<ActorMixer Name="Rellenar Estrella" ID="{77EE7A70-530A-4194-93E4-5A1DE4720CE0}" ShortID="285271002">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="10"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -46,6 +50,10 @@
 					</ChildrenList>
 				</ActorMixer>
 				<ActorMixer Name="Lumbre Rellenar" ID="{A5A28500-3915-4DF1-A545-0FC0397367BF}" ShortID="89177138">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="6"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -250,6 +258,10 @@
 					</ChildrenList>
 				</ActorMixer>
 				<ActorMixer Name="Ambiente Nocturno" ID="{D9D548DD-C065-4BA3-8E29-D0A99E569E86}" ShortID="446066025">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="13"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -409,6 +421,7 @@
 				</ActorMixer>
 				<Sound Name="Maullido Lumbre" ID="{28C045B9-8957-4E03-92A5-7B3005F378E3}" ShortID="614771491">
 					<PropertyList>
+						<Property Name="Color" Type="int16" Value="2"/>
 						<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 						<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
 						<Property Name="LoopCount" Type="int32" Value="5">
@@ -418,6 +431,7 @@
 								</ModifierInfo>
 							</ModifierList>
 						</Property>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
 						<Property Name="OverrideOutput" Type="bool" Value="True"/>
 						<Property Name="OverrideUserAuxSends" Type="bool" Value="True"/>
 						<Property Name="Pitch" Type="int32">
@@ -467,6 +481,124 @@
 						<ActiveSource Name="Audio Input" ID="{B9F01B2A-BB2E-4358-81BB-CAD37A7A5FA8}" Platform="Linked"/>
 					</ActiveSourceList>
 				</Sound>
+				<ActorMixer Name="Lumbre correr y explosión" ID="{59C454C7-9CE6-448F-B9DF-19DE441C1FCE}" ShortID="284342979">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="12"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<SwitchContainer Name="Correr y explosion" ID="{BD515FCA-434D-410B-98D9-EDC3D1D4C507}" ShortID="623622496">
+							<PropertyList>
+								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+								<Property Name="SwitchBehavior" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+								</Reference>
+								<Reference Name="SwitchGroupOrStateGroup">
+									<ObjectRef Name="Lumbre_Acciones" ID="{6D5CD7BB-AEAF-4798-A93A-D8DE7C6607FE}" WorkUnitID="{EFF52099-56EE-4863-9585-4E8DB469D80B}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Gato_Explosion" ID="{6D2EAA41-A50A-4B53-809C-D941AD36D26D}" ShortID="818914333">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Gato_Explosion" ID="{3DAB99E0-5EF9-4EB1-A068-13F6B0F154ED}">
+											<PropertyList>
+												<Property Name="FadeOutDuration" Type="Real64" Value="1.05980528511822"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="1.43699582753824"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Gato_Explosion.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="266690595"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Gato_Explosion" ID="{3DAB99E0-5EF9-4EB1-A068-13F6B0F154ED}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Gato_Carrera_Loop" ID="{9954346A-4A3D-4C35-B60F-26AA702D7291}" ShortID="361186398">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Gato_Carrera_Loop" ID="{ED731EC8-5ABC-400F-9C1C-498ACEAA6971}">
+											<PropertyList>
+												<Property Name="CrossfadeDuration" Type="Real64" Value="189.474"/>
+												<Property Name="LoopBegin" Type="Real64" Value="0.767732962447844"/>
+												<Property Name="LoopEnd" Type="Real64" Value="4.20584144645341"/>
+												<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+												<Property Name="TrimEnd" Type="Real64" Value="4.36272600834492"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>Gato_Carrera_Loop.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="603974203"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Gato_Carrera_Loop" ID="{ED731EC8-5ABC-400F-9C1C-498ACEAA6971}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<GroupingInfo>
+								<GroupingBehaviorList>
+									<GroupingBehavior>
+										<ItemRef Name="Gato_Explosion" ID="{6D2EAA41-A50A-4B53-809C-D941AD36D26D}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Gato_Carrera_Loop" ID="{9954346A-4A3D-4C35-B60F-26AA702D7291}"/>
+									</GroupingBehavior>
+								</GroupingBehaviorList>
+								<GroupingList>
+									<Grouping>
+										<SwitchRef Name="Correr" ID="{EB4F2F9E-858E-4673-977B-CC2A7AD257A0}"/>
+										<ItemList>
+											<ItemRef Name="Gato_Carrera_Loop" ID="{9954346A-4A3D-4C35-B60F-26AA702D7291}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Explotar" ID="{2838DAFF-130A-4E5C-A12E-692AF099DB84}"/>
+										<ItemList>
+											<ItemRef Name="Gato_Explosion" ID="{6D2EAA41-A50A-4B53-809C-D941AD36D26D}"/>
+										</ItemList>
+									</Grouping>
+								</GroupingList>
+							</GroupingInfo>
+						</SwitchContainer>
+					</ChildrenList>
+				</ActorMixer>
 			</ChildrenList>
 		</WorkUnit>
 	</AudioObjects>

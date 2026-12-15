@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: b0403f5f469c2044b4ce7cbaa46b9f08
     GuidInternal: 
-    m_lastTime: -8584043147617148457
+    m_lastTime: -8584043058811547020
     List:
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
@@ -405,7 +405,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584042665762738006
+    m_lastTime: -8584042634841522997
     List:
     - name: SB_Ambience
       guid: 58746fce1854264f84896f94b8b9616a
@@ -545,7 +545,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584042665762828245
+    m_lastTime: -8584042584579645982
     List:
     - name: Pause_Rellenar_Estrella
       guid: c6c8867865da7b4fbf7df2e9c138d804
@@ -768,6 +768,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 0.7035348
       minDuration: 0.7035348
+    - name: Play_Correr_y_explosion
+      guid: caa5535bc8fd4040ae67dbd9a4995337
+      id: 2879950141
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Correr_y_explosion
+        ObjectType: 3
+        guid: caa5535bc8fd4040ae67dbd9a4995337
+      Path: Events\Default Work Unit\Play_Correr_y_explosion
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
     - name: Play_Error_Combinacion_Minigame
       guid: f6e0afaaedba5f4cbc0b5e4a64ae2588
       id: 1058438403
@@ -1292,7 +1309,7 @@ MonoBehaviour:
         ObjectType: 3
         guid: 5e81213549d65c46b65bfe90bd015af0
       Path: Events\Default Work Unit\Play_Sequence_Container_Antorcha
-      maxAttenuation: 0
+      maxAttenuation: 12
       maxDuration: -1
       minDuration: -1
     - name: Play_Sequence_Container_Caldero
@@ -1807,7 +1824,7 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: 64b10fbc432abb4785fc9c4b5f549123
     GuidInternal: 
-    m_lastTime: -8584043131308045403
+    m_lastTime: -8584043058811537035
     List:
     - name: Alba
       guid: 2426ffa4ac6b754a93eb74e060fae8c2
@@ -2115,7 +2132,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584042640992890538
+    m_lastTime: -8584042584579580739
     List:
     - name: Acciones
       guid: b407e3c4729eea4185de8139e5fe7ebd
@@ -2472,6 +2489,56 @@ MonoBehaviour:
         - ElementName: Interior
           ObjectType: 10
           guid: 2bf3006bd6de7f4c97172b3b2cbc0843
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
+    - name: Lumbre_Acciones
+      guid: bbd75c6dafae9847a93ad8de7c6607fe
+      id: 3280905778
+      PathAndIcons:
+      - ElementName: Switches
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 9920f5efee56634895854e8db469d80b
+      - ElementName: Lumbre_Acciones
+        ObjectType: 11
+        guid: bbd75c6dafae9847a93ad8de7c6607fe
+      Path: Switches\Default Work Unit\Lumbre_Acciones
+      values:
+      - name: Correr
+        guid: 9e2f4feb8e857346977bcc2a7ad257a0
+        id: 2134450878
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Lumbre_Acciones
+          ObjectType: 11
+          guid: bbd75c6dafae9847a93ad8de7c6607fe
+        - ElementName: Correr
+          ObjectType: 10
+          guid: 9e2f4feb8e857346977bcc2a7ad257a0
+      - name: Explotar
+        guid: ffda38280a135c4ea12e692af099db84
+        id: 1453083070
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Lumbre_Acciones
+          ObjectType: 11
+          guid: bbd75c6dafae9847a93ad8de7c6607fe
+        - ElementName: Explotar
+          ObjectType: 10
+          guid: ffda38280a135c4ea12e692af099db84
       ValueGuids: []
       ValueIcons: []
       valuesInternal: []

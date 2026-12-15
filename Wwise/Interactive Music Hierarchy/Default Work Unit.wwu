@@ -2,12 +2,17 @@
 <WwiseDocument Type="WorkUnit" ID="{BA1A95A6-DC8B-44E5-9F7D-5BB921C11740}" SchemaVersion="119">
 	<InteractiveMusic>
 		<WorkUnit Name="Default Work Unit" ID="{BA1A95A6-DC8B-44E5-9F7D-5BB921C11740}" PersistMode="Standalone">
+			<PropertyList>
+				<Property Name="Color" Type="int16" Value="4"/>
+				<Property Name="OverrideColor" Type="bool" Value="True"/>
+			</PropertyList>
 			<ChildrenList>
 				<Folder Name="Musica" ID="{7F14F412-3211-40CB-BAEB-351E9428DEC5}" ShortID="1030311123">
 					<ChildrenList>
 						<MusicSegment Name="01_ Demo Ambient Music_full version" ID="{90C860DF-D84D-4D5E-B885-91C4F4B0F6E1}" ShortID="578716399">
 							<PropertyList>
 								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -94,6 +99,7 @@
 						<MusicSegment Name="02_ Demo Ambient Music_Stem01" ID="{B8943E30-66F2-4517-AD90-876BAB3C2ACA}" ShortID="676462487">
 							<PropertyList>
 								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -180,6 +186,7 @@
 						<MusicSegment Name="03_ Demo Ambient Music_Stem02" ID="{A6B9D33D-C9B7-436E-919D-A50B3E590A6E}" ShortID="517262825">
 							<PropertyList>
 								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -266,6 +273,7 @@
 						<MusicSegment Name="04_ Demo Ambient Music_Stem03" ID="{1A29362A-9428-4FF1-9877-C35B9D8A1BB6}" ShortID="1014892090">
 							<PropertyList>
 								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -352,6 +360,7 @@
 						<MusicSegment Name="05_ Demo Ambient Music_Stem04" ID="{685027B4-3966-42B1-BBDC-77E0B08D842D}" ShortID="797581333">
 							<PropertyList>
 								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -438,6 +447,7 @@
 						<MusicSegment Name="06_ Demo Ambient Music_Stem05" ID="{04B9B504-6228-47EF-96FA-D1A3A4C3FA82}" ShortID="573112846">
 							<PropertyList>
 								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -524,6 +534,7 @@
 						<MusicSegment Name="07_ Demo Ambient Music_Stem06" ID="{013D4D82-CAD1-4741-9CDF-1E337C7688DC}" ShortID="149874319">
 							<PropertyList>
 								<Property Name="EndPosition" Type="Real64" Value="76800"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -660,7 +671,9 @@
 					<ChildrenList>
 						<MusicSegment Name="Alba_Loop" ID="{8FD14B3E-ABBF-4DF2-B410-4042C745185A}" ShortID="670428033">
 							<PropertyList>
+								<Property Name="Color" Type="int16" Value="14"/>
 								<Property Name="EndPosition" Type="Real64" Value="77400"/>
+								<Property Name="OverrideColor" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -672,6 +685,9 @@
 							</ReferenceList>
 							<ChildrenList>
 								<MusicTrack Name="Pad_Piano" ID="{15D66ADB-EE64-4169-A687-8286EA033483}" ShortID="623857746">
+									<PropertyList>
+										<Property Name="OverrideColor" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
@@ -805,6 +821,9 @@
 									</ObjectLists>
 								</MusicTrack>
 								<MusicTrack Name="Piano" ID="{05870F86-5B90-43E1-B4A6-8B5C1E50D242}" ShortID="418846583">
+									<PropertyList>
+										<Property Name="OverrideColor" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
@@ -938,6 +957,9 @@
 									</ObjectLists>
 								</MusicTrack>
 								<MusicTrack Name="Arpa" ID="{2F0A62C0-26BE-434F-AAE9-35CFEB64B7CD}" ShortID="637855773">
+									<PropertyList>
+										<Property Name="OverrideColor" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
@@ -1071,6 +1093,9 @@
 									</ObjectLists>
 								</MusicTrack>
 								<MusicTrack Name="Percusion" ID="{693B1491-1D2F-440D-88EA-3EDBCFA7DDF1}" ShortID="734998935">
+									<PropertyList>
+										<Property Name="OverrideColor" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
@@ -1204,6 +1229,9 @@
 									</ObjectLists>
 								</MusicTrack>
 								<MusicTrack Name="Cuerdas" ID="{B94F7E2C-C15E-46D5-8F1D-81D27D3B422D}" ShortID="728464945">
+									<PropertyList>
+										<Property Name="OverrideColor" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
@@ -1337,6 +1365,9 @@
 									</ObjectLists>
 								</MusicTrack>
 								<MusicTrack Name="Melodia" ID="{99A70F86-2D15-4940-9621-474ECF3A2CBB}" ShortID="781252649">
+									<PropertyList>
+										<Property Name="OverrideColor" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>

@@ -2,21 +2,31 @@ Event	ID	Name			Wwise Object Path	Notes
 	755171970	Pause_Rellenar_Estrella			\Default Work Unit\Pause_Rellenar_Estrella	
 	1198424521	Play_Random_Container_Lumbre			\Default Work Unit\Play_Random_Container_Lumbre	
 	1245718047	Resume_Rellenar_Estrella			\Default Work Unit\Resume_Rellenar_Estrella	
+	2879950141	Play_Correr_y_explosion			\Default Work Unit\Play_Correr_y_explosion	
 	3056375683	Play_Blend_Container_01			\Default Work Unit\Play_Blend_Container_01	
 	3058081144	Play_Rellenar_Estrella			\Default Work Unit\Play_Rellenar_Estrella	
 	3780251571	Stop_Random_Container_Lumbre			\Default Work Unit\Stop_Random_Container_Lumbre	
+
+Switch Group	ID	Name			Wwise Object Path	Notes
+	3280905778	Lumbre_Acciones			\Default Work Unit\Lumbre_Acciones	
+
+Switch	ID	Name	Switch Group			Notes
+	1453083070	Explotar	Lumbre_Acciones			
+	2134450878	Correr	Lumbre_Acciones			
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
 	698443808	Velocidad_Ruleta			\Default Work Unit\Velocidad_Ruleta	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	18014911	Lumbre_03_Do5	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_03_Do5_B6072D82.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_03_Do5		77196
-	225332677	Buho	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Buho_43A3D1CB.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Ambiente Nocturno\Blend Container\Random Container\Buho		715164
-	404847498	Grillos	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Grillos_A187EA48.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Ambiente Nocturno\Blend Container\Random Container\Grillos		773748
-	675196610	Rellenar Estrella	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Rellenar Estrella_2CF48EFF.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Rellenar Estrella\Rellenar Estrella		355956
-	828906180	Lumbre_02_Sib4	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_02_Sib4_A27C734F.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_02_Sib4		77080
-	919416903	Ambiente_noche	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Ambiente_noche_CB45E320.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Ambiente Nocturno\Blend Container\Ambiente_noche		3490176
-	1028363960	Lumbre_05_Fa5	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_05_Fa5_4448798F.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_05_Fa5		77080
-	1028577530	Lumbre_01_Sol4	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_01_Sol4_EE30D105.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_01_Sol4		77080
-	1046509014	Lumbre_04_Re5	C:\Users\juani\OneDrive\Documents\GitHub\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_04_Re5_1E324797.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_04_Re5		77080
+	18014911	Lumbre_03_Do5	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_03_Do5_B6072D82.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_03_Do5		77196
+	225332677	Buho	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Buho_43A3D1CB.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Ambiente Nocturno\Blend Container\Random Container\Buho		715164
+	266690595	Gato_Explosion	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Gato_Explosion_5C64B07D.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre correr y explosión\Correr y explosion\Gato_Explosion		138048
+	404847498	Grillos	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Grillos_A187EA48.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Ambiente Nocturno\Blend Container\Random Container\Grillos		773748
+	603974203	Gato_Carrera_Loop	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Gato_Carrera_Loop_542C09FD.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre correr y explosión\Correr y explosion\Gato_Carrera_Loop		418966
+	675196610	Rellenar Estrella	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Rellenar Estrella_2CF48EFF.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Rellenar Estrella\Rellenar Estrella		355956
+	828906180	Lumbre_02_Sib4	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_02_Sib4_A27C734F.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_02_Sib4		77080
+	919416903	Ambiente_noche	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Ambiente_noche_CB45E320.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Ambiente Nocturno\Blend Container\Ambiente_noche		3490176
+	1028363960	Lumbre_05_Fa5	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_05_Fa5_4448798F.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_05_Fa5		77080
+	1028577530	Lumbre_01_Sol4	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_01_Sol4_EE30D105.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_01_Sol4		77080
+	1046509014	Lumbre_04_Re5	A:\ProyectosUnity\FinalMartesSonido\Wwise\.cache\Windows\SFX\Lumbre_04_Re5_1E324797.wem		\Actor-Mixer Hierarchy\Default Work Unit\World\EscenaFinal\Lumbre Rellenar\Random Container Lumbre\Lumbre_04_Re5		77080
 
