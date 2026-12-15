@@ -35,7 +35,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{E77B9683-65EF-5B0E-79B2-B750891B5984}">
+		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{5F564386-828E-7912-469A-52ABEA21DB2E}">
 			<ShortName>SB_IA</ShortName>
 			<Path>SB_IA.bnk</Path>
 			<Media>
@@ -75,9 +75,41 @@
 					<ShortName>GU_Elian_Paso_03.wav</ShortName>
 					<CachePath>SFX/GU_Elian_Paso_03_2C1EC413.wem</CachePath>
 				</File>
+				<File Id="315377454" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Sentarse.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Sentarse_818F3B66.wem</CachePath>
+				</File>
 				<File Id="421895226" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Raices.wav</ShortName>
 					<CachePath>SFX/GU_Nara_Raices_46EFFF4F.wem</CachePath>
+				</File>
+				<File Id="427801031" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Ataque_Puerta.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Ataque_Puerta_818F3B66.wem</CachePath>
+				</File>
+				<File Id="427801032" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Gesto_Final_Puerta.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Gesto_Final_Puerta_818F3B66.wem</CachePath>
+				</File>
+				<File Id="427801033" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Ataque_Puerta.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Ataque_Puerta_818F3B66.wem</CachePath>
+				</File>
+				<File Id="427801034" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Nara_Gesto_Final_Puerta.wav</ShortName>
+					<CachePath>SFX/GU_Nara_Gesto_Final_Puerta_818F3B66.wem</CachePath>
+				</File>
+				<File Id="427801035" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Ataque_Puerta.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Ataque_Puerta_818F3B66.wem</CachePath>
+				</File>
+				<File Id="427801036" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Gesto_Final_Puerta.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Gesto_Final_Puerta_818F3B66.wem</CachePath>
+				</File>
+				<File Id="484442881" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Aren_Gesto.wav</ShortName>
+					<CachePath>SFX/GU_Aren_Gesto_818F3B66.wem</CachePath>
 				</File>
 				<File Id="500077139" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Elian_Amparo.wav</ShortName>
@@ -95,9 +127,17 @@
 					<ShortName>GU_Elian_Paso_01.wav</ShortName>
 					<CachePath>SFX/GU_Elian_Paso_01_801E65A2.wem</CachePath>
 				</File>
+				<File Id="569039552" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Sentarse.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Sentarse_818F3B66.wem</CachePath>
+				</File>
 				<File Id="601421128" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Aren_Dialogo_02.wav</ShortName>
 					<CachePath>SFX/GU_Aren_Dialogo_02_C4B42597.wem</CachePath>
+				</File>
+				<File Id="603426280" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Levantarse.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Levantarse_818F3B66.wem</CachePath>
 				</File>
 				<File Id="638659955" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>GU_Nara_Paso_01.wav</ShortName>
@@ -155,6 +195,10 @@
 					<ShortName>Golem_02_Advertencia.wav</ShortName>
 					<CachePath>SFX/Golem_02_Advertencia_2994E4B5.wem</CachePath>
 				</File>
+				<File Id="946200203" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>GU_Elian_Sentarse_Dialogo.wav</ShortName>
+					<CachePath>SFX/GU_Elian_Sentarse_Dialogo_818F3B66.wem</CachePath>
+				</File>
 				<File Id="951881267" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Pisada_Golem_01.wav</ShortName>
 					<CachePath>SFX/Pisada_Golem_01_818F3B66.wem</CachePath>
@@ -173,7 +217,7 @@
 				</File>
 			</Media>
 			<Events>
-				<Event Id="3022116764" Name="Play_Acciones_Aren" DurationType="OneShot" DurationMin="1.679383" DurationMax="3.3499649">
+				<Event Id="3022116764" Name="Play_Acciones_Aren" DurationType="OneShot" DurationMin="0.94" DurationMax="3.3499649">
 					<SwitchContainers>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="692513435"/>
@@ -188,9 +232,27 @@
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="1850991815"/>
+							<MediaRefs>
+								<MediaRef Id="484442881"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="3639068356"/>
+							<MediaRefs>
+								<MediaRef Id="427801031"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="2222595647"/>
 							<MediaRefs>
 								<MediaRef Id="893378880"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="4121160560"/>
+							<MediaRefs>
+								<MediaRef Id="427801032"/>
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
@@ -207,12 +269,18 @@
 						</SwitchContainer>
 					</SwitchContainers>
 				</Event>
-				<Event Id="2280518733" Name="Play_Acciones_Elian" DurationType="OneShot" DurationMin="1.6578169" DurationMax="3.6673238">
+				<Event Id="2280518733" Name="Play_Acciones_Elian" DurationType="OneShot" DurationMin="0.96" DurationMax="3.6673238">
 					<SwitchContainers>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="692513435"/>
 							<MediaRefs>
 								<MediaRef Id="102048213"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="251760484"/>
+							<MediaRefs>
+								<MediaRef Id="603426280"/>
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
@@ -222,15 +290,39 @@
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="1947700146"/>
+							<MediaRefs>
+								<MediaRef Id="569039552"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="3639068356"/>
+							<MediaRefs>
+								<MediaRef Id="427801035"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="2222595647"/>
 							<MediaRefs>
 								<MediaRef Id="959086693"/>
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="4121160560"/>
+							<MediaRefs>
+								<MediaRef Id="427801036"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="692513434"/>
 							<MediaRefs>
 								<MediaRef Id="912679901"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="1331939432"/>
+							<MediaRefs>
+								<MediaRef Id="946200203"/>
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
@@ -241,7 +333,7 @@
 						</SwitchContainer>
 					</SwitchContainers>
 				</Event>
-				<Event Id="1155412712" Name="Play_Acciones_Nara" DurationType="OneShot" DurationMin="1.4473103" DurationMax="3.5878873">
+				<Event Id="1155412712" Name="Play_Acciones_Nara" DurationType="OneShot" DurationMin="0.97" DurationMax="3.5878873">
 					<AuxBusRefs>
 						<AuxBusRef Id="796035208" Name="Reverb_General"/>
 					</AuxBusRefs>
@@ -259,15 +351,33 @@
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="1947700146"/>
+							<MediaRefs>
+								<MediaRef Id="315377454"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="1668483834"/>
 							<MediaRefs>
 								<MediaRef Id="421895226"/>
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="3639068356"/>
+							<MediaRefs>
+								<MediaRef Id="427801033"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="2222595647"/>
 							<MediaRefs>
 								<MediaRef Id="277148142"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="1954618050" Id="4121160560"/>
+							<MediaRefs>
+								<MediaRef Id="427801034"/>
 							</MediaRefs>
 						</SwitchContainer>
 						<SwitchContainer>
@@ -346,10 +456,15 @@
 						<Switch Id="692513434" Name="Dialogo_3"/>
 						<Switch Id="692513435" Name="Dialogo_2"/>
 						<Switch Id="1015921033" Name="Despertar"/>
+						<Switch Id="1331939432" Name="Sentarse_Dialogo"/>
 						<Switch Id="1668483834" Name="Raices"/>
+						<Switch Id="1850991815" Name="Gesto"/>
+						<Switch Id="1947700146" Name="Sentarse"/>
 						<Switch Id="2222595647" Name="Saludo"/>
 						<Switch Id="2297889771" Name="Arboles"/>
 						<Switch Id="3084477195" Name="Porton"/>
+						<Switch Id="3639068356" Name="Ataque_Puerta"/>
+						<Switch Id="4121160560" Name="Gesto_Final_Puerta"/>
 					</Switches>
 				</SwitchGroup>
 			</SwitchGroups>

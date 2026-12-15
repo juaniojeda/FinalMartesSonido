@@ -120,13 +120,18 @@ namespace AK
             {
                 static const AkUniqueID AMPARO = 279332151U;
                 static const AkUniqueID ARBOLES = 2297889771U;
+                static const AkUniqueID ATAQUE_PUERTA = 3639068356U;
                 static const AkUniqueID DESPERTAR = 1015921033U;
                 static const AkUniqueID DIALOGO_2 = 692513435U;
                 static const AkUniqueID DIALOGO_3 = 692513434U;
+                static const AkUniqueID GESTO = 1850991815U;
+                static const AkUniqueID GESTO_FINAL_PUERTA = 4121160560U;
                 static const AkUniqueID LEVANTARSE = 251760484U;
                 static const AkUniqueID PORTON = 3084477195U;
                 static const AkUniqueID RAICES = 1668483834U;
                 static const AkUniqueID SALUDO = 2222595647U;
+                static const AkUniqueID SENTARSE = 1947700146U;
+                static const AkUniqueID SENTARSE_DIALOGO = 1331939432U;
             } // namespace SWITCH
         } // namespace ACCIONES
 

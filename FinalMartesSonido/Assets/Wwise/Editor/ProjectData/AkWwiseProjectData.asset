@@ -580,7 +580,7 @@ MonoBehaviour:
       Path: Events\Default Work Unit\Play_Acciones_Aren
       maxAttenuation: 0
       maxDuration: 3.3499649
-      minDuration: 1.679383
+      minDuration: 0.94
     - name: Play_Acciones_Elian
       guid: 991e935e105efb419206c34b2315795a
       id: 2280518733
@@ -597,7 +597,7 @@ MonoBehaviour:
       Path: Events\Default Work Unit\Play_Acciones_Elian
       maxAttenuation: 0
       maxDuration: 3.6673238
-      minDuration: 1.6578169
+      minDuration: 0.96
     - name: Play_Acciones_Nara
       guid: d3e89a5575e3a44db2b1515173eb0af4
       id: 1155412712
@@ -614,7 +614,7 @@ MonoBehaviour:
       Path: Events\Default Work Unit\Play_Acciones_Nara
       maxAttenuation: 0
       maxDuration: 3.5878873
-      minDuration: 1.4473103
+      minDuration: 0.97
     - name: Play_Ambiente_Pajaros_Switch
       guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
       id: 820882995
@@ -2115,7 +2115,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584042905626210766
+    m_lastTime: -8584042640992890538
     List:
     - name: Acciones
       guid: b407e3c4729eea4185de8139e5fe7ebd
@@ -2164,6 +2164,22 @@ MonoBehaviour:
         - ElementName: Arboles
           ObjectType: 10
           guid: c962deb09a9ebf44a9b93510f894cfde
+      - name: Ataque_Puerta
+        guid: 9cc5a03cf3bf42409726d5e486c5f17e
+        id: 3639068356
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Ataque_Puerta
+          ObjectType: 10
+          guid: 9cc5a03cf3bf42409726d5e486c5f17e
       - name: Despertar
         guid: 3b09a295c4d97d45a296a7421f69e5af
         id: 1015921033
@@ -2212,6 +2228,38 @@ MonoBehaviour:
         - ElementName: Dialogo_3
           ObjectType: 10
           guid: bd26f9c1d1a6a14db2ed06bf0db3a189
+      - name: Gesto
+        guid: 908dd349a00c4d4b8016f1285f77db34
+        id: 1850991815
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Gesto
+          ObjectType: 10
+          guid: 908dd349a00c4d4b8016f1285f77db34
+      - name: Gesto_Final_Puerta
+        guid: aae0cd7728a2a244beabae1d60c5209e
+        id: 4121160560
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Gesto_Final_Puerta
+          ObjectType: 10
+          guid: aae0cd7728a2a244beabae1d60c5209e
       - name: Levantarse
         guid: 19de0f3c962f0a4f850741d3445e33fa
         id: 251760484
@@ -2276,6 +2324,38 @@ MonoBehaviour:
         - ElementName: Saludo
           ObjectType: 10
           guid: 9cceb3a0cb55a241b069525fc112a095
+      - name: Sentarse
+        guid: 6b68dbd646d3614ea1c7acdc141e8714
+        id: 1947700146
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Sentarse
+          ObjectType: 10
+          guid: 6b68dbd646d3614ea1c7acdc141e8714
+      - name: Sentarse_Dialogo
+        guid: bf01fe3e96334a48991d7f144d5b627b
+        id: 1331939432
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Sentarse_Dialogo
+          ObjectType: 10
+          guid: bf01fe3e96334a48991d7f144d5b627b
       ValueGuids: []
       ValueIcons: []
       valuesInternal: []

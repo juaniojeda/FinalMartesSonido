@@ -41,6 +41,11 @@
 				</SwitchGroup>
 				<SwitchGroup Name="Acciones" ID="{C4E307B4-9E72-41EA-85DE-8139E5FE7EBD}">
 					<ChildrenList>
+						<Switch Name="Gesto" ID="{49D38D90-0CA0-4B4D-8016-F1285F77DB34}"/>
+						<Switch Name="Sentarse" ID="{D6DB686B-D346-4E61-A1C7-ACDC141E8714}"/>
+						<Switch Name="Sentarse_Dialogo" ID="{3EFE01BF-3396-484A-991D-7F144D5B627B}"/>
+						<Switch Name="Ataque_Puerta" ID="{3CA0C59C-BFF3-4042-9726-D5E486C5F17E}"/>
+						<Switch Name="Gesto_Final_Puerta" ID="{77CDE0AA-A228-44A2-BEAB-AE1D60C5209E}"/>
 						<Switch Name="Levantarse" ID="{3C0FDE19-2F96-4F0A-8507-41D3445E33FA}"/>
 						<Switch Name="Porton" ID="{6D0FBEC3-74C6-4543-A082-72020955A7FD}"/>
 						<Switch Name="Despertar" ID="{95A2093B-D9C4-457D-A296-A7421F69E5AF}"/>

@@ -8,26 +8,30 @@ namespace GuardianesDelUmbral
     internal readonly struct GuardianSounds
     {
         readonly string actionEvent;
-        internal readonly string Steps, Passage, Wake, Stand, Protect, IntroMovement;
+        internal readonly string Steps, Passage, Wake, Stand, Sit, IntroSit, Protect;
 
         GuardianSounds(string actions, string steps, string passage,
-            string wake = null, string stand = null, string protect = null, string introMovement = null)
+            string wake = null, string stand = null, string sit = null, string introSit = null,
+            string protect = null)
         {
             actionEvent = actions;
             Steps = steps;
             Passage = passage;
             Wake = wake;
             Stand = stand;
+            Sit = sit;
+            IntroSit = introSit;
             Protect = protect;
-            IntroMovement = introMovement;
         }
 
         internal static GuardianSounds ForStage(int stage) => stage switch
         {
-            0 => new GuardianSounds("Play_Acciones_Aren", "Play_Random_Aren_Pasos", "Porton", wake: "Despertar"),
-            1 => new GuardianSounds("Play_Acciones_Nara", "Play_Random_Pasos_Nara", "Raices", stand: "Levantarse"),
-            2 => new GuardianSounds("Play_Acciones_Elian", "Play_Random_Pasos_Elian", "Arboles", protect: "Amparo",
-                introMovement: "Play_Random_Container_Accion"),
+            0 => new GuardianSounds("Play_Acciones_Aren", "Play_Random_Aren_Pasos", "Porton",
+                wake: "Despertar"),
+            1 => new GuardianSounds("Play_Acciones_Nara", "Play_Random_Pasos_Nara", "Raices",
+                stand: "Levantarse", sit: "Sentarse"),
+            2 => new GuardianSounds("Play_Acciones_Elian", "Play_Random_Pasos_Elian", "Arboles",
+                stand: "Levantarse", sit: "Sentarse", introSit: "Sentarse_Dialogo", protect: "Amparo"),
             _ => default
         };
 
@@ -53,7 +57,7 @@ namespace GuardianesDelUmbral
         const float LeftContact = .0636f, RightContact = .5724f;
         float previousWalkTime;
         int lastWalkFrame = -1;
-        uint actionPlayingId, stepPlayingId;
+        uint actionPlayingId, releaseGesturePlayingId, stepPlayingId;
 
         public Animator animator;
         public GameObject captivity;
@@ -132,9 +136,9 @@ namespace GuardianesDelUmbral
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             if (!startsSeated)
             {
-                PlayActionSound(Sounds.Wake, Sounds.IntroMovement);
+                PlayActionSound(Sounds.Wake ?? Sounds.Stand);
                 Play("TalkWake"); yield return Wait(talkWakeSeconds, run); if (run != version) yield break;
-                PlayActionSound(null, Sounds.IntroMovement);
+                PlayActionSound(Sounds.IntroSit ?? Sounds.Sit);
                 Play("TalkSit"); yield return Wait(talkSitSeconds, run); if (run != version) yield break;
             }
             Play("Talk");
@@ -176,6 +180,7 @@ namespace GuardianesDelUmbral
             if (captivity) captivity.SetActive(false);
             foreach (var point in approachPoints)
             { if (!point) continue; yield return WalkTo(point, run); if (run != version) yield break; }
+            PlayActionSound("Ataque_Puerta");
             Play("PushStart"); yield return Wait(pushStartSeconds, run); if (run != version) yield break;
             Play("Push");
             yield return Wait(Mathf.Max(.1f, castSeconds * passageMoment), run); if (run != version) yield break;
@@ -187,8 +192,11 @@ namespace GuardianesDelUmbral
             else yield return Wait(castSeconds, run);
             if (run != version) yield break;
             PassageOpened = true; openPassage?.Invoke();
+            // Let the opening's audio tail finish underneath the guardian's last gesture.
+            releaseGesturePlayingId = Sounds.PostAction(gameObject, "Gesto_Final_Puerta");
             Play("PushEnd"); yield return Wait(pushEndSeconds, run); if (run != version) yield break;
             if (restPoint) { yield return WalkTo(restPoint, run); if (run != version) yield break; }
+            PlayActionSound(Sounds.Sit);
             Play("RestEnter"); yield return Wait(restEnterSeconds, run); if (run != version) yield break;
             Play("Rest"); IsReleasing = false; IsReleased = true;
             if (animator) animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
@@ -220,12 +228,11 @@ namespace GuardianesDelUmbral
             if (run == version) transform.rotation = target.rotation;
         }
 
-        void PlayActionSound(string action, string fallbackEvent = null)
+        void PlayActionSound(string action)
         {
-            if (action == null && (fallbackEvent == null || !AkSoundEngine.IsInitialized())) return;
+            if (action == null || !AkSoundEngine.IsInitialized()) return;
             StopSound(ref actionPlayingId);
-            actionPlayingId = action != null ? Sounds.PostAction(gameObject, action)
-                : AkSoundEngine.PostEvent(fallbackEvent, gameObject);
+            actionPlayingId = Sounds.PostAction(gameObject, action);
         }
 
         void LateUpdate()
@@ -263,6 +270,7 @@ namespace GuardianesDelUmbral
         void StopActorSounds()
         {
             StopSound(ref actionPlayingId);
+            StopSound(ref releaseGesturePlayingId);
             StopSound(ref stepPlayingId);
             lastWalkFrame = -1;
         }
@@ -314,6 +322,7 @@ namespace GuardianesDelUmbral
         {
             int run = version;
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            PlayActionSound(Sounds.Stand);
             Play("Stand"); yield return Wait(standSeconds,run);
             if (run != version || !IsProtectingFlame) yield break;
             PlayActionSound(Sounds.Protect);
