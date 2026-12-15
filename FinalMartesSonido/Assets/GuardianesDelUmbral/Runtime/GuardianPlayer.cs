@@ -318,7 +318,7 @@ namespace GuardianesDelUmbral
             CollisionFlags collisions = controller.Move(velocity * Time.deltaTime);
             if (playMovementAudio)
                 footsteps.RecordMovement(transform.position - previousPosition,
-                    (collisions & CollisionFlags.Below) != 0, move.sqrMagnitude > 0f);
+                    (collisions & CollisionFlags.Below) != 0, move.sqrMagnitude > 0f, sprint);
         }
     }
 }

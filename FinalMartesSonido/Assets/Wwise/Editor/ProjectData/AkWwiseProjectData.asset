@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: b0403f5f469c2044b4ce7cbaa46b9f08
     GuidInternal: 
-    m_lastTime: -8584043058811547020
+    m_lastTime: -8584042552733795473
     List:
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
@@ -405,7 +405,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584042634841522997
+    m_lastTime: -8584042552733531067
     List:
     - name: SB_Ambience
       guid: 58746fce1854264f84896f94b8b9616a
@@ -545,7 +545,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584042584579645982
+    m_lastTime: -8584042552735554423
     List:
     - name: Pause_Rellenar_Estrella
       guid: c6c8867865da7b4fbf7df2e9c138d804
@@ -1545,7 +1545,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: 18fae09003e5dd438ca99075793704fb
     GuidInternal: 
-    m_lastTime: -8584043237225410963
+    m_lastTime: -8584042515031538493
     List:
     - name: Intensidad_Clima
       guid: d659164869f24b4cbb39d2c6cfb574d0
@@ -1575,6 +1575,20 @@ MonoBehaviour:
         ObjectType: 13
         guid: 4bf52308e0ea214e8b8c9250fd3fa0eb
       Path: Game Parameters\Default Work Unit\Movimiento_Lumen
+    - name: Sprint_Pasos
+      guid: d8cbf8e44ea9ec46b6c4a4e2fdf1f372
+      id: 1537020506
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 18fae09003e5dd438ca99075793704fb
+      - ElementName: Sprint_Pasos
+        ObjectType: 13
+        guid: d8cbf8e44ea9ec46b6c4a4e2fdf1f372
+      Path: Game Parameters\Default Work Unit\Sprint_Pasos
     - name: Velocidad_Ruleta
       guid: ca8bec7089369c498625256542f2797d
       id: 698443808
@@ -1824,7 +1838,7 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: 64b10fbc432abb4785fc9c4b5f549123
     GuidInternal: 
-    m_lastTime: -8584043058811537035
+    m_lastTime: -8584042552733521066
     List:
     - name: Alba
       guid: 2426ffa4ac6b754a93eb74e060fae8c2
@@ -2132,7 +2146,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584042584579580739
+    m_lastTime: -8584042552733521066
     List:
     - name: Acciones
       guid: b407e3c4729eea4185de8139e5fe7ebd

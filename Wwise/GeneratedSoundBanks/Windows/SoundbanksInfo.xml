@@ -763,7 +763,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{58EC808B-5E5C-F97A-295B-3EE5354E6375}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{B013B3D3-1F38-42B1-F872-5FCBB84DE5A7}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -810,6 +810,7 @@
 				<GameParameter Id="1029930033" Name="SS_Air_Fury"/>
 				<GameParameter Id="1351367891" Name="SS_Air_Fear"/>
 				<GameParameter Id="1384037596" Name="Volumen_Master"/>
+				<GameParameter Id="1537020506" Name="Sprint_Pasos"/>
 				<GameParameter Id="1736585500" Name="Vida_Antorcha"/>
 				<GameParameter Id="2648548617" Name="SS_Air_Month"/>
 				<GameParameter Id="2795525845" Name="Intensidad_Clima"/>
@@ -1039,7 +1040,7 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{B71ABAFB-BF45-4553-7906-D325784833CE}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{64F570CE-554D-D80E-C49C-53F48C5DB42A}">
 			<ShortName>SB_Player</ShortName>
 			<Path>SB_Player.bnk</Path>
 			<Media>
@@ -1179,6 +1180,7 @@
 				<Event Id="3274378137" Name="Stop_Fuego_apagandose_antorcha" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 			</Events>
 			<GameParameters>
+				<GameParameter Id="1537020506" Name="Sprint_Pasos"/>
 				<GameParameter Id="1736585500" Name="Vida_Antorcha"/>
 			</GameParameters>
 			<SwitchGroups>
@@ -1197,13 +1199,13 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{CEBFA846-77A4-3C2A-C5B3-947FFA5172D5}">
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{73742922-9055-1CDD-117E-12514CBC4EDA}">
 			<ShortName>SB_Ambience</ShortName>
 			<Path>SB_Ambience.bnk</Path>
 			<Media>
 				<File Id="59411161" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Trueno.wav</ShortName>
-					<CachePath>SFX/Trueno_D4A52F61.wem</CachePath>
+					<CachePath>SFX/Trueno_489C24B1.wem</CachePath>
 				</File>
 				<File Id="60261671" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
@@ -1211,7 +1213,7 @@
 				</File>
 				<File Id="200644140" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Rama gruesa.wav</ShortName>
-					<CachePath>SFX/Rama gruesa_0E369F9F.wem</CachePath>
+					<CachePath>SFX/Rama gruesa_49AD16E1.wem</CachePath>
 				</File>
 				<File Id="236914591" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>LLuvia Area 3.wav</ShortName>
@@ -1227,11 +1229,11 @@
 				</File>
 				<File Id="345700824" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Truenocito.wav</ShortName>
-					<CachePath>SFX/Truenocito_977C2E5F.wem</CachePath>
+					<CachePath>SFX/Truenocito_26239DAF.wem</CachePath>
 				</File>
 				<File Id="381693137" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Rama fina.wav</ShortName>
-					<CachePath>SFX/Rama fina_080D9903.wem</CachePath>
+					<CachePath>SFX/Rama fina_3AA8464E.wem</CachePath>
 				</File>
 				<File Id="539496234" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Ambient_01_01_SwampForestNightLoop.wav</ShortName>
@@ -1239,11 +1241,11 @@
 				</File>
 				<File Id="764578820" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Truenoso.wav</ShortName>
-					<CachePath>SFX/Truenoso_507C2B9A.wem</CachePath>
+					<CachePath>SFX/Truenoso_DEB87869.wem</CachePath>
 				</File>
 				<File Id="802705892" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Rama mediana.wav</ShortName>
-					<CachePath>SFX/Rama mediana_1D93F593.wem</CachePath>
+					<CachePath>SFX/Rama mediana_F7F632BC.wem</CachePath>
 				</File>
 				<File Id="982381525" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>S_Bird_01_01.wav</ShortName>
@@ -1356,7 +1358,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{2C6968AB-647B-32E7-2E90-E023DB2B90EC}">
+		<SoundBank Id="4074156522" Type="User" Language="SFX" Hash="{6568747B-8977-F656-7FE3-36579701A41A}">
 			<ShortName>SB_EscenaFinal</ShortName>
 			<Path>SB_EscenaFinal.bnk</Path>
 			<Media>
@@ -1370,7 +1372,7 @@
 				</File>
 				<File Id="266690595" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Gato_Explosion.wav</ShortName>
-					<CachePath>SFX/Gato_Explosion_5C64B07D.wem</CachePath>
+					<CachePath>SFX/Gato_Explosion_0409DE2B.wem</CachePath>
 				</File>
 				<File Id="404847498" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Grillos.wav</ShortName>
@@ -1378,7 +1380,7 @@
 				</File>
 				<File Id="603974203" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Gato_Carrera_Loop.wav</ShortName>
-					<CachePath>SFX/Gato_Carrera_Loop_542C09FD.wem</CachePath>
+					<CachePath>SFX/Gato_Carrera_Loop_D651209D.wem</CachePath>
 				</File>
 				<File Id="675196610" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Rellenar Estrella.wav</ShortName>
@@ -1460,5 +1462,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{DF9A55DD-1B0A-34D7-1AD8-8BC87A85CFD8}</FileHash>
+	<FileHash>{5E158EC7-5A9A-C48C-C807-6F0FDB7760FC}</FileHash>
 </SoundBanksInfo>

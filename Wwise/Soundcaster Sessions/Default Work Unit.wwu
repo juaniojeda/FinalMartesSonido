@@ -40,6 +40,10 @@
 							<Value>0</Value>
 						</RTPCValue>
 						<RTPCValue>
+							<GameParameterRef Name="Sprint_Pasos" ID="{E4F8CBD8-A94E-46EC-B6C4-A4E2FDF1F372}"/>
+							<Value>100</Value>
+						</RTPCValue>
+						<RTPCValue>
 							<GameParameterRef Name="Vida" ID="{0F04C9D8-E56E-4BDC-B5D5-C1194AB031B9}"/>
 							<Value>29</Value>
 						</RTPCValue>
@@ -59,11 +63,11 @@
 					<CurrentStateList ShowAll="true">
 						<CurrentStateRef Name="Vuelo" ID="{0C2A2D1E-1252-4839-AFBE-2F1B2973AA21}"/>
 						<CurrentStateRef Name="Cerrado" ID="{901FD36D-6ED5-4CAA-BB5A-06A1D3D3DE2C}"/>
-						<CurrentStateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+						<CurrentStateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
 					</CurrentStateList>
 					<CurrentSwitchList ShowAll="true">
 						<CurrentSwitchRef Name="Amparo" ID="{1A73A469-FA79-486A-8A88-2B69C07126AC}"/>
-						<CurrentSwitchRef Name="Pasos_Lluvia" ID="{AFAA426A-BCDA-4E4C-84C7-58520D4F41F9}"/>
+						<CurrentSwitchRef Name="Pasos_Tierra" ID="{BB9AEEBC-7B6A-4F15-AF6B-51A0EC973F86}"/>
 						<CurrentSwitchRef Name="Ambiente1" ID="{8D712945-39B3-4C92-9C65-310C5421E3BE}"/>
 						<CurrentSwitchRef Name="Exterior" ID="{CED1375E-B5C2-45C1-8F23-14B53F8D5DCE}"/>
 						<CurrentSwitchRef Name="Caida" ID="{E63D610F-2CBC-4A7A-A3DE-B9A2C945189F}"/>

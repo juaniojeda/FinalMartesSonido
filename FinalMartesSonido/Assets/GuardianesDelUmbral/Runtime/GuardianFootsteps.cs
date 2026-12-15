@@ -14,6 +14,7 @@ namespace GuardianesDelUmbral
         const string JumpSwitchGroup = "Saltos";
         const string TakeoffSwitch = "Salto";
         const string LandingSwitch = "Caida";
+        const string SprintParameter = "Sprint_Pasos";
         const float MinStepInterval = .5f;
 
         [SerializeField] AK.Wwise.Event footstepEvent = new AK.Wwise.Event();
@@ -27,8 +28,10 @@ namespace GuardianesDelUmbral
         float nextStepTime;
         bool hasTouchedGround;
         bool wasGrounded;
+        bool? sprintAudioActive;
 
         void OnEnable() => ResetMovement();
+        void OnDisable() => SetSprintAudio(false);
 
         internal void ResetMovement()
         {
@@ -36,6 +39,7 @@ namespace GuardianesDelUmbral
             nextStepTime = 0f;
             hasTouchedGround = false;
             wasGrounded = false;
+            SetSprintAudio(false);
         }
 
         internal void PlayJump()
@@ -44,8 +48,12 @@ namespace GuardianesDelUmbral
             PostJumpEvent(TakeoffSwitch);
         }
 
-        internal void RecordMovement(Vector3 displacement, bool grounded, bool hasMoveInput)
+        internal void RecordMovement(Vector3 displacement, bool grounded, bool hasMoveInput, bool sprint)
         {
+            var horizontalMovement = new Vector2(displacement.x, displacement.z);
+            bool movingOnGround = grounded && hasMoveInput && horizontalMovement.sqrMagnitude > .000001f;
+            SetSprintAudio(sprint && movingOnGround);
+
             bool landed = grounded && !wasGrounded && hasTouchedGround;
             wasGrounded = grounded;
             hasTouchedGround |= grounded;
@@ -60,8 +68,7 @@ namespace GuardianesDelUmbral
                 return;
             }
 
-            var horizontalMovement = new Vector2(displacement.x, displacement.z);
-            if (!grounded || !hasMoveInput || horizontalMovement.sqrMagnitude <= .000001f)
+            if (!movingOnGround)
             {
                 distanceUntilStep = 0f;
                 return;
@@ -84,6 +91,13 @@ namespace GuardianesDelUmbral
             || (rainCourse && rainCourse.GroundSupport() >= 0);
 
         bool IsInRainZone() => rainZone && rainZone.Contains(transform.position + Vector3.up * .9f);
+
+        void SetSprintAudio(bool sprinting)
+        {
+            if (sprintAudioActive == sprinting || !AkSoundEngine.IsInitialized()) return;
+            if (AkSoundEngine.SetRTPCValue(SprintParameter, sprinting ? 100f : 0f, gameObject) == AKRESULT.AK_Success)
+                sprintAudioActive = sprinting;
+        }
 
         void PostJumpEvent(string action)
         {
