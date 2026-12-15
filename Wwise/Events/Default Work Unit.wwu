@@ -249,6 +249,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Golem_Advertencia" ID="{5F8933C2-6F6C-4AE4-9143-DC9F8578828A}">
+					<ChildrenList>
+						<Action Name="" ID="{964CC908-9077-4C66-B564-D602BA102697}" ShortID="684589204">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Golem_02_Advertencia" ID="{70124A34-0966-4683-B9AA-5EE2559F2A4C}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Golem_Consuelo" ID="{863ABC12-0CD0-4399-B5A8-CB8C27962B46}">
+					<ChildrenList>
+						<Action Name="" ID="{B83C737C-B220-4CE1-ABE2-903C025A4498}" ShortID="543565435">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Golem_03_Consuelo" ID="{B2AF21E6-7B42-4A2E-94F9-26FEB7B0FD47}" WorkUnitID="{BE5998B3-93FC-415A-8651-7850315FAF66}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 				<Event Name="Play_Random_Container_Accion" ID="{1E685A09-675D-4E77-A558-6666D37EB07F}">
 					<ChildrenList>
 						<Action Name="" ID="{76868B62-6EF4-4DB9-8015-FA9A08F8B2EE}" ShortID="187838305">

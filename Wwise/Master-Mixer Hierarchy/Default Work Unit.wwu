@@ -85,6 +85,27 @@
 										</ObjectList>
 									</ObjectLists>
 								</AuxBus>
+								<AuxBus Name="Reverb_General" ID="{76178670-78CC-430B-B0A1-5015633F38A5}">
+									<PropertyList>
+										<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+									</PropertyList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{517E61D1-8674-4396-9815-C71DEFF20153}" ShortID="795274824">
+														<ReferenceList>
+															<Reference Name="Effect" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+																<ObjectRef Name="Reverb_Interior" ID="{257CB444-7DE6-4EB3-B404-FAFEA1CDD74A}" WorkUnitID="{D7F95069-1B3E-4FF7-AEAC-CB8AAA08663B}"/>
+															</Reference>
+														</ReferenceList>
+														<StateInfo/>
+													</EffectSlot>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</AuxBus>
 							</ChildrenList>
 							<ObjectLists>
 								<ObjectList Name="RTPC">

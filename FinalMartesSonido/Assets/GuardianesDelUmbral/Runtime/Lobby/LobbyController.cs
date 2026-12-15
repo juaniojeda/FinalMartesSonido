@@ -14,9 +14,9 @@ public sealed class LobbyController : MonoBehaviour
     private enum Page { Home, Settings, Credits, Quit, Voice }
 
     private static readonly CultureInfo MenuCulture = CultureInfo.GetCultureInfo("es-AR");
-    private const string UiSoundBank = "SB_UI";
-    private const string ClickSound = "Play_Click_Button";
-    private const string HoverSound = "Play_Hover_Button";
+    internal const string UiSoundBank = "SB_UI";
+    internal const string ClickSound = "Play_Click_Button";
+    internal const string HoverSound = "Play_Hover_Button";
 
     [SerializeField] private UIDocument document;
     [SerializeField] private Camera lobbyCamera = null;

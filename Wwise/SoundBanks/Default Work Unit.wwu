@@ -38,6 +38,8 @@
 						<ObjectRef Name="Play_Guardian_Pasos_Random" ID="{61B0AC5D-F933-46CA-B499-7EC71ECC688A}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Acciones_Aren" ID="{46F9F3E1-9749-473B-A55B-BAF577969162}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Sequence_Container_Charla" ID="{6246986F-451D-4966-A2BB-2E29866542CD}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Golem_Advertencia" ID="{5F8933C2-6F6C-4AE4-9143-DC9F8578828A}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Golem_Consuelo" ID="{863ABC12-0CD0-4399-B5A8-CB8C27962B46}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Acciones_Nara" ID="{559AE8D3-E375-4DA4-B2B1-515173EB0AF4}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Random_Aren_Pasos" ID="{653CA322-CA37-4DC2-9289-548EA17C4ECE}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Random_Container_Accion" ID="{1E685A09-675D-4E77-A558-6666D37EB07F}" WorkUnitID="{B083B93E-B11D-4CAC-A2ED-9CABE704D7A9}" Origin="Manual" Filter="7"/>

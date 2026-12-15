@@ -50,6 +50,16 @@
 						</Transition>
 					</TransitionList>
 				</StateGroup>
+				<StateGroup Name="Lluvia" ID="{FD9F69C6-0F44-4B6D-BCC4-FCD0332194F5}">
+					<PropertyList>
+						<Property Name="DefaultTransitionTime" Type="Real64" Value="0.3"/>
+					</PropertyList>
+					<ChildrenList>
+						<State Name="None" ID="{ADC43EB1-2BD0-4144-B3CB-9979D96DEC5F}"/>
+						<State Name="Abierto" ID="{10D57D3F-963A-4D7B-8014-F622B2231EC1}"/>
+						<State Name="Cerrado" ID="{901FD36D-6ED5-4CAA-BB5A-06A1D3D3DE2C}"/>
+					</ChildrenList>
+				</StateGroup>
 			</ChildrenList>
 		</WorkUnit>
 	</States>

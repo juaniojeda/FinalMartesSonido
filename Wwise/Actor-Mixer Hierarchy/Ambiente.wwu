@@ -53,9 +53,6 @@
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
 										</Reference>
-										<Reference Name="UserAuxSend0">
-											<ObjectRef Name="Reverb_Ambiente" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
-										</Reference>
 									</ReferenceList>
 									<ChildrenList>
 										<BlendContainer Name="Ambiente + Pajaros" ID="{61C99C1D-35A6-43A8-AACE-5512DC652058}" ShortID="142086662">
@@ -159,11 +156,6 @@
 								<BlendContainer Name="Ambiente 2" ID="{4A6E27C2-DFA6-40A2-AA13-4F8054B10FD0}" ShortID="628056584">
 									<PropertyList>
 										<Property Name="OverrideUserAuxSends" Type="bool" Value="True"/>
-										<Property Name="UserAuxSendVolume0" Type="Real64">
-											<ValueList>
-												<Value>-15</Value>
-											</ValueList>
-										</Property>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
@@ -215,6 +207,13 @@
 											</ActiveSourceList>
 										</Sound>
 										<BlendContainer Name="Ambiente + Pajaros" ID="{F1B6F4CD-50D0-42F8-AD5D-CB4DF6A6F14E}" ShortID="523131735">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
@@ -251,6 +250,32 @@
 															</MediaIDList>
 														</AudioFileSource>
 													</ChildrenList>
+													<StateInfo>
+														<StateGroupList>
+															<StateGroupInfo>
+																<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+															</StateGroupInfo>
+														</StateGroupList>
+														<CustomStateList>
+															<CustomState>
+																<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+																<CustomState Name="" ID="{36E98288-AE1B-4717-A642-15B536762860}" ShortID="747670023">
+																	<PropertyList>
+																		<Property Name="Lowpass" Type="int16" Value="25"/>
+																		<Property Name="Volume" Type="Real64" Value="-15"/>
+																	</PropertyList>
+																</CustomState>
+															</CustomState>
+															<CustomState>
+																<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+																<CustomState Name="" ID="{1E0B090D-3858-4214-96A4-82CA3E8E015D}" ShortID="805122329"/>
+															</CustomState>
+															<CustomState>
+																<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+																<CustomState Name="" ID="{47723DC0-7997-4D04-8831-1221AC21C8DD}" ShortID="717768484"/>
+															</CustomState>
+														</CustomStateList>
+													</StateInfo>
 													<ActiveSourceList>
 														<ActiveSource Name="S_Bird_01_01" ID="{4C28ED52-83EA-4342-8E98-AF18E0F5BDFB}" Platform="Linked"/>
 													</ActiveSourceList>
@@ -283,6 +308,31 @@
 															</MediaIDList>
 														</AudioFileSource>
 													</ChildrenList>
+													<StateInfo>
+														<StateGroupList>
+															<StateGroupInfo>
+																<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+															</StateGroupInfo>
+														</StateGroupList>
+														<CustomStateList>
+															<CustomState>
+																<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+																<CustomState Name="" ID="{50FE96E8-D8C8-4560-8832-78A84826015C}" ShortID="75714585">
+																	<PropertyList>
+																		<Property Name="Volume" Type="Real64" Value="5"/>
+																	</PropertyList>
+																</CustomState>
+															</CustomState>
+															<CustomState>
+																<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+																<CustomState Name="" ID="{F313CE4D-C3D2-4B65-8ADE-6EE3BE7DDD0A}" ShortID="397420444"/>
+															</CustomState>
+															<CustomState>
+																<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+																<CustomState Name="" ID="{E7D2A90D-D727-4929-8BC1-1466F9372A15}" ShortID="489450253"/>
+															</CustomState>
+														</CustomStateList>
+													</StateInfo>
 													<ActiveSourceList>
 														<ActiveSource Name="S_Ambient_01_01_SwampForestNightLoop" ID="{0180F799-6A52-4873-AAC4-5DDA100C9D85}" Platform="Linked"/>
 													</ActiveSourceList>
@@ -300,7 +350,7 @@
 														<CustomState Name="" ID="{EAB78F2B-2222-4A99-AB52-26B99885398F}" ShortID="24195215">
 															<PropertyList>
 																<Property Name="Lowpass" Type="int16" Value="25"/>
-																<Property Name="Volume" Type="Real64" Value="-20"/>
+																<Property Name="Volume" Type="Real64" Value="-10"/>
 															</PropertyList>
 														</CustomState>
 													</CustomState>
@@ -330,16 +380,22 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<Sound Name="LLuvia Area 3" ID="{67C3B83C-FA14-42DE-B9AE-4094EC0AEEC6}" ShortID="1016040315">
+										<Sound Name="LLuvia Area" ID="{67C3B83C-FA14-42DE-B9AE-4094EC0AEEC6}" ShortID="1016040315">
 											<PropertyList>
 												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="OverrideOutput" Type="bool" Value="True"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-10</Value>
+													</ValueList>
+												</Property>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
 												</Reference>
 												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+													<ObjectRef Name="SFX" ID="{4FA05A61-82A0-4187-B4E2-EF2D65206D2F}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
 												</Reference>
 											</ReferenceList>
 											<ChildrenList>
@@ -358,6 +414,32 @@
 													</MediaIDList>
 												</AudioFileSource>
 											</ChildrenList>
+											<StateInfo>
+												<StateGroupList>
+													<StateGroupInfo>
+														<StateGroupRef Name="Lluvia" ID="{FD9F69C6-0F44-4B6D-BCC4-FCD0332194F5}"/>
+													</StateGroupInfo>
+												</StateGroupList>
+												<CustomStateList>
+													<CustomState>
+														<StateRef Name="None" ID="{ADC43EB1-2BD0-4144-B3CB-9979D96DEC5F}"/>
+														<CustomState Name="" ID="{EAD71304-98EC-46F4-84CE-FD6F9A9F862C}" ShortID="966402968"/>
+													</CustomState>
+													<CustomState>
+														<StateRef Name="Cerrado" ID="{901FD36D-6ED5-4CAA-BB5A-06A1D3D3DE2C}"/>
+														<CustomState Name="" ID="{19993036-AF27-49BE-8A07-32750FAE45FD}" ShortID="790706026">
+															<PropertyList>
+																<Property Name="Lowpass" Type="int16" Value="20"/>
+																<Property Name="Volume" Type="Real64" Value="-6"/>
+															</PropertyList>
+														</CustomState>
+													</CustomState>
+													<CustomState>
+														<StateRef Name="Abierto" ID="{10D57D3F-963A-4D7B-8014-F622B2231EC1}"/>
+														<CustomState Name="" ID="{6C0296D8-365E-4977-8437-36165C8C2DBC}" ShortID="259324347"/>
+													</CustomState>
+												</CustomStateList>
+											</StateInfo>
 											<ActiveSourceList>
 												<ActiveSource Name="LLuvia Area 3" ID="{B8DE747C-F707-4801-93A0-CB94078F6B37}" Platform="Linked"/>
 											</ActiveSourceList>

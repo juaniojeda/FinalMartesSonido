@@ -48,6 +48,7 @@ namespace GuardianesDelUmbral
         const int LastLight = 3;
         int stage = -1, next;
         float clock, charge, opacity, flash;
+        float completionTime;
         Vector2 guide;
         const float OrbitRadius = 182;
         const float MinRadius = 62;
@@ -153,6 +154,7 @@ namespace GuardianesDelUmbral
             title = speaker.title + "   ·   " + Names[index].ToUpperInvariant();
             next = 0;
             charge = flash = opacity = 0;
+            completionTime = 0;
             var from = wisp.position;
             guide = new Vector2(0, 102);
             for (float t = 0; t < .8f; t += Time.deltaTime)
@@ -193,11 +195,14 @@ namespace GuardianesDelUmbral
             }
 
             from = wisp.position;
-            for (float t = 0; t < 1.6f; t += Time.deltaTime)
+            const float completionDuration = 1.6f;
+            float fadeStart = index == Cat ? .95f : .65f;
+            for (float t = 0; t < completionDuration; t += Time.deltaTime)
             {
-                float done = Mathf.SmoothStep(0, 1, t / 1.6f);
+                completionTime = t;
+                float done = Mathf.SmoothStep(0, 1, t / completionDuration);
                 flash = 1 - done;
-                opacity = Mathf.SmoothStep(1, 0, (t - .65f) / .95f);
+                opacity = Mathf.SmoothStep(1, 0, (t - fadeStart) / (completionDuration - fadeStart));
                 speaker.lantern.intensity = brightness * (1 + flash * 1.1f);
                 wisp.position = Vector3.Lerp(from, InWorld(Vector2.zero), done)
                     + camera.transform.up * (.7f * Mathf.Sin(done * Mathf.PI));
@@ -431,36 +436,53 @@ namespace GuardianesDelUmbral
             Glow(p, r * .38f, Color.white);
         }
 
-        // These finer threads appear only when the outline is complete. They aren't targets.
+        static void TraceThread(Vector2 from, Vector2 to, float progress, Color color)
+            => Stroke(from, Vector2.Lerp(from, to, progress), 2, color);
+
+        void RevealStar(Vector2 position, float radius, float progress, Color color)
+        {
+            if (progress <= 0) return;
+            float size = progress + .28f * Mathf.Sin(progress * Mathf.PI);
+            Star(position, radius * size, color);
+        }
+
+        // Draw the finer threads in the pause after the last star is charged.
         void DrawCatFace(Vector2 center, Color silk)
         {
+            float Reveal(float start, float duration) => Mathf.SmoothStep(0, 1, (completionTime - start) / duration);
+            float ears = Reveal(0, .30f) * 2;
+            float eyes = Reveal(.08f, .34f) * 4;
+            float muzzle = Reveal(.24f, .24f) * 2;
+            float whiskers = Reveal(.35f, .26f);
+            float eyeGlow = Reveal(.32f, .22f);
+            float noseGlow = Reveal(.38f, .19f);
+            float whiskerGlow = Reveal(.54f, .20f);
             var gold = GuardianUiTheme.Gold;
             Vector2 nose = center + new Vector2(0, 64);
             for (int side = -1; side <= 1; side += 2)
             {
                 Vector2 At(float x, float y) => center + new Vector2(side * x, y);
-                Stroke(At(115, -99), At(171, -145), 2, silk);
-                Stroke(At(171, -145), At(177, -64), 2, silk);
+                TraceThread(At(115, -99), At(171, -145), ears, silk);
+                TraceThread(At(171, -145), At(177, -64), ears - 1, silk);
 
-                var eye = At(88, 15);
-                Stroke(At(52, 20), At(87, -2), 2, silk);
-                Stroke(At(87, -2), At(128, -5), 2, silk);
-                Stroke(At(128, -5), At(98, 28), 2, silk);
-                Stroke(At(98, 28), At(52, 20), 2, silk);
-                Star(eye, 21, gold);
+                TraceThread(At(52, 20), At(87, -2), eyes, silk);
+                TraceThread(At(87, -2), At(128, -5), eyes - 1, silk);
+                TraceThread(At(128, -5), At(98, 28), eyes - 2, silk);
+                TraceThread(At(98, 28), At(52, 20), eyes - 3, silk);
+                RevealStar(At(88, 15), 21, eyeGlow, gold);
 
-                Stroke(At(148, 52), At(285, 30), 2, silk);
-                Stroke(At(142, 77), At(274, 113), 2, silk);
-                Star(At(285, 30), 8, silk);
-                Star(At(274, 113), 8, silk);
+                TraceThread(At(148, 52), At(285, 30), whiskers, silk);
+                TraceThread(At(142, 77), At(274, 113), whiskers, silk);
+                RevealStar(At(285, 30), 8, whiskerGlow, silk);
+                RevealStar(At(274, 113), 8, whiskerGlow, silk);
 
-                Stroke(At(15, 53), nose, 2, gold);
-                Stroke(At(0, 86), At(23, 99), 2, silk);
-                Stroke(At(23, 99), At(43, 89), 2, silk);
+                TraceThread(At(15, 53), nose, muzzle, gold);
+                TraceThread(At(0, 86), At(23, 99), muzzle - .5f, silk);
+                TraceThread(At(23, 99), At(43, 89), muzzle - 1, silk);
             }
-            Stroke(nose, nose + Vector2.up * 22, 2, silk);
-            Stroke(nose + new Vector2(-15, -11), nose + new Vector2(15, -11), 2, gold);
-            Star(nose, 13, gold);
+            TraceThread(nose, nose + Vector2.up * 22, muzzle - .25f, silk);
+            TraceThread(nose + new Vector2(-15, -11), nose + new Vector2(15, -11), muzzle, gold);
+            RevealStar(nose, 13, noseGlow, gold);
         }
 
         void DrawStars(Vector2 center, float pulse)

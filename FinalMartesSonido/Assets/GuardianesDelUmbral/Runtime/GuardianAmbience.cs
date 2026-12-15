@@ -9,9 +9,13 @@ namespace GuardianesDelUmbral
         const string AmbienceEvent = "Play_Ambientes_Switch";
         const string AmbienceGroup = "Ambientes";
         const string EnclosureGroup = "Recinto";
+        const string RainGroup = "Lluvia";
+
+        [SerializeField] GuardianFlameTrial rainShelters;
 
         RainBiomeController weather;
         GuardianBiome? activeBiome;
+        bool? rainSheltered;
         uint playingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
 
         void Awake() => weather = GetComponent<RainBiomeController>();
@@ -24,8 +28,14 @@ namespace GuardianesDelUmbral
                 return;
             }
 
+            if (!AkSoundEngine.IsInitialized()) return;
+
             GuardianBiome biome = weather.CurrentBiome;
-            if (activeBiome == biome || !AkSoundEngine.IsInitialized()) return;
+            bool inRain = biome == GuardianBiome.RainSanctuary;
+            if (inRain || rainSheltered == true)
+                SetRainShelter(inRain && rainShelters && rainShelters.ShelteredAt(weather.player.transform.position));
+
+            if (activeBiome == biome) return;
 
             string ambience = biome switch
             {
@@ -45,11 +55,18 @@ namespace GuardianesDelUmbral
             activeBiome = biome;
         }
 
+        void SetRainShelter(bool sheltered)
+        {
+            if (rainSheltered == sheltered) return;
+            AkSoundEngine.SetState(RainGroup, sheltered ? "Cerrado" : "Abierto");
+            rainSheltered = sheltered;
+        }
+
         void OnDisable() => StopAmbience();
 
         void StopAmbience()
         {
-            if (!activeBiome.HasValue) return;
+            if (!activeBiome.HasValue && !rainSheltered.HasValue) return;
 
             if (AkSoundEngine.IsInitialized())
             {
@@ -57,10 +74,12 @@ namespace GuardianesDelUmbral
                     AkSoundEngine.StopPlayingID(playingId);
                 if (activeBiome == GuardianBiome.Crypt)
                     AkSoundEngine.SetState(EnclosureGroup, "Exterior");
+                if (rainSheltered == true) SetRainShelter(false);
             }
 
             playingId = AkSoundEngine.AK_INVALID_PLAYING_ID;
             activeBiome = null;
+            rainSheltered = null;
         }
     }
 }

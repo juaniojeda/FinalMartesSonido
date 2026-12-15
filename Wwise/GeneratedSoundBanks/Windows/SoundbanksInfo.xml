@@ -35,7 +35,7 @@
 				</Event>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{06875054-EB65-F447-2518-C46BE6BCCFA8}">
+		<SoundBank Id="759356955" Type="User" Language="SFX" Hash="{CD6E8663-1584-7EBC-052C-186AD1A50477}">
 			<ShortName>SB_IA</ShortName>
 			<Path>SB_IA.bnk</Path>
 			<Media>
@@ -220,6 +220,16 @@
 						<MediaRef Id="517645851"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="3820691899" Name="Play_Golem_Advertencia" DurationType="OneShot" DurationMin="2.24775" DurationMax="2.24775">
+					<MediaRefs>
+						<MediaRef Id="943748936"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2136875615" Name="Play_Golem_Consuelo" DurationType="OneShot" DurationMin="2.4888124" DurationMax="2.4888124">
+					<MediaRefs>
+						<MediaRef Id="977743295"/>
+					</MediaRefs>
+				</Event>
 				<Event Id="3895181654" Name="Play_Guardian_Pasos_Random" DurationType="OneShot" DurationMin="0.57982755" DurationMax="1.1596551">
 					<MediaRefs>
 						<MediaRef Id="951881267"/>
@@ -319,7 +329,7 @@
 				<Event Id="399507960" Name="Stop_Music_Alba" MaxAttenuation="0" DurationType="OneShot" DurationMin="0" DurationMax="0"/>
 			</Events>
 		</SoundBank>
-		<SoundBank Id="944215857" Type="User" Language="SFX" Hash="{A50A2814-AB42-7494-227D-975AE2A3BDEB}">
+		<SoundBank Id="944215857" Type="User" Language="SFX" Hash="{C04850D5-42D9-358C-22CE-9334A6C9637C}">
 			<ShortName>SB_Minijuegos</ShortName>
 			<Path>SB_Minijuegos.bnk</Path>
 			<Media>
@@ -353,31 +363,49 @@
 					<MediaRefs>
 						<MediaRef Id="315741459"/>
 					</MediaRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
+					</AuxBusRefs>
 				</Event>
 				<Event Id="3677043170" Name="Play_Puzzle_completado_correctamente" DurationType="OneShot" DurationMin="1" DurationMax="1">
 					<MediaRefs>
 						<MediaRef Id="215768912"/>
 					</MediaRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
+					</AuxBusRefs>
 				</Event>
 				<Event Id="3709850674" Name="Play_Sonido_Piedra" DurationType="OneShot" DurationMin="1.7838106" DurationMax="1.7838106">
 					<MediaRefs>
 						<MediaRef Id="1050542631"/>
 					</MediaRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
+					</AuxBusRefs>
 				</Event>
 				<Event Id="2367475472" Name="Play_Sonido_Piedra_01" DurationType="OneShot" DurationMin="2.5226893" DurationMax="2.5226893">
 					<MediaRefs>
 						<MediaRef Id="1036862240"/>
 					</MediaRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
+					</AuxBusRefs>
 				</Event>
 				<Event Id="2367475475" Name="Play_Sonido_Piedra_02" DurationType="OneShot" DurationMin="3" DurationMax="3">
 					<MediaRefs>
 						<MediaRef Id="292782056"/>
 					</MediaRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
+					</AuxBusRefs>
 				</Event>
 				<Event Id="2367475474" Name="Play_Sonido_Piedra_03" DurationType="OneShot" DurationMin="4.0045195" DurationMax="4.0045195">
 					<MediaRefs>
 						<MediaRef Id="21375293"/>
 					</MediaRefs>
+					<AuxBusRefs>
+						<AuxBusRef Id="796035208" Name="Reverb_General"/>
+					</AuxBusRefs>
 				</Event>
 			</Events>
 		</SoundBank>
@@ -540,7 +568,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{AB721EA5-C4F7-E793-4176-140842703BC7}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{58EC808B-5E5C-F97A-295B-3EE5354E6375}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -565,6 +593,13 @@
 				</Bus>
 			</Busses>
 			<AuxBusses>
+				<AuxBus Id="796035208" Name="Reverb_General">
+					<PluginRefs>
+						<ShareSets>
+							<PluginRef Id="3602187456"/>
+						</ShareSets>
+					</PluginRefs>
+				</AuxBus>
 				<AuxBus Id="4215793221" Name="Reverb_Ambiente">
 					<PluginRefs>
 						<ShareSets>
@@ -599,6 +634,13 @@
 						<State Id="748895195" Name="None"/>
 						<State Id="1132214669" Name="Interior"/>
 						<State Id="2213992659" Name="Exterior"/>
+					</States>
+				</StateGroup>
+				<StateGroup Id="334124866" Name="Lluvia">
+					<States>
+						<State Id="748895195" Name="None"/>
+						<State Id="1696212675" Name="Abierto"/>
+						<State Id="3039110953" Name="Cerrado"/>
 					</States>
 				</StateGroup>
 				<StateGroup Id="2832849729" Name="Alba">
@@ -789,7 +831,7 @@
 				</AcousticTexture>
 			</AcousticTextures>
 		</SoundBank>
-		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{0A33D237-C7D6-8CF7-C0BA-3D67E76895CC}">
+		<SoundBank Id="2103316850" Type="User" Language="SFX" Hash="{6F0FC49F-AE18-907D-B55B-C68B87C50F2A}">
 			<ShortName>SB_Player</ShortName>
 			<Path>SB_Player.bnk</Path>
 			<Media>
@@ -870,6 +912,9 @@
 					</MediaRefs>
 				</Event>
 				<Event Id="4031831520" Name="Play_Pasos" DurationType="OneShot" DurationMin="0.29095075" DurationMax="0.6956103">
+					<AuxBusRefs>
+						<AuxBusRef Id="4215793221" Name="Reverb_Ambiente"/>
+					</AuxBusRefs>
 					<SwitchContainers>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="3001233698" Id="164935079"/>
@@ -899,6 +944,9 @@
 					</SwitchContainers>
 				</Event>
 				<Event Id="3492280279" Name="Play_Saltos_Switch" DurationType="OneShot" DurationMin="0.3512743" DurationMax="0.63380283">
+					<AuxBusRefs>
+						<AuxBusRef Id="4215793221" Name="Reverb_Ambiente"/>
+					</AuxBusRefs>
 					<SwitchContainers>
 						<SwitchContainer>
 							<SwitchValue GroupType="Switch" GroupId="1870412715" Id="461049699"/>
@@ -941,7 +989,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{F7A0F01B-89E5-BD02-A1D4-018AC361F2FB}">
+		<SoundBank Id="2564903409" Type="User" Language="SFX" Hash="{7D36CD17-2FC9-CE36-A834-271185604AAD}">
 			<ShortName>SB_Ambience</ShortName>
 			<Path>SB_Ambience.bnk</Path>
 			<Media>
@@ -1128,5 +1176,5 @@
 			</GameParameters>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{FD120EC8-E41D-8712-FD98-C18CDDA46398}</FileHash>
+	<FileHash>{74088608-7905-1DF1-BBAC-EEED91312A3A}</FileHash>
 </SoundBanksInfo>

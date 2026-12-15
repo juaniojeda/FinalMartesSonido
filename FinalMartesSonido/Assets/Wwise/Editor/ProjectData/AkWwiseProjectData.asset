@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: b0403f5f469c2044b4ce7cbaa46b9f08
     GuidInternal: 
-    m_lastTime: -8584043888940821592
+    m_lastTime: -8584043147617148457
     List:
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
@@ -356,6 +356,26 @@ MonoBehaviour:
         ObjectType: 1
         guid: 3af3820ce5deff4c92eb7adb30f69515
       Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\SFX\Reverb_Ambiente
+    - name: Reverb_General
+      guid: 70861776cc780b43b0a15015633f38a5
+      id: 796035208
+      PathAndIcons:
+      - ElementName: Master-Mixer Hierarchy
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b0403f5f469c2044b4ce7cbaa46b9f08
+      - ElementName: Master Audio Bus
+        ObjectType: 2
+        guid: d8a41415a61d2a41a17e75ca0c2149f3
+      - ElementName: SFX
+        ObjectType: 2
+        guid: 615aa04fa0828741b4e2ef2d65206d2f
+      - ElementName: Reverb_General
+        ObjectType: 1
+        guid: 70861776cc780b43b0a15015633f38a5
+      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\SFX\Reverb_General
     - name: SFX
       guid: 615aa04fa0828741b4e2ef2d65206d2f
       id: 393239870
@@ -385,7 +405,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: da138dcc65870242a1182584d63b6536
     GuidInternal: 
-    m_lastTime: -8584043359828814364
+    m_lastTime: -8584043124960075287
     List:
     - name: SB_Ambience
       guid: 58746fce1854264f84896f94b8b9616a
@@ -525,8 +545,76 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
     GuidInternal: 
-    m_lastTime: -8584043361908331324
+    m_lastTime: -8584043124993189880
     List:
+    - name: Pause_Rellenar_Estrella
+      guid: c6c8867865da7b4fbf7df2e9c138d804
+      id: 755171970
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Pause_Rellenar_Estrella
+        ObjectType: 3
+        guid: c6c8867865da7b4fbf7df2e9c138d804
+      Path: Events\Default Work Unit\Pause_Rellenar_Estrella
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
+    - name: Play_Acciones_Aren
+      guid: e1f3f94649973b47a55bbaf577969162
+      id: 3022116764
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Acciones_Aren
+        ObjectType: 3
+        guid: e1f3f94649973b47a55bbaf577969162
+      Path: Events\Default Work Unit\Play_Acciones_Aren
+      maxAttenuation: 0
+      maxDuration: 3.42
+      minDuration: 1.85
+    - name: Play_Acciones_Elian
+      guid: 991e935e105efb419206c34b2315795a
+      id: 2280518733
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Acciones_Elian
+        ObjectType: 3
+        guid: 991e935e105efb419206c34b2315795a
+      Path: Events\Default Work Unit\Play_Acciones_Elian
+      maxAttenuation: 0
+      maxDuration: 3.76
+      minDuration: 1.77
+    - name: Play_Acciones_Nara
+      guid: d3e89a5575e3a44db2b1515173eb0af4
+      id: 1155412712
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Acciones_Nara
+        ObjectType: 3
+        guid: d3e89a5575e3a44db2b1515173eb0af4
+      Path: Events\Default Work Unit\Play_Acciones_Nara
+      maxAttenuation: 0
+      maxDuration: 3.76
+      minDuration: 1.81
     - name: Play_Ambiente_Pajaros_Switch
       guid: 4cbdf78aafb2e24aad9ed2eff7cf4485
       id: 820882995
@@ -731,6 +819,40 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 4.02
       minDuration: 4.02
+    - name: Play_Golem_Advertencia
+      guid: c233895f6c6fe44a9143dc9f8578828a
+      id: 3820691899
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Golem_Advertencia
+        ObjectType: 3
+        guid: c233895f6c6fe44a9143dc9f8578828a
+      Path: Events\Default Work Unit\Play_Golem_Advertencia
+      maxAttenuation: 0
+      maxDuration: 2.24775
+      minDuration: 2.24775
+    - name: Play_Golem_Consuelo
+      guid: 12bc3a86d00c9943b5a8cb8c27962b46
+      id: 2136875615
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Golem_Consuelo
+        ObjectType: 3
+        guid: 12bc3a86d00c9943b5a8cb8c27962b46
+      Path: Events\Default Work Unit\Play_Golem_Consuelo
+      maxAttenuation: 0
+      maxDuration: 2.4888124
+      minDuration: 2.4888124
     - name: Play_Guardian_Pasos_Random
       guid: 5dacb06133f9ca46b4997ec71ecc688a
       id: 3895181654
@@ -850,6 +972,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 2.1213202
       minDuration: 2.1213202
+    - name: Play_Maullido_Lumbre
+      guid: 2211cbcc36d71040a6705e085e715b6d
+      id: 115555651
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Maullido_Lumbre
+        ObjectType: 3
+        guid: 2211cbcc36d71040a6705e085e715b6d
+      Path: Events\Default Work Unit\Play_Maullido_Lumbre
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
     - name: Play_Movimiento_Part_culo
       guid: 71410795652e8b45864905527395cd52
       id: 3676037217
@@ -1003,6 +1142,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 1
       minDuration: 1
+    - name: Play_Random_Aren_Pasos
+      guid: 22a33c6537cac24d9289548ea17c4ece
+      id: 1963920521
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Random_Aren_Pasos
+        ObjectType: 3
+        guid: 22a33c6537cac24d9289548ea17c4ece
+      Path: Events\Default Work Unit\Play_Random_Aren_Pasos
+      maxAttenuation: 0
+      maxDuration: 1.1116464
+      minDuration: 1.0492545
     - name: Play_Random_Container_Accion
       guid: 095a681e5d67774ea5586666d37eb07f
       id: 2723791025
@@ -1035,8 +1191,42 @@ MonoBehaviour:
         guid: 413fb8cd8a9b02478542478e661c3d0d
       Path: Events\Default Work Unit\Play_Random_Container_Lumbre
       maxAttenuation: 0
-      maxDuration: 2.0053563
-      minDuration: 2.0053563
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_Random_Pasos_Elian
+      guid: 6085043e1d38cd41b477d71dc7a5c4aa
+      id: 620221680
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Random_Pasos_Elian
+        ObjectType: 3
+        guid: 6085043e1d38cd41b477d71dc7a5c4aa
+      Path: Events\Default Work Unit\Play_Random_Pasos_Elian
+      maxAttenuation: 0
+      maxDuration: 1.1116464
+      minDuration: 1.0492545
+    - name: Play_Random_Pasos_Nara
+      guid: 2028409ac5c1c04f81ae78df729d87a4
+      id: 1024520499
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Play_Random_Pasos_Nara
+        ObjectType: 3
+        guid: 2028409ac5c1c04f81ae78df729d87a4
+      Path: Events\Default Work Unit\Play_Random_Pasos_Nara
+      maxAttenuation: 0
+      maxDuration: 1.1116464
+      minDuration: 1.0492545
     - name: Play_Rellenar_Estrella
       guid: 6227dd365fdfde47be7ddd1a76e4b714
       id: 3058081144
@@ -1190,6 +1380,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 4.0045195
       minDuration: 4.0045195
+    - name: Resume_Rellenar_Estrella
+      guid: 8ebb3fda195cfc48a5856f197838fa6f
+      id: 1245718047
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 3eb983b01db1ac4ca2ed9cabe704d7a9
+      - ElementName: Resume_Rellenar_Estrella
+        ObjectType: 3
+        guid: 8ebb3fda195cfc48a5856f197838fa6f
+      Path: Events\Default Work Unit\Resume_Rellenar_Estrella
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
     - name: Stop_Exterior
       guid: 111ebd8393611e4cacf0bad3e3f11989
       id: 2458626854
@@ -1304,7 +1511,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: 18fae09003e5dd438ca99075793704fb
     GuidInternal: 
-    m_lastTime: -8584043888952129596
+    m_lastTime: -8584043237225410963
     List:
     - name: Intensidad_Clima
       guid: d659164869f24b4cbb39d2c6cfb574d0
@@ -1334,6 +1541,20 @@ MonoBehaviour:
         ObjectType: 13
         guid: 4bf52308e0ea214e8b8c9250fd3fa0eb
       Path: Game Parameters\Default Work Unit\Movimiento_Lumen
+    - name: Velocidad_Ruleta
+      guid: ca8bec7089369c498625256542f2797d
+      id: 698443808
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 18fae09003e5dd438ca99075793704fb
+      - ElementName: Velocidad_Ruleta
+        ObjectType: 13
+        guid: ca8bec7089369c498625256542f2797d
+      Path: Game Parameters\Default Work Unit\Velocidad_Ruleta
     - name: Vida
       guid: d8c9040f6ee5dc4bb5d5c1194ab031b9
       id: 3219177127
@@ -1569,7 +1790,7 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: 64b10fbc432abb4785fc9c4b5f549123
     GuidInternal: 
-    m_lastTime: -8584043888926360083
+    m_lastTime: -8584043131308045403
     List:
     - name: Alba
       guid: 2426ffa4ac6b754a93eb74e060fae8c2
@@ -1733,6 +1954,72 @@ MonoBehaviour:
       ValueGuids: []
       ValueIcons: []
       valuesInternal: []
+    - name: Lluvia
+      guid: c6699ffd440f6d4bbcc4fcd0332194f5
+      id: 334124866
+      PathAndIcons:
+      - ElementName: States
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 64b10fbc432abb4785fc9c4b5f549123
+      - ElementName: Lluvia
+        ObjectType: 9
+        guid: c6699ffd440f6d4bbcc4fcd0332194f5
+      Path: States\Default Work Unit\Lluvia
+      values:
+      - name: Abierto
+        guid: 3f7dd5103a967b4d8014f622b2231ec1
+        id: 1696212675
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Lluvia
+          ObjectType: 9
+          guid: c6699ffd440f6d4bbcc4fcd0332194f5
+        - ElementName: Abierto
+          ObjectType: 8
+          guid: 3f7dd5103a967b4d8014f622b2231ec1
+      - name: Cerrado
+        guid: 6dd31f90d56eaa4cbb5a06a1d3d3de2c
+        id: 3039110953
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Lluvia
+          ObjectType: 9
+          guid: c6699ffd440f6d4bbcc4fcd0332194f5
+        - ElementName: Cerrado
+          ObjectType: 8
+          guid: 6dd31f90d56eaa4cbb5a06a1d3d3de2c
+      - name: None
+        guid: b13ec4add02b4441b3cb9979d96dec5f
+        id: 748895195
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 64b10fbc432abb4785fc9c4b5f549123
+        - ElementName: Lluvia
+          ObjectType: 9
+          guid: c6699ffd440f6d4bbcc4fcd0332194f5
+        - ElementName: None
+          ObjectType: 8
+          guid: b13ec4add02b4441b3cb9979d96dec5f
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
     - name: Recinto
       guid: 2982b1ced4520f4e9f87b4e42bc8bed1
       id: 243029935
@@ -1811,8 +2098,138 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 9920f5efee56634895854e8db469d80b
     GuidInternal: 
-    m_lastTime: -8584043400414313887
+    m_lastTime: -8584043237220547981
     List:
+    - name: Acciones
+      guid: b407e3c4729eea4185de8139e5fe7ebd
+      id: 1954618050
+      PathAndIcons:
+      - ElementName: Switches
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 9920f5efee56634895854e8db469d80b
+      - ElementName: Acciones
+        ObjectType: 11
+        guid: b407e3c4729eea4185de8139e5fe7ebd
+      Path: Switches\Default Work Unit\Acciones
+      values:
+      - name: Amparo
+        guid: 69a4731a79fa6a488a882b69c07126ac
+        id: 279332151
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Amparo
+          ObjectType: 10
+          guid: 69a4731a79fa6a488a882b69c07126ac
+      - name: Arboles
+        guid: c962deb09a9ebf44a9b93510f894cfde
+        id: 2297889771
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Arboles
+          ObjectType: 10
+          guid: c962deb09a9ebf44a9b93510f894cfde
+      - name: Despertar
+        guid: 3b09a295c4d97d45a296a7421f69e5af
+        id: 1015921033
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Despertar
+          ObjectType: 10
+          guid: 3b09a295c4d97d45a296a7421f69e5af
+      - name: Levantarse
+        guid: 19de0f3c962f0a4f850741d3445e33fa
+        id: 251760484
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Levantarse
+          ObjectType: 10
+          guid: 19de0f3c962f0a4f850741d3445e33fa
+      - name: Porton
+        guid: c3be0f6dc6744345a08272020955a7fd
+        id: 3084477195
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Porton
+          ObjectType: 10
+          guid: c3be0f6dc6744345a08272020955a7fd
+      - name: Raices
+        guid: 6b6e5998cbab9e4c9e5e59fd253a7ae9
+        id: 1668483834
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Raices
+          ObjectType: 10
+          guid: 6b6e5998cbab9e4c9e5e59fd253a7ae9
+      - name: Saludo
+        guid: 9cceb3a0cb55a241b069525fc112a095
+        id: 2222595647
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: 9920f5efee56634895854e8db469d80b
+        - ElementName: Acciones
+          ObjectType: 11
+          guid: b407e3c4729eea4185de8139e5fe7ebd
+        - ElementName: Saludo
+          ObjectType: 10
+          guid: 9cceb3a0cb55a241b069525fc112a095
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
     - name: Ambientes
       guid: 02a3813d94cec444bb27deb1bda4fe5f
       id: 1014953671

@@ -27,6 +27,8 @@ namespace AK
         static const AkUniqueID PLAY_ERROR_COMBINACION_MINIGAME = 1058438403U;
         static const AkUniqueID PLAY_FUEGO_APAGANDOSE_ANTORCHA = 624168971U;
         static const AkUniqueID PLAY_GIRO_LUMBRE = 4103551025U;
+        static const AkUniqueID PLAY_GOLEM_ADVERTENCIA = 3820691899U;
+        static const AkUniqueID PLAY_GOLEM_CONSUELO = 2136875615U;
         static const AkUniqueID PLAY_GUARDIAN_PASOS_RANDOM = 3895181654U;
         static const AkUniqueID PLAY_HOVER_BUTTON = 2407781483U;
         static const AkUniqueID PLAY_JUGADOR_CAE_EN_LAVA = 3204918391U;
@@ -80,6 +82,18 @@ namespace AK
                 static const AkUniqueID VUELO = 2686292476U;
             } // namespace STATE
         } // namespace ALBA
+
+        namespace LLUVIA
+        {
+            static const AkUniqueID GROUP = 334124866U;
+
+            namespace STATE
+            {
+                static const AkUniqueID ABIERTO = 1696212675U;
+                static const AkUniqueID CERRADO = 3039110953U;
+                static const AkUniqueID NONE = 748895195U;
+            } // namespace STATE
+        } // namespace LLUVIA
 
         namespace RECINTO
         {
@@ -218,6 +232,7 @@ namespace AK
     namespace AUX_BUSSES
     {
         static const AkUniqueID REVERB_AMBIENTE = 4215793221U;
+        static const AkUniqueID REVERB_GENERAL = 796035208U;
     } // namespace AUX_BUSSES
 
     namespace AUDIO_DEVICES

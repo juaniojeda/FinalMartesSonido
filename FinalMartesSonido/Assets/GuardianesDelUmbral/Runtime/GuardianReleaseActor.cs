@@ -8,10 +8,10 @@ namespace GuardianesDelUmbral
     internal readonly struct GuardianSounds
     {
         readonly string actionEvent;
-        internal readonly string Steps, Passage, Wake, Stand, Protect;
+        internal readonly string Steps, Passage, Wake, Stand, Protect, IntroMovement;
 
         GuardianSounds(string actions, string steps, string passage,
-            string wake = null, string stand = null, string protect = null)
+            string wake = null, string stand = null, string protect = null, string introMovement = null)
         {
             actionEvent = actions;
             Steps = steps;
@@ -19,13 +19,15 @@ namespace GuardianesDelUmbral
             Wake = wake;
             Stand = stand;
             Protect = protect;
+            IntroMovement = introMovement;
         }
 
         internal static GuardianSounds ForStage(int stage) => stage switch
         {
             0 => new GuardianSounds("Play_Acciones_Aren", "Play_Random_Aren_Pasos", "Porton", wake: "Despertar"),
             1 => new GuardianSounds("Play_Acciones_Nara", "Play_Random_Pasos_Nara", "Raices", stand: "Levantarse"),
-            2 => new GuardianSounds("Play_Acciones_Elian", "Play_Random_Pasos_Elian", "Arboles", protect: "Amparo"),
+            2 => new GuardianSounds("Play_Acciones_Elian", "Play_Random_Pasos_Elian", "Arboles", protect: "Amparo",
+                introMovement: "Play_Random_Container_Accion"),
             _ => default
         };
 
@@ -130,8 +132,9 @@ namespace GuardianesDelUmbral
             if (animator) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             if (!startsSeated)
             {
-                PlayActionSound(Sounds.Wake);
+                PlayActionSound(Sounds.Wake, Sounds.IntroMovement);
                 Play("TalkWake"); yield return Wait(talkWakeSeconds, run); if (run != version) yield break;
+                PlayActionSound(null, Sounds.IntroMovement);
                 Play("TalkSit"); yield return Wait(talkSitSeconds, run); if (run != version) yield break;
             }
             Play("Talk");
@@ -217,11 +220,12 @@ namespace GuardianesDelUmbral
             if (run == version) transform.rotation = target.rotation;
         }
 
-        void PlayActionSound(string action)
+        void PlayActionSound(string action, string fallbackEvent = null)
         {
-            if (action == null) return;
+            if (action == null && (fallbackEvent == null || !AkSoundEngine.IsInitialized())) return;
             StopSound(ref actionPlayingId);
-            actionPlayingId = Sounds.PostAction(gameObject, action);
+            actionPlayingId = action != null ? Sounds.PostAction(gameObject, action)
+                : AkSoundEngine.PostEvent(fallbackEvent, gameObject);
         }
 
         void LateUpdate()

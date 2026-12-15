@@ -1,11 +1,15 @@
 State Group	ID	Name			Wwise Object Path	Notes
 	243029935	Recinto			\Default Work Unit\Recinto	
+	334124866	Lluvia			\Default Work Unit\Lluvia	
 	2832849729	Alba			\Default Work Unit\Alba	
 
 State	ID	Name	State Group			Notes
 	748895195	None	Recinto			
 	1132214669	Interior	Recinto			
 	2213992659	Exterior	Recinto			
+	748895195	None	Lluvia			
+	1696212675	Abierto	Lluvia			
+	3039110953	Cerrado	Lluvia			
 	338315243	Altar	Alba			
 	748895195	None	Alba			
 	948652509	Nara	Alba			
@@ -41,6 +45,7 @@ Audio Bus	ID	Name			Wwise Object Path	Notes
 	3803692087	Master Audio Bus			\Default Work Unit\Master Audio Bus	
 
 Auxiliary Bus	ID	Name			Wwise Object Path	Notes
+	796035208	Reverb_General			\Default Work Unit\Master Audio Bus\SFX\Reverb_General	
 	4215793221	Reverb_Ambiente			\Default Work Unit\Master Audio Bus\SFX\Reverb_Ambiente	
 
 Effect plug-ins	ID	Name	Type				Notes

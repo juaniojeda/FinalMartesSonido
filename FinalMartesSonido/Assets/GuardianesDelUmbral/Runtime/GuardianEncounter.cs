@@ -14,14 +14,16 @@ namespace GuardianesDelUmbral
     public sealed class GuardianEncounter : MonoBehaviour
     {
         const string AdvanceEvent = "Play_Cambio_de_txt";
+        const string WarningEvent = "Play_Golem_Advertencia";
+        const string ComfortEvent = "Play_Golem_Consuelo";
         const string OrbitEvent = "Play_Giro_Lumbre";
         const string PlatformRiseEvent = "Play_Blend_Container_Parkur";
         // The platforms spend the first part of the reveal moving below ground.
         const float PlatformRiseSoundProgress = .6f;
         // The first shelter roof breaks the surface before the bare stepping stones do.
         const float ShelterRiseSoundProgress = .48f;
-        // Keep the same reading time on the pages that follow the greeting.
         const float PageMinimumSeconds = 2.05f;
+        const float FollowupMinimumSeconds = 2.5f;
 
         [Range(0, 2)] public int stage;
         public GuardianLevel level;
@@ -145,10 +147,10 @@ namespace GuardianesDelUmbral
                 // The second click in Cambio de txt falls at 140 ms.
                 if (playedPageTurn) yield return new WaitForSeconds(.18f);
                 playedPageTurn = false;
-                if (line == 0)
-                    dialoguePlayingId = GuardianSounds.ForStage(stage).PostAction(actor ? actor.gameObject : gameObject, "Saludo");
+                dialoguePlayingId = PlayDialoguePage(line);
                 float minimum = Mathf.Max(minimumDialogueSeconds,
-                    dialoguePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID ? .3f : PageMinimumSeconds);
+                    dialoguePlayingId == AkSoundEngine.AK_INVALID_PLAYING_ID ? .3f
+                    : line == 0 ? PageMinimumSeconds : FollowupMinimumSeconds);
                 float elapsed = 0;
                 bool released = false;
                 while (true)
@@ -167,8 +169,8 @@ namespace GuardianesDelUmbral
                     }
                     if (dialogueAutoSeconds > 0 && elapsed >= Mathf.Max(dialogueAutoSeconds, minimum)) break;
                 }
+                CloseDialogueSound();
             }
-            CloseDialogueSound();
             DialogueIndex = -1;
             CanAdvanceDialogue = false;
             if (actor) yield return actor.FinishConversationRoutine(Summon);
@@ -183,6 +185,19 @@ namespace GuardianesDelUmbral
             level.RefreshInteractionContacts();
             IsStarting = false;
             RestorePlayerControl();
+        }
+
+        uint PlayDialoguePage(int line)
+        {
+            if (!AkSoundEngine.IsInitialized()) return AkSoundEngine.AK_INVALID_PLAYING_ID;
+            var emitter = actor ? actor.gameObject : gameObject;
+            return line switch
+            {
+                0 => GuardianSounds.ForStage(stage).PostAction(emitter, "Saludo"),
+                1 => AkSoundEngine.PostEvent(WarningEvent, emitter),
+                2 => AkSoundEngine.PostEvent(ComfortEvent, emitter),
+                _ => AkSoundEngine.AK_INVALID_PLAYING_ID
+            };
         }
 
         bool PlayAdvanceSound()

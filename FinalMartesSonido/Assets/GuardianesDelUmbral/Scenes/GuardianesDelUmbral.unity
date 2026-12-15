@@ -31430,6 +31430,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f91d847652c4ed8985a48b150741d51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardianesDelUmbral.GuardianAmbience
+  rainShelters: {fileID: 201082965}
 --- !u!1001 &203085904
 PrefabInstance:
   m_ObjectHideFlags: 0

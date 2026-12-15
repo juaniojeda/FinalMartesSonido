@@ -162,12 +162,18 @@
 									</ChildrenList>
 								</RandomSequenceContainer>
 								<RandomSequenceContainer Name="Pasos_Piedra" ID="{8390246B-4E3C-40FB-8A26-C67CD4639B1B}" ShortID="189428161">
+									<PropertyList>
+										<Property Name="OverrideUserAuxSends" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{C5202B3E-7C14-4FB5-B802-BE7ACB93B91D}"/>
 										</Reference>
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
+										</Reference>
+										<Reference Name="UserAuxSend0">
+											<ObjectRef Name="Reverb_Ambiente" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
@@ -578,6 +584,7 @@
 						<SwitchContainer Name="Saltos Switch" ID="{317C6BFC-C292-4B26-BAB1-4FFDDD722463}" ShortID="6808219">
 							<PropertyList>
 								<Property Name="OverrideOutput" Type="bool" Value="True"/>
+								<Property Name="OverrideUserAuxSends" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -591,6 +598,9 @@
 								</Reference>
 								<Reference Name="SwitchGroupOrStateGroup">
 									<ObjectRef Name="Saltos" ID="{4E01E6C4-4946-4DF2-A837-3AA63CE8594B}" WorkUnitID="{EFF52099-56EE-4863-9585-4E8DB469D80B}"/>
+								</Reference>
+								<Reference Name="UserAuxSend0">
+									<ObjectRef Name="Reverb_Ambiente" ID="{0C82F33A-DEE5-4CFF-92EB-7ADB30F69515}" WorkUnitID="{5F3F40B0-9C46-4420-B4CE-7CBAA46B9F08}"/>
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
@@ -678,6 +688,27 @@
 									</ChildrenList>
 								</RandomSequenceContainer>
 							</ChildrenList>
+							<StateInfo>
+								<StateGroupList>
+									<StateGroupInfo>
+										<StateGroupRef Name="Recinto" ID="{CEB18229-52D4-4E0F-9F87-B4E42BC8BED1}"/>
+									</StateGroupInfo>
+								</StateGroupList>
+								<CustomStateList>
+									<CustomState>
+										<StateRef Name="Interior" ID="{B2921C2A-2E60-4103-B6FE-CAA13034ED4F}"/>
+										<CustomState Name="" ID="{584C91AF-5095-410A-BED7-89D881EAB811}" ShortID="796908843"/>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="Exterior" ID="{62BC3AB7-167F-4C10-B425-082D1B06CAC8}"/>
+										<CustomState Name="" ID="{D3CEE36C-FDCD-4E14-8699-9D1E2F102EC7}" ShortID="843137646"/>
+									</CustomState>
+									<CustomState>
+										<StateRef Name="None" ID="{AE5C4014-D742-4DE1-85B8-4FDE434E035D}"/>
+										<CustomState Name="" ID="{A28D196B-8D38-4F89-910A-A3B9C282546F}" ShortID="435090930"/>
+									</CustomState>
+								</CustomStateList>
+							</StateInfo>
 							<GroupingInfo>
 								<GroupingBehaviorList>
 									<GroupingBehavior>

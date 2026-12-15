@@ -14,6 +14,7 @@ namespace GuardianesDelUmbral
 
         GuardianUiTheme ui;
         readonly GuardianButtonWaves waves = new();
+        bool hasUiSoundBank;
         int selected;
         int dragging = -1;
         Vector2 pointer;
@@ -29,7 +30,24 @@ namespace GuardianesDelUmbral
             waves.Stop();
         }
 
-        public void Dispose() => waves.Dispose();
+        public void Dispose()
+        {
+            if (hasUiSoundBank) AkBankManager.UnloadBank(LobbyController.UiSoundBank);
+            waves.Dispose();
+        }
+
+        public void PlayResumeSound(GameObject emitter) => PlayButtonSound(LobbyController.ClickSound, emitter);
+
+        void PlayButtonSound(string eventName, GameObject emitter)
+        {
+            if (!emitter || !AkSoundEngine.IsInitialized()) return;
+            if (!hasUiSoundBank)
+            {
+                AkBankManager.LoadBank(LobbyController.UiSoundBank, false, false);
+                hasUiSoundBank = true;
+            }
+            AkSoundEngine.PostEvent(eventName, emitter);
+        }
 
         static float Volume(int row) => row switch
         {
@@ -50,7 +68,7 @@ namespace GuardianesDelUmbral
         }
 
         // Match the lobby's 5% ease-out-back, centred on the pause menu button.
-        void UpdateResumeHover()
+        void UpdateResumeHover(GameObject emitter)
         {
             Vector2 local = Resume.center + (pointer - Resume.center) / resumeScale;
             bool hover = dragging < 0 && Resume.Contains(local);
@@ -59,6 +77,7 @@ namespace GuardianesDelUmbral
                 startScale = resumeScale;
                 transitionStart = Time.unscaledTime;
                 resumeHovered = hover;
+                if (hover) PlayButtonSound(LobbyController.HoverSound, emitter);
             }
             float t = Mathf.Clamp01((Time.unscaledTime - transitionStart) / (hover ? .32f : .19f)) - 1f;
             float back = hover ? 1.70158f : 0f;
@@ -68,7 +87,7 @@ namespace GuardianesDelUmbral
             else waves.Stop();
         }
 
-        public bool HandleInput()
+        public bool HandleInput(GameObject emitter)
         {
 #if ENABLE_INPUT_SYSTEM
             var keyboard = Keyboard.current;
@@ -87,7 +106,7 @@ namespace GuardianesDelUmbral
             bool prev = Input.GetKeyDown(KeyCode.UpArrow), next = Input.GetKeyDown(KeyCode.DownArrow);
 #endif
             pointer = new Vector2(cursor.x - Screen.width * .5f, Screen.height * .5f - cursor.y) / Scale;
-            UpdateResumeHover();
+            UpdateResumeHover(emitter);
             if (down)
             {
                 dragging = -1;

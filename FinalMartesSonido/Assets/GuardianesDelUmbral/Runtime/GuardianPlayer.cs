@@ -24,6 +24,7 @@ namespace GuardianesDelUmbral
         internal int PointerLockFrame { get; private set; } = -1;
         public bool SoundMenuOpen { get; private set; }
         readonly GuardianSoundMenu soundMenu = new GuardianSoundMenu();
+        GameObject SoundMenuEmitter => viewCamera ? viewCamera.gameObject : gameObject;
         float previousTimeScale;
         bool restoreLock;
         public bool IsGrounded => controller && controller.enabled && controller.isGrounded;
@@ -94,6 +95,12 @@ namespace GuardianesDelUmbral
             SetPointerLock(restoreLock);
         }
 
+        void ResumeGame()
+        {
+            soundMenu.PlayResumeSound(SoundMenuEmitter);
+            CloseSoundMenu();
+        }
+
         void OnGUI()
         {
 #if UNITY_EDITOR
@@ -115,7 +122,7 @@ namespace GuardianesDelUmbral
             if (Time.realtimeSinceStartup - lastEscape < .15f) return;
             lastEscape = Time.realtimeSinceStartup;
             hadCursorLock = false;
-            if (SoundMenuOpen) CloseSoundMenu();
+            if (SoundMenuOpen) ResumeGame();
             else OpenSoundMenu();
         }
 #endif
@@ -246,14 +253,14 @@ namespace GuardianesDelUmbral
 #else
             if (escape)
             {
-                if (SoundMenuOpen) CloseSoundMenu();
+                if (SoundMenuOpen) ResumeGame();
                 else OpenSoundMenu();
                 return;
             }
 #endif
             if (SoundMenuOpen)
             {
-                if (soundMenu.HandleInput()) CloseSoundMenu();
+                if (soundMenu.HandleInput(SoundMenuEmitter)) ResumeGame();
                 return;
             }
             // Unity also releases the pointer when the editor loses focus.
